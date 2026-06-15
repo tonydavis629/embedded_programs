@@ -1,0 +1,25 @@
+seed: 2026
+solver: trainable
+encoder_layer: 5
+decoder_layer: 25
+classifier_layer: 14
+plot_every: 100
+log_every: 100
+
+phase2:
+  total_steps: 5000
+  batch_size: 24
+  lm_lr: 3.0e-6
+  interface_lr: 3.0e-4
+  warmup_steps: 300
+  arith_fraction: 0.50
+  eval_every: 300
+  eval_examples: 16
+  patience_steps: 3000
+
+eval:
+  num_examples: 16
+  final_num_examples: 256
+
+paths:
+  models_dir: /home/data/models/embedded_programs/ablation_qwen_arithmetic

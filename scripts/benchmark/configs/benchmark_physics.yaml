@@ -1,0 +1,75 @@
+# Benchmark config for pure-LLM physics baseline.
+# Mirrors train_gpt2_physics_sci.yaml phases/steps/data-mix
+# but strips all solver-specific fields.
+seed: 2026
+plot_every: 100
+log_every: 100
+weight_decay: 0.05
+
+phase1:
+  total_steps: 3000
+  batch_size: 96
+  lr: 5.0e-5
+  warmup_steps: 300
+  eval_every: 300
+  eval_examples: 8
+  physics_fraction: 0.30
+
+phase2:
+  total_steps: 1500
+  batch_size: 48
+  lr: 5.0e-6
+  warmup_steps: 300
+  eval_every: 150
+  eval_examples: 8
+  physics_fraction: 0.50
+  equations: simple
+
+phase3:
+  total_steps: 5000
+  batch_size: 32
+  lr: 3.0e-6
+  warmup_steps: 500
+  eval_every: 300
+  eval_examples: 8
+  physics_fraction: 0.70
+  equations: all
+
+phase4:
+  total_steps: 5000
+  batch_size: 32
+  lr: 2.0e-6
+  warmup_steps: 100
+  eval_every: 500
+  eval_examples: 8
+  physics_fraction: 0.70
+  ramp_stages: 5
+  synth_fraction_start: 0.0
+  synth_fraction_end: 0.5
+
+phase5:
+  total_steps: 3000
+  batch_size: 32
+  lr: 2.0e-6
+  warmup_steps: 100
+  eval_every: 500
+  eval_examples: 8
+  physics_fraction: 0.70
+  synth_fraction: 0.30
+  ramp_stages: 5
+  real_wp_fraction_start: 0.0
+  real_wp_fraction_end: 0.3
+
+eval:
+  num_examples: 8
+  final_num_examples: 256
+
+models:
+  gpt2:
+    batch_size_multiplier: 1.0
+  llama:
+    batch_size_multiplier: 0.5
+    grad_accum: 4
+  qwen:
+    batch_size_multiplier: 0.25
+    grad_accum: 4

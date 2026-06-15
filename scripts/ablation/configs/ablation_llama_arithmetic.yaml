@@ -1,0 +1,25 @@
+seed: 2026
+solver: trainable
+encoder_layer: 4
+decoder_layer: 15
+classifier_layer: 10
+plot_every: 100
+log_every: 100
+
+phase2:
+  total_steps: 5000
+  batch_size: 16
+  lm_lr: 1.0e-5
+  interface_lr: 3.0e-4
+  warmup_steps: 300
+  arith_fraction: 0.50
+  eval_every: 300
+  eval_examples: 16
+  patience_steps: 3000
+
+eval:
+  num_examples: 16
+  final_num_examples: 256
+
+paths:
+  models_dir: /home/data/models/embedded_programs/ablation_llama_arithmetic

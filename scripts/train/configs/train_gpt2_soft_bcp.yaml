@@ -1,0 +1,63 @@
+seed: 2026
+layer_index: 6
+seq_len: 256
+dtype: bfloat16
+plot_every: 100
+log_every: 100
+
+model:
+  logit_scale_init: 5.0
+  beta_init: 15.0
+  label_smoothing: 0.05
+
+phase1:
+  total_steps: 5000
+  batch_size: 32
+  lm_lr: 5.0e-5
+  warmup_steps: 500
+  eval_every: 500
+  eval_examples: 8
+  patience_steps: 1000
+
+phase2:
+  total_steps: 10000
+  batch_size: 32
+  lm_lr: 1.0e-5
+  interface_lr: 1.0e-3
+  warmup_steps: 500
+  eval_every: 1000
+  eval_examples: 8
+  early_stop_threshold: 1.0
+  beta_start: 15.0
+  beta_end: 30.0
+  patience_steps: 1000
+
+phase3:
+  total_steps: 5000
+  batch_size: 32
+  lm_lr: 1.0e-5
+  interface_lr: 1.0e-3
+  warmup_steps: 500
+  eval_every: 500
+  eval_examples: 8
+  early_stop_threshold: 1.0
+  beta_start: 30.0
+  beta_end: 50.0
+  patience_steps: 1000
+
+data:
+  val_probe_records: 5000
+
+optimizer:
+  weight_decay: 0.01
+  scale_weight_decay: 0.0
+  betas: [0.9, 0.999]
+
+eval:
+  num_examples: 8
+  final_num_examples: 256
+  batch_size: 64
+
+paths:
+  results_dir: results/soft_bcp
+  models_dir: /home/data/models/embedded_programs/gpt2_soft_bcp

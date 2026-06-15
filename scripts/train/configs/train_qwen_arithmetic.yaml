@@ -1,0 +1,91 @@
+seed: 2026
+encoder_layer: 5
+decoder_layer: 25
+classifier_layer: 14
+plot_every: 100
+log_every: 100
+
+# Phase 1: Base LLM arithmetic pre-training (no solver)
+phase1:
+  total_steps: 3000
+  batch_size: 48
+  lr: 3.0e-5
+  warmup_steps: 200
+  arith_fraction: 0.50
+  eval_every: 300
+  eval_examples: 16
+  patience_steps: 2000
+
+# Phase 2: Base arithmetic training with solver (from phase1 checkpoint)
+phase2:
+  total_steps: 5000
+  batch_size: 24
+  lm_lr: 3.0e-6
+  interface_lr: 3.0e-4
+  warmup_steps: 300
+  boost_max: 20.0
+  boost_rampdown_start: 1500
+  boost_rampdown_end: 3000
+  max_detector_prob: 0.7
+  arith_fraction: 0.50
+  detector_arith_fraction: 0.80
+  eval_every: 300
+  eval_examples: 16
+  patience_steps: 3000
+
+# Phase 3: Word problem training (frozen backbone)
+phase3:
+  total_steps: 8000
+  batch_size: 16
+  lm_lr: 0.0
+  interface_lr: 3.0e-4
+  weight_decay: 0.01
+  warmup_steps: 100
+  eval_every: 200
+  eval_examples: 16
+  arith_fraction: 0.20
+  synth_fraction: 0.30
+  op_classifier_weight: 1.0
+  confidence_threshold: 0.8
+  patience_steps: 4000
+  detector_anneal_steps: 0
+  curriculum:
+    arith_3op_from: 500
+    arith_4op_from: 1000
+    arith_6op_from: 2000
+    arith_full_from: 3000
+    synth_ramp_start: 500
+    synth_ramp_end: 1000
+    multi_op_from: 1500
+    multi_op_ramp_steps: 500
+    asdiv_from: 3500
+    asdiv_ramp_steps: 500
+
+# Phase 4: ASDIV real word problem fine-tuning (from phase3 best)
+phase4:
+  total_steps: 11000
+  batch_size: 16
+  lm_lr: 0.0
+  interface_lr: 1.0e-4
+  weight_decay: 0.01
+  warmup_steps: 100
+  eval_every: 200
+  eval_examples: 16
+  arith_fraction: 0.20
+  synth_fraction: 0.30
+  op_classifier_weight: 1.0
+  confidence_threshold: 0.8
+  patience_steps: 5000
+  max_operands: 20
+  multi_op_fraction: 0.3
+  curriculum:
+    asdiv_ramp_start: 0
+    asdiv_ramp_end: 1000
+    asdiv_max_fraction: 0.4
+
+eval:
+  num_examples: 16
+  final_num_examples: 256
+
+paths:
+  models_dir: /home/data/models/embedded_programs/qwen_arithmetic

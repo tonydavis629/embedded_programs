@@ -1,0 +1,47 @@
+seed: 2026
+layer_index: 6
+seq_len: 256
+dtype: bfloat16
+plot_every: 100
+log_every: 100
+
+model:
+  out_width: 4
+  max_input_groups: 5
+  max_digits_per_group: 2
+
+phase1:
+  total_steps: 5000
+  batch_size: 32
+  lm_lr: 5.0e-5
+  warmup_steps: 500
+  eval_every: 500
+  eval_examples: 8
+  target_fraction: 0.20
+  seed_offset: 11
+  patience_steps: 1000
+
+phase2:
+  total_steps: 10000
+  batch_size: 32
+  lm_lr: 1.0e-5
+  interface_lr: 1.0e-3
+  warmup_steps: 500
+  eval_every: 1000
+  eval_examples: 8
+  target_fraction: 0.50
+  seed_offset: 22
+  patience_steps: 1000
+
+optimizer:
+  weight_decay: 0.01
+  betas: [0.9, 0.999]
+
+eval:
+  num_examples: 8
+  final_num_examples: 256
+  batch_size: 64
+
+paths:
+  results_dir: results/kinematics
+  models_dir: /home/data/models/embedded_programs/gpt2_kinematics

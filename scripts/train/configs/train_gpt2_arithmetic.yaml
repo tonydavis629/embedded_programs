@@ -1,0 +1,63 @@
+seed: 2026
+early_layer: 4
+late_layer: 10
+classifier_layer: 6
+plot_every: 200
+log_every: 50
+
+phase1:
+  total_steps: 2000
+  batch_size: 32
+  lr: 5.0e-5
+  warmup_steps: 200
+  arith_fraction: 0.20
+  eval_every: 200
+  eval_examples: 32
+
+phase2:
+  total_steps: 5000
+  batch_size: 32
+  lm_lr: 5.0e-6
+  interface_lr: 3.0e-4
+  warmup_steps: 100
+  arith_fraction: 0.50
+  eval_every: 200
+  eval_examples: 32
+  max_detector_prob: 0.7
+  boost_rampdown_start: 600
+  boost_rampdown_end: 1200
+  confidence_threshold: 0.8
+  patience_steps: 2500
+
+phase3:
+  total_steps: 11000
+  batch_size: 32
+  lm_lr: 5.0e-6
+  interface_lr: 3.0e-4
+  weight_decay: 0.01
+  warmup_steps: 100
+  eval_every: 200
+  eval_examples: 64
+  arith_fraction: 0.20
+  synth_fraction: 0.30
+  patience_steps: 8000
+  detector_anneal_steps: 0
+  boost_rampdown_start: 0
+  boost_rampdown_end: 0
+  confidence_threshold: 0.8
+  op_classifier_weight: 0.5
+  curriculum:
+    arith_3op_from: 500
+    arith_4op_from: 1000
+    arith_6op_from: 2000
+    arith_full_from: 3000
+    synth_ramp_start: 500
+    synth_ramp_end: 1000
+    multi_op_from: 1500
+    multi_op_ramp_steps: 500
+    asdiv_from: 5000
+    asdiv_ramp_steps: 1000
+
+eval:
+  num_examples: 64
+  final_num_examples: 256

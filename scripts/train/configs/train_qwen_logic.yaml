@@ -1,0 +1,110 @@
+seed: 2026
+extract_layer: 12
+infer_layer: 25
+known_gate_pos_weight: 8.0
+seq_len: 256
+dtype: bfloat16
+plot_every: 100
+log_every: 100
+
+# Phase 1: Baseline Qwen on WikiText + real ProofWriter + FOLIO NLI.
+# No symbolic solver — just LM perplexity baseline.
+phase1:
+  total_steps: 3000
+  batch_size: 12
+  lm_lr: 3.0e-5
+  warmup_steps: 300
+  eval_every: 300
+  target_fraction: 0.20
+  patience_steps: 2000
+
+# Phase 2: Hybrid Qwen + LogicEngine on 100% synthetic word problems.
+# Diverse vocabulary sampled per problem from extended pools.
+phase2:
+  total_steps: 5000
+  batch_size: 12
+  lm_lr: 3.0e-6
+  interface_lr: 1.0e-3
+  warmup_steps: 100
+  eval_every: 200
+  target_fraction: 0.50
+  max_depth: 0
+  patience_steps: 3000
+  distractor_prob: 0.0
+  curriculum:
+    depth_stages: [0, 0, 1, 2, 3]
+    max_rules_start: 1
+    max_rules_end: 8
+    rules_ramp_steps: 2000
+    max_entities_start: 3
+    max_entities_end: 6
+    entities_ramp_steps: 2000
+    distractor_ramp_start: 1000
+    distractor_ramp_end: 3000
+
+# Phase 3: Real data ramp-in (ProofWriter + FOLIO).
+phase3:
+  total_steps: 5000
+  batch_size: 12
+  lm_lr: 3.0e-6
+  interface_lr: 1.0e-3
+  warmup_steps: 100
+  eval_every: 200
+  target_fraction: 0.50
+  patience_steps: 3000
+  known_gate_pos_weight: 1.0
+  synthetic_start: 1.0
+  synthetic_end: 0.30
+  distractor_prob: 0.0
+  curriculum:
+    real_ramp_start: 500
+    real_ramp_end: 2500
+
+# Phase 4: Fine-tune on real data.
+phase4:
+  total_steps: 5000
+  batch_size: 12
+  lm_lr: 2.0e-6
+  interface_lr: 5.0e-4
+  warmup_steps: 100
+  eval_every: 200
+  target_fraction: 0.50
+  synthetic_start: 0.30
+  synthetic_end: 0.10
+  patience_steps: 3000
+  known_gate_pos_weight: 1.0
+  distractor_prob: 0.0
+
+# Phase 5: Self-supervised on 100% real ProofWriter + FOLIO.
+phase5:
+  total_steps: 3000
+  batch_size: 12
+  lm_lr: 2.0e-6
+  interface_lr: 5.0e-4
+  warmup_steps: 100
+  eval_every: 200
+  target_fraction: 0.50
+  patience_steps: 2000
+  known_gate_pos_weight: 1.0
+
+optimizer:
+  weight_decay: 0.01
+  betas: [0.9, 0.999]
+
+data:
+  max_val_lang_chunks: 256
+  verify_max_records: 200
+  val_probe_records: 5000
+  folio_fraction: 0.10
+  folio_root: /home/data/datasets/nli/phase1_normalized/folio
+  proofwriter_root: /home/data/datasets/nli/phase1_normalized/proofwriter
+  synthetic_n_predicates: 8
+  synthetic_n_relations: 4
+
+eval:
+  num_examples: 8
+  final_num_examples: 256
+  batch_size: 12
+
+paths:
+  models_dir: /home/data/models/embedded_programs/qwen_logic

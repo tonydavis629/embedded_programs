@@ -1,0 +1,25 @@
+seed: 2026
+solver: trainable
+encoder_layer: 1
+decoder_layer: 11
+plot_every: 100
+log_every: 100
+weight_decay: 0.05
+
+phase3:
+  total_steps: 5000
+  batch_size: 32
+  base_lr: 3.0e-6
+  interface_lr: 1.0e-4
+  warmup_steps: 500
+  eval_every: 300
+  eval_examples: 8
+  physics_fraction: 0.70
+  patience_steps: 1500
+
+eval:
+  num_examples: 8
+  final_num_examples: 256
+
+paths:
+  models_dir: /home/data/models/embedded_programs/ablation_gpt2_physics
