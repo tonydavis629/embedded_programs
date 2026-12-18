@@ -1,0 +1,24 @@
+{
+ "run_dir": "runs/sat/gemma/sft_plain_text",
+ "data_presentations": 0,
+ "output_dir": "runs/sat/gemma/eval/zero_shot_sample_thinking",
+ "device": "cuda:0",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "base_identity": {
+  "path": "data/shared/base_identity/gemma.json",
+  "sha256": "913a151e5487a1c4cb2ca01fbc35a4050fb5d5e43114df8471a21f2a24e1a7dd"
+ },
+ "native_tool": {
+  "mode": "think",
+  "thinking_budget": 1024,
+  "max_new": 4096
+ },
+ "test_sample": {
+  "n": 128,
+  "stratify": null
+ },
+ "eval_batch": 16,
+ "inference_gen_batch": 16,
+ "note": "Rerun of 20260918_170723_native_tool_sat_gemma, which ran out of GPU memory at batch 64. Greedy decoding; only the batch size differs."
+}

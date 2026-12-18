@@ -1,0 +1,101 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 16042,
+   "acc": 0.6712380002493454,
+   "ece": 0.2466650043635457,
+   "binary_log_loss": Infinity,
+   "brier": 0.2466650043635457,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 1604,
+     "acc": 0.7263092269326683,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.25,
+     "n": 4010,
+     "acc": 0.7376558603491272,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.5,
+     "n": 8021,
+     "acc": 0.730208203465902,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 12032,
+     "acc": 0.7294714095744681,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 16042,
+     "acc": 0.6712380002493454,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.9179030046128912
+  },
+  "soft": {
+   "n": 16042,
+   "acc": 0.7025308565016831,
+   "ece": 0.08147564992152798,
+   "binary_log_loss": 0.6744088655000071,
+   "brier": 0.1764876754786634,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 1604,
+     "acc": 0.9488778054862843,
+     "min_conf": 0.9599809050559998
+    },
+    {
+     "coverage": 0.25,
+     "n": 4010,
+     "acc": 0.9471321695760598,
+     "min_conf": 0.8898587226867676
+    },
+    {
+     "coverage": 0.5,
+     "n": 8021,
+     "acc": 0.9020072310185763,
+     "min_conf": 0.6663133502006531
+    },
+    {
+     "coverage": 0.75,
+     "n": 12032,
+     "acc": 0.7861535904255319,
+     "min_conf": 0.5053017139434814
+    },
+    {
+     "coverage": 1.0,
+     "n": 16042,
+     "acc": 0.7025308565016831,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.9737563894776212
+  }
+ },
+ "seconds": 1921.5163390813395,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (answer-only; no program supervision)",
+  "answer_supervised": true,
+  "program_supervised": false,
+  "direct_program_supervision": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "runs/superclevr/qwen/eval/space_s1/step_0001024/test_small.predictions.jsonl",
+  "sha256": "115d498da85fe4e382f3685eb3d466104e96ed5f9b81814d382022cdb9ca3922"
+ },
+ "split": "test_small"
+}

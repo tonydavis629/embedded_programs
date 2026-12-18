@@ -1,0 +1,1967 @@
+{
+ "status": "complete",
+ "config": {
+  "timestamp": "20260925_170800",
+  "output_dir": "records/result_tokens/full_pool",
+  "original_summary": "records/result_tokens/full_pool/adopted_selection_master.json",
+  "cells": [
+   {
+    "task": "superclevr",
+    "backbone": "gemma",
+    "evaluation_summary": "records/superclevr/gemma/result_tokens/readback_test_full_pool/full/summary.json",
+    "path_map": {
+     "runs/spoken_full_pool/20260925_154556/returned/outputs": "runs/spoken_full_pool/20260925_154556/returned/outputs"
+    }
+   },
+   {
+    "task": "cub",
+    "backbone": "qwen",
+    "evaluation_summary": "records/cub/qwen/result_tokens/reader_lora/readback_test/full/summary.json"
+   },
+   {
+    "task": "superclevr",
+    "backbone": "qwen",
+    "evaluation_summary": "records/superclevr/qwen/result_tokens/readback_test_full_pool/full/summary.json"
+   },
+   {
+    "task": "cub",
+    "backbone": "gemma",
+    "evaluation_summary": "records/cub/gemma/result_tokens/reader_lora/readback_test/full/summary.json"
+   },
+   {
+    "task": "clutrr",
+    "backbone": "qwen",
+    "evaluation_summary": "records/clutrr/qwen/result_tokens/readback_test/summary.json"
+   },
+   {
+    "task": "clutrr",
+    "backbone": "gemma",
+    "evaluation_summary": "records/clutrr/gemma/result_tokens/readback_test/summary.json"
+   },
+   {
+    "task": "gsm8k",
+    "backbone": "qwen",
+    "evaluation_summary": "records/gsm8k/qwen/result_tokens/readback_test/summary.json"
+   },
+   {
+    "task": "gsm8k",
+    "backbone": "gemma",
+    "evaluation_summary": "records/gsm8k/gemma/result_tokens/readback_test/summary.json"
+   },
+   {
+    "task": "sat",
+    "backbone": "qwen",
+    "evaluation_summary": "records/sat/qwen/result_tokens/readback_test/summary.json"
+   },
+   {
+    "task": "sat",
+    "backbone": "gemma",
+    "evaluation_summary": "records/sat/gemma/result_tokens/readback_test/summary.json"
+   }
+  ],
+  "config_path": "configs/result_tokens/full_pool_readback_results.json",
+  "return_verification": "records/result_tokens/spoken_full_pool/returned_verification.json"
+ },
+ "rows": [
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "source": {
+    "path": "records/superclevr/gemma/result_tokens/readback_test_full_pool/full/summary.json",
+    "sha256": "37997ef8ed939c14aa315dee7e5f20b980acb8117c227a4e9dc4c22286f7c70d"
+   },
+   "reader_artifact": {
+    "path": "runs/superclevr/gemma/space/checkpoints/step_0001024/trainable.pt",
+    "sha256": "43f8b891c1608ec9e1b4c356f59b6229abc38bcf2bf14b9483794960f5746c14"
+   },
+   "selection": {
+    "run": "runs/superclevr/gemma/result_tokens/readback_r4",
+    "validation_adherence": 0.9959677419354839,
+    "validation_n": 512,
+    "validation_result_n": 496,
+    "validation_no_token_count": 16,
+    "metric_version": "emitted_result_v2",
+    "validation_artifact": "records/superclevr/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "3d6f8c47d2da72800aae6c568837ba228e2fb3759931ba24e00a331a4480215e",
+    "speaker_sha256": "fdbdff71626eee993de8155d6b1423bb93369a8c3ce007feaa05d3b2dbccbbfd",
+    "frozen_at_utc": "2026-09-24T18:00:25.757470+00:00"
+   },
+   "generation_selection": {
+    "run": "runs/superclevr/gemma/result_tokens/readback_r4",
+    "validation_adherence": 0.9959677419354839,
+    "validation_n": 512,
+    "validation_result_n": 496,
+    "validation_no_token_count": 16,
+    "metric_version": "emitted_result_v2",
+    "validation_artifact": "records/superclevr/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "b1435d0d044833582ad423cbdf7dc2e7be3ee7e366af2a862435dfb21624d642",
+    "speaker_sha256": "fdbdff71626eee993de8155d6b1423bb93369a8c3ce007feaa05d3b2dbccbbfd",
+    "frozen_at_utc": "2026-09-24T17:52:04.353381+00:00"
+   },
+   "validation_metrics": {
+    "n": 512,
+    "n_with_token": 496,
+    "no_token_count": 16,
+    "agreement": 0.9959677419354839,
+    "metric_version": "emitted_result_v2"
+   },
+   "language_development": {
+    "perplexity": 13.1352447965109,
+    "mean_nll": 2.5752990599269814,
+    "total_nll": 53504.41326904297,
+    "scored_tokens": 20776
+   },
+   "metrics": {
+    "metric_version": "emitted_result_v2",
+    "n": 10355,
+    "n_with_token": 9790,
+    "no_token_count": 565,
+    "groups": 1086,
+    "bootstrap_replicates": 2000,
+    "adherence_bootstrap_valid_replicates": 2000,
+    "adherence": {
+     "estimate": 0.9898876404494382,
+     "ci95": [
+      0.9877972148435592,
+      0.9919165718372718
+     ]
+    },
+    "direct_accuracy": {
+     "estimate": 0.6474167069048768,
+     "ci95": [
+      0.6366140080152008,
+      0.6582517818476036
+     ]
+    },
+    "audit": {
+     "published_task_accuracy": 0.6453887011105746,
+     "strict_adherence": {
+      "estimate": 0.935876388218252,
+      "ci95": [
+       0.9283697849729589,
+       0.9434876209724017
+      ]
+     },
+     "accuracy_product": {
+      "estimate": 0.6040040465922335,
+      "ci95": [
+       0.5991593696740013,
+       0.6089162502132844
+      ]
+     },
+     "product_minus_direct": {
+      "estimate": -0.04341266031264335,
+      "ci95": [
+       -0.052654030855874466,
+       -0.03447512736405349
+      ]
+     },
+     "product_definition": "published task accuracy times historical strict adherence",
+     "product_direct_disagreement": true,
+     "legacy_argmax_adherence": 0.935876388218252
+    },
+    "frozen_generations": {
+     "path": "records/superclevr/gemma/result_tokens/readback_test_full_pool/full/generations.jsonl",
+     "sha256": "1ba52ba8687bc24724358fbb3f4f0c4f8ae026b38630ca0ca324bd9cc2a75ee0"
+    },
+    "reference_artifact": {
+     "path": "data/shared/splits/superclevr/test_big.answers.jsonl",
+     "sha256": "5363a0f4803398c83580fc24e288e6a7efd59909e4e0708a9bce82223e2f2a5b"
+    },
+    "reference_diagnostics": {
+     "subset_program_accuracy": 0.6455818445195558,
+     "speaker_corrects_program_error": 58,
+     "speaker_harms_correct_program": 39,
+     "adherence_when_program_correct": 0.994166043380703,
+     "adherence_when_program_wrong": 0.829700272479564
+    },
+    "program_agreement_with_published": 0.9998068565910189,
+    "program_disagreement_ids": [
+     "superclevr:9002396",
+     "superclevr:9005581"
+    ],
+    "program_accuracy": {
+     "estimate": 0.6455818445195558,
+     "ci95": [
+      0.6345520013857017,
+      0.6562667320688678
+     ]
+    }
+   },
+   "full_pool": true,
+   "local_generations": {
+    "path": "records/superclevr/gemma/result_tokens/readback_test_full_pool/full/generations.jsonl",
+    "sha256": "1ba52ba8687bc24724358fbb3f4f0c4f8ae026b38630ca0ca324bd9cc2a75ee0"
+   },
+   "supplemental_audit": {
+    "path": "records/result_tokens/full_pool/program_ci/superclevr_gemma.json",
+    "sha256": "4f5f3a7d26a0bcc4f71d12971f0ef904532c34c08dd988e123c4b9d32ad651be",
+    "config": "configs/20260925_170800_spoken_full_pool_program_ci_superclevr_gemma.json",
+    "audit_source_sha256": "5a2a6e9e2633a3d507cd1c2ab5e28035960b7b85818d95bd6ef807878efb9cef"
+   },
+   "program_accuracy": 0.6455818445195558
+  },
+  {
+   "task": "cub",
+   "backbone": "qwen",
+   "source": {
+    "path": "records/cub/qwen/result_tokens/reader_lora/readback_test/full/summary.json",
+    "sha256": "166c43394eddcdd0ed89c6839309937b5dcded89de02a2f2c4d72957966cf4b1"
+   },
+   "reader_artifact": {
+    "path": "runs/cub/qwen/space/checkpoints/epoch_040.pt",
+    "sha256": "a5a6b41036409d69e7024ced5be28cd6e0ab62f84d50a0f6a5e7756f32cacdf9"
+   },
+   "selection": {
+    "run": "runs/cub/qwen/result_tokens/reader_lora/readback",
+    "validation_adherence": 0.998330550918197,
+    "validation_n": 599,
+    "validation_result_n": 599,
+    "validation_no_token_count": 0,
+    "metric_version": "emitted_result_v2",
+    "validation_artifact": "records/cub/qwen/result_tokens/reader_lora/readback_validation/summary.json",
+    "validation_sha256": "ae326e46f95b9421350f48ba10826e3a68c031e516a4ae04991dcc892106be54",
+    "speaker_sha256": "aeef8f8cbb4e0ffe289810b798a8f3e4b96ad9065ccd3233c35da7e421d27e1c",
+    "frozen_at_utc": "2026-09-25T18:11:35.427809+00:00",
+    "candidates_considered": [
+     {
+      "backbone": "qwen",
+      "seed": 0,
+      "stage": "r1",
+      "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s0_r1.json",
+      "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s0_r1",
+      "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s0_r1_validation.json",
+      "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s0_r1_validation"
+     },
+     {
+      "backbone": "qwen",
+      "seed": 0,
+      "stage": "r2",
+      "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback.json",
+      "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback",
+      "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_validation.json",
+      "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_validation"
+     },
+     {
+      "backbone": "qwen",
+      "seed": 1,
+      "stage": "r1",
+      "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r1.json",
+      "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s1_r1",
+      "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r1_validation.json",
+      "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s1_r1_validation"
+     },
+     {
+      "backbone": "qwen",
+      "seed": 1,
+      "stage": "r2",
+      "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r2.json",
+      "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s1_r2",
+      "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r2_validation.json",
+      "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s1_r2_validation"
+     },
+     {
+      "backbone": "qwen",
+      "seed": 2,
+      "stage": "warm",
+      "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s2_warm.json",
+      "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s2_warm",
+      "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s2_warm_validation.json",
+      "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s2_warm_validation"
+     },
+     {
+      "backbone": "qwen",
+      "seed": 3,
+      "stage": "warm",
+      "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s3_warm.json",
+      "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s3_warm",
+      "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s3_warm_validation.json",
+      "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s3_warm_validation"
+     }
+    ]
+   },
+   "generation_selection": {
+    "run": "runs/cub/qwen/result_tokens/reader_lora/readback",
+    "validation_adherence": 0.998330550918197,
+    "validation_n": 599,
+    "validation_result_n": 599,
+    "validation_no_token_count": 0,
+    "metric_version": "emitted_result_v2",
+    "validation_artifact": "records/cub/qwen/result_tokens/reader_lora/readback_validation/summary.json",
+    "validation_sha256": "ae326e46f95b9421350f48ba10826e3a68c031e516a4ae04991dcc892106be54",
+    "speaker_sha256": "aeef8f8cbb4e0ffe289810b798a8f3e4b96ad9065ccd3233c35da7e421d27e1c",
+    "frozen_at_utc": "2026-09-25T18:11:35.427809+00:00",
+    "candidates_considered": [
+     {
+      "backbone": "qwen",
+      "seed": 0,
+      "stage": "r1",
+      "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s0_r1.json",
+      "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s0_r1",
+      "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s0_r1_validation.json",
+      "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s0_r1_validation"
+     },
+     {
+      "backbone": "qwen",
+      "seed": 0,
+      "stage": "r2",
+      "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback.json",
+      "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback",
+      "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_validation.json",
+      "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_validation"
+     },
+     {
+      "backbone": "qwen",
+      "seed": 1,
+      "stage": "r1",
+      "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r1.json",
+      "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s1_r1",
+      "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r1_validation.json",
+      "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s1_r1_validation"
+     },
+     {
+      "backbone": "qwen",
+      "seed": 1,
+      "stage": "r2",
+      "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r2.json",
+      "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s1_r2",
+      "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r2_validation.json",
+      "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s1_r2_validation"
+     },
+     {
+      "backbone": "qwen",
+      "seed": 2,
+      "stage": "warm",
+      "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s2_warm.json",
+      "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s2_warm",
+      "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s2_warm_validation.json",
+      "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s2_warm_validation"
+     },
+     {
+      "backbone": "qwen",
+      "seed": 3,
+      "stage": "warm",
+      "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s3_warm.json",
+      "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s3_warm",
+      "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s3_warm_validation.json",
+      "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s3_warm_validation"
+     }
+    ]
+   },
+   "validation_metrics": {
+    "n": 599,
+    "n_with_token": 599,
+    "no_token_count": 0,
+    "agreement": 0.998330550918197,
+    "metric_version": "emitted_result_v2"
+   },
+   "language_development": {
+    "perplexity": 12.532506838743785,
+    "mean_nll": 2.5283258158361055,
+    "total_nll": 53249.07000732422,
+    "scored_tokens": 21061
+   },
+   "metrics": {
+    "metric_version": "emitted_result_v2",
+    "n": 5794,
+    "n_with_token": 5794,
+    "no_token_count": 0,
+    "groups": 5794,
+    "bootstrap_replicates": 2000,
+    "adherence_bootstrap_valid_replicates": 2000,
+    "adherence": {
+     "estimate": 0.9970659302726959,
+     "ci95": [
+      0.9955125992405938,
+      0.9982740766309975
+     ]
+    },
+    "direct_accuracy": {
+     "estimate": 0.8652053848809113,
+     "ci95": [
+      0.8560579910251985,
+      0.8736624093890232
+     ]
+    },
+    "audit": {
+     "published_task_accuracy": 0.865723161891612,
+     "strict_adherence": {
+      "estimate": 0.9970659302726959,
+      "ci95": [
+       0.9955125992405938,
+       0.9982740766309975
+      ]
+     },
+     "accuracy_product": {
+      "estimate": 0.8631830697700799,
+      "ci95": [
+       0.8618383151175041,
+       0.8642289900554166
+      ]
+     },
+     "product_minus_direct": {
+      "estimate": -0.0020223151108313964,
+      "ci95": [
+       -0.010457582379925081,
+       0.006919204147363446
+      ]
+     },
+     "product_definition": "published task accuracy times historical strict adherence",
+     "product_direct_disagreement": false
+    },
+    "program_accuracy": {
+     "estimate": 0.8653779772178115,
+     "ci95": [
+      0.8563988608905764,
+      0.8738350017259233
+     ]
+    },
+    "frozen_generations": {
+     "path": "records/cub/qwen/result_tokens/reader_lora/readback_test/full/generations.jsonl",
+     "sha256": "025111a51c8bd2345ea4fe54d5e3a70966b7bf6e053df5e184c3fd59932b76d3"
+    },
+    "reference_artifact": {
+     "path": "data/cub/training_pool/cub/test.answers.jsonl",
+     "sha256": "b8c815d16081f3c44e2b13b8afa42aacd267cde13c7152fdf806b9ae6f54c3ed"
+    },
+    "reference_diagnostics": {
+     "subset_program_accuracy": 0.8653779772178115,
+     "speaker_corrects_program_error": 3,
+     "speaker_harms_correct_program": 4,
+     "adherence_when_program_correct": 0.9992022337455125,
+     "adherence_when_program_wrong": 0.9833333333333333
+    },
+    "program_agreement_with_published": 0.9989644459785986,
+    "program_disagreement_ids": [
+     "772",
+     "4132",
+     "5047",
+     "2909",
+     "4896",
+     "3576"
+    ]
+   },
+   "full_pool": true,
+   "local_generations": {
+    "path": "records/cub/qwen/result_tokens/reader_lora/readback_test/full/generations.jsonl",
+    "sha256": "025111a51c8bd2345ea4fe54d5e3a70966b7bf6e053df5e184c3fd59932b76d3"
+   },
+   "supplemental_audit": {
+    "path": "records/result_tokens/full_pool/program_ci/cub_qwen.json",
+    "sha256": "aba4d530882a76f423cdbc8a87a2ccc1f278ea9525541ce063bad227e10c0ce2",
+    "config": "configs/20260925_170800_spoken_full_pool_program_ci_cub_qwen.json",
+    "audit_source_sha256": "5a2a6e9e2633a3d507cd1c2ab5e28035960b7b85818d95bd6ef807878efb9cef"
+   },
+   "program_accuracy": 0.8653779772178115
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "source": {
+    "path": "records/superclevr/qwen/result_tokens/readback_test_full_pool/full/summary.json",
+    "sha256": "23f89affe2a2249af066d7f18a75ad3aa8ac71d8663bc2ce81fabfc227328336"
+   },
+   "reader_artifact": {
+    "path": "runs/superclevr/qwen/space/checkpoints/step_0001024/trainable.pt",
+    "sha256": "b9beee424e93285cea6db1aaf993525c9a07d432049881f8b8cd65176ee78112"
+   },
+   "selection": {
+    "run": "runs/superclevr/qwen/result_tokens/readback_r3",
+    "validation_adherence": 0.955078125,
+    "validation_n": 512,
+    "validation_artifact": "records/superclevr/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "1f295ae1cd63672ec522dbdea6375b3970f2ce5ee99b3d27d4d75b67bf2190cc",
+    "speaker_sha256": "70d98163d87ba2b74c67383b614cb4cc3a9d1d1f1a116226992b743f9b63d10a",
+    "frozen_at_utc": "2026-09-24T16:59:44.095657+00:00"
+   },
+   "generation_selection": {
+    "run": "runs/superclevr/qwen/result_tokens/readback_r3",
+    "validation_adherence": 0.955078125,
+    "validation_n": 512,
+    "validation_artifact": "records/superclevr/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "1f295ae1cd63672ec522dbdea6375b3970f2ce5ee99b3d27d4d75b67bf2190cc",
+    "speaker_sha256": "70d98163d87ba2b74c67383b614cb4cc3a9d1d1f1a116226992b743f9b63d10a",
+    "frozen_at_utc": "2026-09-24T16:59:44.095657+00:00"
+   },
+   "validation_metrics": {
+    "n": 512,
+    "n_with_token": 493,
+    "no_token_count": 19,
+    "agreement": 0.9918864097363083,
+    "metric_version": "emitted_result_v2"
+   },
+   "language_development": {
+    "perplexity": 12.701508284791396,
+    "mean_nll": 2.541720748994828,
+    "total_nll": 53531.18069458008,
+    "scored_tokens": 21061
+   },
+   "metrics": {
+    "metric_version": "emitted_result_v2",
+    "n": 10355,
+    "n_with_token": 9887,
+    "no_token_count": 468,
+    "groups": 1086,
+    "bootstrap_replicates": 2000,
+    "adherence_bootstrap_valid_replicates": 2000,
+    "adherence": {
+     "estimate": 0.9930211388692222,
+     "ci95": [
+      0.9913305577333472,
+      0.9946656064894096
+     ]
+    },
+    "direct_accuracy": {
+     "estimate": 0.6668276195074843,
+     "ci95": [
+      0.655455544478212,
+      0.6778228807125951
+     ]
+    },
+    "audit": {
+     "published_task_accuracy": 0.6656687590535973,
+     "strict_adherence": {
+      "estimate": 0.9481409946885563,
+      "ci95": [
+       0.9404354420193343,
+       0.9552341875166033
+      ]
+     },
+     "accuracy_product": {
+      "estimate": 0.6311478393421747,
+      "ci95": [
+       0.6260184936590315,
+       0.6358695562097486
+      ]
+     },
+     "product_minus_direct": {
+      "estimate": -0.035679780165309594,
+      "ci95": [
+       -0.04445443111537731,
+       -0.02643849114418881
+      ]
+     },
+     "product_definition": "published task accuracy times historical strict adherence",
+     "product_direct_disagreement": true,
+     "legacy_argmax_adherence": 0.9481409946885563
+    },
+    "frozen_generations": {
+     "path": "records/superclevr/qwen/result_tokens/readback_test_full_pool/full/generations.jsonl",
+     "sha256": "dd1360552d2f99c8387bf7c7845e68dff10035a3268d9202fe83666492e45151"
+    },
+    "reference_artifact": {
+     "path": "data/shared/splits/superclevr/test_big.answers.jsonl",
+     "sha256": "5363a0f4803398c83580fc24e288e6a7efd59909e4e0708a9bce82223e2f2a5b"
+    },
+    "reference_diagnostics": {
+     "subset_program_accuracy": 0.6657653307580879,
+     "speaker_corrects_program_error": 33,
+     "speaker_harms_correct_program": 22,
+     "adherence_when_program_correct": 0.9968088192631274,
+     "adherence_when_program_wrong": 0.8511990754117307
+    },
+    "program_agreement_with_published": 0.9998068565910189,
+    "program_disagreement_ids": [
+     "superclevr:9006433",
+     "superclevr:9006177"
+    ],
+    "program_accuracy": {
+     "estimate": 0.6657653307580879,
+     "ci95": [
+      0.6542418590917419,
+      0.677065131063522
+     ]
+    }
+   },
+   "full_pool": true,
+   "local_generations": {
+    "path": "records/superclevr/qwen/result_tokens/readback_test_full_pool/full/generations.jsonl",
+    "sha256": "dd1360552d2f99c8387bf7c7845e68dff10035a3268d9202fe83666492e45151"
+   },
+   "supplemental_audit": {
+    "path": "records/result_tokens/full_pool/program_ci/superclevr_qwen.json",
+    "sha256": "e504496138163e7c2233bd6d46bbaaff3a830d469d1a7cb3ee5515c925b82036",
+    "config": "configs/20260925_170800_spoken_full_pool_program_ci_superclevr_qwen.json",
+    "audit_source_sha256": "5a2a6e9e2633a3d507cd1c2ab5e28035960b7b85818d95bd6ef807878efb9cef"
+   },
+   "program_accuracy": 0.6657653307580879
+  },
+  {
+   "task": "cub",
+   "backbone": "gemma",
+   "source": {
+    "path": "records/cub/gemma/result_tokens/reader_lora/readback_test/full/summary.json",
+    "sha256": "bc0a3be9100778d1cfc562b5e872b99417ec369dfcce0092efc18d54914b1342"
+   },
+   "reader_artifact": {
+    "path": "runs/cub/gemma/space/checkpoints/epoch_040.pt",
+    "sha256": "14f89585afb8d1642f8c6b4a0fb0cd06e5e00e4cf0f69f4e26dc1cd29bcd7ca7"
+   },
+   "selection": {
+    "run": "runs/cub/gemma/result_tokens/reader_lora/readback",
+    "validation_adherence": 0.996661101836394,
+    "validation_n": 599,
+    "validation_result_n": 599,
+    "validation_no_token_count": 0,
+    "metric_version": "emitted_result_v2",
+    "validation_artifact": "records/cub/gemma/result_tokens/reader_lora/readback_validation/summary.json",
+    "validation_sha256": "d6cccdac974ec44f3c7e9b4b011b42a9a3dc3baddefca514331747cff3ec18bf",
+    "speaker_sha256": "61cf0f3c1864de707f0119347f393bd278da75585c4d60d6cfa0d94aaff8276f",
+    "frozen_at_utc": "2026-09-25T18:40:53.729467+00:00",
+    "candidates_considered": [
+     {
+      "seed": 0,
+      "stage": "r1",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s0_r1",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s0_r1.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s0_r1_validation",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s0_r1_validation.json",
+      "backbone": "gemma",
+      "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s0_r1",
+      "speaker_sha256": "fadd71815d4640f9b4ad5cd72a9e7645b02ea11eea94a84256cd735eb27e257c",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s0_r1_validation/clock.json",
+       "sha256": "b80c2bcb289c65981e5668ccb08411152d9a9f28ab077de52b4def5dd702ccd3"
+      }
+     },
+     {
+      "seed": 0,
+      "stage": "r2",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_validation",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_validation.json",
+      "backbone": "gemma",
+      "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback",
+      "speaker_sha256": "61cf0f3c1864de707f0119347f393bd278da75585c4d60d6cfa0d94aaff8276f",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_validation/clock.json",
+       "sha256": "20f541a5f9bddd5cff14fab81e12624e8c7528e7b0da3fbf4a4f534f79790110"
+      }
+     },
+     {
+      "seed": 1,
+      "stage": "r1",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r1",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r1.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r1_validation",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r1_validation.json",
+      "backbone": "gemma",
+      "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r1",
+      "speaker_sha256": "5090790ccade39fd3a27dfa83c51575adfb80f98c762221d05fe1880512d4df1",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r1_validation/clock.json",
+       "sha256": "97947d7ade089a53e1c065763199fd24f1d602140a78a6da2178e1bd115e95ae"
+      }
+     },
+     {
+      "seed": 1,
+      "stage": "r2",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r2",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r2.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r2_validation",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r2_validation.json",
+      "backbone": "gemma",
+      "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r2",
+      "speaker_sha256": "03f6fae22b165ed5b7aadb4c76502f3edf9791c1d464865f227a94278e99916a",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r2_validation/clock.json",
+       "sha256": "6c494e2b6443388a86293eab72f09db1773771c4c54e06a8a0819e34bc943fb6"
+      }
+     },
+     {
+      "seed": 2,
+      "stage": "r3",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s2_r3",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s2_r3.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s2_r3_validation",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s2_r3_validation.json",
+      "backbone": "gemma",
+      "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s2_r3",
+      "speaker_sha256": "1136e34964dbf7224aaee5e985f1425871c6fc7dfc9c591f1366642d94978975",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s2_r3_validation/clock.json",
+       "sha256": "e2b882fa2c140433e412f828da2c0a09401c1d0ffdf088a60a6b94dfd9f05e9b"
+      }
+     },
+     {
+      "backbone": "gemma",
+      "seed": 3,
+      "stage": "r3",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s3_r3",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r3.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s3_r3_validation",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r3_validation.json",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s3_r3_validation/clock.json",
+       "sha256": "fbbefc521f09e42a4f5e1dd3804b4d6a54177236beaf85d10b67325ad57a99e5"
+      }
+     },
+     {
+      "backbone": "gemma",
+      "seed": 3,
+      "stage": "r4",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r4.json",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s3_r4",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r4_validation.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s3_r4_validation",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s3_r4_validation/clock.json",
+       "sha256": "c3a7cd516ec6b13d1bb612aa2ae8a96144c4e915a77ae1c0bc78ba9b8b439c3e"
+      }
+     },
+     {
+      "backbone": "gemma",
+      "seed": 5,
+      "stage": "r5",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s5_r5.json",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s5_r5",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s5_r5_validation.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s5_r5_validation",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s5_r5_validation/clock.json",
+       "sha256": "b8d1f7ebeb70045a16321fbcf9e5a4544a819fe4398011230f57fdfe3b3b2521"
+      }
+     }
+    ]
+   },
+   "generation_selection": {
+    "run": "runs/cub/gemma/result_tokens/reader_lora/readback",
+    "validation_adherence": 0.996661101836394,
+    "validation_n": 599,
+    "validation_result_n": 599,
+    "validation_no_token_count": 0,
+    "metric_version": "emitted_result_v2",
+    "validation_artifact": "records/cub/gemma/result_tokens/reader_lora/readback_validation/summary.json",
+    "validation_sha256": "d6cccdac974ec44f3c7e9b4b011b42a9a3dc3baddefca514331747cff3ec18bf",
+    "speaker_sha256": "61cf0f3c1864de707f0119347f393bd278da75585c4d60d6cfa0d94aaff8276f",
+    "frozen_at_utc": "2026-09-25T18:40:53.729467+00:00",
+    "candidates_considered": [
+     {
+      "seed": 0,
+      "stage": "r1",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s0_r1",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s0_r1.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s0_r1_validation",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s0_r1_validation.json",
+      "backbone": "gemma",
+      "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s0_r1",
+      "speaker_sha256": "fadd71815d4640f9b4ad5cd72a9e7645b02ea11eea94a84256cd735eb27e257c",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s0_r1_validation/clock.json",
+       "sha256": "b80c2bcb289c65981e5668ccb08411152d9a9f28ab077de52b4def5dd702ccd3"
+      }
+     },
+     {
+      "seed": 0,
+      "stage": "r2",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_validation",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_validation.json",
+      "backbone": "gemma",
+      "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback",
+      "speaker_sha256": "61cf0f3c1864de707f0119347f393bd278da75585c4d60d6cfa0d94aaff8276f",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_validation/clock.json",
+       "sha256": "20f541a5f9bddd5cff14fab81e12624e8c7528e7b0da3fbf4a4f534f79790110"
+      }
+     },
+     {
+      "seed": 1,
+      "stage": "r1",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r1",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r1.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r1_validation",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r1_validation.json",
+      "backbone": "gemma",
+      "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r1",
+      "speaker_sha256": "5090790ccade39fd3a27dfa83c51575adfb80f98c762221d05fe1880512d4df1",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r1_validation/clock.json",
+       "sha256": "97947d7ade089a53e1c065763199fd24f1d602140a78a6da2178e1bd115e95ae"
+      }
+     },
+     {
+      "seed": 1,
+      "stage": "r2",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r2",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r2.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r2_validation",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r2_validation.json",
+      "backbone": "gemma",
+      "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r2",
+      "speaker_sha256": "03f6fae22b165ed5b7aadb4c76502f3edf9791c1d464865f227a94278e99916a",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r2_validation/clock.json",
+       "sha256": "6c494e2b6443388a86293eab72f09db1773771c4c54e06a8a0819e34bc943fb6"
+      }
+     },
+     {
+      "seed": 2,
+      "stage": "r3",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s2_r3",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s2_r3.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s2_r3_validation",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s2_r3_validation.json",
+      "backbone": "gemma",
+      "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s2_r3",
+      "speaker_sha256": "1136e34964dbf7224aaee5e985f1425871c6fc7dfc9c591f1366642d94978975",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s2_r3_validation/clock.json",
+       "sha256": "e2b882fa2c140433e412f828da2c0a09401c1d0ffdf088a60a6b94dfd9f05e9b"
+      }
+     },
+     {
+      "backbone": "gemma",
+      "seed": 3,
+      "stage": "r3",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s3_r3",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r3.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s3_r3_validation",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r3_validation.json",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s3_r3_validation/clock.json",
+       "sha256": "fbbefc521f09e42a4f5e1dd3804b4d6a54177236beaf85d10b67325ad57a99e5"
+      }
+     },
+     {
+      "backbone": "gemma",
+      "seed": 3,
+      "stage": "r4",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r4.json",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s3_r4",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r4_validation.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s3_r4_validation",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s3_r4_validation/clock.json",
+       "sha256": "c3a7cd516ec6b13d1bb612aa2ae8a96144c4e915a77ae1c0bc78ba9b8b439c3e"
+      }
+     },
+     {
+      "backbone": "gemma",
+      "seed": 5,
+      "stage": "r5",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s5_r5.json",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s5_r5",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s5_r5_validation.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s5_r5_validation",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s5_r5_validation/clock.json",
+       "sha256": "b8d1f7ebeb70045a16321fbcf9e5a4544a819fe4398011230f57fdfe3b3b2521"
+      }
+     }
+    ]
+   },
+   "validation_metrics": {
+    "n": 599,
+    "n_with_token": 599,
+    "no_token_count": 0,
+    "agreement": 0.996661101836394,
+    "metric_version": "emitted_result_v2"
+   },
+   "language_development": {
+    "perplexity": 11.478540151939361,
+    "mean_nll": 2.440479218340122,
+    "total_nll": 50703.396240234375,
+    "scored_tokens": 20776
+   },
+   "metrics": {
+    "metric_version": "emitted_result_v2",
+    "n": 5794,
+    "n_with_token": 5794,
+    "no_token_count": 0,
+    "groups": 5794,
+    "bootstrap_replicates": 2000,
+    "adherence_bootstrap_valid_replicates": 2000,
+    "adherence": {
+     "estimate": 0.9905074214704868,
+     "ci95": [
+      0.9879185364169831,
+      0.9929237141870901
+     ]
+    },
+    "direct_accuracy": {
+     "estimate": 0.8173973075595443,
+     "ci95": [
+      0.8075595443562306,
+      0.8275802554366586
+     ]
+    },
+    "audit": {
+     "published_task_accuracy": 0.8172247152226441,
+     "strict_adherence": {
+      "estimate": 0.9905074214704868,
+      "ci95": [
+       0.9879185364169831,
+       0.9929237141870901
+      ]
+     },
+     "accuracy_product": {
+      "estimate": 0.809467145437134,
+      "ci95": [
+       0.8073514445865404,
+       0.8114417995643548
+      ]
+     },
+     "product_minus_direct": {
+      "estimate": -0.007930162122410267,
+      "ci95": [
+       -0.017814380635390058,
+       0.001595671113714395
+      ]
+     },
+     "product_definition": "published task accuracy times historical strict adherence",
+     "product_direct_disagreement": false
+    },
+    "program_accuracy": {
+     "estimate": 0.8172247152226441,
+     "ci95": [
+      0.8073826372109077,
+      0.8270667932343804
+     ]
+    },
+    "frozen_generations": {
+     "path": "records/cub/gemma/result_tokens/reader_lora/readback_test/full/generations.jsonl",
+     "sha256": "8712a822427fdcc715ef584e40aabc325ad997ab383aa3997deaccdbe3519b13"
+    },
+    "reference_artifact": {
+     "path": "data/cub/training_pool/cub/test.answers.jsonl",
+     "sha256": "b8c815d16081f3c44e2b13b8afa42aacd267cde13c7152fdf806b9ae6f54c3ed"
+    },
+    "reference_diagnostics": {
+     "subset_program_accuracy": 0.8172247152226441,
+     "speaker_corrects_program_error": 14,
+     "speaker_harms_correct_program": 13,
+     "adherence_when_program_correct": 0.9972544878563886,
+     "adherence_when_program_wrong": 0.9603399433427762
+    },
+    "program_agreement_with_published": 0.9967207455988955,
+    "program_disagreement_ids": [
+     "3439",
+     "1632",
+     "757",
+     "3790",
+     "5701",
+     "5289",
+     "5725",
+     "1532",
+     "171",
+     "464",
+     "2911",
+     "3285",
+     "173",
+     "4221",
+     "3442",
+     "3563",
+     "4193",
+     "3537",
+     "766"
+    ]
+   },
+   "full_pool": true,
+   "local_generations": {
+    "path": "records/cub/gemma/result_tokens/reader_lora/readback_test/full/generations.jsonl",
+    "sha256": "8712a822427fdcc715ef584e40aabc325ad997ab383aa3997deaccdbe3519b13"
+   },
+   "supplemental_audit": {
+    "path": "records/result_tokens/full_pool/program_ci/cub_gemma.json",
+    "sha256": "c098a4e554d58014f724bd7abd0364045d90e82da0e91b5d3a937d382702b70f",
+    "config": "configs/20260925_170800_spoken_full_pool_program_ci_cub_gemma.json",
+    "audit_source_sha256": "5a2a6e9e2633a3d507cd1c2ab5e28035960b7b85818d95bd6ef807878efb9cef"
+   },
+   "program_accuracy": 0.8172247152226441
+  },
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "source": {
+    "path": "records/clutrr/qwen/result_tokens/readback_test/summary.json",
+    "sha256": "cbcbf7a2d6128c763a2c2da7b31eea6a447a68ce9b0bfcce2a4de3ca14b23ddd"
+   },
+   "reader_artifact": {
+    "path": "runs/clutrr/qwen/space/checkpoints/step_0002048/trainable.pt",
+    "sha256": "b0889fe75684552ed8f85f0fd9d8c11c128f5014ea8499dc457d8642218985f5"
+   },
+   "selection": {
+    "run": "runs/clutrr/qwen/result_tokens/readback_r2",
+    "validation_adherence": 1.0,
+    "validation_n": 512,
+    "validation_artifact": "records/clutrr/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "50c25148c879237acdad1e758d63324894764936a898e294d54756b1ee6b7ec1",
+    "speaker_sha256": "50cdecaff0d1fa876765497303033aa8af0e4dcce670330c018f5ea6f71711ab",
+    "frozen_at_utc": "2026-09-24T15:45:08.189542+00:00"
+   },
+   "generation_selection": {
+    "run": "runs/clutrr/qwen/result_tokens/readback_r2",
+    "validation_adherence": 1.0,
+    "validation_n": 512,
+    "validation_artifact": "records/clutrr/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "50c25148c879237acdad1e758d63324894764936a898e294d54756b1ee6b7ec1",
+    "speaker_sha256": "50cdecaff0d1fa876765497303033aa8af0e4dcce670330c018f5ea6f71711ab",
+    "frozen_at_utc": "2026-09-24T15:45:08.189542+00:00"
+   },
+   "validation_metrics": {
+    "n": 512,
+    "n_with_token": 512,
+    "no_token_count": 0,
+    "agreement": 1.0,
+    "metric_version": "emitted_result_v2"
+   },
+   "language_development": {
+    "perplexity": 11.164975900000702,
+    "mean_nll": 2.4127817267587304,
+    "total_nll": 50815.595947265625,
+    "scored_tokens": 21061
+   },
+   "metrics": {
+    "metric_version": "emitted_result_v2",
+    "n": 826,
+    "n_with_token": 826,
+    "no_token_count": 0,
+    "groups": 826,
+    "bootstrap_replicates": 2000,
+    "adherence_bootstrap_valid_replicates": 2000,
+    "adherence": {
+     "estimate": 0.9951573849878934,
+     "ci95": [
+      0.9903147699757869,
+      1.0
+     ]
+    },
+    "direct_accuracy": {
+     "estimate": 0.7808716707021792,
+     "ci95": [
+      0.7518159806295399,
+      0.8087469733656173
+     ]
+    },
+    "audit": {
+     "published_task_accuracy": 0.7808716707021792,
+     "strict_adherence": {
+      "estimate": 0.9951573849878934,
+      "ci95": [
+       0.9903147699757869,
+       1.0
+      ]
+     },
+     "accuracy_product": {
+      "estimate": 0.7770902098271081,
+      "ci95": [
+       0.773308748952037,
+       0.7808716707021792
+      ]
+     },
+     "product_minus_direct": {
+      "estimate": -0.003781460875071141,
+      "ci95": [
+       -0.03231320609254903,
+       0.025277123920524842
+      ]
+     },
+     "product_definition": "published task accuracy times historical strict adherence",
+     "product_direct_disagreement": false
+    },
+    "frozen_generations": {
+     "path": "records/clutrr/qwen/result_tokens/readback_test/generations.jsonl",
+     "sha256": "e5b41bbf82144fb3eeeeadeb480d1526368b207dd5f47270e81e4b795a7a9456"
+    },
+    "reference_artifact": {
+     "path": "data/shared/splits/clutrr/test.answers.jsonl",
+     "sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d"
+    },
+    "reference_diagnostics": {
+     "subset_program_accuracy": 0.7796610169491526,
+     "speaker_corrects_program_error": 2,
+     "speaker_harms_correct_program": 1,
+     "adherence_when_program_correct": 0.9984472049689441,
+     "adherence_when_program_wrong": 0.9835164835164835
+    },
+    "program_agreement_with_published": 0.9987893462469734,
+    "program_disagreement_ids": [
+     "4a29e9b4-8d0a-4fcd-aca2-5de0d0d6f381"
+    ],
+    "program_accuracy": {
+     "estimate": 0.7796610169491526,
+     "ci95": [
+      0.7506053268765133,
+      0.8087167070217918
+     ]
+    }
+   },
+   "full_pool": true,
+   "local_generations": {
+    "path": "records/clutrr/qwen/result_tokens/readback_test/generations.jsonl",
+    "sha256": "e5b41bbf82144fb3eeeeadeb480d1526368b207dd5f47270e81e4b795a7a9456"
+   },
+   "supplemental_audit": {
+    "path": "records/result_tokens/full_pool/program_ci/clutrr_qwen.json",
+    "sha256": "edf99f06f8dcb8daa8ddc77610eadeec7d59d18328e5f2da2d71310dce54527d",
+    "config": "configs/20260925_170800_spoken_full_pool_program_ci_clutrr_qwen.json",
+    "audit_source_sha256": "5a2a6e9e2633a3d507cd1c2ab5e28035960b7b85818d95bd6ef807878efb9cef"
+   },
+   "program_accuracy": 0.7796610169491526
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "source": {
+    "path": "records/clutrr/gemma/result_tokens/readback_test/summary.json",
+    "sha256": "05c160b5e15621dfe985af3d26f546df0788db1efb402f4c42b5cb7526ed95c6"
+   },
+   "reader_artifact": {
+    "path": "runs/clutrr/gemma/space/checkpoints/step_0002048/trainable.pt",
+    "sha256": "dc8c17185ffb8ab4d237cbf2c551ac0fa9009ada83df5eb3fd268c12799c54b3"
+   },
+   "selection": {
+    "run": "runs/clutrr/gemma/result_tokens/readback_r2",
+    "validation_adherence": 0.998046875,
+    "validation_n": 512,
+    "validation_artifact": "records/clutrr/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "5ea500f88e891c56438b4b1c6e3553a720cc7dc98ba8be19e3ffd5737f7c9503",
+    "speaker_sha256": "94dd3ff9798ea2dd4636e16b8fe0352420eef88aac05f5af9569a13565543bed",
+    "frozen_at_utc": "2026-09-24T16:38:49.684739+00:00"
+   },
+   "generation_selection": {
+    "run": "runs/clutrr/gemma/result_tokens/readback_r2",
+    "validation_adherence": 0.998046875,
+    "validation_n": 512,
+    "validation_artifact": "records/clutrr/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "5ea500f88e891c56438b4b1c6e3553a720cc7dc98ba8be19e3ffd5737f7c9503",
+    "speaker_sha256": "94dd3ff9798ea2dd4636e16b8fe0352420eef88aac05f5af9569a13565543bed",
+    "frozen_at_utc": "2026-09-24T16:38:49.684739+00:00"
+   },
+   "validation_metrics": {
+    "n": 512,
+    "n_with_token": 512,
+    "no_token_count": 0,
+    "agreement": 0.998046875,
+    "metric_version": "emitted_result_v2"
+   },
+   "language_development": {
+    "perplexity": 11.06095771314498,
+    "mean_nll": 2.4034215848538616,
+    "total_nll": 49933.48684692383,
+    "scored_tokens": 20776
+   },
+   "metrics": {
+    "metric_version": "emitted_result_v2",
+    "n": 826,
+    "n_with_token": 826,
+    "no_token_count": 0,
+    "groups": 826,
+    "bootstrap_replicates": 2000,
+    "adherence_bootstrap_valid_replicates": 2000,
+    "adherence": {
+     "estimate": 0.9939467312348669,
+     "ci95": [
+      0.9878934624697336,
+      0.9987893462469734
+     ]
+    },
+    "direct_accuracy": {
+     "estimate": 0.7360774818401937,
+     "ci95": [
+      0.7046004842615012,
+      0.7663740920096851
+     ]
+    },
+    "audit": {
+     "published_task_accuracy": 0.738498789346247,
+     "strict_adherence": {
+      "estimate": 0.9939467312348669,
+      "ci95": [
+       0.9878934624697336,
+       0.9987893462469734
+      ]
+     },
+     "accuracy_product": {
+      "estimate": 0.7340284576916087,
+      "ci95": [
+       0.7295581260369705,
+       0.7376047230153193
+      ]
+     },
+     "product_minus_direct": {
+      "estimate": -0.002049024148584988,
+      "ci95": [
+       -0.03231676037263506,
+       0.028796190984293726
+      ]
+     },
+     "product_definition": "published task accuracy times historical strict adherence",
+     "product_direct_disagreement": false
+    },
+    "frozen_generations": {
+     "path": "records/clutrr/gemma/result_tokens/readback_test/generations.jsonl",
+     "sha256": "1c3d98063b63acdbd7a494cd35e6fa0ccbb8c8e9583d7026ec85805880850514"
+    },
+    "reference_artifact": {
+     "path": "data/shared/splits/clutrr/test.answers.jsonl",
+     "sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d"
+    },
+    "reference_diagnostics": {
+     "subset_program_accuracy": 0.7360774818401937,
+     "speaker_corrects_program_error": 2,
+     "speaker_harms_correct_program": 2,
+     "adherence_when_program_correct": 0.9967105263157895,
+     "adherence_when_program_wrong": 0.9862385321100917
+    },
+    "program_agreement_with_published": 0.9975786924939467,
+    "program_disagreement_ids": [
+     "39e86853-e387-49ae-bb85-42a6a0e41bc5",
+     "a4852dc7-ba8d-471a-9a8d-4ce300aaba94"
+    ],
+    "program_accuracy": {
+     "estimate": 0.7360774818401937,
+     "ci95": [
+      0.7046004842615012,
+      0.7663740920096851
+     ]
+    }
+   },
+   "full_pool": true,
+   "local_generations": {
+    "path": "records/clutrr/gemma/result_tokens/readback_test/generations.jsonl",
+    "sha256": "1c3d98063b63acdbd7a494cd35e6fa0ccbb8c8e9583d7026ec85805880850514"
+   },
+   "supplemental_audit": {
+    "path": "records/result_tokens/full_pool/program_ci/clutrr_gemma.json",
+    "sha256": "3703dea9cd524a6d9781e4452371c718c057d675ad0464b5fc1f3e18d7ad71de",
+    "config": "configs/20260925_170800_spoken_full_pool_program_ci_clutrr_gemma.json",
+    "audit_source_sha256": "5a2a6e9e2633a3d507cd1c2ab5e28035960b7b85818d95bd6ef807878efb9cef"
+   },
+   "program_accuracy": 0.7360774818401937
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "source": {
+    "path": "records/gsm8k/qwen/result_tokens/readback_test/summary.json",
+    "sha256": "2b1e77aa7e2d24bde32df966da2c7b9fe7909aa3bcf69aca43473e5374147372"
+   },
+   "reader_artifact": {
+    "path": "runs/gsm8k/qwen/space/checkpoints/step_0000512/trainable.pt",
+    "sha256": "a7b1f7ebd3357e3e5f0e9a88c0357a430074bd4fa1c4c1792feb7dc8ba6c2fba"
+   },
+   "selection": {
+    "run": "runs/gsm8k/qwen/result_tokens/readback_r2",
+    "validation_adherence": 0.9977578475336323,
+    "validation_n": 446,
+    "validation_artifact": "records/gsm8k/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "678f746e83954a39d53940ec86c0c20db70a37b7cb988fbb8b6c99987a66c0f1",
+    "speaker_sha256": "0aa398ff5fbf6ac0ece9380e8d0e81c2bf086c92180a178856003c0d451d8837",
+    "frozen_at_utc": "2026-09-24T15:57:09.213309+00:00"
+   },
+   "generation_selection": {
+    "run": "runs/gsm8k/qwen/result_tokens/readback_r2",
+    "validation_adherence": 0.9977578475336323,
+    "validation_n": 446,
+    "validation_artifact": "records/gsm8k/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "678f746e83954a39d53940ec86c0c20db70a37b7cb988fbb8b6c99987a66c0f1",
+    "speaker_sha256": "0aa398ff5fbf6ac0ece9380e8d0e81c2bf086c92180a178856003c0d451d8837",
+    "frozen_at_utc": "2026-09-24T15:57:09.213309+00:00"
+   },
+   "validation_metrics": {
+    "n": 446,
+    "n_with_token": 446,
+    "no_token_count": 0,
+    "agreement": 0.9977578475336323,
+    "metric_version": "emitted_result_v2"
+   },
+   "language_development": {
+    "perplexity": 12.53369357782092,
+    "mean_nll": 2.528420504225913,
+    "total_nll": 53251.06423950195,
+    "scored_tokens": 21061
+   },
+   "metrics": {
+    "metric_version": "emitted_result_v2",
+    "n": 1319,
+    "n_with_token": 1319,
+    "no_token_count": 0,
+    "groups": 1319,
+    "bootstrap_replicates": 2000,
+    "adherence_bootstrap_valid_replicates": 2000,
+    "adherence": {
+     "estimate": 0.9954510993176648,
+     "ci95": [
+      0.9916603487490523,
+      0.9984836997725549
+     ]
+    },
+    "direct_accuracy": {
+     "estimate": 0.025018953752843062,
+     "ci95": [
+      0.016679302501895376,
+      0.03411675511751327
+     ]
+    },
+    "audit": {
+     "published_task_accuracy": 0.024260803639120546,
+     "strict_adherence": {
+      "estimate": 0.9954510993176648,
+      "ci95": [
+       0.9916603487490523,
+       0.9984836997725549
+      ]
+     },
+     "accuracy_product": {
+      "estimate": 0.02415044365289255,
+      "ci95": [
+       0.024058476997702558,
+       0.024224016977044547
+      ]
+     },
+     "product_minus_direct": {
+      "estimate": -0.0008685100999505126,
+      "ci95": [
+       -0.009911591304782669,
+       0.007489534482035175
+      ]
+     },
+     "product_definition": "published task accuracy times historical strict adherence",
+     "product_direct_disagreement": false
+    },
+    "frozen_generations": {
+     "path": "records/gsm8k/qwen/result_tokens/readback_test/generations.jsonl",
+     "sha256": "394b40d705fab5dfe94b22f7c4520500c7e8b201f837bad34c38ba5608087365"
+    },
+    "reference_artifact": {
+     "path": "data/shared/splits/gsm8k/test.answers.jsonl",
+     "sha256": "37333363ea67c3d765361b84587bba196df85e1c7084eb9b732aa3d96f92dc79"
+    },
+    "reference_diagnostics": {
+     "subset_program_accuracy": 0.025018953752843062,
+     "speaker_corrects_program_error": 0,
+     "speaker_harms_correct_program": 0,
+     "adherence_when_program_correct": 1.0,
+     "adherence_when_program_wrong": 0.995334370139969
+    },
+    "program_agreement_with_published": 0.9863532979529946,
+    "program_disagreement_ids": [
+     "gsm8k:dc6bcbbd0c50bbe19c9141b2",
+     "gsm8k:a7b741c3ca3c1f4c2df5f9cf",
+     "gsm8k:af7df9746058dfa147d1ae62",
+     "gsm8k:f0e1b573a1136f31c9703130",
+     "gsm8k:d782e6d5b8892242bb2584a0",
+     "gsm8k:a52730253ba2458cd8526f9f",
+     "gsm8k:498284229313eb76928203de",
+     "gsm8k:05088cfcedc0dbd2e3ecc58a",
+     "gsm8k:a66caa160014bcf95ca1509d",
+     "gsm8k:2437eeb1d7647ae7905cff39",
+     "gsm8k:3fe076f90ea4377535e9883b",
+     "gsm8k:1c18fd8578a4bff7e7626070",
+     "gsm8k:b7f29042a12964203e2e3f1b",
+     "gsm8k:64017e53b57ce211ba6994c0",
+     "gsm8k:7b7d6f8d16f23f0bf07945f3",
+     "gsm8k:1d61bf71cf60375b13233466",
+     "gsm8k:25861a85b219d31b483a83b7",
+     "gsm8k:3d727e449cd09071f49d7fd3"
+    ],
+    "program_accuracy": {
+     "estimate": 0.025018953752843062,
+     "ci95": [
+      0.016679302501895376,
+      0.03411675511751327
+     ]
+    }
+   },
+   "full_pool": true,
+   "local_generations": {
+    "path": "records/gsm8k/qwen/result_tokens/readback_test/generations.jsonl",
+    "sha256": "394b40d705fab5dfe94b22f7c4520500c7e8b201f837bad34c38ba5608087365"
+   },
+   "supplemental_audit": {
+    "path": "records/result_tokens/full_pool/program_ci/gsm8k_qwen.json",
+    "sha256": "87ce37d4c22330e2e13b5475d90de69a69c74cf96d92189b11507ee69eea437d",
+    "config": "configs/20260925_170800_spoken_full_pool_program_ci_gsm8k_qwen.json",
+    "audit_source_sha256": "5a2a6e9e2633a3d507cd1c2ab5e28035960b7b85818d95bd6ef807878efb9cef"
+   },
+   "program_accuracy": 0.025018953752843062
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "source": {
+    "path": "records/gsm8k/gemma/result_tokens/readback_test/summary.json",
+    "sha256": "bdb9e4fe9e7316bbd44cc33eaca1cb674a9df0f5fdff0d6eeea00d532398678b"
+   },
+   "reader_artifact": {
+    "path": "runs/gsm8k/gemma/space/checkpoints/step_0000512/trainable.pt",
+    "sha256": "523f94869fae477570283a49e8a880688eb986ed18d1890428641b0f0782fdc5"
+   },
+   "selection": {
+    "run": "runs/gsm8k/gemma/result_tokens/readback_r2",
+    "validation_adherence": 0.9977578475336323,
+    "validation_n": 446,
+    "validation_artifact": "records/gsm8k/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "b8ba646cbf3f4aea6d53b21ca4d5725174daa3d5e6cc55a62732e6dfac50a2ce",
+    "speaker_sha256": "351deb8eb16a13d45bdabba2f6e3d08b92238b1c0a30be55b76d02e16fadfca9",
+    "frozen_at_utc": "2026-09-24T16:47:49.213936+00:00"
+   },
+   "generation_selection": {
+    "run": "runs/gsm8k/gemma/result_tokens/readback_r2",
+    "validation_adherence": 0.9977578475336323,
+    "validation_n": 446,
+    "validation_artifact": "records/gsm8k/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "b8ba646cbf3f4aea6d53b21ca4d5725174daa3d5e6cc55a62732e6dfac50a2ce",
+    "speaker_sha256": "351deb8eb16a13d45bdabba2f6e3d08b92238b1c0a30be55b76d02e16fadfca9",
+    "frozen_at_utc": "2026-09-24T16:47:49.213936+00:00"
+   },
+   "validation_metrics": {
+    "n": 446,
+    "n_with_token": 446,
+    "no_token_count": 0,
+    "agreement": 0.9977578475336323,
+    "metric_version": "emitted_result_v2"
+   },
+   "language_development": {
+    "perplexity": 11.808760800098844,
+    "mean_nll": 2.468841696685215,
+    "total_nll": 51292.65509033203,
+    "scored_tokens": 20776
+   },
+   "metrics": {
+    "metric_version": "emitted_result_v2",
+    "n": 1319,
+    "n_with_token": 1319,
+    "no_token_count": 0,
+    "groups": 1319,
+    "bootstrap_replicates": 2000,
+    "adherence_bootstrap_valid_replicates": 2000,
+    "adherence": {
+     "estimate": 0.9984836997725549,
+     "ci95": [
+      0.9962092494313874,
+      1.0
+     ]
+    },
+    "direct_accuracy": {
+     "estimate": 0.025018953752843062,
+     "ci95": [
+      0.017418498862774832,
+      0.03411675511751327
+     ]
+    },
+    "audit": {
+     "published_task_accuracy": 0.025018953752843062,
+     "strict_adherence": {
+      "estimate": 0.9984836997725549,
+      "ci95": [
+       0.9962092494313874,
+       1.0
+      ]
+     },
+     "accuracy_product": {
+      "estimate": 0.02498101750757719,
+      "ci95": [
+       0.02492411313967838,
+       0.025018953752843062
+      ]
+     },
+     "product_minus_direct": {
+      "estimate": -3.7936245265872415e-05,
+      "ci95": [
+       -0.009117243690368966,
+       0.007598083874739025
+      ]
+     },
+     "product_definition": "published task accuracy times historical strict adherence",
+     "product_direct_disagreement": false
+    },
+    "frozen_generations": {
+     "path": "records/gsm8k/gemma/result_tokens/readback_test/generations.jsonl",
+     "sha256": "87e5e58044c433ec60f1baedda6045c0ff18dcb51ea283ad2062744b47a67608"
+    },
+    "reference_artifact": {
+     "path": "data/shared/splits/gsm8k/test.answers.jsonl",
+     "sha256": "37333363ea67c3d765361b84587bba196df85e1c7084eb9b732aa3d96f92dc79"
+    },
+    "reference_diagnostics": {
+     "subset_program_accuracy": 0.025018953752843062,
+     "speaker_corrects_program_error": 0,
+     "speaker_harms_correct_program": 0,
+     "adherence_when_program_correct": 1.0,
+     "adherence_when_program_wrong": 0.9984447900466563
+    },
+    "program_agreement_with_published": 0.954510993176649,
+    "program_disagreement_ids": [
+     "gsm8k:739b2475d67cda775f618aa3",
+     "gsm8k:6f2c94540ae5cba242123873",
+     "gsm8k:9e987eab92689634579e6edf",
+     "gsm8k:a14dc71bad18f5d939641495",
+     "gsm8k:3efa87e2d9b1cbf45246ca24",
+     "gsm8k:cdf60f8ea87dccbb32fda3cb",
+     "gsm8k:fd2e169a06238e2017366412",
+     "gsm8k:1f008d21b2901e013f792920",
+     "gsm8k:6d56419de0cde84cc50e3033",
+     "gsm8k:7f9b1292456d4b5b505495e6",
+     "gsm8k:448fe17b1018495523d3eaa9",
+     "gsm8k:419ebea69a4f3fae7c1dcff3",
+     "gsm8k:c1016b42cfee3255474fc322",
+     "gsm8k:a9e2a5d102193416bccba26d",
+     "gsm8k:fe5a7771b9c5b4f862a9c7aa",
+     "gsm8k:09592adb13933a73405123d3",
+     "gsm8k:0f9c2a08be88d177442d7f50",
+     "gsm8k:a771f4169f94d6eba6a8cc4a",
+     "gsm8k:4470fcdc159c1a1a12986d81",
+     "gsm8k:397a3c2b4d00f1ceeb3742f1",
+     "gsm8k:162c903970b15ee18cf6de58",
+     "gsm8k:ce6bf2b9998ef6d5e98b4e02",
+     "gsm8k:ccb2304aa3174d514056478f",
+     "gsm8k:35d69774faedb8b7ff0474b8",
+     "gsm8k:510deff4a1f6d0c8aac9db13",
+     "gsm8k:394d60f027d5416b4f87fde0",
+     "gsm8k:d1478ed73301c5bbce82ed0d",
+     "gsm8k:14b1791a3989555b3c4ae222",
+     "gsm8k:d2cac3523a5cd0c9f276340d",
+     "gsm8k:0dd94050afb4b480dfa450b5",
+     "gsm8k:7251863af1f79c611a8d3a20",
+     "gsm8k:419a8c75908864ad82c1ab11",
+     "gsm8k:fce71bc8ff0cbbf4016721ce",
+     "gsm8k:357964ca29254fc3c6ac83db",
+     "gsm8k:0fb880ff945c363dcdd13f0c",
+     "gsm8k:42fbf3cd734c5ccf2edd6f53",
+     "gsm8k:d20167d9a217401236f9540b",
+     "gsm8k:d090c5920a2d9376122c91ef",
+     "gsm8k:d8998d316dd29d0b8697b4e4",
+     "gsm8k:ace970d7f175ec8991285c6a",
+     "gsm8k:9f0f3efbd00207e3b1271341",
+     "gsm8k:4ed0e03780e09ab09f41fe67",
+     "gsm8k:b8e0e80070a88768a650777c",
+     "gsm8k:32cad4253433791d4cf19a05",
+     "gsm8k:b7ca6521bb267f79e58dfbae",
+     "gsm8k:2469e3a9093ed152c84418ac",
+     "gsm8k:a6350c4587976ac1cc19ab3d",
+     "gsm8k:7b7d6f8d16f23f0bf07945f3",
+     "gsm8k:00a08f94630162e62f3e5ffa",
+     "gsm8k:06ed32d91479adc641c62667",
+     "gsm8k:8d6d1324d5a5b80ce7ccdcaf",
+     "gsm8k:0ae886b360ab97cf48ed99d2",
+     "gsm8k:76b7eb92edca2fa5399b5d32",
+     "gsm8k:2b2458722657d5316f8ce3b3",
+     "gsm8k:2c78d36de3d118bca8c8bda0",
+     "gsm8k:2a04e04ceacc401f3e97c2f8",
+     "gsm8k:c522c74dec2b211a1e6dbb41",
+     "gsm8k:1aeb59f9c9492ded0ebf6f89",
+     "gsm8k:8125a809ab55156a0d8a08ee",
+     "gsm8k:8e8bb59848459a0707262978"
+    ],
+    "program_accuracy": {
+     "estimate": 0.025018953752843062,
+     "ci95": [
+      0.017418498862774832,
+      0.03411675511751327
+     ]
+    }
+   },
+   "full_pool": true,
+   "local_generations": {
+    "path": "records/gsm8k/gemma/result_tokens/readback_test/generations.jsonl",
+    "sha256": "87e5e58044c433ec60f1baedda6045c0ff18dcb51ea283ad2062744b47a67608"
+   },
+   "supplemental_audit": {
+    "path": "records/result_tokens/full_pool/program_ci/gsm8k_gemma.json",
+    "sha256": "e9a59b0bc4f01e93b2cc3b3c566ec63ffcd423bb924b264f7abe40e74a9907ee",
+    "config": "configs/20260925_170800_spoken_full_pool_program_ci_gsm8k_gemma.json",
+    "audit_source_sha256": "5a2a6e9e2633a3d507cd1c2ab5e28035960b7b85818d95bd6ef807878efb9cef"
+   },
+   "program_accuracy": 0.025018953752843062
+  },
+  {
+   "task": "sat",
+   "backbone": "qwen",
+   "source": {
+    "path": "records/sat/qwen/result_tokens/readback_test/summary.json",
+    "sha256": "6b88aef50064d72d4b3a119e4f4d64eccbbb34f3b1677b59c429daccca84f280"
+   },
+   "reader_artifact": {
+    "path": "runs/sat/qwen/space/checkpoints/step_0000400/trainable.pt",
+    "sha256": "023fba2f40446a4ab315ab58731795ce0bd8409769f6c540806925017f262ae4"
+   },
+   "selection": {
+    "run": "runs/sat/qwen/result_tokens/readback_r1",
+    "validation_adherence": 1.0,
+    "validation_n": 128,
+    "validation_artifact": "records/sat/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "baf0f7eb2367b98f62fb30fc96cdc2b74c6d9ea5d5a36fd97e87741ecaab097b",
+    "speaker_sha256": "59567efc0f0a5ac57069d46c2854cf890b9625c93e0af3f108a8e75b261d327b",
+    "frozen_at_utc": "2026-09-24T15:34:54.988156+00:00"
+   },
+   "generation_selection": {
+    "run": "runs/sat/qwen/result_tokens/readback_r1",
+    "validation_adherence": 1.0,
+    "validation_n": 128,
+    "validation_artifact": "records/sat/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "baf0f7eb2367b98f62fb30fc96cdc2b74c6d9ea5d5a36fd97e87741ecaab097b",
+    "speaker_sha256": "59567efc0f0a5ac57069d46c2854cf890b9625c93e0af3f108a8e75b261d327b",
+    "frozen_at_utc": "2026-09-24T15:34:54.988156+00:00"
+   },
+   "validation_metrics": {
+    "n": 128,
+    "n_with_token": 127,
+    "no_token_count": 1,
+    "agreement": 1.0,
+    "metric_version": "emitted_result_v2"
+   },
+   "language_development": {
+    "perplexity": 11.00208974737551,
+    "mean_nll": 2.3980852317891563,
+    "total_nll": 50506.073066711426,
+    "scored_tokens": 21061
+   },
+   "metrics": {
+    "metric_version": "emitted_result_v2",
+    "n": 2100,
+    "n_with_token": 2092,
+    "no_token_count": 8,
+    "groups": 2100,
+    "bootstrap_replicates": 2000,
+    "adherence_bootstrap_valid_replicates": 2000,
+    "adherence": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "direct_accuracy": {
+     "estimate": 0.4980952380952381,
+     "ci95": [
+      0.4766547619047619,
+      0.5185714285714286
+     ]
+    },
+    "audit": {
+     "published_task_accuracy": 0.4980952380952381,
+     "strict_adherence": {
+      "estimate": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "accuracy_product": {
+      "estimate": 0.4980952380952381,
+      "ci95": [
+       0.4980952380952381,
+       0.4980952380952381
+      ]
+     },
+     "product_minus_direct": {
+      "estimate": 0.0,
+      "ci95": [
+       -0.02047619047619048,
+       0.021440476190476107
+      ]
+     },
+     "product_definition": "published task accuracy times historical strict adherence",
+     "product_direct_disagreement": false
+    },
+    "frozen_generations": {
+     "path": "records/sat/qwen/result_tokens/readback_test/generations.jsonl",
+     "sha256": "2c5315d98d352d57383674b86ca161b10015fc61ec5e7d1c616c0de199ec7abe"
+    },
+    "reference_artifact": {
+     "path": "data/sat/training_pool/qwen/sat/test.answers.jsonl",
+     "sha256": "f0e86577c27c0e8bbd2a6e76401a5af0c6008ae24d537f3e7721552cc7659a1b"
+    },
+    "reference_diagnostics": {
+     "subset_program_accuracy": 0.4980952380952381,
+     "speaker_corrects_program_error": 0,
+     "speaker_harms_correct_program": 0,
+     "adherence_when_program_correct": 1.0,
+     "adherence_when_program_wrong": 1.0
+    },
+    "program_agreement_with_published": 1.0,
+    "program_disagreement_ids": [],
+    "program_accuracy": {
+     "estimate": 0.4980952380952381,
+     "ci95": [
+      0.4766547619047619,
+      0.5185714285714286
+     ]
+    }
+   },
+   "full_pool": true,
+   "local_generations": {
+    "path": "records/sat/qwen/result_tokens/readback_test/generations.jsonl",
+    "sha256": "2c5315d98d352d57383674b86ca161b10015fc61ec5e7d1c616c0de199ec7abe"
+   },
+   "supplemental_audit": {
+    "path": "records/result_tokens/full_pool/program_ci/sat_qwen.json",
+    "sha256": "79208e9619233b7ef7abd392e25244903dfe7d2c0a6e517fa2941260e2f936cb",
+    "config": "configs/20260925_170800_spoken_full_pool_program_ci_sat_qwen.json",
+    "audit_source_sha256": "5a2a6e9e2633a3d507cd1c2ab5e28035960b7b85818d95bd6ef807878efb9cef"
+   },
+   "program_accuracy": 0.4980952380952381
+  },
+  {
+   "task": "sat",
+   "backbone": "gemma",
+   "source": {
+    "path": "records/sat/gemma/result_tokens/readback_test/summary.json",
+    "sha256": "69708e8920f4ad55200949e16f82abf63986c7c5ef028042f2d677ee8cb7a1da"
+   },
+   "reader_artifact": {
+    "path": "runs/sat/gemma/space/checkpoints/step_0000400/trainable.pt",
+    "sha256": "493a5294a9ebbf7708cf308560529a49ebb0de3d406328124b8345c814cbe123"
+   },
+   "selection": {
+    "run": "runs/sat/gemma/result_tokens/readback_r1",
+    "validation_adherence": 1.0,
+    "validation_n": 128,
+    "validation_artifact": "records/sat/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "366ba8ba5ae518582feb76c20e23fcf978c93e7cc8c5fcdd7cfbced27d559d7a",
+    "speaker_sha256": "093cab71a694012221e1e9b0febb5c9dd626580681a5ad1554562a3d6b011f7b",
+    "frozen_at_utc": "2026-09-24T16:38:49.754436+00:00"
+   },
+   "generation_selection": {
+    "run": "runs/sat/gemma/result_tokens/readback_r1",
+    "validation_adherence": 1.0,
+    "validation_n": 128,
+    "validation_artifact": "records/sat/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "366ba8ba5ae518582feb76c20e23fcf978c93e7cc8c5fcdd7cfbced27d559d7a",
+    "speaker_sha256": "093cab71a694012221e1e9b0febb5c9dd626580681a5ad1554562a3d6b011f7b",
+    "frozen_at_utc": "2026-09-24T16:38:49.754436+00:00"
+   },
+   "validation_metrics": {
+    "n": 128,
+    "n_with_token": 127,
+    "no_token_count": 1,
+    "agreement": 1.0,
+    "metric_version": "emitted_result_v2"
+   },
+   "language_development": {
+    "perplexity": 11.329270689102158,
+    "mean_nll": 2.4273897030741884,
+    "total_nll": 50431.448471069336,
+    "scored_tokens": 20776
+   },
+   "metrics": {
+    "metric_version": "emitted_result_v2",
+    "n": 2100,
+    "n_with_token": 2092,
+    "no_token_count": 8,
+    "groups": 2100,
+    "bootstrap_replicates": 2000,
+    "adherence_bootstrap_valid_replicates": 2000,
+    "adherence": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "direct_accuracy": {
+     "estimate": 0.4980952380952381,
+     "ci95": [
+      0.4766666666666667,
+      0.5190476190476191
+     ]
+    },
+    "audit": {
+     "published_task_accuracy": 0.4980952380952381,
+     "strict_adherence": {
+      "estimate": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "accuracy_product": {
+      "estimate": 0.4980952380952381,
+      "ci95": [
+       0.4980952380952381,
+       0.4980952380952381
+      ]
+     },
+     "product_minus_direct": {
+      "estimate": 0.0,
+      "ci95": [
+       -0.020952380952381,
+       0.021428571428571408
+      ]
+     },
+     "product_definition": "published task accuracy times historical strict adherence",
+     "product_direct_disagreement": false
+    },
+    "frozen_generations": {
+     "path": "records/sat/gemma/result_tokens/readback_test/generations.jsonl",
+     "sha256": "c16a8a97d53f1f99f27b363b2e112e6d70367d86059d2bc8d9f054aea5913c15"
+    },
+    "reference_artifact": {
+     "path": "data/sat/training_pool/gemma/sat/test.answers.jsonl",
+     "sha256": "f0e86577c27c0e8bbd2a6e76401a5af0c6008ae24d537f3e7721552cc7659a1b"
+    },
+    "reference_diagnostics": {
+     "subset_program_accuracy": 0.4980952380952381,
+     "speaker_corrects_program_error": 0,
+     "speaker_harms_correct_program": 0,
+     "adherence_when_program_correct": 1.0,
+     "adherence_when_program_wrong": 1.0
+    },
+    "program_agreement_with_published": 1.0,
+    "program_disagreement_ids": [],
+    "program_accuracy": {
+     "estimate": 0.4980952380952381,
+     "ci95": [
+      0.4766666666666667,
+      0.5190476190476191
+     ]
+    }
+   },
+   "full_pool": true,
+   "local_generations": {
+    "path": "records/sat/gemma/result_tokens/readback_test/generations.jsonl",
+    "sha256": "c16a8a97d53f1f99f27b363b2e112e6d70367d86059d2bc8d9f054aea5913c15"
+   },
+   "supplemental_audit": {
+    "path": "records/result_tokens/full_pool/program_ci/sat_gemma.json",
+    "sha256": "01ef2dae5e56bf05a0e6f276ed4f7f26a04e4920e00c66875563fb508f87fcb5",
+    "config": "configs/20260925_170800_spoken_full_pool_program_ci_sat_gemma.json",
+    "audit_source_sha256": "5a2a6e9e2633a3d507cd1c2ab5e28035960b7b85818d95bd6ef807878efb9cef"
+   },
+   "program_accuracy": 0.4980952380952381
+  }
+ ],
+ "missing": [],
+ "selection_pending": [],
+ "updated_at_utc": "2026-09-25T19:22:35.363555+00:00",
+ "definition": "Adherence = matching generated answers / examples with an emitted program result. Direct accuracy scores generated text against the reference on all n examples, including no-token examples.",
+ "selection": "Speakers selected on validation only; frozen weights and generation receipts are preserved.",
+ "uncertainty": "95% percentile bootstrap over public groups, paired across metrics; adherence uses the emitted-result denominator in each resample.",
+ "full_pool_verification": [
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "summary": {
+    "path": "records/superclevr/gemma/result_tokens/readback_test_full_pool/full/summary.json",
+    "sha256": "37997ef8ed939c14aa315dee7e5f20b980acb8117c227a4e9dc4c22286f7c70d"
+   },
+   "generations": {
+    "path": "records/superclevr/gemma/result_tokens/readback_test_full_pool/full/generations.jsonl",
+    "sha256": "1ba52ba8687bc24724358fbb3f4f0c4f8ae026b38630ca0ca324bd9cc2a75ee0"
+   },
+   "unique_ids": 10355
+  },
+  {
+   "task": "cub",
+   "backbone": "qwen",
+   "summary": {
+    "path": "records/cub/qwen/result_tokens/reader_lora/readback_test/full/summary.json",
+    "sha256": "166c43394eddcdd0ed89c6839309937b5dcded89de02a2f2c4d72957966cf4b1"
+   },
+   "generations": {
+    "path": "records/cub/qwen/result_tokens/reader_lora/readback_test/full/generations.jsonl",
+    "sha256": "025111a51c8bd2345ea4fe54d5e3a70966b7bf6e053df5e184c3fd59932b76d3"
+   },
+   "unique_ids": 5794
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "summary": {
+    "path": "records/superclevr/qwen/result_tokens/readback_test_full_pool/full/summary.json",
+    "sha256": "23f89affe2a2249af066d7f18a75ad3aa8ac71d8663bc2ce81fabfc227328336"
+   },
+   "generations": {
+    "path": "records/superclevr/qwen/result_tokens/readback_test_full_pool/full/generations.jsonl",
+    "sha256": "dd1360552d2f99c8387bf7c7845e68dff10035a3268d9202fe83666492e45151"
+   },
+   "unique_ids": 10355
+  },
+  {
+   "task": "cub",
+   "backbone": "gemma",
+   "summary": {
+    "path": "records/cub/gemma/result_tokens/reader_lora/readback_test/full/summary.json",
+    "sha256": "bc0a3be9100778d1cfc562b5e872b99417ec369dfcce0092efc18d54914b1342"
+   },
+   "generations": {
+    "path": "records/cub/gemma/result_tokens/reader_lora/readback_test/full/generations.jsonl",
+    "sha256": "8712a822427fdcc715ef584e40aabc325ad997ab383aa3997deaccdbe3519b13"
+   },
+   "unique_ids": 5794
+  },
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "summary": {
+    "path": "records/clutrr/qwen/result_tokens/readback_test/summary.json",
+    "sha256": "cbcbf7a2d6128c763a2c2da7b31eea6a447a68ce9b0bfcce2a4de3ca14b23ddd"
+   },
+   "generations": {
+    "path": "records/clutrr/qwen/result_tokens/readback_test/generations.jsonl",
+    "sha256": "e5b41bbf82144fb3eeeeadeb480d1526368b207dd5f47270e81e4b795a7a9456"
+   },
+   "unique_ids": 826
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "summary": {
+    "path": "records/clutrr/gemma/result_tokens/readback_test/summary.json",
+    "sha256": "05c160b5e15621dfe985af3d26f546df0788db1efb402f4c42b5cb7526ed95c6"
+   },
+   "generations": {
+    "path": "records/clutrr/gemma/result_tokens/readback_test/generations.jsonl",
+    "sha256": "1c3d98063b63acdbd7a494cd35e6fa0ccbb8c8e9583d7026ec85805880850514"
+   },
+   "unique_ids": 826
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "summary": {
+    "path": "records/gsm8k/qwen/result_tokens/readback_test/summary.json",
+    "sha256": "2b1e77aa7e2d24bde32df966da2c7b9fe7909aa3bcf69aca43473e5374147372"
+   },
+   "generations": {
+    "path": "records/gsm8k/qwen/result_tokens/readback_test/generations.jsonl",
+    "sha256": "394b40d705fab5dfe94b22f7c4520500c7e8b201f837bad34c38ba5608087365"
+   },
+   "unique_ids": 1319
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "summary": {
+    "path": "records/gsm8k/gemma/result_tokens/readback_test/summary.json",
+    "sha256": "bdb9e4fe9e7316bbd44cc33eaca1cb674a9df0f5fdff0d6eeea00d532398678b"
+   },
+   "generations": {
+    "path": "records/gsm8k/gemma/result_tokens/readback_test/generations.jsonl",
+    "sha256": "87e5e58044c433ec60f1baedda6045c0ff18dcb51ea283ad2062744b47a67608"
+   },
+   "unique_ids": 1319
+  },
+  {
+   "task": "sat",
+   "backbone": "qwen",
+   "summary": {
+    "path": "records/sat/qwen/result_tokens/readback_test/summary.json",
+    "sha256": "6b88aef50064d72d4b3a119e4f4d64eccbbb34f3b1677b59c429daccca84f280"
+   },
+   "generations": {
+    "path": "records/sat/qwen/result_tokens/readback_test/generations.jsonl",
+    "sha256": "2c5315d98d352d57383674b86ca161b10015fc61ec5e7d1c616c0de199ec7abe"
+   },
+   "unique_ids": 2100
+  },
+  {
+   "task": "sat",
+   "backbone": "gemma",
+   "summary": {
+    "path": "records/sat/gemma/result_tokens/readback_test/summary.json",
+    "sha256": "69708e8920f4ad55200949e16f82abf63986c7c5ef028042f2d677ee8cb7a1da"
+   },
+   "generations": {
+    "path": "records/sat/gemma/result_tokens/readback_test/generations.jsonl",
+    "sha256": "c16a8a97d53f1f99f27b363b2e112e6d70367d86059d2bc8d9f054aea5913c15"
+   },
+   "unique_ids": 2100
+  }
+ ]
+}

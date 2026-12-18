@@ -1,0 +1,186 @@
+{
+ "status": "complete",
+ "config": "configs/seeds/aggregation.json",
+ "cell_config": {
+  "task": "superclevr",
+  "backbone": "gemma",
+  "presentations": 8192,
+  "source_training_config": "configs/superclevr/gemma/train/space.json",
+  "source_training_sha256": "59df6cccbff5853d31c0686d10c68b18f6f23770db5a2419d19de60abe269292",
+  "source_evaluation_config": "configs/superclevr/gemma/eval/space.json",
+  "source_evaluation_sha256": "a9d528c4bf881ae3622584fcc056358311885f9ee3c352a611bb80b2c35154d0",
+  "seeds": [
+   {
+    "seed": 0,
+    "evaluation_summary": "runs/superclevr/gemma/eval/space/summary.json",
+    "original": true
+   },
+   {
+    "seed": 1,
+    "training_config": "configs/superclevr/gemma/train/space_s1.json",
+    "training_config_sha256": "6dd39e9922f4c1cb5984060f84e1cd96e3c472e0a8a23b5b3ffa2a6169894992",
+    "training_dir": "runs/superclevr/gemma/space_s1",
+    "evaluation_config": "configs/superclevr/gemma/eval/space_s1.json",
+    "evaluation_summary": "runs/superclevr/gemma/eval/space_s1/summary.json",
+    "config_changes": {
+     "output_dir": {
+      "original": "runs/superclevr/gemma/space",
+      "new": "runs/superclevr/gemma/space_s1"
+     },
+     "device": {
+      "original": "cuda:1",
+      "new": "cuda:2"
+     },
+     "base_identity": {
+      "original": {
+       "path": "data/shared/base_identity/gemma.json",
+       "sha256": "cacf3ceb1cba66cb5929d80dd237441b9809f052f3ab9d1c466797d554fd7419"
+      },
+      "new": {
+       "path": "data/shared/base_identity/gemma.json",
+       "sha256": "913a151e5487a1c4cb2ca01fbc35a4050fb5d5e43114df8471a21f2a24e1a7dd"
+      }
+     },
+     "seed": {
+      "original": 0,
+      "new": 1
+     }
+    }
+   },
+   {
+    "seed": 2,
+    "training_config": "configs/superclevr/gemma/train/space_s2.json",
+    "training_config_sha256": "f5750e4718957099c7900037e2991292ac422fa43cf16dafffa8f846c7c5dd14",
+    "training_dir": "runs/superclevr/gemma/space_s2",
+    "evaluation_config": "configs/superclevr/gemma/eval/space_s2.json",
+    "evaluation_summary": "runs/superclevr/gemma/eval/space_s2/summary.json",
+    "config_changes": {
+     "output_dir": {
+      "original": "runs/superclevr/gemma/space",
+      "new": "runs/superclevr/gemma/space_s2"
+     },
+     "device": {
+      "original": "cuda:1",
+      "new": "cuda:3"
+     },
+     "base_identity": {
+      "original": {
+       "path": "data/shared/base_identity/gemma.json",
+       "sha256": "cacf3ceb1cba66cb5929d80dd237441b9809f052f3ab9d1c466797d554fd7419"
+      },
+      "new": {
+       "path": "data/shared/base_identity/gemma.json",
+       "sha256": "913a151e5487a1c4cb2ca01fbc35a4050fb5d5e43114df8471a21f2a24e1a7dd"
+      }
+     },
+     "seed": {
+      "original": 0,
+      "new": 2
+     }
+    }
+   }
+  ],
+  "published_reference": {
+   "path": "records/seeds/20260923_234600_one_pass_results.tex",
+   "sha256": "c7c99a988fe61cfd39f0bcf6e924678e634ed1079c0c2663782e098173dc3235",
+   "source_path": "runs/paper/one_pass_results.tex",
+   "macros": {
+    "ID": {
+     "soft": "onePassSuperclevrGemmaSoftIDAcc",
+     "commit": "onePassSuperclevrGemmaCommitIDAcc"
+    },
+    "OOD": {
+     "soft": "onePassSuperclevrGemmaSoftOODAcc",
+     "commit": "onePassSuperclevrGemmaCommitOODAcc"
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "presentations": 8192,
+   "subset": "ID",
+   "readout": "soft",
+   "n": 16042,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.6900635830943772,
+    0.7081411295349707,
+    0.685076673731455
+   ],
+   "mean": 0.6944271287869342,
+   "std": 0.012135595520466108
+  },
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "presentations": 8192,
+   "subset": "ID",
+   "readout": "commit",
+   "n": 16042,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.6567136267298341,
+    0.6717366911856377,
+    0.6539708265802269
+   ],
+   "mean": 0.660807048165233,
+   "std": 0.009564181124397643
+  },
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "presentations": 8192,
+   "subset": "OOD",
+   "readout": "soft",
+   "n": 10355,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.6453887011105746,
+    0.665282472235635,
+    0.6414292612264606
+   ],
+   "mean": 0.6507001448575567,
+   "std": 0.012782898531634607
+  },
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "presentations": 8192,
+   "subset": "OOD",
+   "readout": "commit",
+   "n": 10355,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.5643650410429744,
+    0.5802028005794302,
+    0.5540318686624819
+   ],
+   "mean": 0.5661999034282955,
+   "std": 0.013181595477414166
+  }
+ ],
+ "verified_at_utc": "2026-09-24T00:06:59.712707+00:00"
+}

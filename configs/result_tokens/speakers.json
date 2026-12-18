@@ -1,0 +1,30 @@
+{
+ "baseline_artifact": "data/20260922_150000_paper_speak_fidelity/summary.json",
+ "evaluation_configs": [
+  "configs/clutrr/qwen/result_tokens/balanced_eval.json",
+  "configs/clutrr/gemma/result_tokens/data32768_eval.json",
+  "configs/superclevr/qwen/result_tokens/faithful_eval.json",
+  "configs/cub/gemma/result_tokens/e4b_balanced_eval.json",
+  "configs/cub/gemma/result_tokens/e2b_balanced_eval.json"
+ ],
+ "training_configs": [
+  "configs/clutrr/qwen/result_tokens/balanced.json",
+  "configs/superclevr/qwen/result_tokens/balanced.json",
+  "configs/superclevr/qwen/result_tokens/faithful.json",
+  "configs/cub/gemma/result_tokens/e4b_balanced.json",
+  "configs/cub/gemma/result_tokens/e2b_balanced.json"
+ ],
+ "selected_runs": [
+  "runs/clutrr/qwen/result_tokens/balanced",
+  "runs/clutrr/gemma/result_tokens/data32768",
+  "runs/superclevr/qwen/result_tokens/faithful",
+  "runs/cub/gemma/result_tokens/e4b_balanced",
+  "runs/cub/gemma/result_tokens/e2b_balanced"
+ ],
+ "report": "reports/20260922_154534_improved_result_token_speakers.md",
+ "summary": "data/20260922_154534_improved_result_token_speakers/comparison.json",
+ "tests": {
+  "focused_readback": 20,
+  "clevr_and_readback_demonstrations": 114
+ }
+}

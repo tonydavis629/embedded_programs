@@ -1,0 +1,834 @@
+{
+ "status": "complete",
+ "config": {
+  "master_config": "configs/result_tokens/end_to_end.json",
+  "output_dir": "records/result_tokens/end_to_end",
+  "baselines": {
+   "qwen": {
+    "path": "records/shared/language_baseline_qwen/summary.json",
+    "sha256": "cd2e48da943ae958ae87c438917edff278770547826980446e4be27504be2f42"
+   },
+   "gemma": {
+    "path": "records/shared/language_baseline_gemma/summary.json",
+    "sha256": "b5a7039a276db20cf05b68979fb390704ba0937e4d56023ae76c8c7f7742aaeb"
+   }
+  },
+  "cells": [
+   {
+    "task": "clutrr",
+    "backbone": "qwen",
+    "summary": "records/clutrr/qwen/result_tokens/perplexity/summary.json"
+   },
+   {
+    "task": "clutrr",
+    "backbone": "gemma",
+    "summary": "records/clutrr/gemma/result_tokens/perplexity/summary.json"
+   },
+   {
+    "task": "cub",
+    "backbone": "qwen",
+    "summary": "records/cub/qwen/result_tokens/perplexity/summary.json"
+   },
+   {
+    "task": "cub",
+    "backbone": "gemma",
+    "summary": "records/cub/gemma/result_tokens/perplexity/summary.json"
+   },
+   {
+    "task": "superclevr",
+    "backbone": "qwen",
+    "summary": "records/superclevr/qwen/result_tokens/perplexity/summary.json"
+   },
+   {
+    "task": "superclevr",
+    "backbone": "gemma",
+    "summary": "records/superclevr/gemma/result_tokens/perplexity/summary.json"
+   },
+   {
+    "task": "gsm8k",
+    "backbone": "qwen",
+    "summary": "records/gsm8k/qwen/result_tokens/perplexity/summary.json"
+   },
+   {
+    "task": "gsm8k",
+    "backbone": "gemma",
+    "summary": "records/gsm8k/gemma/result_tokens/perplexity/summary.json"
+   },
+   {
+    "task": "sat",
+    "backbone": "qwen",
+    "summary": "records/sat/qwen/result_tokens/perplexity/summary.json"
+   },
+   {
+    "task": "sat",
+    "backbone": "gemma",
+    "summary": "records/sat/gemma/result_tokens/perplexity/summary.json"
+   }
+  ],
+  "config_path": "configs/result_tokens/perplexity_results.json"
+ },
+ "rows": [
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "zero_shot": {
+    "validation": {
+     "perplexity": 10.963348340908759,
+     "ci95": [
+      10.130917415537402,
+      11.900545345549677
+     ],
+     "total_nll": 50431.78057098389,
+     "scored_tokens": 21061,
+     "paragraphs": {
+      "path": "records/shared/language_baseline_qwen/validation.paragraph_nll.jsonl",
+      "sha256": "bf6c094625da6caa3ca32fe07a246618650b3e06fb8970b58bea8a945832245b"
+     },
+     "n_paragraphs": 128,
+     "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+    },
+    "test": {
+     "perplexity": 12.750250460837337,
+     "ci95": [
+      11.533260561430593,
+      14.11122097880824
+     ],
+     "total_nll": 61370.687019348145,
+     "scored_tokens": 24109,
+     "paragraphs": {
+      "path": "records/shared/language_baseline_qwen/test.paragraph_nll.jsonl",
+      "sha256": "836ee3fc4cedb440e688ddbe2d04a7cc637e5cb5fa1690db22a00304c1556a6f"
+     },
+     "n_paragraphs": 128,
+     "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+    }
+   },
+   "space": {
+    "validation": {
+     "perplexity": 11.164975766530965,
+     "ci95": [
+      10.320689167659873,
+      12.111916466612689
+     ],
+     "total_nll": 50815.595695495605,
+     "scored_tokens": 21061,
+     "n_paragraphs": 128,
+     "paragraphs": {
+      "path": "records/clutrr/qwen/result_tokens/perplexity/validation.paragraph_nll.jsonl",
+      "sha256": "2344d8c8f1f77ee565be724c5bfc73492c3fa8157fc78d0072dd98383e605085"
+     },
+     "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+    },
+    "test": {
+     "perplexity": 13.016454990934832,
+     "ci95": [
+      11.77640583942834,
+      14.39474460428517
+     ],
+     "total_nll": 61868.86117553711,
+     "scored_tokens": 24109,
+     "n_paragraphs": 128,
+     "paragraphs": {
+      "path": "records/clutrr/qwen/result_tokens/perplexity/test.paragraph_nll.jsonl",
+      "sha256": "aa0f422071c6112d4dc123de12c1de2b3d1aa344f5100a53f61ac352300b8149"
+     },
+     "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+    }
+   },
+   "baseline_source": {
+    "path": "records/shared/language_baseline_qwen/summary.json",
+    "sha256": "cd2e48da943ae958ae87c438917edff278770547826980446e4be27504be2f42"
+   },
+   "space_source": {
+    "path": "records/clutrr/qwen/result_tokens/perplexity/summary.json",
+    "sha256": "97185eeb339bbf776edf88573d45ae7dd465d46384c591d505c088650ca9168d"
+   }
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "zero_shot": {
+    "validation": {
+     "perplexity": 83.5483198842161,
+     "ci95": [
+      74.25050953821983,
+      94.50139302544828
+     ],
+     "total_nll": 91942.63282775879,
+     "scored_tokens": 20776,
+     "paragraphs": {
+      "path": "records/shared/language_baseline_gemma/validation.paragraph_nll.jsonl",
+      "sha256": "06fd097a873a0c9e0e0f3b079273d4a3d3da37a3428b9e330aaf8ac18d341fff"
+     },
+     "n_paragraphs": 128,
+     "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+    },
+    "test": {
+     "perplexity": 102.11661492355026,
+     "ci95": [
+      88.07409706275831,
+      119.2059816200359
+     ],
+     "total_nll": 110508.64572143555,
+     "scored_tokens": 23888,
+     "paragraphs": {
+      "path": "records/shared/language_baseline_gemma/test.paragraph_nll.jsonl",
+      "sha256": "d24de44bcdbbb7fd54395bc55b026b2eac6d565f95ad73cf74f06e1972293d2a"
+     },
+     "n_paragraphs": 128,
+     "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+    }
+   },
+   "space": {
+    "validation": {
+     "perplexity": 11.064034426724799,
+     "ci95": [
+      10.20954741238532,
+      12.059132531460026
+     ],
+     "total_nll": 49939.26509094238,
+     "scored_tokens": 20776,
+     "n_paragraphs": 128,
+     "paragraphs": {
+      "path": "records/clutrr/gemma/result_tokens/perplexity/validation.paragraph_nll.jsonl",
+      "sha256": "c6d0e2916a3d7cc5b1dd40db030936d6b4c5c905c38144c83d6d94389f4ea7ba"
+     },
+     "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+    },
+    "test": {
+     "perplexity": 13.018128331888494,
+     "ci95": [
+      11.66838816686255,
+      14.567073691402252
+     ],
+     "total_nll": 61304.7985534668,
+     "scored_tokens": 23888,
+     "n_paragraphs": 128,
+     "paragraphs": {
+      "path": "records/clutrr/gemma/result_tokens/perplexity/test.paragraph_nll.jsonl",
+      "sha256": "f32ec3c490737f3717088f71e1ef081d2f1791e38280b7f89aefdc4bc059c716"
+     },
+     "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+    }
+   },
+   "baseline_source": {
+    "path": "records/shared/language_baseline_gemma/summary.json",
+    "sha256": "b5a7039a276db20cf05b68979fb390704ba0937e4d56023ae76c8c7f7742aaeb"
+   },
+   "space_source": {
+    "path": "records/clutrr/gemma/result_tokens/perplexity/summary.json",
+    "sha256": "5aabecd12d9c213629652ec0672b6d3cbc610e3ae2b23b32d2dcc42af20d87d5"
+   }
+  },
+  {
+   "task": "cub",
+   "backbone": "qwen",
+   "zero_shot": {
+    "validation": {
+     "perplexity": 10.963348340908759,
+     "ci95": [
+      10.130917415537402,
+      11.900545345549677
+     ],
+     "total_nll": 50431.78057098389,
+     "scored_tokens": 21061,
+     "paragraphs": {
+      "path": "records/shared/language_baseline_qwen/validation.paragraph_nll.jsonl",
+      "sha256": "bf6c094625da6caa3ca32fe07a246618650b3e06fb8970b58bea8a945832245b"
+     },
+     "n_paragraphs": 128,
+     "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+    },
+    "test": {
+     "perplexity": 12.750250460837337,
+     "ci95": [
+      11.533260561430593,
+      14.11122097880824
+     ],
+     "total_nll": 61370.687019348145,
+     "scored_tokens": 24109,
+     "paragraphs": {
+      "path": "records/shared/language_baseline_qwen/test.paragraph_nll.jsonl",
+      "sha256": "836ee3fc4cedb440e688ddbe2d04a7cc637e5cb5fa1690db22a00304c1556a6f"
+     },
+     "n_paragraphs": 128,
+     "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+    }
+   },
+   "space": {
+    "validation": {
+     "perplexity": 11.135247081627549,
+     "ci95": [
+      10.282000291407993,
+      12.090687680818808
+     ],
+     "total_nll": 50759.44233703613,
+     "scored_tokens": 21061,
+     "n_paragraphs": 128,
+     "paragraphs": {
+      "path": "records/cub/qwen/result_tokens/perplexity/validation.paragraph_nll.jsonl",
+      "sha256": "904e70e283a94052cb4a8c885ad7a2d668230042084dd45b5e4ad052aa50c37f"
+     },
+     "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+    },
+    "test": {
+     "perplexity": 13.012337222441486,
+     "ci95": [
+      11.777849187973954,
+      14.389303555039639
+     ],
+     "total_nll": 61861.23306274414,
+     "scored_tokens": 24109,
+     "n_paragraphs": 128,
+     "paragraphs": {
+      "path": "records/cub/qwen/result_tokens/perplexity/test.paragraph_nll.jsonl",
+      "sha256": "208784cc723f4f4680de7ee39750b355c764144ef18536a5d9834367ce8ffc63"
+     },
+     "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+    }
+   },
+   "baseline_source": {
+    "path": "records/shared/language_baseline_qwen/summary.json",
+    "sha256": "cd2e48da943ae958ae87c438917edff278770547826980446e4be27504be2f42"
+   },
+   "space_source": {
+    "path": "records/cub/qwen/result_tokens/perplexity/summary.json",
+    "sha256": "88fd7589e10f70ae81c320cafee5cdd24bea5539769fb628ab37f3f6f2a5898a"
+   }
+  },
+  {
+   "task": "cub",
+   "backbone": "gemma",
+   "zero_shot": {
+    "validation": {
+     "perplexity": 83.5483198842161,
+     "ci95": [
+      74.25050953821983,
+      94.50139302544828
+     ],
+     "total_nll": 91942.63282775879,
+     "scored_tokens": 20776,
+     "paragraphs": {
+      "path": "records/shared/language_baseline_gemma/validation.paragraph_nll.jsonl",
+      "sha256": "06fd097a873a0c9e0e0f3b079273d4a3d3da37a3428b9e330aaf8ac18d341fff"
+     },
+     "n_paragraphs": 128,
+     "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+    },
+    "test": {
+     "perplexity": 102.11661492355026,
+     "ci95": [
+      88.07409706275831,
+      119.2059816200359
+     ],
+     "total_nll": 110508.64572143555,
+     "scored_tokens": 23888,
+     "paragraphs": {
+      "path": "records/shared/language_baseline_gemma/test.paragraph_nll.jsonl",
+      "sha256": "d24de44bcdbbb7fd54395bc55b026b2eac6d565f95ad73cf74f06e1972293d2a"
+     },
+     "n_paragraphs": 128,
+     "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+    }
+   },
+   "space": {
+    "validation": {
+     "perplexity": 11.553875330051083,
+     "ci95": [
+      10.657245530537814,
+      12.595947054863066
+     ],
+     "total_nll": 50839.3063659668,
+     "scored_tokens": 20776,
+     "n_paragraphs": 128,
+     "paragraphs": {
+      "path": "records/cub/gemma/result_tokens/perplexity/validation.paragraph_nll.jsonl",
+      "sha256": "0f25b8c4742a6c7e2271dfc438ae2ec496f99c8268c38aac720dc6a467e2945c"
+     },
+     "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+    },
+    "test": {
+     "perplexity": 13.72653968069363,
+     "ci95": [
+      12.291645072258207,
+      15.359715618753576
+     ],
+     "total_nll": 62570.58279418945,
+     "scored_tokens": 23888,
+     "n_paragraphs": 128,
+     "paragraphs": {
+      "path": "records/cub/gemma/result_tokens/perplexity/test.paragraph_nll.jsonl",
+      "sha256": "33c5056f3ea7b218b837bdd658b2315d0b35896c0c87bcab2409d8fc57eb4506"
+     },
+     "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+    }
+   },
+   "baseline_source": {
+    "path": "records/shared/language_baseline_gemma/summary.json",
+    "sha256": "b5a7039a276db20cf05b68979fb390704ba0937e4d56023ae76c8c7f7742aaeb"
+   },
+   "space_source": {
+    "path": "records/cub/gemma/result_tokens/perplexity/summary.json",
+    "sha256": "3dd096649ca2ed561666dd311b4aa6f195ab868f6300cd7e1563322fc016103b"
+   }
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "zero_shot": {
+    "validation": {
+     "perplexity": 10.963348340908759,
+     "ci95": [
+      10.130917415537402,
+      11.900545345549677
+     ],
+     "total_nll": 50431.78057098389,
+     "scored_tokens": 21061,
+     "paragraphs": {
+      "path": "records/shared/language_baseline_qwen/validation.paragraph_nll.jsonl",
+      "sha256": "bf6c094625da6caa3ca32fe07a246618650b3e06fb8970b58bea8a945832245b"
+     },
+     "n_paragraphs": 128,
+     "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+    },
+    "test": {
+     "perplexity": 12.750250460837337,
+     "ci95": [
+      11.533260561430593,
+      14.11122097880824
+     ],
+     "total_nll": 61370.687019348145,
+     "scored_tokens": 24109,
+     "paragraphs": {
+      "path": "records/shared/language_baseline_qwen/test.paragraph_nll.jsonl",
+      "sha256": "836ee3fc4cedb440e688ddbe2d04a7cc637e5cb5fa1690db22a00304c1556a6f"
+     },
+     "n_paragraphs": 128,
+     "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+    }
+   },
+   "space": {
+    "validation": {
+     "perplexity": 12.7015082295776,
+     "ci95": [
+      11.68529051065911,
+      13.843734711998621
+     ],
+     "total_nll": 53531.180603027344,
+     "scored_tokens": 21061,
+     "n_paragraphs": 128,
+     "paragraphs": {
+      "path": "records/superclevr/qwen/result_tokens/perplexity/validation.paragraph_nll.jsonl",
+      "sha256": "1d2c634d7c8a1b4d47d4a19134f982f6f0717ecbaa70ee60c373caa203d65f51"
+     },
+     "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+    },
+    "test": {
+     "perplexity": 15.010220242576352,
+     "ci95": [
+      13.555108691229513,
+      16.625750616485647
+     ],
+     "total_nll": 65304.80335998535,
+     "scored_tokens": 24109,
+     "n_paragraphs": 128,
+     "paragraphs": {
+      "path": "records/superclevr/qwen/result_tokens/perplexity/test.paragraph_nll.jsonl",
+      "sha256": "8b0bd7a03c333368bdd1cd0c3ddfcab437c636a6bfc1e93abd5ad7e3909a29cf"
+     },
+     "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+    }
+   },
+   "baseline_source": {
+    "path": "records/shared/language_baseline_qwen/summary.json",
+    "sha256": "cd2e48da943ae958ae87c438917edff278770547826980446e4be27504be2f42"
+   },
+   "space_source": {
+    "path": "records/superclevr/qwen/result_tokens/perplexity/summary.json",
+    "sha256": "224a8ecefe5fafd66216d9b3667d8a6cd116cfa9c3d43a4e0f42f99ce471ffbf"
+   }
+  },
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "zero_shot": {
+    "validation": {
+     "perplexity": 83.5483198842161,
+     "ci95": [
+      74.25050953821983,
+      94.50139302544828
+     ],
+     "total_nll": 91942.63282775879,
+     "scored_tokens": 20776,
+     "paragraphs": {
+      "path": "records/shared/language_baseline_gemma/validation.paragraph_nll.jsonl",
+      "sha256": "06fd097a873a0c9e0e0f3b079273d4a3d3da37a3428b9e330aaf8ac18d341fff"
+     },
+     "n_paragraphs": 128,
+     "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+    },
+    "test": {
+     "perplexity": 102.11661492355026,
+     "ci95": [
+      88.07409706275831,
+      119.2059816200359
+     ],
+     "total_nll": 110508.64572143555,
+     "scored_tokens": 23888,
+     "paragraphs": {
+      "path": "records/shared/language_baseline_gemma/test.paragraph_nll.jsonl",
+      "sha256": "d24de44bcdbbb7fd54395bc55b026b2eac6d565f95ad73cf74f06e1972293d2a"
+     },
+     "n_paragraphs": 128,
+     "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+    }
+   },
+   "space": {
+    "validation": {
+     "perplexity": 13.135244685569376,
+     "ci95": [
+      12.101445690781546,
+      14.34229825709798
+     ],
+     "total_nll": 53504.413093566895,
+     "scored_tokens": 20776,
+     "n_paragraphs": 128,
+     "paragraphs": {
+      "path": "records/superclevr/gemma/result_tokens/perplexity/validation.paragraph_nll.jsonl",
+      "sha256": "917c05d51551ec4dd1bb0a8fe03f72b162609a9719893f50ded74e22cb5e4f8d"
+     },
+     "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+    },
+    "test": {
+     "perplexity": 15.924636108218117,
+     "ci95": [
+      14.348160061481725,
+      17.72031675102097
+     ],
+     "total_nll": 66118.81527709961,
+     "scored_tokens": 23888,
+     "n_paragraphs": 128,
+     "paragraphs": {
+      "path": "records/superclevr/gemma/result_tokens/perplexity/test.paragraph_nll.jsonl",
+      "sha256": "b189015bdf323156b38ae0785f3fbfb413787c37d674355019cbbfd402ed5e91"
+     },
+     "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+    }
+   },
+   "baseline_source": {
+    "path": "records/shared/language_baseline_gemma/summary.json",
+    "sha256": "b5a7039a276db20cf05b68979fb390704ba0937e4d56023ae76c8c7f7742aaeb"
+   },
+   "space_source": {
+    "path": "records/superclevr/gemma/result_tokens/perplexity/summary.json",
+    "sha256": "f46b0de2642fe8bc3c5ee0188cc90fe8df3b346c66aecd78fabf0422081fdb38"
+   }
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "zero_shot": {
+    "validation": {
+     "perplexity": 10.963348340908759,
+     "ci95": [
+      10.130917415537402,
+      11.900545345549677
+     ],
+     "total_nll": 50431.78057098389,
+     "scored_tokens": 21061,
+     "paragraphs": {
+      "path": "records/shared/language_baseline_qwen/validation.paragraph_nll.jsonl",
+      "sha256": "bf6c094625da6caa3ca32fe07a246618650b3e06fb8970b58bea8a945832245b"
+     },
+     "n_paragraphs": 128,
+     "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+    },
+    "test": {
+     "perplexity": 12.750250460837337,
+     "ci95": [
+      11.533260561430593,
+      14.11122097880824
+     ],
+     "total_nll": 61370.687019348145,
+     "scored_tokens": 24109,
+     "paragraphs": {
+      "path": "records/shared/language_baseline_qwen/test.paragraph_nll.jsonl",
+      "sha256": "836ee3fc4cedb440e688ddbe2d04a7cc637e5cb5fa1690db22a00304c1556a6f"
+     },
+     "n_paragraphs": 128,
+     "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+    }
+   },
+   "space": {
+    "validation": {
+     "perplexity": 12.533693468852311,
+     "ci95": [
+      11.566614228800105,
+      13.615085333547272
+     ],
+     "total_nll": 53251.064056396484,
+     "scored_tokens": 21061,
+     "n_paragraphs": 128,
+     "paragraphs": {
+      "path": "records/gsm8k/qwen/result_tokens/perplexity/validation.paragraph_nll.jsonl",
+      "sha256": "65f44588d42c617591a317eff3ec92e4aa5f3b2bd61edc7a4f640d0f9d2584ed"
+     },
+     "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+    },
+    "test": {
+     "perplexity": 15.057109404416504,
+     "ci95": [
+      13.626743904056553,
+      16.621858116250014
+     ],
+     "total_nll": 65379.998046875,
+     "scored_tokens": 24109,
+     "n_paragraphs": 128,
+     "paragraphs": {
+      "path": "records/gsm8k/qwen/result_tokens/perplexity/test.paragraph_nll.jsonl",
+      "sha256": "e57c06632b54b26fc4202a492062e1c9f242acd3967038834e61c50c355b9837"
+     },
+     "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+    }
+   },
+   "baseline_source": {
+    "path": "records/shared/language_baseline_qwen/summary.json",
+    "sha256": "cd2e48da943ae958ae87c438917edff278770547826980446e4be27504be2f42"
+   },
+   "space_source": {
+    "path": "records/gsm8k/qwen/result_tokens/perplexity/summary.json",
+    "sha256": "8eccef8f46e03e755d592112a5f27d8907a99f6dbfa2302c49728753591843ae"
+   }
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "zero_shot": {
+    "validation": {
+     "perplexity": 83.5483198842161,
+     "ci95": [
+      74.25050953821983,
+      94.50139302544828
+     ],
+     "total_nll": 91942.63282775879,
+     "scored_tokens": 20776,
+     "paragraphs": {
+      "path": "records/shared/language_baseline_gemma/validation.paragraph_nll.jsonl",
+      "sha256": "06fd097a873a0c9e0e0f3b079273d4a3d3da37a3428b9e330aaf8ac18d341fff"
+     },
+     "n_paragraphs": 128,
+     "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+    },
+    "test": {
+     "perplexity": 102.11661492355026,
+     "ci95": [
+      88.07409706275831,
+      119.2059816200359
+     ],
+     "total_nll": 110508.64572143555,
+     "scored_tokens": 23888,
+     "paragraphs": {
+      "path": "records/shared/language_baseline_gemma/test.paragraph_nll.jsonl",
+      "sha256": "d24de44bcdbbb7fd54395bc55b026b2eac6d565f95ad73cf74f06e1972293d2a"
+     },
+     "n_paragraphs": 128,
+     "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+    }
+   },
+   "space": {
+    "validation": {
+     "perplexity": 11.808761055948288,
+     "ci95": [
+      10.888763894675687,
+      12.870696938944132
+     ],
+     "total_nll": 51292.65554046631,
+     "scored_tokens": 20776,
+     "n_paragraphs": 128,
+     "paragraphs": {
+      "path": "records/gsm8k/gemma/result_tokens/perplexity/validation.paragraph_nll.jsonl",
+      "sha256": "502fa723ebdc0a28e4c0102da3f7a098119c498294b3b17a97c73d06671b22a6"
+     },
+     "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+    },
+    "test": {
+     "perplexity": 13.860469268454946,
+     "ci95": [
+      12.43494341965276,
+      15.509444374895496
+     ],
+     "total_nll": 62802.52784729004,
+     "scored_tokens": 23888,
+     "n_paragraphs": 128,
+     "paragraphs": {
+      "path": "records/gsm8k/gemma/result_tokens/perplexity/test.paragraph_nll.jsonl",
+      "sha256": "c9fd44e01504f201e07bb3e78113364632d1d1b9ff05695e86416b4a8edb9893"
+     },
+     "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+    }
+   },
+   "baseline_source": {
+    "path": "records/shared/language_baseline_gemma/summary.json",
+    "sha256": "b5a7039a276db20cf05b68979fb390704ba0937e4d56023ae76c8c7f7742aaeb"
+   },
+   "space_source": {
+    "path": "records/gsm8k/gemma/result_tokens/perplexity/summary.json",
+    "sha256": "01c3a7dca9c829402309ed43ebee80e31d9a7292fe38d3f87f332fa606891a62"
+   }
+  },
+  {
+   "task": "sat",
+   "backbone": "qwen",
+   "zero_shot": {
+    "validation": {
+     "perplexity": 10.963348340908759,
+     "ci95": [
+      10.130917415537402,
+      11.900545345549677
+     ],
+     "total_nll": 50431.78057098389,
+     "scored_tokens": 21061,
+     "paragraphs": {
+      "path": "records/shared/language_baseline_qwen/validation.paragraph_nll.jsonl",
+      "sha256": "bf6c094625da6caa3ca32fe07a246618650b3e06fb8970b58bea8a945832245b"
+     },
+     "n_paragraphs": 128,
+     "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+    },
+    "test": {
+     "perplexity": 12.750250460837337,
+     "ci95": [
+      11.533260561430593,
+      14.11122097880824
+     ],
+     "total_nll": 61370.687019348145,
+     "scored_tokens": 24109,
+     "paragraphs": {
+      "path": "records/shared/language_baseline_qwen/test.paragraph_nll.jsonl",
+      "sha256": "836ee3fc4cedb440e688ddbe2d04a7cc637e5cb5fa1690db22a00304c1556a6f"
+     },
+     "n_paragraphs": 128,
+     "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+    }
+   },
+   "space": {
+    "validation": {
+     "perplexity": 11.001454774845346,
+     "ci95": [
+      10.166680111789994,
+      11.940810626593839
+     ],
+     "total_nll": 50504.85752105713,
+     "scored_tokens": 21061,
+     "n_paragraphs": 128,
+     "paragraphs": {
+      "path": "records/sat/qwen/result_tokens/perplexity/validation.paragraph_nll.jsonl",
+      "sha256": "3d26f9238b3cd66e687a2ed798887578ec2cfd5442c5565eb9e8455d2ff09f21"
+     },
+     "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+    },
+    "test": {
+     "perplexity": 12.804513830546648,
+     "ci95": [
+      11.58309630273397,
+      14.171699544008659
+     ],
+     "total_nll": 61473.07399749756,
+     "scored_tokens": 24109,
+     "n_paragraphs": 128,
+     "paragraphs": {
+      "path": "records/sat/qwen/result_tokens/perplexity/test.paragraph_nll.jsonl",
+      "sha256": "846ad3f6986382f5b8ddbbe31558fbf1a02d50d13d693bd50e1961ba31cc9ef9"
+     },
+     "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+    }
+   },
+   "baseline_source": {
+    "path": "records/shared/language_baseline_qwen/summary.json",
+    "sha256": "cd2e48da943ae958ae87c438917edff278770547826980446e4be27504be2f42"
+   },
+   "space_source": {
+    "path": "records/sat/qwen/result_tokens/perplexity/summary.json",
+    "sha256": "ba0de6a38a5ccb679ce8227594d1dd5cc33c7bcc53a61e28224a2087d907d01d"
+   }
+  },
+  {
+   "task": "sat",
+   "backbone": "gemma",
+   "zero_shot": {
+    "validation": {
+     "perplexity": 83.5483198842161,
+     "ci95": [
+      74.25050953821983,
+      94.50139302544828
+     ],
+     "total_nll": 91942.63282775879,
+     "scored_tokens": 20776,
+     "paragraphs": {
+      "path": "records/shared/language_baseline_gemma/validation.paragraph_nll.jsonl",
+      "sha256": "06fd097a873a0c9e0e0f3b079273d4a3d3da37a3428b9e330aaf8ac18d341fff"
+     },
+     "n_paragraphs": 128,
+     "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+    },
+    "test": {
+     "perplexity": 102.11661492355026,
+     "ci95": [
+      88.07409706275831,
+      119.2059816200359
+     ],
+     "total_nll": 110508.64572143555,
+     "scored_tokens": 23888,
+     "paragraphs": {
+      "path": "records/shared/language_baseline_gemma/test.paragraph_nll.jsonl",
+      "sha256": "d24de44bcdbbb7fd54395bc55b026b2eac6d565f95ad73cf74f06e1972293d2a"
+     },
+     "n_paragraphs": 128,
+     "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+    }
+   },
+   "space": {
+    "validation": {
+     "perplexity": 11.326668845749833,
+     "ci95": [
+      10.446866393834721,
+      12.349156455685005
+     ],
+     "total_nll": 50426.67657470703,
+     "scored_tokens": 20776,
+     "n_paragraphs": 128,
+     "paragraphs": {
+      "path": "records/sat/gemma/result_tokens/perplexity/validation.paragraph_nll.jsonl",
+      "sha256": "48e8d4dcdbafd83768f8869e14685a7823e457f5cdfbd444bdfd3ed8c37f5bfc"
+     },
+     "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+    },
+    "test": {
+     "perplexity": 13.364771189793972,
+     "ci95": [
+      12.013274960934105,
+      14.92704097797102
+     ],
+     "total_nll": 61932.559814453125,
+     "scored_tokens": 23888,
+     "n_paragraphs": 128,
+     "paragraphs": {
+      "path": "records/sat/gemma/result_tokens/perplexity/test.paragraph_nll.jsonl",
+      "sha256": "cd7ebe9ee99411c89cf3e0a4fc73d4c7c91de7a4eadbe8d8ef96c37296028199"
+     },
+     "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+    }
+   },
+   "baseline_source": {
+    "path": "records/shared/language_baseline_gemma/summary.json",
+    "sha256": "b5a7039a276db20cf05b68979fb390704ba0937e4d56023ae76c8c7f7742aaeb"
+   },
+   "space_source": {
+    "path": "records/sat/gemma/result_tokens/perplexity/summary.json",
+    "sha256": "0bd5248760a1b8f0f5bafc151567914f41fdecd4059f0438414782b68d056093"
+   }
+  }
+ ],
+ "missing": [],
+ "selection_pending": []
+}

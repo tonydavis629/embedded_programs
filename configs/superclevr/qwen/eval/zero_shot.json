@@ -1,0 +1,21 @@
+{
+ "run_dir": "runs/superclevr/qwen/grpo_plain_text",
+ "data_presentations": 0,
+ "output_dir": "runs/superclevr/qwen/eval/zero_shot",
+ "device": "cuda:3",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "native_tool": {
+  "mode": "call",
+  "max_new": 1024
+ },
+ "base_identity": {
+  "path": "data/shared/base_identity/qwen.json",
+  "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+ },
+ "eval_batch": 16,
+ "inference_gen_batch": 16,
+ "test_splits": [
+  "test_big"
+ ]
+}

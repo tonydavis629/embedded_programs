@@ -1,0 +1,12 @@
+{
+ "test": "data/satbench/normalized.jsonl",
+ "test_count": 2100,
+ "training": "data/sat/splits/train.jsonl",
+ "development": "data/sat/splits/dev.jsonl",
+ "development_count": 128,
+ "historical_evaluations": [
+  "data/20260910_003000_sat_paired_verdict_qwen_disjoint.json",
+  "data/20260910_003000_sat_paired_verdict_gemma_disjoint.json"
+ ],
+ "output_dir": "data/sat/readout_pool"
+}

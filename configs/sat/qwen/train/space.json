@@ -1,0 +1,83 @@
+{
+ "task": "sat",
+ "backbone": "qwen",
+ "manifest": "data/sat/training_pool/qwen/sat/manifest.json",
+ "seed": 20260602,
+ "base_identity": {
+  "path": "data/shared/base_identity/qwen.json",
+  "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+ },
+ "cpu_threads": 4,
+ "method": "SPACE",
+ "phase": "final",
+ "device": "cuda:0",
+ "cap_seconds": 604800,
+ "time_schedule": false,
+ "data_marks": [
+  400,
+  800,
+  1600,
+  2400,
+  3200
+ ],
+ "training_allocation_presentations": 3200,
+ "selected_presentations": 3200,
+ "equal_data_target": 3200,
+ "evaluate_final": false,
+ "validation_limit": 128,
+ "upstream_seconds": 0,
+ "protocol_version": "sat_space_answer_only_v1",
+ "selection_note": "First 3,200 presentations of the existing frozen SAT order; report the final checkpoint. Identical to the program-supervised SPACE run except for the loss.",
+ "accounting_note": "Fresh LoRA and head from the same frozen base. The only training label is the question's SAT/UNSAT bit, scored through the deployed top-K verdict marginal.",
+ "base_model_name_or_path": "models/qwen35_4b",
+ "read_layer": 16,
+ "max_seq_len": 3600,
+ "head_hidden": 512,
+ "w_coref": 0.0,
+ "weight_decay": 0.0001,
+ "max_grad_norm": 1.0,
+ "lora_rank": 16,
+ "lora_alpha": 32,
+ "lora_dropout": 0.05,
+ "learning_rate": 0.0002,
+ "head_learning_rate": 0.001,
+ "batch_size": 8,
+ "micro_batch": 1,
+ "eval_batch": 1,
+ "head_class_counts": [
+  5,
+  6,
+  3
+ ],
+ "ks": [
+  32
+ ],
+ "n_max": 130,
+ "m_max": 130,
+ "k_max": 9,
+ "d_max": 5,
+ "solver_max_steps": 31,
+ "example_order": {
+  "path": "data/sat/training_pool/qwen/example_order.json",
+  "sha256": "1c96be82d1ac1e0124f82c89c02bb8e3648391a0592f860c7dd2416688d70277"
+ },
+ "supervision": {
+  "answers": true,
+  "program": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "update_schedule": {
+  "kind": "warmup",
+  "warmup_steps": 40,
+  "total_updates": 1615
+ },
+ "max_steps": 400,
+ "output_dir": "runs/sat/qwen/space",
+ "stop_after_presentations": 3200,
+ "snapshot_steps": [],
+ "comparison_presentations": 3200,
+ "checkpoint_selection": "Fixed 3200-presentation checkpoint; no score selection.",
+ "equal_data_design": "SAT: first3200 questions in the existing per-backbone frozen order, shared by SFT/GRPO/SPACE.",
+ "clock_marks": []
+}

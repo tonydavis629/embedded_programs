@@ -1,0 +1,117 @@
+{
+ "output_dir": "runs/figures/clutrr_by_length",
+ "install": {
+  "clutrr_by_length.pdf": "runs/paper/figures/clutrr_by_length.pdf"
+ },
+ "ece_row": false,
+ "figsize": [
+  5.5,
+  2.3
+ ],
+ "legend_columns": 4,
+ "name": "clutrr_by_length",
+ "panels": [
+  {
+   "title": "CLUTRR by chain length\nQwen3.5-4B",
+   "kind": "by_length",
+   "examples": 32768,
+   "lengths": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "train_lengths": [
+    2,
+    4
+   ],
+   "evaluations": [
+    {
+     "summary": "runs/clutrr/qwen/eval/space/summary.json",
+     "backbone": "Qwen3.5-4B"
+    },
+    {
+     "summary": "runs/clutrr/qwen/eval/sft/summary.json",
+     "backbone": "Qwen3.5-4B"
+    },
+    {
+     "summary": "runs/clutrr/qwen/eval/grpo/summary.json",
+     "backbone": "Qwen3.5-4B"
+    }
+   ],
+   "references": [
+    {
+     "label": "frozen tool call",
+     "backbone": "Qwen3.5-4B",
+     "summary": "runs/clutrr/qwen/eval/zero_shot/summary.json"
+    },
+    {
+     "label": "zero-shot CoT",
+     "backbone": "Qwen3.5-4B",
+     "eval_final": "runs/clutrr/qwen/eval/cot/eval_final.json"
+    }
+   ]
+  },
+  {
+   "title": "CLUTRR by chain length\nGemma-4-E4B-it",
+   "kind": "by_length",
+   "examples": 32768,
+   "lengths": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "train_lengths": [
+    2,
+    4
+   ],
+   "evaluations": [
+    {
+     "summary": "runs/clutrr/gemma/eval/space/summary.json",
+     "backbone": "Gemma-4-E4B-it"
+    },
+    {
+     "summary": "runs/clutrr/gemma/eval/sft/summary.json",
+     "backbone": "Gemma-4-E4B-it"
+    },
+    {
+     "summary": "runs/clutrr/gemma/eval/grpo/summary.json",
+     "backbone": "Gemma-4-E4B-it"
+    }
+   ],
+   "references": [
+    {
+     "label": "frozen tool call",
+     "backbone": "Gemma-4-E4B-it",
+     "summary": "runs/clutrr/gemma/eval/zero_shot/summary.json"
+    },
+    {
+     "label": "zero-shot CoT",
+     "backbone": "Gemma-4-E4B-it",
+     "eval_final": "runs/clutrr/gemma/eval/cot/eval_final.json"
+    }
+   ]
+  }
+ ],
+ "limitations": [
+  "Same full CLUTRR test pool at 32,768 training presentations; native SFT/GRPO tool format, existing SPACE models unchanged.",
+  "Intervals resample public stories, not training seeds."
+ ],
+ "pending_evaluations": [
+  {
+   "summary": "runs/clutrr/gemma/eval/grpo/summary.json",
+   "backbone": "Gemma-4-E4B-it"
+  }
+ ]
+}

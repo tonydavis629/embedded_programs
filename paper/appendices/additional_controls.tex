@@ -1,0 +1,55 @@
+\FloatBarrier
+\subsection{Additional controls}
+\label{app:review_controls}
+Table~\ref{tab:additional_controls} reports matched-budget CUB controls, eight-draw voting, symmetric ID-validation selection, and three SPACE seeds. Intervals are 95\% bootstrap, paired unless noted, and condition on fitted checkpoints.
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.7pt}
+\caption{Additional controls. Accuracies are percentages; $\Delta$ is control minus SPACE, in percentage points with paired 95\% bootstrap intervals. CUB slashed scores are Soft/Commit; its $\Delta$ uses Soft. Q/G denote Qwen/Gemma. Panel D gives mean $\pm$ sample SD across three seeds, not a confidence interval.}
+\label{tab:additional_controls}
+\begin{tabular}{lrrrr}
+\toprule
+\multicolumn{5}{l}{\textbf{A. Frozen-backbone CUB: fixed 40 epochs; 5,794 test images}}\\
+Control & Q accuracy & G accuracy & $\Delta$ Q [95\% CI] & $\Delta$ G [95\% CI]\\
+\midrule
+Original Soft/Commit & 85.99/85.57 & 75.73/73.40 & --- & --- \\
+Linear species head & 84.88 & 73.40 & $-1.10\,[-1.85,-0.35]$ & $-2.33\,[-3.40,-1.24]$\\
+MLP species head & 84.09 & 60.13 & $-1.90\,[-2.69,-1.10]$ & $-15.60\,[-16.91,-14.31]$\\
+Shuffled table & 83.66/82.93 & 64.29/61.53 & $-2.33\,[-3.11,-1.54]$ & $-11.44\,[-12.69,-10.25]$\\
+Random binary table & 84.40/83.36 & 68.83/65.27 & $-1.59\,[-2.38,-0.81]$ & $-6.90\,[-8.03,-5.76]$\\
+\midrule
+\multicolumn{5}{l}{\textbf{B. Vote@8/legal vote@8: 128 shared OOD questions}}\\
+Text baseline & Q vote/legal & G vote/legal & $\Delta$ legal Q & $\Delta$ legal G\\
+\midrule
+CLUTRR SFT & 50.78/56.25 & 72.66/77.34 & $-23.44\,[-32.81,-14.84]$ & $+1.56\,[-5.47,+9.38]$\\
+CLUTRR GRPO & 72.66/77.34 & 64.06/70.31 & $-2.34\,[-7.81,+2.34]$ & $-5.47\,[-14.06,+2.34]$\\
+Super-CLEVR SFT & 62.50/62.50 & 57.81/57.81 & $-2.34\,[-11.54,+6.82]$ & $-7.03\,[-14.40,+0.00]$\\
+Super-CLEVR GRPO & 53.91/53.91 & 47.66/49.22 & $-10.94\,[-17.74,-4.44]$ & $-15.62\,[-22.40,-9.30]$\\
+\midrule
+\multicolumn{5}{l}{\textbf{C. CLUTRR: ID-validation-selected checkpoints; 826 OOD questions}}\\
+Method & Q OOD & G OOD & $\Delta$ Q & $\Delta$ G\\
+\midrule
+SPACE & 82.69 & 73.85 & --- & ---\\
+SFT & 46.97 & 72.88 & $-35.71\,[-39.47,-31.84]$ & $-0.97\,[-4.36,+2.42]$\\
+GRPO & 73.12 & 66.71 & $-9.56\,[-12.83,-6.30]$ & $-7.14\,[-10.65,-3.63]$\\
+\midrule
+\multicolumn{5}{l}{\textbf{D. Three seeds: Table~\ref{tab:results} recipes and exposure}}\\
+Dataset & Q Soft & Q Commit & G Soft & G Commit\\
+\midrule
+CLUTRR (OOD) & $78.81\pm1.92$ & $61.86\pm2.48$ & $74.82\pm0.87$ & $53.19\pm4.91$\\
+CUB-200 (test) & $86.39\pm0.16$ & $86.27\pm0.22$ & $81.77\pm0.08$ & $80.89\pm0.17$\\
+Super-CLEVR (OOD) & $65.82\pm0.89$ & $57.88\pm0.96$ & $65.07\pm1.28$ & $56.62\pm1.32$\\
+GSM8K (test) & $2.53\pm0.76$ & $1.79\pm1.36$ & $2.40\pm0.12$ & $1.92\pm0.99$\\
+SATBench (test) & $49.81\pm0.00$ & $49.79\pm0.03$ & $49.81\pm0.00$ & $49.83\pm0.03$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Probe and decoding checks.} The frozen-backbone CUB controls share frozen features, trainable pooling and budget; the table helps, but high Qwen ablation accuracy does not establish literal attributes. Voting counts failures and breaks ties by first draw; legal voting drops invalid draws, with all-invalid questions wrong. At 512 questions, available SFT legal-vote gaps are unresolved, as are CLUTRR GRPO gaps (Q/G: $-2.93\,[-6.45,0.59]$/$0.59\,[-3.71,5.08]$); Super-CLEVR Qwen GRPO remains lower ($-8.01\,[-12.20,-3.89]$). Checkpoint selection uses 128 ID-dev questions, a 32,768-presentation ceiling and earliest-step ties; SFT selects its final checkpoints. In the run plotted in Figure~\ref{fig:main_results}, argument SFT on CLUTRR Qwen scores 0.726 OOD at its earlier equal-clock checkpoint and 0.470 at equal data while in-distribution validation still selects the later checkpoint, so the equal-data gap reflects continued training on lengths two to four rather than a ceiling on SFT; at equal clock SPACE leads by 5.5 points.
+
+\noindent\textbf{Language and collapse checks.} Base WikiText test perplexities are 12.75 [11.53,14.11] (Qwen) and 102.12 [88.07,119.21] (Gemma), under the existing protocol; these intervals are unpaired. A replay of the untuned adapter-GRPO recipe reproduces all 1,048 predictions per backbone: length-2 zeros reflect sibling-only collapse (0/38 sibling targets versus 31/107 at length 3), not scoring error.
+
+\noindent\textbf{Calibration controls.} At 128 questions, eight-draw modal-answer frequency (failures stay in the denominator) gives Soft minus text top-label CORP miscalibration of $+.035\,[+.002,+.086]$ for CLUTRR Gemma SFT, $+.032\,[+.001,+.076]$ for CLUTRR Qwen GRPO and $-.080\,[-.148,-.014]$ for Super-CLEVR Qwen GRPO; development-fitted temperature reduces failure-gated CLUTRR Gemma GRPO miscalibration from .024 to .006, so comparisons depend on readout. Multiclass Brier is separate: at 128 questions only CLUTRR Gemma resolves the Soft--GRPO ordering (Super-CLEVR Gemma: $-.092\,[-.203,.017]$); at 512 both CLUTRR gaps resolve ($-.114\,[-.179,-.049]$/$-.079\,[-.158,-.001]$, Q/G), while Super-CLEVR Qwen remains unresolved ($-.077\,[-.156,+.0001]$). SFT is lower on Super-CLEVR at 512 (Soft minus SFT: $.045\,[.005,.086]$/$.104\,[.056,.152]$, Q/G).
+
+\noindent\textbf{Failure mass.} Under an edge-assignment diagnostic (failure iff no legal bracketing; uniform legal derivations within each assignment), 512-question CLUTRR Soft Brier is .737/.895 (Q/G), increasing by $.383\,[.318,.451]$/$.446\,[.379,.515]$ relative to that law conditioned on legality; top-label miscalibration increases by $.091\,[.064,.118]$/$.134\,[.098,.167]$. This differs from Equation~\ref{eq:legal_chart}'s derivation-weighted law; Super-CLEVR already retains failure mass and is unchanged.
+At 2,048 answer-only presentations, removing the lexical-prior bundle reduces Qwen Super-CLEVR OOD accuracy from 62.30\% to 11.33\% ($\Delta=-50.98\,[-55.90,-45.88]$ points, 512 questions), supporting the need for supplied domain knowledge.

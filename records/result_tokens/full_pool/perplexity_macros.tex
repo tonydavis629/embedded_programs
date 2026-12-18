@@ -1,0 +1,137 @@
+% Generated WikiText-103 perplexities; brackets are 95% paragraph-bootstrap CIs.
+% Config: configs/result_tokens/full_pool_perplexity_results.json SHA256 f8d130cbc47f0e580480f3da9cff1f4affa93083437d9d8900db2f0f7c143841
+% Zero-shot qwen: records/shared/language_baseline_qwen/summary.json SHA256 cd2e48da943ae958ae87c438917edff278770547826980446e4be27504be2f42
+% Zero-shot gemma: records/shared/language_baseline_gemma/summary.json SHA256 b5a7039a276db20cf05b68979fb390704ba0937e4d56023ae76c8c7f7742aaeb
+% SPACE clutrr/qwen: records/clutrr/qwen/result_tokens/perplexity/summary.json SHA256 97185eeb339bbf776edf88573d45ae7dd465d46384c591d505c088650ca9168d; speaker SHA256 50cdecaff0d1fa876765497303033aa8af0e4dcce670330c018f5ea6f71711ab
+% SPACE clutrr/gemma: records/clutrr/gemma/result_tokens/perplexity/summary.json SHA256 5aabecd12d9c213629652ec0672b6d3cbc610e3ae2b23b32d2dcc42af20d87d5; speaker SHA256 94dd3ff9798ea2dd4636e16b8fe0352420eef88aac05f5af9569a13565543bed
+% SPACE cub/qwen: records/cub/qwen/result_tokens/reader_lora/perplexity/summary.json SHA256 d7fe48f97c28e95a2dbd0a8898df18de041916cad6aa84beca4bb36142c63a19; speaker SHA256 aeef8f8cbb4e0ffe289810b798a8f3e4b96ad9065ccd3233c35da7e421d27e1c
+% SPACE cub/gemma: records/cub/gemma/result_tokens/reader_lora/perplexity/summary.json SHA256 cb2ae405f1da2723931f73b2a55b968433da7dd158c549c0cac5b5a2900acb99; speaker SHA256 61cf0f3c1864de707f0119347f393bd278da75585c4d60d6cfa0d94aaff8276f
+% SPACE superclevr/qwen: records/superclevr/qwen/result_tokens/perplexity/summary.json SHA256 224a8ecefe5fafd66216d9b3667d8a6cd116cfa9c3d43a4e0f42f99ce471ffbf; speaker SHA256 70d98163d87ba2b74c67383b614cb4cc3a9d1d1f1a116226992b743f9b63d10a
+% SPACE superclevr/gemma: records/superclevr/gemma/result_tokens/perplexity/summary.json SHA256 f46b0de2642fe8bc3c5ee0188cc90fe8df3b346c66aecd78fabf0422081fdb38; speaker SHA256 fdbdff71626eee993de8155d6b1423bb93369a8c3ce007feaa05d3b2dbccbbfd
+% SPACE gsm8k/qwen: records/gsm8k/qwen/result_tokens/perplexity/summary.json SHA256 8eccef8f46e03e755d592112a5f27d8907a99f6dbfa2302c49728753591843ae; speaker SHA256 0aa398ff5fbf6ac0ece9380e8d0e81c2bf086c92180a178856003c0d451d8837
+% SPACE gsm8k/gemma: records/gsm8k/gemma/result_tokens/perplexity/summary.json SHA256 01c3a7dca9c829402309ed43ebee80e31d9a7292fe38d3f87f332fa606891a62; speaker SHA256 351deb8eb16a13d45bdabba2f6e3d08b92238b1c0a30be55b76d02e16fadfca9
+% SPACE sat/qwen: records/sat/qwen/result_tokens/perplexity/summary.json SHA256 ba0de6a38a5ccb679ce8227594d1dd5cc33c7bcc53a61e28224a2087d907d01d; speaker SHA256 59567efc0f0a5ac57069d46c2854cf890b9625c93e0af3f108a8e75b261d327b
+% SPACE sat/gemma: records/sat/gemma/result_tokens/perplexity/summary.json SHA256 0bd5248760a1b8f0f5bafc151567914f41fdecd4059f0438414782b68d056093; speaker SHA256 093cab71a694012221e1e9b0febb5c9dd626580681a5ad1554562a3d6b011f7b
+% First 128 source-order paragraphs >=200 stripped characters per split; fresh BOS context; at most 512 tokens.
+% Token-weighted PPL, 10,000 paragraph bootstrap replicates; no task result requested during ordinary text continuation.
+% Zero-shot rows repeat the same R5 base result per backbone; SPACE keeps the published reader and selected speaker LoRAs.
+\newcommand{\etoeClutrrQwenZeroShotDevPPL}{10.96}
+\newcommand{\etoeClutrrQwenZeroShotDevPPLLow}{10.13}
+\newcommand{\etoeClutrrQwenZeroShotDevPPLHigh}{11.90}
+\newcommand{\etoeClutrrQwenSpaceDevPPL}{11.16}
+\newcommand{\etoeClutrrQwenSpaceDevPPLLow}{10.32}
+\newcommand{\etoeClutrrQwenSpaceDevPPLHigh}{12.11}
+\newcommand{\etoeClutrrQwenZeroShotTestPPL}{12.75}
+\newcommand{\etoeClutrrQwenZeroShotTestPPLLow}{11.53}
+\newcommand{\etoeClutrrQwenZeroShotTestPPLHigh}{14.11}
+\newcommand{\etoeClutrrQwenSpaceTestPPL}{13.02}
+\newcommand{\etoeClutrrQwenSpaceTestPPLLow}{11.78}
+\newcommand{\etoeClutrrQwenSpaceTestPPLHigh}{14.39}
+\newcommand{\etoeClutrrGemmaZeroShotDevPPL}{83.55}
+\newcommand{\etoeClutrrGemmaZeroShotDevPPLLow}{74.25}
+\newcommand{\etoeClutrrGemmaZeroShotDevPPLHigh}{94.50}
+\newcommand{\etoeClutrrGemmaSpaceDevPPL}{11.06}
+\newcommand{\etoeClutrrGemmaSpaceDevPPLLow}{10.21}
+\newcommand{\etoeClutrrGemmaSpaceDevPPLHigh}{12.06}
+\newcommand{\etoeClutrrGemmaZeroShotTestPPL}{102.12}
+\newcommand{\etoeClutrrGemmaZeroShotTestPPLLow}{88.07}
+\newcommand{\etoeClutrrGemmaZeroShotTestPPLHigh}{119.21}
+\newcommand{\etoeClutrrGemmaSpaceTestPPL}{13.02}
+\newcommand{\etoeClutrrGemmaSpaceTestPPLLow}{11.67}
+\newcommand{\etoeClutrrGemmaSpaceTestPPLHigh}{14.57}
+\newcommand{\etoeCubQwenZeroShotDevPPL}{10.96}
+\newcommand{\etoeCubQwenZeroShotDevPPLLow}{10.13}
+\newcommand{\etoeCubQwenZeroShotDevPPLHigh}{11.90}
+\newcommand{\etoeCubQwenSpaceDevPPL}{12.53}
+\newcommand{\etoeCubQwenSpaceDevPPLLow}{11.57}
+\newcommand{\etoeCubQwenSpaceDevPPLHigh}{13.61}
+\newcommand{\etoeCubQwenZeroShotTestPPL}{12.75}
+\newcommand{\etoeCubQwenZeroShotTestPPLLow}{11.53}
+\newcommand{\etoeCubQwenZeroShotTestPPLHigh}{14.11}
+\newcommand{\etoeCubQwenSpaceTestPPL}{14.27}
+\newcommand{\etoeCubQwenSpaceTestPPLLow}{12.89}
+\newcommand{\etoeCubQwenSpaceTestPPLHigh}{15.80}
+\newcommand{\etoeCubGemmaZeroShotDevPPL}{83.55}
+\newcommand{\etoeCubGemmaZeroShotDevPPLLow}{74.25}
+\newcommand{\etoeCubGemmaZeroShotDevPPLHigh}{94.50}
+\newcommand{\etoeCubGemmaSpaceDevPPL}{11.48}
+\newcommand{\etoeCubGemmaSpaceDevPPLLow}{10.60}
+\newcommand{\etoeCubGemmaSpaceDevPPLHigh}{12.50}
+\newcommand{\etoeCubGemmaZeroShotTestPPL}{102.12}
+\newcommand{\etoeCubGemmaZeroShotTestPPLLow}{88.07}
+\newcommand{\etoeCubGemmaZeroShotTestPPLHigh}{119.21}
+\newcommand{\etoeCubGemmaSpaceTestPPL}{13.52}
+\newcommand{\etoeCubGemmaSpaceTestPPLLow}{12.13}
+\newcommand{\etoeCubGemmaSpaceTestPPLHigh}{15.10}
+\newcommand{\etoeSuperclevrQwenZeroShotDevPPL}{10.96}
+\newcommand{\etoeSuperclevrQwenZeroShotDevPPLLow}{10.13}
+\newcommand{\etoeSuperclevrQwenZeroShotDevPPLHigh}{11.90}
+\newcommand{\etoeSuperclevrQwenSpaceDevPPL}{12.70}
+\newcommand{\etoeSuperclevrQwenSpaceDevPPLLow}{11.69}
+\newcommand{\etoeSuperclevrQwenSpaceDevPPLHigh}{13.84}
+\newcommand{\etoeSuperclevrQwenZeroShotTestPPL}{12.75}
+\newcommand{\etoeSuperclevrQwenZeroShotTestPPLLow}{11.53}
+\newcommand{\etoeSuperclevrQwenZeroShotTestPPLHigh}{14.11}
+\newcommand{\etoeSuperclevrQwenSpaceTestPPL}{15.01}
+\newcommand{\etoeSuperclevrQwenSpaceTestPPLLow}{13.56}
+\newcommand{\etoeSuperclevrQwenSpaceTestPPLHigh}{16.63}
+\newcommand{\etoeSuperclevrGemmaZeroShotDevPPL}{83.55}
+\newcommand{\etoeSuperclevrGemmaZeroShotDevPPLLow}{74.25}
+\newcommand{\etoeSuperclevrGemmaZeroShotDevPPLHigh}{94.50}
+\newcommand{\etoeSuperclevrGemmaSpaceDevPPL}{13.14}
+\newcommand{\etoeSuperclevrGemmaSpaceDevPPLLow}{12.10}
+\newcommand{\etoeSuperclevrGemmaSpaceDevPPLHigh}{14.34}
+\newcommand{\etoeSuperclevrGemmaZeroShotTestPPL}{102.12}
+\newcommand{\etoeSuperclevrGemmaZeroShotTestPPLLow}{88.07}
+\newcommand{\etoeSuperclevrGemmaZeroShotTestPPLHigh}{119.21}
+\newcommand{\etoeSuperclevrGemmaSpaceTestPPL}{15.92}
+\newcommand{\etoeSuperclevrGemmaSpaceTestPPLLow}{14.35}
+\newcommand{\etoeSuperclevrGemmaSpaceTestPPLHigh}{17.72}
+\newcommand{\etoeGsmQwenZeroShotDevPPL}{10.96}
+\newcommand{\etoeGsmQwenZeroShotDevPPLLow}{10.13}
+\newcommand{\etoeGsmQwenZeroShotDevPPLHigh}{11.90}
+\newcommand{\etoeGsmQwenSpaceDevPPL}{12.53}
+\newcommand{\etoeGsmQwenSpaceDevPPLLow}{11.57}
+\newcommand{\etoeGsmQwenSpaceDevPPLHigh}{13.62}
+\newcommand{\etoeGsmQwenZeroShotTestPPL}{12.75}
+\newcommand{\etoeGsmQwenZeroShotTestPPLLow}{11.53}
+\newcommand{\etoeGsmQwenZeroShotTestPPLHigh}{14.11}
+\newcommand{\etoeGsmQwenSpaceTestPPL}{15.06}
+\newcommand{\etoeGsmQwenSpaceTestPPLLow}{13.63}
+\newcommand{\etoeGsmQwenSpaceTestPPLHigh}{16.62}
+\newcommand{\etoeGsmGemmaZeroShotDevPPL}{83.55}
+\newcommand{\etoeGsmGemmaZeroShotDevPPLLow}{74.25}
+\newcommand{\etoeGsmGemmaZeroShotDevPPLHigh}{94.50}
+\newcommand{\etoeGsmGemmaSpaceDevPPL}{11.81}
+\newcommand{\etoeGsmGemmaSpaceDevPPLLow}{10.89}
+\newcommand{\etoeGsmGemmaSpaceDevPPLHigh}{12.87}
+\newcommand{\etoeGsmGemmaZeroShotTestPPL}{102.12}
+\newcommand{\etoeGsmGemmaZeroShotTestPPLLow}{88.07}
+\newcommand{\etoeGsmGemmaZeroShotTestPPLHigh}{119.21}
+\newcommand{\etoeGsmGemmaSpaceTestPPL}{13.86}
+\newcommand{\etoeGsmGemmaSpaceTestPPLLow}{12.43}
+\newcommand{\etoeGsmGemmaSpaceTestPPLHigh}{15.51}
+\newcommand{\etoeSatQwenZeroShotDevPPL}{10.96}
+\newcommand{\etoeSatQwenZeroShotDevPPLLow}{10.13}
+\newcommand{\etoeSatQwenZeroShotDevPPLHigh}{11.90}
+\newcommand{\etoeSatQwenSpaceDevPPL}{11.00}
+\newcommand{\etoeSatQwenSpaceDevPPLLow}{10.17}
+\newcommand{\etoeSatQwenSpaceDevPPLHigh}{11.94}
+\newcommand{\etoeSatQwenZeroShotTestPPL}{12.75}
+\newcommand{\etoeSatQwenZeroShotTestPPLLow}{11.53}
+\newcommand{\etoeSatQwenZeroShotTestPPLHigh}{14.11}
+\newcommand{\etoeSatQwenSpaceTestPPL}{12.80}
+\newcommand{\etoeSatQwenSpaceTestPPLLow}{11.58}
+\newcommand{\etoeSatQwenSpaceTestPPLHigh}{14.17}
+\newcommand{\etoeSatGemmaZeroShotDevPPL}{83.55}
+\newcommand{\etoeSatGemmaZeroShotDevPPLLow}{74.25}
+\newcommand{\etoeSatGemmaZeroShotDevPPLHigh}{94.50}
+\newcommand{\etoeSatGemmaSpaceDevPPL}{11.33}
+\newcommand{\etoeSatGemmaSpaceDevPPLLow}{10.45}
+\newcommand{\etoeSatGemmaSpaceDevPPLHigh}{12.35}
+\newcommand{\etoeSatGemmaZeroShotTestPPL}{102.12}
+\newcommand{\etoeSatGemmaZeroShotTestPPLLow}{88.07}
+\newcommand{\etoeSatGemmaZeroShotTestPPLHigh}{119.21}
+\newcommand{\etoeSatGemmaSpaceTestPPL}{13.36}
+\newcommand{\etoeSatGemmaSpaceTestPPLLow}{12.01}
+\newcommand{\etoeSatGemmaSpaceTestPPLHigh}{14.93}

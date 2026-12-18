@@ -1,0 +1,41 @@
+{
+ "kind": "native_checkpoint",
+ "status": "complete",
+ "evaluation_summary": "runs/superclevr/gemma/eval/curve/space_512/summary.json",
+ "seconds": 1321.40502915252,
+ "job": {
+  "key": "superclevr_gemma_SPACE_curve512",
+  "kind": "native_checkpoint",
+  "task": "superclevr",
+  "backbone": "gemma",
+  "method": "SPACE",
+  "checkpoint": {
+   "step": 64,
+   "path": "runs/superclevr/gemma/space/checkpoints/step_0000064",
+   "seconds": 98.935662899632,
+   "examples": 512,
+   "marks": [
+    "data_512"
+   ]
+  },
+  "generation_batch": 4,
+  "output_dir": "records/calibration/brier/superclevr_gemma_SPACE_curve512",
+  "evaluation_config": {
+   "run_dir": "runs/superclevr/gemma/space",
+   "data_presentations": 512,
+   "output_dir": "runs/superclevr/gemma/eval/curve/space_512",
+   "device": "cuda:1",
+   "cpu_threads": 4,
+   "calibration_ridge": 0.0001,
+   "base_identity": {
+    "path": "data/shared/base_identity/gemma.json",
+    "sha256": "ebd5c4db03e7fe87c41d0a45f6ff329a99bdf4e49459ea075c7402306073cf5f"
+   },
+   "test_splits": [
+    "test_big"
+   ]
+  },
+  "evaluation_config_path": "configs/superclevr/gemma/eval/curve/space_512.json",
+  "estimated_seconds": 1484.9937081239186
+ }
+}

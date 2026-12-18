@@ -1,0 +1,129 @@
+{
+ "config": {
+  "item": "superclevr_no_lexical_priors",
+  "control_phase": "evaluate",
+  "run_dir": "runs/superclevr/qwen/controls/no_lexical_prior_8192",
+  "data_presentations": 8192,
+  "output_dir": "runs/superclevr/qwen/controls/no_lexical_prior_8192_eval",
+  "device": "cuda:3",
+  "cpu_threads": 4,
+  "calibration_ridge": 0.0001,
+  "test_sample": {
+   "n": 3000
+  },
+  "test_splits": [
+   "test_small",
+   "test_big"
+  ],
+  "n_boot": 10000,
+  "bootstrap_seed": 0,
+  "latest_start_utc": "2027-01-01T00:00:00+00:00",
+  "base_identity": {
+   "path": "data/base_identity/no_lexical_prior/qwen.json",
+   "sha256": "d2924ac40f97c8fb3f1d4a5ed58ee3855e5c4c5d9507840b8f44d918e7e63ec4"
+  },
+  "reference_scored": {
+   "test_small": {
+    "path": "runs/20260918_130053_paper_superclevr_space_lexical_v3_data8192_final_evaluation/step_0001024/test_small.scored.jsonl",
+    "sha256": "e37bfe25d50855ff8c73302c64431d20fdaa1fd2b1e25e4aa10b5cef2511ad35"
+   },
+   "test_big": {
+    "path": "runs/20260918_130053_paper_superclevr_space_lexical_v3_data8192_final_evaluation/step_0001024/test_big.scored.jsonl",
+    "sha256": "e4c95506938680b8619dfbdeb26b6c08c92bc14ca5d14daf9c70db56e4d8c6de"
+   }
+  },
+  "result_log": "records/controls/superclevr_no_lexical_priors/script_log.md",
+  "config_path": "configs/superclevr/qwen/controls/no_lexical_prior_8192_eval.json"
+ },
+ "comparisons": {
+  "test_small": {
+   "soft": {
+    "n": 3000,
+    "accuracy": 0.17266666666666666,
+    "reference_accuracy": 0.7143333333333334,
+    "accuracy_ci": {
+     "mean": 0.17266666666666666,
+     "low": 0.15963240299523485,
+     "high": 0.18591641987495885,
+     "excludes_zero": true,
+     "n": 3000,
+     "n_groups": 1346
+    },
+    "delta_vs_space_soft": {
+     "mean": -0.5416666666666666,
+     "low": -0.5608414239482201,
+     "high": -0.5220830586684245,
+     "excludes_zero": true,
+     "n": 3000,
+     "n_groups": 1346
+    }
+   },
+   "commit": {
+    "n": 3000,
+    "accuracy": 0.17666666666666667,
+    "reference_accuracy": 0.7143333333333334,
+    "accuracy_ci": {
+     "mean": 0.17666666666666667,
+     "low": 0.16366021646441456,
+     "high": 0.18993668777074307,
+     "excludes_zero": true,
+     "n": 3000,
+     "n_groups": 1346
+    },
+    "delta_vs_space_soft": {
+     "mean": -0.5376666666666666,
+     "low": -0.5570761014686249,
+     "high": -0.5179282868525896,
+     "excludes_zero": true,
+     "n": 3000,
+     "n_groups": 1346
+    }
+   }
+  },
+  "test_big": {
+   "soft": {
+    "n": 3000,
+    "accuracy": 0.12466666666666666,
+    "reference_accuracy": 0.668,
+    "accuracy_ci": {
+     "mean": 0.12466666666666666,
+     "low": 0.1133816743572841,
+     "high": 0.1361995405316705,
+     "excludes_zero": true,
+     "n": 3000,
+     "n_groups": 1034
+    },
+    "delta_vs_space_soft": {
+     "mean": -0.5433333333333333,
+     "low": -0.5636729222520107,
+     "high": -0.5233143240523315,
+     "excludes_zero": true,
+     "n": 3000,
+     "n_groups": 1034
+    }
+   },
+   "commit": {
+    "n": 3000,
+    "accuracy": 0.13433333333333333,
+    "reference_accuracy": 0.668,
+    "accuracy_ci": {
+     "mean": 0.13433333333333333,
+     "low": 0.12285251215559158,
+     "high": 0.1460711887172599,
+     "excludes_zero": true,
+     "n": 3000,
+     "n_groups": 1034
+    },
+    "delta_vs_space_soft": {
+     "mean": -0.5336666666666666,
+     "low": -0.5541680728990888,
+     "high": -0.5136303191489362,
+     "excludes_zero": true,
+     "n": 3000,
+     "n_groups": 1034
+    }
+   }
+  }
+ },
+ "ablation_source_sha256": "9cf037dd1d6e3d89700834865bacb6c9eb71d34f8627c4fc4c6e745ab40b2e71"
+}

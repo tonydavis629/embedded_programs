@@ -1,0 +1,431 @@
+\documentclass{article}
+\usepackage{iclr2027_conference}
+\usepackage{newtxtext}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref,url,booktabs,multirow,array}
+\usepackage{amsmath,amsfonts,amssymb,amsthm}
+\usepackage{graphicx,xcolor,microtype,tikz}
+\usepackage[section]{placeins}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\input{figures/arch_style}
+\input{math_commands.tex}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\makeatletter\newcommand{\unbold}[1]{{\let\textbf\@firstofone #1}}\makeatother  %
+\input{results}
+\input{equal_data_results}
+\input{cub_e4b_results}
+\input{cub_controls}
+\input{fresh_readout_results}
+\input{vision_results}
+\input{main_results}
+\input{zero_shot_native_results}
+\input{speak_results}
+\input{etoe_macros}
+\input{readout_diagnostics}
+\input{rebuttal_macros}
+\newif\ifshowopen \showopenfalse
+\newcommand{\openclaim}[1]{\ifshowopen\textcolor{red}{#1}\else#1\fi}
+\InputIfFileExists{native_results_pending}{}{}  %
+\InputIfFileExists{native_results_a}{}{}
+\InputIfFileExists{native_results_b}{}{}
+\InputIfFileExists{native_results_c}{}{}
+\InputIfFileExists{native_results_d1}{}{}
+\InputIfFileExists{native_results_d2}{}{}
+\input{cub_sft_results}  %
+\title{Calibrated Tool Use via Learned\\Adapters to Compiled Neural Programs}
+\author{Tony Davis \\
+Johns Hopkins University Applied Physics Laboratory \\
+\texttt{tony.davis@jhuapl.edu}
+\And
+Tianmin Shu \\
+Johns Hopkins University \\
+\texttt{tianmin.shu@jhu.edu}
+\And
+Chien-Ming Huang \\
+Johns Hopkins University \\
+\texttt{chienming.huang@jhu.edu}}
+\iclrfinalcopy
+\begin{document}
+\maketitle
+\lhead{Preprint}
+
+\begin{abstract}
+Language models typically call a tool with a single set of arguments, even when several readings of the input remain plausible. This discards useful information, and as a result, reinforcement learning for tool use must estimate credit by sampling many trajectories. We propose SPACE-LLM: Sampling-free Probabilistic Adapters for Calibrated Execution in Large Language Models. Learned adapters over LLM hidden states predict distributions over the arguments of a compiled neural program, a symbolic program written as tensor operations that execute inside the model's own forward pass. Retaining these argument belief distributions allows inference to combine support for an answer across ambiguous readings and enables training to compute analytic gradients from a ground truth answer. Because SPACE executes the program over the whole distribution of argument readings, the answer is conditioned on the program accepting the reading, a built-in form of constrained decoding, and its probabilities are calibrated without a calibration-specific loss. Using only answer-level supervision, SPACE reaches out-of-distribution accuracy and Brier scores comparable to finetuning on argument labels, from a single pass without sampling or a recalibration step. On identical training sets, SPACE matches or exceeds the accuracy of GRPO, often with a lower Brier score, in about 2\% of its training time. These advantages are limited to domains in which maintaining the factored belief state is tractable, the answer carries enough information to credit each argument, and the order of operations is known in advance.
+\end{abstract}
+
+\begin{figure}[h]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/problem.tikz}}
+\caption{Keeping the belief distribution lets the loss backpropagate into an ambiguous
+reading. A text tool call commits to one reading, so no gradient reaches the adapter; SPACE runs
+the compiled program on the whole belief, so the gradient does.}
+\label{fig:problem}
+\end{figure}
+
+\section{Introduction}
+\label{sec:intro}
+
+A language model typically calls a tool by writing one set of arguments \citep{gao_pal_2023, chen_pot_2023, schick_toolformer_2023} into a symbolic external function. This premature commitment to one set of arguments throws away the model's uncertainty about how to best call the tool because the probability mass on alternative arguments may actually support a different answer. For example, suppose a model has a tool with three possible arguments A, B or C. The model has confidence .40 for A, .35 for B, and .25 for C. Executing the tool with A produces an incorrect answer, while B and C both result in the correct answer. With greedy sampling, the model would execute the tool with A, arriving at the incorrect answer. If instead the model could somehow execute all possible tool arguments simultaneously, it would see that B and C arrive at the same answer. It could then sum the probabilities of each tool result and
+answer with the correct result.
+
+Our approach maintains this argument probability distribution and integrates the computation into the training process. A task-specific program schema is compiled into fixed tensor operations, a compiled neural program in the sense of \citet{weng_mastering_2024}, that executes inside the language model's forward pass rather than in an external code interpreter. To do this, a learned adapter network predicts a distribution over every argument from a middle layer of the LLM, and the compiled program runs on those distributions. A learned output adapter projects the program's result into a reserved token position in the residual stream so that the LLM's upper layers answer in natural language (Figure~\ref{fig:overview}). Because every operation is differentiable, the answer loss returns an analytic gradient to each argument, and the adapter trains from answers alone. With standard discrete argument selection, small changes in the model's argument probabilities leave the arguments and tool output unchanged, so a loss on that output has zero gradient almost everywhere. Because we maintain and propagate the uncertainty end-to-end, the output has a more informative gradient that can correct specific errors in tool argument selection.  
+
+Figure~\ref{fig:problem} shows this on a multimodal scene from the Super-CLEVR benchmark \citep{li_superclevr_2023}. The normal tool call commits to the bus being red, and nothing the loss says can reach the model's uncertain 0.54 belief that the bus is red. Score-function methods such as
+REINFORCE and GRPO sample whole argument sets, reward those whose answer is right, and
+raise their probability \citep{williams_simple_1992, shao_deepseekmath_2024};
+straight-through estimators commit in the forward pass and ignore the commitment in the
+backward pass \citep{bengio_straight_through_2013}. Both replace the exact derivative with
+a noisy or biased estimate, and with group-centered rewards a group whose samples all earn
+the same reward supplies no reward signal (Appendix~\ref{app:architecture}).
+
+  
+
+Our contributions are:
+\begin{enumerate}
+\item We introduce SPACE-LLM, a novel neurosymbolic LLM architecture, which trains from answer supervision to learn effective and calibrated tool calling behavior. SPACE-LLM executes tools in a single forward pass by integrating compiled neural programs into its architecture (Figures~\ref{fig:overview} and~\ref{fig:construction}).
+\item In certain domains, SPACE matches or exceeds the accuracy of GRPO on text tool calls in about 2\% of its training time, and reaches out-of-distribution accuracy and Brier scores comparable to finetuning on argument labels without argument labels, sampling or recalibration. An ablation that trains the same adapter from sampled rewards shows that this result needs the exact gradient (Appendix~\ref{app:ablation_seeds}). We characterize where these advantages hold and where they fail (Figure~\ref{fig:domains}).
+\item We show that SPACE has constrained decoding built in. It executes the program over the whole distribution of argument readings at once, so any reading the program rejects drops out of the answer within the same forward pass. Most of SPACE's gain over committing to a single reading comes from this, and text tool calls match it only when a separate grammar and a legality or execution checker constrain their decoder (Appendices~\ref{app:exact_legal_map} and~\ref{app:constrained_decoding}).
+\end{enumerate}
+
+\section{Related work}
+\label{sec:related}
+
+Symbolic programs can be compiled into transformer weights \citep{weiss_thinking_2021, lindner_tracr_2023, shaw_alta_2025} or attached to pretrained models \citep{weng_mastering_2024, vergara_tracr_injection_2025, saldyt_libraries_2024}, and networks can also learn programs \citep{graves2014neuralturingmachines, zhang2026programasweightsprogrammingparadigmfuzzy}. Neurosymbolic methods combine neural beliefs with symbolic rules and constraints and can learn from answers alone \citep{manhaeve_deepproblog_2018, li_scallop_2023, xu_semantic_loss_2018, van_krieken_anesi_2023, minervini_ctp_2020, lu_r5_2022, berant_semantic_2013, guu_language_2017, gaunt_terpret_2016}, for example by training a relation extractor on CLUTRR to feed a differentiable logic reasoner \citep{zhang_dsrlm_2023}. SPACE shares the learning principle of these methods: neural predictions enter a probabilistic program, and the marginal likelihood of the answer trains them. Unlike DeepProbLog and Scallop, which run the program in a separate symbolic engine, SPACE compiles it into tensor operations inside a pretrained VLM's forward pass and returns the result to the residual stream, so that the model states it. Compiled networks have also been attached to language models \citep{weng_mastering_2024}, but there the compiled module's one-hot output is selected by an argmax and the language model is trained by standard finetuning, so no gradient passes through the tool; SPACE trains the reader through the compiled program from answers alone. Appendix~\ref{app:related} compares these designs in detail. Concept bottlenecks expose intermediate concepts that need not be literal \citep{koh_cbm_2020, margeloiu_cbm_2021, mahinpei_concept_2021, marconato_shortcuts_2023}. Language models call tools by writing arguments as text or code \citep{gao_pal_2023, chen_pot_2023, schick_toolformer_2023, gupta_visprog_2023, suris_vipergpt_2023, hao_toolkengpt_2023}, and modular and attribute-based systems join perception to structured computation \citep{dugan_occam_2024, andreas_nmn_2016, yi_nsvqa_2018, lampert_attributes_2014, atzmon_lago_2018}. These calls commit to one set of arguments in text, and symbolic programs cannot read language or images themselves, so SPACE joins the two with a usable gradient.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/system_overview.tikz}}
+\caption{The input adapter reads intermediate LLM/VLM states, which reader LoRAs in the lower
+layers train for extraction, and supplies argument beliefs to a fixed compiled program. A learned
+virtual-token bridge writes the program's result into a reserved residual-stream position, and
+speaker LoRAs train the upper layers to read it before the native language-model head generates
+text. Bars show the adapter's belief for one sentence of the CLUTRR \citep{sinha_clutrr_2019} story
+in Figure~\ref{fig:clutrr_chart} and the relation distribution the program computes from all three
+sentences.}
+\label{fig:overview}
+\end{figure}
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{The SPACE approach}
+\label{sec:foundations}
+
+We use two Vision Language Model (VLM) backbones, Qwen3.5-4B \citep{qwen_team_qwen35_2026} and Gemma-4-E4B-it \citep{gemma_team_gemma4_2026}. A prompt enters the backbone normally. At layer $\ell$ an adapter predicts a probability distribution for arguments into a symbolic program,
+which executes on them in the same graph. The result enters the residual
+stream as a token at layer $\ell$, and layers $\ell+1$ through $L$ and the native head
+produce the answer text (Figure~\ref{fig:overview}). Reading, execution and result injection
+therefore happen within one prefill pass, and answer-supervised training backpropagates through that pass. By contrast, a typical tool call generates arguments token by token, parses them, executes outside the model, and returns the result in another model call. The following five steps describe the SPACE forward pass.
+
+\paragraph{A program as fixed tensor operations}
+Each domain's symbolic program is implemented as fixed tensor operations with no trainable
+parameters and no external interpreter (Appendices~\ref{app:clutrr}--\ref{app:sat} describe the
+program for each dataset). We compile each solver from a human-readable schema
+specifying its domains, rules, operations, and execution bounds into lookup tables and index
+tensors that hand-written, domain-specific tensor kernels consume (Appendix~\ref{app:compiler}).
+The compiled program is checked against a discrete
+reference on one-hot inputs. For a deterministic program $f$ and factored argument
+distribution $q(a\mid x)=\prod_i q_i(a_i\mid x)$, the exact answer probability is
+\begin{equation}
+P(y\mid x)=\sum_{a:f(a)=y}\prod_i q_i(a_i\mid x).
+\label{eq:marginal}
+\end{equation}
+A discrete program returns one answer for one set of arguments. Equation~\ref{eq:marginal}
+runs the program on every possible set of arguments at once, weights each by its
+probability under the adapter's beliefs, and sums the weight on each answer. A reading that the program rejects, such as a kinship chain with no legal composition, adds weight to no answer. The result
+is multilinear: it is linear in each argument distribution $q_i$ when the others are held
+fixed. For example, a \texttt{bird\_identifier} tool scores each species from one-hot readings of a bird's visual features with a fixed species--feature table $T$. SPACE replaces the one-hot readings with the adapter's belief distributions $q$ and scores every species with one product $T^\top q$ (Figure~\ref{fig:construction}). A softmax over these scores gives $P(\text{species})$, a relaxation of Equation~\ref{eq:marginal}. Table~\ref{tab:semantics} lists what the program computes on each dataset.
+
+We write $f_\#q$ for the answer distribution $P(\cdot\mid x)$ of Equation~\ref{eq:marginal}, which is the distribution of the program's output $f(a)$ when the arguments $a$ are drawn from the beliefs $q$. Appendix~\ref{app:theory} states the two results below in full and proves them.
+\begin{proposition}[Calibration at the optimum]
+\label{prop:calibration}
+If $y\sim p^\star(\cdot\mid x)$ and the adapter can represent beliefs with $f_\#q=p^\star(\cdot\mid x)$ for almost every $x$, the expected loss is minimized exactly by such beliefs, so SPACE's answer probabilities are calibrated at the optimum.
+\end{proposition}
+A committed reading and the expected reward that GRPO maximizes have no such property, since a deterministic choice maximizes expected reward.
+\begin{proposition}[Answers identify beliefs only up to the answer distribution]
+\label{prop:identification}
+The loss $-\log P(y^\star\mid x)$ depends on the beliefs $q$ only through the answer distribution $f_\#q$. Two belief states with the same answer distribution therefore receive the same loss on every example, and answer-only training cannot prefer the true reading over another reading with the same answers.
+\end{proposition}
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/program_construction_cub.tikz}}
+\caption{Example SPACE architecture for CUB-200 \citep{wah_cub_2011}.
+(1) The adapter (teal, learned) reads the hidden state that the LLM backbone computes for the
+input. One learned query per feature cross-attends the image tokens, and the features share
+evidence by self-attention. (2) A linear layer with a softmax gives each feature a belief over its
+values; darker cells hold more probability. (3) The differentiable bird identifier (green, fixed) is simply a species--feature table
+which scores the belief for each species, and a softmax over the
+species scores gives $P(\text{species})$.}
+\label{fig:construction}
+\end{figure}
+
+\paragraph{An adapter fills the arguments}
+The adapter predicts one distribution per program input from hidden states $h_\ell$ in a
+single pass, without recurrent decoding. Its architecture varies by domain, because each program
+expects different arguments read from different parts of the input (Appendices~\ref{app:clutrr}--\ref{app:sat}).
+A middle layer, between 40\% and 57\% of the depth, is used for reading because its states
+provide contextual information useful for argument extraction, while the final layer
+is shaped toward next-token prediction. Layer probes informed the chosen read layer for each task (Appendix~\ref{app:config}).
+
+\paragraph{LoRA below the read layer}
+LoRA updates \citep{hu_lora_2022} in the layers producing $h_\ell$ move the representation
+toward one the adapter can extract.
+
+\paragraph{Execution and the result token}
+The program runs on the argument distributions and computes Equation~\ref{eq:marginal}
+or a tractable relaxation of it, depending on the dataset (Table~\ref{tab:semantics};
+Appendices~\ref{app:clutrr}--\ref{app:sat}). In every case, minimizing
+$-\log P(y^\star\mid x)$ gives the exact derivative of the implemented objective without sampling. CLUTRR and Super-CLEVR add answer-free auxiliary losses on the adapter's beliefs (Appendices~\ref{app:clutrr} and~\ref{app:superclevr}). A learned output adapter
+projects the answer distribution
+into a reserved token position at layer $\ell$, allowing
+upper attention layers to cache and read it like an ordinary token. Appendix~\ref{app:result_token} describes the shared-memory write needed
+by Gemma.
+
+\paragraph{Reading the result and retaining language}
+The upper layers and native language head continue from the result token. We fit an additional speaker LoRA above the read layer, together with the output adapter,
+while holding the reader LoRA and argument adapter fixed. We train the speaker LoRA to verbalize the program's result token: on training prompts, the result
+token carries a result chosen independently of the prompt, so the speaker learns to state that result
+rather than its own answer to the prompt.
+We measure WikiText-103 \citep{merity_pointer_2017} perplexity on the base backbone and after fitting this interface to verify that the backbone still models language (Appendix~\ref{app:virtual_token}).
+
+\paragraph{Readout and training comparisons}
+SPACE's Soft readout sums over the whole distribution of readings, as in Equation~\ref{eq:marginal}. As an ablation, Commit takes each argument's most probable value and runs the program once on that single reading (Table~\ref{tab:readout_controls}). We contrast the training dynamics against SFT and GRPO, which train LoRAs of the same rank (16) and alpha (32) on the language layers. All three methods share the same program, differing only in how the model is integrated with it and how it is trained to use it. SFT and GRPO call the program through the backbone's native tool-call template, which the model already uses from its post-training (Appendix~\ref{app:baselines}). We compare the methods at equal data (iso-data) and at equal training clock time (iso-clock). Iso-clock compares the performance of each approach after a set time on one GPU (Appendix~\ref{app:budget}), making a best effort to fully utilize the GPU. We use an iso-clock comparison as opposed to an iso-FLOPs comparison to better represent realistic hardware costs to LLM users. We score each method's answer distribution with the multiclass Brier score \citep{brier_verification_1950}, which measures calibration and discrimination together, and Appendix~\ref{app:brier} separates the two with a CORP decomposition \citep{dimitriadis_stable_2021}. Appendix~\ref{app:budget} lists the budgets and the checkpoints each method uses.
+
+Algorithm~\ref{alg:train} gives the two training stages and Algorithm~\ref{alg:infer} gives inference,
+with the notation they use summarized in Appendix~\ref{app:architecture}.
+
+\subsection{Datasets}
+\label{sec:datasets}
+
+To evaluate SPACE across modalities and program structures, we study five benchmarks:
+CLUTRR \citep{sinha_clutrr_2019} for kinship relation composition over text,
+GSM8K \citep{cobbe_training_2021} for multistep arithmetic word problems,
+CUB-200 \citep{wah_cub_2011} for attribute scoring over bird photographs,
+Super-CLEVR \citep{li_superclevr_2023} for scene-graph execution over rendered scenes,
+and SATBench \citep{wei_satbench_2025} for bounded satisfiability search over natural-language logic puzzles. For testing out of distribution (OOD) performance, we restrict training on CLUTRR chain lengths and Super-CLEVR scene sizes and evaluate performance on held-out longer chains and larger scenes.  
+SFT receives argument labels, GRPO receives answer rewards, and SPACE receives only answer supervision for each benchmark. 
+
+\paragraph{CLUTRR}
+Family stories ask for a relation between two people \citep{sinha_clutrr_2019}. All methods receive the same public chain skeleton and composition rules. The deduplicated training pool has 12,038 stories with two to four relations; each method trains on 32,768 samples drawn from this pool.
+The test pool contains 222 stories at those lengths and 826 with five to ten relations;
+the longer chains are out of distribution (OOD).
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/main_results.pdf}
+\caption{Out-of-distribution (OOD) accuracy (top) and multiclass Brier score (bottom; lower is better)
+against recorded training clock time on one Nvidia H100 GPU. Large markers are the equal-data
+checkpoints: 32,768 samples on CLUTRR and 8,192 on Super-CLEVR. Large SPACE accuracy markers show end-to-end accuracy. SPACE Soft in the legend is SPACE with its standard readout, which runs the program on the whole distribution of argument readings. Each curve is one training run, and Table~\ref{tab:results} gives the means of three seeds. Brier intervals, accuracy by chain length and all plotted values are in Table~\ref{tab:brier_intervals},
+Figure~\ref{fig:clutrr_by_length} and Appendix~\ref{app:figure_tables}.}
+\label{fig:main_results}
+\end{figure}
+
+\paragraph{CUB-200}
+Photographs of 200 bird species \citep{wah_cub_2011} are scored against a fixed species--attribute table of 28 categorical attributes. The comparison budget is 40 epochs over the 5,395 training images. 
+GRPO was not run to this exposure because of training cost. The official test contains
+5,794 images of the same species.
+
+\paragraph{Super-CLEVR}
+Synthetically rendered vehicle scenes with visual questions about objects, parts, counts and relations
+\citep{li_superclevr_2023}. Each method trains on 8,192 questions from a pool of 64,000 restricted
+to scenes with three to six objects and count answers of at most three. Test has
+\scSmallN{} questions in this range and \scBigN{} questions out of distribution, on
+scenes with eight to ten objects and count answers up to ten.
+
+\paragraph{GSM8K}
+Multistep arithmetic word problems \citep{cobbe_training_2021}, which require natural language reasoning over operation choices and
+operand references, including references to intermediate results.
+All methods share 3,396 original training questions, those whose reference calculation compiles to a program of at most ten steps, and train on 8,192 samples from them. All 1,319 official
+test questions are used for evaluation.
+
+\paragraph{SATBench}
+Natural-language conditions ask whether a satisfying assignment exists
+\citep{wei_satbench_2025}.
+Each method trains on the first 3,200 questions of a frozen training order, whose
+condition sets are disjoint from the 2,100-question test pool.
+
+\section{Results}
+\label{sec:results}
+
+The results are largely binary: either SPACE achieves SFT-like training dynamics from answer-only supervision, or it fails to learn entirely. On CLUTRR, CUB-200 and Super-CLEVR, SPACE comes within about two points of unconstrained SFT's test accuracy or exceeds it without program supervision (Figures~\ref{fig:main_results} and~\ref{fig:domains}). On SATBench and GSM8K, SPACE falls well behind both text baselines. Table~\ref{tab:results} reports all scores, with additional experiment controls in Appendix~\ref{app:review_controls}.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\linewidth]{figures/domains.pdf}
+\caption{Test accuracy by method on each dataset. SPACE results show full end-to-end accuracy.
+Bars show one training run with 95\% bootstrap intervals, and Table~\ref{tab:results} gives the means of three seeds. Every data configuration is specified in
+Table~\ref{tab:results}; plotted values are in Appendix~\ref{app:figure_tables}.}
+\label{fig:domains}
+\end{figure}
+
+
+\paragraph{SPACE-compatible domains}
+\label{sec:clutrr}
+\label{sec:superclevr}
+\label{sec:cub}
+
+On CLUTRR, CUB-200 and Super-CLEVR, SPACE trains from answers alone yet approaches or exceeds the test accuracy of argument-supervised SFT (Figure~\ref{fig:main_results}). On CLUTRR at 32,768 samples, SPACE scores \rbSeedClutrrQwenSpaceMean{} OOD on Qwen and \rbSeedClutrrGemmaSpaceMean{} on Gemma (means of three seeds, Appendix~\ref{app:baseline_seeds}). When the text baselines enforce the same program legality through constrained decoding, GRPO matches SPACE on Qwen and is slightly ahead on Gemma, with an interval that includes zero, and SFT trails SPACE on Qwen but leads it on Gemma (Table~\ref{tab:rb_constrained}).
+
+On Super-CLEVR, each kind of supervision helps on different questions. SPACE is more accurate on relation chains, which the compiled program extends to the larger test scenes, and SFT is more accurate on part attributes, the one question type for which it alone gets perception labels (Table~\ref{tab:sc_slices}). When constrained decoding lets the text baselines produce only calls that execute on the scene, SFT is a few points ahead of SPACE overall but still well behind it on relation chains, and SPACE stays ahead of GRPO on both backbones (Table~\ref{tab:rb_constrained}).
+
+On CUB-200, SPACE scores \rbSeedCubQwenSpaceMean{} (Qwen) and \rbSeedCubGemmaSpaceMean{} (Gemma) at the fixed 40-epoch training budget, against \rbSeedCubQwenSftMean{} and \rbSeedCubGemmaSftMean{} for SFT (Table~\ref{tab:results}). It acts as a species classifier inside the VLM. With a frozen backbone, it scores 1.1--2.3 points above a linear probe on the same features, and a shuffled attribute table lowers accuracy by 2.3--11.4 points (Appendix~\ref{app:review_controls}). With a speaker fitted to each SPACE checkpoint, 99--100\% of generated answers with a result token state the program's result on all ten task--backbone pairs, and the generated text's accuracy is within 0.2 points of the program readout (Table~\ref{tab:adherence}).
+
+Without argument labels, SPACE reaches SFT-level or lower Brier scores on CLUTRR and CUB-200; SFT scores lower on Super-CLEVR (Figure~\ref{fig:main_results}). The text baselines reach comparable calibration only after sampling eight calls or fitting a temperature on development data (Appendix~\ref{app:review_controls}), or after zeroing confidence on failed calls (Appendix~\ref{app:calibration}). SPACE has lower Brier scores than GRPO on CLUTRR and Super-CLEVR, although some paired intervals include zero; when GRPO's eight samples on CLUTRR are restricted to legal calls, its out-of-distribution Brier score is lower than SPACE's (Appendices~\ref{app:review_controls} and~\ref{app:grpo_legal_brier}).
+
+\paragraph{Built-in constrained decoding}
+Because SPACE executes the program over the whole distribution of argument readings, the answer is conditioned on the program accepting the reading, a built-in form of constrained decoding that needs no hand-written decoder. Most of SPACE's gain over Commit comes from this conditioning, because Commit chooses each argument on its own and often produces a reading the program cannot answer. Legal MAP, which runs the program on the most probable reading that it accepts, matches SPACE on CLUTRR (\rdClutrrQwenOODLegalMapAcc{} against \rdClutrrQwenOODSoftAcc{} on Qwen) and recovers \rbLmSuperclevrQwenRecovered{} of the \rbLmSuperclevrQwenSoftOverCommit{} points between Commit and SPACE on Super-CLEVR Qwen (Table~\ref{tab:readout_controls} and Appendix~\ref{app:exact_legal_map}). Answer-trained beliefs are sharp, so summing over accepted readings changes little where the adapter has learned to read; where it has not, as for Super-CLEVR parts, summing lowers the Brier score.
+
+\paragraph{SPACE-incompatible domains}
+\label{sec:gsm}
+\label{sec:sat}
+
+On SATBench, the adapter's top candidate readings of the puzzle all give the same verdict, so the task loss has zero gradient in the recorded runs. SPACE scores 0.498 on both backbones, which is chance accuracy. This falls below both argument SFT at \unbold{\onePassSatQwenSftAcc} and text GRPO at \unbold{\onePassSatQwenGrpoAcc} on Qwen. The zero shot tool call baseline already answers \domainSatQwenZeroShotToolCallAcc{} on the Qwen test pool.
+The calibration benefit does not transfer where learning fails, and SPACE's Brier score is about 1.05 on SATBench and GSM8K, far above the text baselines.
+
+GSM8K presents a different failure mode: the adapter must not only read the numbers from the text but also recover the order in which arithmetic operations are applied and which operands they reference. The answer is consistent with many operation wirings at once, and the analytic gradient cannot single out the correct sequence from the many that happen to produce the same result. SPACE collapses to 0.025 on Qwen, far below SFT at \unbold{\onePassGsmQwenSftAcc}, GRPO at \unbold{\onePassGsmQwenGrpoAcc} and a zero-shot tool call with thinking at \domainGsmQwenZeroShotToolCallThinkAcc{} (Table~\ref{tab:zero_shot_native}). Giving the operation order does not close this gap (Appendix~\ref{app:gsm}).
+
+\paragraph{Training and inference cost}
+\label{sec:cost}
+
+SPACE trains in a single forward and backward pass per question, while text GRPO generates eight complete calls before every update, so SPACE reaches text GRPO's final OOD accuracy about 50 times faster on both CLUTRR and Super-CLEVR (Figure~\ref{fig:main_results}). Most of this speed comes from the adapter, which generates no text: the same adapter trained from sampled rewards reaches the Super-CLEVR equal-data checkpoint \rbAblationSuperclevrGemmaExactOverSampledClock{} to \rbAblationSuperclevrQwenExactOverSampledClock{} times faster than SPACE but is less accurate, and on CLUTRR it is \rbAblationClutrrQwenSampledOverExactClock{} to \rbAblationClutrrGemmaSampledOverExactClock{} times slower (Appendix~\ref{app:ablation_seeds}). On CLUTRR, SPACE reaches the equal-data checkpoint in about ten minutes while GRPO takes nine to ten hours, and on Super-CLEVR, 24 to 30 minutes versus 29 to 36 hours (Table~\ref{tab:training_time}). On CUB-200, GRPO was not feasible within the 40-epoch training budget that SFT and SPACE required, so we compare it only at equal clock time with the earlier frozen-backbone SPACE reader, the time that reader needed for its full run, where its Brier score is 0.90/1.42 against 0.26/0.38 for that reader. On CLUTRR, SPACE scores the full test set in about 29 seconds, the text methods in three to six minutes. All clocks exclude evaluation and checkpoint writing and are on one H100.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Generalization and in-distribution accuracy}
+SPACE keeps the advantage of GRPO (learning without argument demonstrations) without its compute cost, and the compiled program supplies the composition beyond the training range. SFT leads in distribution on most tasks, because it trains on argument labels that SPACE never sees, but falls off outside the training range on questions the program composes.
+
+\paragraph{Gradient quality and credit assignment}
+The analytic gradient carries more information per answer than a sampled reward. Because the
+program carries every argument distribution through to the answer, the answer loss returns a
+separate signal to each argument in proportion to how much the answer depends on it.
+When the reader is unsure between two readings, the gradient moves probability toward
+the reading that agrees with the answer. A sampled method instead draws one complete
+assignment, observes a single reward, and must infer from many such draws which
+argument was at fault. We isolate this effect by training the same adapter, with the same program, rules and lexical priors, from sampled rewards (three seeds, Appendix~\ref{app:ablation_seeds}). The untuned recipe collapses to an OOD accuracy of \rbAblationClutrrQwenUntunedSoft{} (Qwen) and \rbAblationClutrrGemmaUntunedSoft{} (Gemma) on CLUTRR. After a sweep over group size, learning rate and entropy bonus, which exact training did not need, sampled training matches SPACE on long CLUTRR chains with Qwen but trails it in distribution, trails it by \rbAblationClutrrGemmaSoftDiffAbs{} points with Gemma, and trails it by \rbAblationSuperclevrQwenSoftDiffAbs{} (Qwen) and \rbAblationSuperclevrGemmaSoftDiffAbs{} (Gemma) points on Super-CLEVR. On CUB-200, in frozen-backbone Gemma E2B controls, binary reward stays near 1\% while a shaped reward reaches 62\% with 24 times more program executions, against 69\% for exact training (Appendix~\ref{app:cub}). This is credit for agreeing with the answer, not supervision of the
+correct reading. It is only as sharp as the dependence of the answer on each argument, so when
+many assignments produce the same answer, the gradient spreads over all of them, including
+coincidental ones. Where the answer does not identify
+an argument, the adapter can predict argument values that are not literally true of the input but
+still lead the fixed program to the right answer (Appendix~\ref{app:cub}).
+
+\paragraph{Calibration}
+For a true answer marginal, SPACE makes the Bayes decision under the adapter's
+specified distribution, and its confidence is that answer's probability under the model.
+A typical language model performs the linguistic reading and the numerical or logical
+computation in the same network, and its output probability mixes uncertainty about
+what the text says with error in how the computation was carried out. Training on
+answers sharpens that output as a whole, so the confidence it reports no longer tracks
+either source. SPACE separates the computation and linguistic networks. Uncertainty enters only at reading the input
+into program arguments, and the fixed computation propagates that uncertainty under the semantics in Table~\ref{tab:semantics}. This calibration is conditional on argument beliefs that match the input, and a confidently
+wrong reading is propagated as faithfully as a correct one. Answer-trained CLUTRR edge beliefs
+mostly match the reference relations, but mean argument entropy separates SPACE's right and wrong
+answers only weakly (Table~\ref{tab:argument_labels}).
+Where answer-only training does not learn the readings, SPACE has no calibration benefit (Table~\ref{tab:results}).
+SPACE trains on the log loss
+of the answer, which is a proper scoring rule for the answer distribution (Appendix~\ref{app:theory}). That loss rewards reading
+distributions whose computed answer probabilities are calibrated, though not each reading distribution on
+its own, since different readings that produce the same answer receive the same loss. SFT gets the
+same kind of signal only from argument labels. GRPO maximizes expected reward, which a
+deterministic policy maximizes, so nothing in its objective keeps sampled answers spread in
+proportion to uncertainty. A known program is what lets answer-only training produce SFT-level
+calibration. A wrong committed answer receives the full Brier penalty.
+
+\paragraph{Learning through a model of the domain}
+The compiled program plays a role analogous to a known simulator in model-based
+reinforcement learning. Learning through its computation can replace sampled credit
+with derivatives, but someone must supply the domain model. SPACE requires these domain priors by design. On CLUTRR, the program knows that every answer is a legal relation, so it renormalizes over legal readings rather than scoring illegal readings as a failure answer that is never correct. Text baselines that apply the same rule through constrained decoding reach about the accuracy of SPACE (Table~\ref{tab:rb_constrained}). On Super-CLEVR, the adapter also uses lexical priors: each program slot points to a question word of its own attribute type, scored by embedding similarity to the value's surface forms; a word-order prior orders the slots; and a mask matches the number of relation, part and attribute slots to the words that name them (Appendix~\ref{app:superclevr}). At 8,192 training questions, removing these priors drops OOD accuracy on a 3,000-question test sample from \rbNoPriorQwenSpaceAcc{} to \rbNoPriorQwenAcc{} on Qwen and from \rbNoPriorGemmaSpaceAcc{} to \rbNoPriorGemmaAcc{} on Gemma, because the correct answer is then unreachable for most training questions (Appendix~\ref{app:no_lexical_priors}). The same lexical rule does not help the text baselines (Appendix~\ref{app:constrained_decoding}). These priors are domain engineering that SPACE needs and a text tool call does not. Standard tool use trades
+this structured gradient for a common text interface to many tools. SPACE's style of execution
+therefore provides a more specialized alternative to broad tool use in exchange for more favorable training dynamics. 
+
+\subsection{Limitations}
+\label{sec:conditions}
+
+The reading adapter is the central bottleneck, and its difficulty depends on how much
+of the program's structure the input defines. Local readings such as a relationship in
+CLUTRR or visual attributes in CUB are straightforward. Super-CLEVR lies in between: the adapter must compose intermediate values, but it recovers the composition from answers because each argument is used only once. GSM8K requires the adapter
+to recover the structure of the arguments itself; even with the reference wiring given, SPACE stays far below SFT there (Appendix~\ref{app:gsm}). SATBench supplies no task-loss gradient in the recorded runs, because its top candidate readings agree on the verdict and make the answer mixture locally constant. Each new tool also has an engineering cost: we write its tensor kernels by hand and compile only their wiring (Appendix~\ref{app:programs}), and tool selection or composition is outside this study. The exact gradient also needs an initial adapter under which the correct answer is reachable: on Super-CLEVR, hand-written lexical priors provide it, and without them the answer is unreachable for about 70\% of training questions and training does not start.
+
+
+Even where the program is tractable in principle, maintaining the factored belief state may not be feasible in practice. The belief is factored across arguments, so it cannot represent correlated ambiguity, such as two readings that are plausible only together. On GSM8K and SATBench the state space is too large for exact enumeration, so the program retains only the top-$K$ most probable values at each step, an approximation whose gradient is not the exact derivative of the full marginal. The failures on those two datasets are therefore confounded, the poor performance may stem from the approximate gradient, from the adapter's inability to recover the program structure, from the sparse training signal, or from some combination of all three.
+
+The comparisons report means of three seeds per method, except CUB-200 GRPO and the GSM8K and SATBench text baselines, which have one run each (Table~\ref{tab:results}; Appendix~\ref{app:baseline_seeds}). As learning-rate schedules differ, Appendix~\ref{app:review_controls} also reports checkpoints selected on validation data.
+
+\subsection{Future work}
+
+A next step is to read more structured arguments, perhaps using the language model's
+chain of thought to expose structure that a parallel adapter misses.  Sparse verdicts such as SATBench also motivate training signals that identify useful clause-level changes. GSM8K may need better number reading as well as a neural virtual machine that searches for the operation sequence given a belief state.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Running the compiled program inside the model lets answer supervision reach every argument with
+an exact gradient. Together, the adapter and this gradient let SPACE match GRPO in about 2\% of
+its training time and come close to the out-of-distribution accuracy of argument SFT without argument
+labels, on both tested VLM backbones; ablating either part lowers accuracy on most datasets and backbones. At inference, the same
+design conditions each answer on the program accepting its reading, a built-in form of
+constrained decoding. The benefit is
+conditional on tractable uncertainty computation and learnable arguments. SPACE is practical where readings are both local and ambiguous, and
+the input supplies the composition. Standard LLM training is more effective where the model
+must recover the program structure itself or the answer carries too little information to credit
+each argument. These results demonstrate where internal symbolic
+computation can help and where a more capable language-to-program interface is still needed.
+
+\section*{AI use statement}
+We used generative AI tools as coding and writing assistants throughout this work. AI
+assistants helped write and refactor experiment, training and analysis code, and helped
+draft and edit the text of this paper. We did not use generative AI tools to generate
+research ideas, to select or interpret results, or to produce any reported number; every
+figure, table and macro in this paper is generated from recorded run artifacts by the
+scripts released with the code. All AI-assisted code was reviewed by the authors and is
+covered by the behavioral tests described in the reproducibility statement, and all
+AI-assisted text was read and revised by the authors. We take responsibility for the
+final content of this work, including its text, claims and artifacts.
+
+\section*{Ethics statement}
+This work uses only public benchmarks \citep{sinha_clutrr_2019, cobbe_training_2021,
+wah_cub_2011, li_superclevr_2023, wei_satbench_2025} under their released licenses, and
+it involves no human subjects, no private data and no new data release. CUB-200 contains
+photographs of birds, not people. The method reports a calibrated confidence with each
+answer, which is intended to make a wrong answer easier to detect, but that calibration
+is conditional on argument beliefs that match the input, so a confidently misread input is reported as
+confidently as a correct one; this limit is stated in Section~\ref{sec:discussion}. We
+see no other ethical concerns specific to this work.
+
+\section*{Reproducibility statement}
+The released code (\url{https://github.com/tonydavis629/embedded_programs}) includes the compiler, both readouts, behavioral tests, the timestamped
+configuration of every reported run and its per-example scored predictions, from which one script
+recomputes the results table and the appendix controls (Appendix~\ref{app:config}). All metrics retain the declared evaluation
+pools, and paired summaries consume saved correctness flags. Appendix~\ref{app:config} records training recipes;
+Appendices~\ref{app:clutrr} and~\ref{app:sat} record training-overlap checks.
+
+\bibliography{refs}
+\bibliographystyle{iclr2027_conference}
+\clearpage
+\appendix
+\input{appendices/method}
+\input{appendices/protocol}
+\input{appendices/results_table}
+\input{appendices/additional_controls}
+\input{appendices/constrained_decoding}
+\input{appendices/seed_controls}
+\input{appendices/brier}
+\input{appendices/zero_shot_native}
+\input{appendices/grpo_legal_brier}
+\input{appendices/clutrr}
+\input{appendices/clutrr_spread}
+\input{appendices/cub}
+\input{appendices/superclevr}
+\input{appendices/superclevr_controls}
+\input{appendices/gsm}
+\input{appendices/sat}
+\input{appendices/vtok}
+\input{appendices/programs}
+\input{appendices/related}
+\input{appendices/figure_tables}
+\input{appendices/theory}
+\end{document}

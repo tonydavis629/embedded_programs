@@ -1,0 +1,213 @@
+{
+ "job": {
+  "key": "cub_qwen_GRPO_clock",
+  "task": "cub",
+  "backbone": "qwen",
+  "method": "GRPO",
+  "source_summary": "runs/cub/qwen/eval/grpo_clock/summary.json",
+  "source_summary_sha256": "3e9230695f418b72843105fc3584cce747d772bf23bed3692cdb9102d5513ed9",
+  "training_config": {
+   "task": "cub",
+   "backbone": "qwen",
+   "seed": 0,
+   "device": "cuda:2",
+   "cpu_threads": 4,
+   "vlm": "models/qwen35_4b",
+   "database_root": "data/raw/cub_200/CUB_200_2011",
+   "database_identity": [
+    {
+     "path": "data/raw/cub_200/CUB_200_2011/attributes/attributes.txt",
+     "sha256": "d5b158c197a8548071114150b2384c55cbd8881b32e57816c6ccc1437e946a1a"
+    },
+    {
+     "path": "data/raw/cub_200/CUB_200_2011/attributes/class_attribute_labels_continuous.txt",
+     "sha256": "2f253a4be38f8c55f30d8456e845edf3d45bd6349504b4401ef464b78a4647bb"
+    },
+    {
+     "path": "data/raw/cub_200/CUB_200_2011/classes.txt",
+     "sha256": "66a884364a73edde6c71eeb7fd5d8bb791e80979b64759bd6a5d5d209bdc02ba"
+    }
+   ],
+   "manifest": "data/cub/arguments/cub/manifest.json",
+   "example_order": {
+    "path": "data/shared/one_pass_design/cub_first_epoch_order.json",
+    "sha256": "f7593b87fa49711430057ef1da04fc45e1c153a2677c6f4b22812c94e039b3d6"
+   },
+   "base_identity": {
+    "path": "data/shared/base_identity/qwen.json",
+    "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+   },
+   "lora_rank": 16,
+   "lora_alpha": 32,
+   "batch_size": 8,
+   "micro_batch": 1,
+   "gen_batch": 64,
+   "inference_gen_batch": 64,
+   "eval_batch": 64,
+   "validation_limit": 599,
+   "max_new": 512,
+   "mlp_checkpointing": true,
+   "time_schedule": false,
+   "evaluate_final": false,
+   "upstream_seconds": 0,
+   "protocol_version": "cub_qwen35_4b_human_attributes_masked_tensor_lookup_v1",
+   "selected_presentations": 5395,
+   "training_allocation_presentations": 5395,
+   "selection_note": "One archived epoch order (5395 images), same as SPACE epoch 1. Fixed final weights.",
+   "accounting_note": "Record all elapsed time, preprocessing, prior attempts, checks and evaluation separately. Equal retained training data, not equal compute.",
+   "method": "GRPO",
+   "phase": "final",
+   "learning_rate": 1e-05,
+   "cap_seconds": 7776000,
+   "max_steps": 675,
+   "data_marks": [
+    5395
+   ],
+   "supervision": {
+    "answers": true,
+    "program": "none",
+    "program_sources": [],
+    "inherited": []
+   },
+   "G": 8,
+   "temperature": 1.0,
+   "w_kl": 0.01,
+   "output_dir": "runs/cub/qwen/grpo",
+   "comparison_presentations": 5395,
+   "equal_data_target": 5395,
+   "checkpoint_selection": "Prescribed final one-pass checkpoint; no development/test score selection.",
+   "equal_data_design": "Exactly one complete frozen eligible pool per method and backbone; no dropped final batch, no score-based checkpoint selection. Eight GRPO rollouts per question are additional compute, not eight unique training questions.",
+   "max_image_pixels": 401408,
+   "native_tool": {
+    "mode": "call",
+    "max_new": 512
+   },
+   "clock_marks": [
+    272.49478616192937
+   ],
+   "native_rerun": {
+    "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count",
+    "overrides": {},
+    "rollout_batch": {
+     "size": 64,
+     "benchmark": "data/20260921_171500_cub_qwen_rollout_batch/summary.json"
+    }
+   },
+   "stop_after_clock_seconds": 272.49478616192937,
+   "config_path": "configs/cub/qwen/train/grpo.json",
+   "resume": false
+  },
+  "checkpoint": {
+   "step": 5,
+   "path": "runs/cub/qwen/grpo/checkpoints/step_0000005",
+   "seconds": 288.9871486816555,
+   "examples": 40,
+   "marks": [
+    "clock_272.495s",
+    "pilot_final"
+   ]
+  },
+  "weights_sha256": "9b5888d70bc1ebf95f343483818c98c7b81ead0b0b7c201b46bc16a1feaf2344",
+  "inputs": {
+   "path": "records/calibration/brier/inputs/cub.jsonl",
+   "sha256": "e5e1042a2dda8bed8ce84a04722cb2ccf368d9b04e3aee72c2efc401c353f51d"
+  },
+  "answers": "data/cub/training_pool/cub/test.answers.jsonl",
+  "generation_batch": 64,
+  "output_dir": "records/calibration/brier/cub_qwen_GRPO_clock"
+ },
+ "status": "complete",
+ "samples_per_question": 8,
+ "seed": 1859417391,
+ "seconds": 551.4685558788478,
+ "prompt_sha256": "c1e955b742046464663b8a11bf7ea288b00d7bda9105484e3ffc36a9f8401432",
+ "attempted_batches": [
+  64
+ ],
+ "environment": {
+  "torch": "2.10.0+cu128",
+  "generation_config": {
+   "max_length": null,
+   "max_new_tokens": null,
+   "min_length": null,
+   "min_new_tokens": null,
+   "early_stopping": null,
+   "max_time": null,
+   "stop_strings": null,
+   "do_sample": null,
+   "num_beams": null,
+   "use_cache": true,
+   "cache_implementation": null,
+   "cache_config": null,
+   "temperature": null,
+   "top_k": null,
+   "top_p": null,
+   "min_p": null,
+   "top_h": null,
+   "typical_p": null,
+   "epsilon_cutoff": null,
+   "eta_cutoff": null,
+   "repetition_penalty": null,
+   "encoder_repetition_penalty": null,
+   "length_penalty": null,
+   "no_repeat_ngram_size": null,
+   "bad_words_ids": null,
+   "renormalize_logits": null,
+   "forced_bos_token_id": null,
+   "forced_eos_token_id": null,
+   "remove_invalid_values": null,
+   "exponential_decay_length_penalty": null,
+   "suppress_tokens": null,
+   "begin_suppress_tokens": null,
+   "sequence_bias": null,
+   "token_healing": null,
+   "guidance_scale": null,
+   "watermarking_config": null,
+   "num_return_sequences": null,
+   "output_attentions": null,
+   "output_hidden_states": null,
+   "output_scores": null,
+   "output_logits": null,
+   "return_dict_in_generate": null,
+   "pad_token_id": null,
+   "bos_token_id": null,
+   "eos_token_id": 248044,
+   "encoder_no_repeat_ngram_size": null,
+   "decoder_start_token_id": null,
+   "is_assistant": null,
+   "num_assistant_tokens": null,
+   "num_assistant_tokens_schedule": null,
+   "assistant_confidence_threshold": null,
+   "prompt_lookup_num_tokens": null,
+   "max_matching_ngram_size": null,
+   "assistant_early_exit": null,
+   "assistant_lookbehind": null,
+   "target_lookbehind": null,
+   "compile_config": null,
+   "disable_compile": null,
+   "continuous_batching_config": null,
+   "low_memory": null,
+   "penalty_alpha": null,
+   "dola_layers": null,
+   "diversity_penalty": null,
+   "num_beam_groups": null,
+   "constraints": null,
+   "force_words_ids": null,
+   "prefill_chunk_size": null,
+   "_from_model_config": true,
+   "transformers_version": "5.6.2"
+  }
+ },
+ "calls": {
+  "path": "records/calibration/brier/cub_qwen_GRPO_clock/calls.jsonl",
+  "sha256": "c5643eab0eb1ae1a61dfbdbf863742386723298aaeeda7169f5936cbc0c1ee9a"
+ },
+ "predictions": {
+  "path": "records/calibration/brier/cub_qwen_GRPO_clock/counts.predictions.jsonl",
+  "sha256": "92b3b5ada01e37bb2e60240e1bc078bb8543d4a9561cf82258a69fd1f1b85305"
+ },
+ "scored": {
+  "path": "records/calibration/brier/cub_qwen_GRPO_clock/counts.scored.jsonl",
+  "sha256": "740d07fecb3ad82489e9797ce9260b3d9403ebe771331aee7cc16b860857b0e3"
+ }
+}

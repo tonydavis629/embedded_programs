@@ -1,0 +1,57 @@
+{
+ "created_at_utc": "2026-09-24T15:23:38.891134+00:00",
+ "output_dir": "records/result_tokens/end_to_end",
+ "master_config": "configs/result_tokens/end_to_end.json",
+ "cells": [
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "evaluation_summary": "records/superclevr/gemma/result_tokens/readback_test/summary.json"
+  },
+  {
+   "task": "cub",
+   "backbone": "qwen",
+   "evaluation_summary": "records/cub/qwen/result_tokens/readback_test/summary.json"
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "evaluation_summary": "records/superclevr/qwen/result_tokens/readback_test/summary.json"
+  },
+  {
+   "task": "cub",
+   "backbone": "gemma",
+   "evaluation_summary": "records/cub/gemma/result_tokens/readback_test/summary.json"
+  },
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "evaluation_summary": "records/clutrr/qwen/result_tokens/readback_test/summary.json"
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "evaluation_summary": "records/clutrr/gemma/result_tokens/readback_test/summary.json"
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "evaluation_summary": "records/gsm8k/qwen/result_tokens/readback_test/summary.json"
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "evaluation_summary": "records/gsm8k/gemma/result_tokens/readback_test/summary.json"
+  },
+  {
+   "task": "sat",
+   "backbone": "qwen",
+   "evaluation_summary": "records/sat/qwen/result_tokens/readback_test/summary.json"
+  },
+  {
+   "task": "sat",
+   "backbone": "gemma",
+   "evaluation_summary": "records/sat/gemma/result_tokens/readback_test/summary.json"
+  }
+ ]
+}

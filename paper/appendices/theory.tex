@@ -1,0 +1,30 @@
+\FloatBarrier
+\section{What answer-only training determines}
+\label{app:theory}
+Let $P_q(y\mid x)$ denote the answer distribution that the program computes from the beliefs $q(\cdot\mid x)$: Equation~\ref{eq:marginal}, its renormalization over legal readings on CLUTRR, or the table relaxation on CUB-200. Invalid or pruned readings count as a failure answer, so $P_q(\cdot\mid x)$ is a distribution over answers, and all that the statements below use is that it is a fixed function of $q(\cdot\mid x)$. Training minimizes the answer log loss $\mathcal{L}(q)=\mathbb{E}_{(x,y)}[-\log P_q(y\mid x)]$, where answers follow an unknown conditional distribution $p^\star(y\mid x)$. Both propositions are standard facts about the log loss, stated for this setting; they concern the population optimum and say nothing about finite data or about whether optimization reaches the optimum.
+
+This appendix restates Propositions~\ref{prop:calibration} and~\ref{prop:identification} of Section~\ref{sec:foundations} with the same numbers, extends Proposition~\ref{prop:identification} with part (b), and proves both.
+\newenvironment{restatedprop}[1]{\renewcommand{\theproposition}{\ref{#1}}\renewcommand{\theHproposition}{restated.#1}\addtocounter{proposition}{-1}\begin{proposition}}{\end{proposition}}
+\begin{restatedprop}{prop:calibration}[Calibration at the optimum]
+Suppose the adapter class contains beliefs $q^\star$ with $P_{q^\star}(\cdot\mid x)=p^\star(\cdot\mid x)$ for almost every $x$. Then the minimizers of $\mathcal{L}$ are exactly the beliefs with $P_q(\cdot\mid x)=p^\star(\cdot\mid x)$ for almost every $x$, and their answer probabilities are calibrated: for every answer $y$ and value $c$, $\Pr[Y=y\mid P_q(y\mid X)=c]=c$. This holds whether or not the argument values in $q$ are literally true of the input.
+\end{restatedprop}
+\begin{proof}
+For each $x$, $\mathbb{E}_{y\sim p^\star(\cdot\mid x)}[-\log P_q(y\mid x)]=H(p^\star(\cdot\mid x))+\mathrm{KL}(p^\star(\cdot\mid x)\,\|\,P_q(\cdot\mid x))$. The entropy term does not depend on $q$, and the divergence is nonnegative and zero exactly when the two distributions are equal, so under the assumption the minimizers are the stated set. For such $q$, $\Pr[Y=y\mid P_q(y\mid X)=c]=\mathbb{E}[p^\star(y\mid X)\mid P_q(y\mid X)=c]=c$.
+\end{proof}
+The expected 0-1 reward that GRPO maximizes has no such property: for each $x$ it is maximized by a policy that always returns a most probable answer, so a policy's sampling frequencies need not match $p^\star$ at the optimum. Commit returns one reading and so gives no answer distribution of its own.
+
+\begin{restatedprop}{prop:identification}[Answers identify beliefs only up to the answer distribution]
+(a) $\mathcal{L}(q)$ depends on $q$ only through the answer distributions $P_q(\cdot\mid x)$. Hence any two belief functions $q,q'$ with $P_q(\cdot\mid x)=P_{q'}(\cdot\mid x)$ for almost every $x$ have the same loss, and answer-only training cannot prefer one to the other. For example, when $P_q$ is computed from $f$ by Equation~\ref{eq:marginal} or its legal renormalization, if $g=(g_1,\dots,g_k)$ permutes the values of each argument separately (preserving legality on CLUTRR) and $f(g(a))=f(a)$ for every $a$, then relabeling every belief by $g$ leaves the loss unchanged.
+(b) For Equation~\ref{eq:marginal} with $q_i=\mathrm{softmax}(s_i)$ and correct answer $y^\star$,
+\begin{equation*}
+\frac{\partial\,(-\log P_q(y^\star\mid x))}{\partial s_i(v)}=-\,q_i(v\mid x)\,\frac{P_q(y^\star\mid x,a_i=v)-P_q(y^\star\mid x)}{P_q(y^\star\mid x)},
+\end{equation*}
+where $P_q(y^\star\mid x,a_i=v)$ is the answer probability with argument $i$ fixed to $v$ and the others kept at their beliefs.
+\end{restatedprop}
+\begin{proof}
+(a) The loss is an expectation of $-\log P_q(y\mid x)$, so it is a function of $P_q$ alone. For the example, $f(g(a))=f(a)$ means the relabeled beliefs give each answer the same total mass. (b) Equation~\ref{eq:marginal} is linear in $q_i$, with $\partial P_q(y^\star\mid x)/\partial q_i(v)=P_q(y^\star\mid x,a_i=v)=:c_v$ and $\sum_u q_i(u)\,c_u=P_q(y^\star\mid x)$. The softmax Jacobian $\partial q_i(u)/\partial s_i(v)=q_i(u)(\delta_{uv}-q_i(v))$ then gives $\partial\log P_q/\partial s_i(v)=q_i(v)(c_v-P_q)/P_q$.
+\end{proof}
+Part (b) is the credit that Equation~\ref{eq:marginal} assigns; the five programs compute approximations of it (Table~\ref{tab:programs}). A value is raised exactly when fixing it gives the correct answer a higher probability than the current beliefs do, so every value that always leads to the correct answer is raised. Because one adapter reads all questions, the beliefs it can reach are constrained jointly by all training answers, and the outcomes on CLUTRR, CUB-200, GSM8K and SATBench reflect parts (a) and (b).
+On CLUTRR, the same relation words recur across stories in many combinations, so few relabelings of the edges keep every answer, and answer-trained edges are about as accurate as edges trained on edge labels (\rdClutrrQwenOODEdgeAcc{} against \rdClutrrQwenOODSftEdgeAcc{} OOD on Qwen, Table~\ref{tab:argument_labels}).
+On CUB-200, many attribute assignments select the same species through the fixed table, so species answers train attribute evidence that identifies the bird but do not determine which per-image attribute values the adapter reports. On GSM8K, many operation wirings give the correct number for one question, and part (b) credits all of them. In the GSM-Symbolic diagnostic of Appendix~\ref{app:gsm}, which used an earlier recipe, these coincidental wirings do not carry over to other questions: answer-consistent wiring falls from 0.338 at three numbers to 0.015 and 0.042 at five and six. On the paper recipe, even with the wiring given, Soft reaches only \rbOrderQwenClampSubsetAcc{} (Qwen) and \rbOrderGemmaClampSubsetAcc{} (Gemma) on the questions with a reference program.
+On SATBench, all retained formula hypotheses give the same verdict, so $P_q(y^\star\mid x,a_i=v)=P_q(y^\star\mid x)$ for every value $v$, and by part (b) the gradient is exactly zero, as recorded on every update (Appendix~\ref{app:sat}).

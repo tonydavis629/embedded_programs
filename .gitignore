@@ -1,0 +1,17 @@
+__pycache__/
+*.py[oc]
+.venv/
+*.egg-info/
+
+# Built inputs, model weights and run outputs live outside version control (see README).
+/data/
+/models/
+/runs/
+
+# LaTeX build outputs
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.fls
+paper/main.pdf

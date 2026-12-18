@@ -1,0 +1,34 @@
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds, calc,
+                shapes.geometric, shapes.misc, matrix, decorations.pathreplacing}
+
+\definecolor{cLLM}{RGB}{210,227,247}      %
+\definecolor{cLLMb}{RGB}{40,99,166}
+\definecolor{cHead}{RGB}{201,235,229}     %
+\definecolor{cHeadb}{RGB}{27,133,108}
+\definecolor{cSolver}{RGB}{208,238,203}   %
+\definecolor{cSolverb}{RGB}{52,140,49}
+\definecolor{cData}{RGB}{237,237,237}     %
+\definecolor{cDatab}{RGB}{135,135,135}
+\definecolor{cExt}{RGB}{250,218,215}      %
+\definecolor{cExtb}{RGB}{192,57,43}
+\definecolor{cVtok}{RGB}{228,214,243}     %
+\definecolor{cVtokb}{RGB}{125,76,176}
+
+\tikzset{
+  blk/.style={rounded corners=2pt, draw, align=center, font=\small\sffamily,
+              inner sep=4pt, minimum height=8mm, line width=0.6pt},
+  llm/.style={blk, fill=cLLM, draw=cLLMb},
+  head/.style={blk, fill=cHead, draw=cHeadb},
+  solver/.style={blk, fill=cSolver, draw=cSolverb},
+  data/.style={blk, fill=cData, draw=cDatab},
+  ext/.style={blk, fill=cExt, draw=cExtb},
+  vtok/.style={blk, fill=cVtok, draw=cVtokb},
+  io/.style={align=center, font=\small\sffamily\itshape},  %
+  arr/.style={-{Stealth[length=2.2mm,width=1.8mm]}, line width=0.7pt},
+  arrd/.style={arr, dashed},
+  lbl/.style={font=\scriptsize\sffamily, inner sep=1.5pt,
+              fill=white, rounded corners=1pt},
+  grp/.style={rounded corners=4pt, draw=cSolverb, dashed, line width=0.9pt},
+  grplab/.style={font=\scriptsize\sffamily\bfseries, text=cSolverb},
+  note/.style={font=\scriptsize\sffamily, align=center},
+}

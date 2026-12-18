@@ -1,0 +1,103 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 128,
+   "acc": 0.8359375,
+   "ece": 0.6233601520255809,
+   "binary_log_loss": 3.5912234259421454,
+   "brier": 0.5251285924178525,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 1.0,
+     "min_conf": 0.6100343719894872
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 1.0,
+     "min_conf": 0.41781957949930537
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.96875,
+     "min_conf": 0.050310669931688035
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.9166666666666666,
+     "min_conf": 0.00041455859038217526
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.8359375,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.9921875
+  },
+  "soft": {
+   "n": 128,
+   "acc": 0.8203125,
+   "ece": 0.13898899734252032,
+   "binary_log_loss": Infinity,
+   "brier": 0.15822892615692247,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 0.6923076923076923,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 0.78125,
+     "min_conf": 0.9999999999999999
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.828125,
+     "min_conf": 0.9199018259541505
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.8333333333333334,
+     "min_conf": 0.7553127635291584
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.8203125,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.9921875
+  }
+ },
+ "seconds": 281.204033636488,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (program-supervised)",
+  "answer_supervised": false,
+  "program_supervised": true,
+  "direct_program_supervision": "direct",
+  "program_sources": [
+   "data/sat/splits/train.jsonl training coordinate clauses only"
+  ],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "records/seeds/sat_qwen_s1/evaluation/step_0000400/validation.predictions.jsonl",
+  "sha256": "31300d9c522044d7e6a4f235762ae8fb7c44f9ac671f84d319ddab62517ee072"
+ },
+ "split": "validation"
+}

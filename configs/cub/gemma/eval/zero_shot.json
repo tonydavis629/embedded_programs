@@ -1,0 +1,20 @@
+{
+ "run_dir": "runs/cub/gemma/sft_plain_text",
+ "data_presentations": 0,
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "native_tool": {
+  "mode": "call",
+  "max_new": 384
+ },
+ "eval_batch": 16,
+ "inference_gen_batch": 16,
+ "source_weights_sha256": "2f031ba68a3543cacdc0a5de48ffa21ba41f479060c82026dba4301deb453a01",
+ "output_dir": "runs/cub/gemma/eval/zero_shot",
+ "device": "cuda:0",
+ "base_identity": {
+  "path": "data/shared/base_identity/gemma.json",
+  "sha256": "913a151e5487a1c4cb2ca01fbc35a4050fb5d5e43114df8471a21f2a24e1a7dd"
+ },
+ "dispatch_note": "CUB Gemma zero-shot floor in one unsharded run at batch 16. The two-shard run (20260921_143000_..._batch16_shard0/1: accuracy 0.108 and 0.117) could not be merged: the duplicated 599-image development passes differed in 119 predictions (run-to-run nondeterminism of greedy decoding), so the fitted calibrators differed. One run has one development pass. Thinking off, keyword schema, cap 384, same untrained source and 599 development images."
+}

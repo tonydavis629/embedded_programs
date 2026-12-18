@@ -1,0 +1,9 @@
+task: gsm8k
+backbone: qwen
+mode: cot
+reward: rlcr
+seed: 0
+device: cuda:3
+gen_batch: 8
+max_new: 512
+output_dir: runs/gsm8k/qwen/eval/cot

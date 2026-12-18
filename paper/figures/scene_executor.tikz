@@ -1,0 +1,21 @@
+\begin{tikzpicture}[node distance=10mm and 11mm]
+  \node[data, text width=31mm] (scene)
+    {$Q\in[0,1]^{10\times673}$\\$R\in[0,1]^{10\times10\times4}$\\object and relation laws};
+  \node[solver, right=of scene, text width=28mm] (filter)
+    {$m_i=\sum_sQ_{is}I(s)$\\attribute filter};
+  \node[solver, right=of filter, text width=29mm] (context)
+    {$Q^{(c)},R^{(c)},w_c$\\anchor-conditioned contexts};
+  \node[solver, right=of context, text width=32mm] (count)
+    {$C_i^{(c)}(k)$\\count / query / comparison};
+  \node[solver, right=of count, text width=34mm] (sum)
+    {$W_y=\sum_{p,c}w_p w_c A_y^{(p,c)}$\\answer masses};
+  \draw[arr] (scene) -- (filter);
+  \draw[arr] (filter) -- (context);
+  \draw[arr] (context) -- (count);
+  \draw[arr] (count) -- (sum);
+  \node[data, below=of context, text width=50mm] (parts)
+    {part laws $Q^{\rm part}$\\program mixture $\{(p,w_p)\}$};
+  \draw[arr] (parts) -- (context);
+  \node[note, below=of count, xshift=18mm, text width=62mm]
+    {$C_i(k)=(1-m_i)C_{i-1}(k)+m_i C_{i-1}(k-1)$};
+\end{tikzpicture}

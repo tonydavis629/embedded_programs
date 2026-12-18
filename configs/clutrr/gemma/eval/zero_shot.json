@@ -1,0 +1,15 @@
+{
+ "run_dir": "runs/clutrr/gemma/grpo_plain_text",
+ "data_presentations": 0,
+ "output_dir": "runs/clutrr/gemma/eval/zero_shot",
+ "device": "cuda:0",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "native_tool": {
+  "mode": "call",
+  "max_new": 128
+ },
+ "base_identity": null,
+ "eval_batch": 64,
+ "inference_gen_batch": 64
+}

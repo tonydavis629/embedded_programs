@@ -1,0 +1,14 @@
+\begin{table}[h]\centering\scriptsize
+\caption{Top-label CORP decomposition of each method\textquotesingle s own confidence on the full test pools (5,794 CUB test images). MCB is the miscalibration term (lower is better) for raw confidence, after setting failed calls to zero confidence (gated), and after the development-fitted map (dev); DSC is discrimination. --- marks a checkpoint that does not exist.}
+\label{tab:corp_cub_live}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllccccc}\toprule
+Dataset & Backbone & Method & Accuracy & MCB raw & MCB gated & MCB dev & DSC \\\midrule
+CUB-200 & Qwen & SFT & 0.440 & 0.308 & 0.275 & 0.002 & 0.001 \\
+CUB-200 & Qwen & GRPO & --- & --- & --- & --- & --- \\
+CUB-200 & Qwen & SPACE Soft & 0.866 & 0.012 & 0.012 & 0.001 & 0.030 \\
+CUB-200 & Gemma & SFT & 0.418 & 0.329 & 0.279 & 0.002 & 0.001 \\
+CUB-200 & Gemma & GRPO & --- & --- & --- & --- & --- \\
+CUB-200 & Gemma & SPACE Soft & 0.817 & 0.013 & 0.013 & 0.004 & 0.045 \\
+\bottomrule
+\end{tabular}\end{table}

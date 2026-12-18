@@ -1,0 +1,35 @@
+{
+ "item": "superclevr_no_lexical_priors",
+ "control_phase": "evaluate",
+ "run_dir": "runs/superclevr/qwen/controls/no_lexical_prior_8192",
+ "data_presentations": 8192,
+ "output_dir": "runs/superclevr/qwen/controls/no_lexical_prior_8192_eval",
+ "device": "cuda:3",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "test_sample": {
+  "n": 3000
+ },
+ "test_splits": [
+  "test_small",
+  "test_big"
+ ],
+ "n_boot": 10000,
+ "bootstrap_seed": 0,
+ "latest_start_utc": "2027-01-01T00:00:00+00:00",
+ "base_identity": {
+  "path": "data/base_identity/no_lexical_prior/qwen.json",
+  "sha256": "d2924ac40f97c8fb3f1d4a5ed58ee3855e5c4c5d9507840b8f44d918e7e63ec4"
+ },
+ "reference_scored": {
+  "test_small": {
+   "path": "runs/20260918_130053_paper_superclevr_space_lexical_v3_data8192_final_evaluation/step_0001024/test_small.scored.jsonl",
+   "sha256": "e37bfe25d50855ff8c73302c64431d20fdaa1fd2b1e25e4aa10b5cef2511ad35"
+  },
+  "test_big": {
+   "path": "runs/20260918_130053_paper_superclevr_space_lexical_v3_data8192_final_evaluation/step_0001024/test_big.scored.jsonl",
+   "sha256": "e4c95506938680b8619dfbdeb26b6c08c92bc14ca5d14daf9c70db56e4d8c6de"
+  }
+ },
+ "result_log": "records/controls/superclevr_no_lexical_priors/script_log.md"
+}

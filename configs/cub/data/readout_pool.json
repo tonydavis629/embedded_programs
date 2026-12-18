@@ -1,0 +1,20 @@
+{
+ "checkpoint": "models/cub_reader/cub_loglik_soft_L18_e2b.pt",
+ "train_cache": "data/cub/cache_train_L18_e2b.pt",
+ "test_cache": "data/cub/cache_test_L18_e2b.pt",
+ "archive": "data/20260902_cub_call_convention.json",
+ "archive_key": "cub_loglik_soft_L18_e2b",
+ "database_root": "data/raw/cub_200/CUB_200_2011",
+ "symbolic_files": [
+  "data/raw/cub_200/CUB_200_2011/attributes/class_attribute_labels_continuous.txt",
+  "data/raw/cub_200/CUB_200_2011/attributes/attributes.txt",
+  "data/raw/cub_200/CUB_200_2011/classes.txt"
+ ],
+ "ordering_files": [
+  "data/raw/cub_200/CUB_200_2011/images.txt",
+  "data/raw/cub_200/CUB_200_2011/image_class_labels.txt",
+  "data/raw/cub_200/CUB_200_2011/train_test_split.txt"
+ ],
+ "n_replay": 128,
+ "output_dir": "data/cub/readout_pool"
+}

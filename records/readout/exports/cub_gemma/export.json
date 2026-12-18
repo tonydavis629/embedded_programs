@@ -1,0 +1,23 @@
+{
+ "checkpoint": "runs/cub/gemma/controls/frozen_reader/checkpoints/epoch_040.pt",
+ "replay": {
+  "n": 11588,
+  "changed_answers": 0,
+  "max_absolute_confidence_change": 0.0
+ },
+ "rows": 5794,
+ "archived_predictions": {
+  "path": "runs/cub/gemma/controls/frozen_reader_eval/test.predictions.jsonl",
+  "sha256": "d4037beb3765599f09f3d303a428a55be25ef22a5ce6bad712e15fd2b23a0bc3"
+ },
+ "database_root": "data/raw/cub_200/CUB_200_2011",
+ "source": {
+  "name": "cub_gemma",
+  "task": "cub",
+  "backbone": "gemma",
+  "summary": "runs/cub/gemma/controls/frozen_reader_eval/summary.json"
+ },
+ "config": "configs/readout/export.json",
+ "config_sha256": "3dfb8c483247c9e102f9b80357595c97ea5f4d345fa578904d1746d9a4c1d220",
+ "seconds": 57.09215372428298
+}

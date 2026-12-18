@@ -1,0 +1,20 @@
+{
+ "config": "configs/clutrr/qwen/controls/belief_export.json",
+ "source_summary": "runs/clutrr/qwen/eval/space/summary.json",
+ "source_sha256": "22a36f4c0b2218aaa92da0b8a7fa9e275f3bf15500afaf3f55b843e7f1bf32db",
+ "base_identity": {
+  "path": "data/shared/base_identity/qwen.json",
+  "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+ },
+ "checkpoint": "runs/clutrr/qwen/space/checkpoints/step_0002048",
+ "weights_sha256": "b0889fe75684552ed8f85f0fd9d8c11c128f5014ea8499dc457d8642218985f5",
+ "inputs": {
+  "path": "records/calibration/corp/clutrr.inputs.jsonl",
+  "sha256": "f96fdfde6e85f367027275b00c1b9ba6773712b93e6e6806ff23a76a8f57b31a"
+ },
+ "n_questions": 512,
+ "beliefs": {
+  "path": "runs/clutrr/qwen/controls/belief_export/beliefs.jsonl",
+  "sha256": "3c730b5b4c4bd01a1953c99191ef6741f5ea1e8aa67ca4687dfe3bebcfae1130"
+ }
+}

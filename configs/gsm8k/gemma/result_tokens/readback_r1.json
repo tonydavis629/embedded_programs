@@ -1,0 +1,42 @@
+{
+ "entry": {
+  "name": "gsm8k_gemma_table1",
+  "task": "gsm8k",
+  "family": "gemma",
+  "base": "models/gemma4_e4b_it",
+  "checkpoint": "runs/gsm8k/gemma/space/checkpoints/step_0000512/trainable.pt",
+  "reader_artifact": {
+   "path": "runs/gsm8k/gemma/space/checkpoints/step_0000512/trainable.pt",
+   "sha256": "523f94869fae477570283a49e8a880688eb986ed18d1890428641b0f0782fdc5"
+  },
+  "task_config": "configs/gsm8k/gemma/train/space.json",
+  "read_layer": 18,
+  "lora_rank": 16,
+  "lora_alpha": 32
+ },
+ "data_config": "configs/shared/language_retention.json",
+ "device": "cuda:0",
+ "cpu_threads": 4,
+ "seed": 0,
+ "task_train_examples": 8192,
+ "task_eval_examples": 128,
+ "task_batch": 8,
+ "task_micro_batch": 1,
+ "language_batch": 1,
+ "bridge_steps": 4096,
+ "bridge_lr": 0.001,
+ "speaker_lr": 0.0001,
+ "speaker_rank": 16,
+ "speaker_alpha": 32,
+ "threshold": 30.0,
+ "recovery_steps": 200,
+ "max_recovery_rounds": 8,
+ "minimum_recovery_rounds": 0,
+ "log_every": 50,
+ "output_dir": "runs/gsm8k/gemma/result_tokens/readback_r1",
+ "balance_answers": false,
+ "result_replay_fraction": 1.0,
+ "result_replay_smoothing": 0.3,
+ "normalize_result": false,
+ "ambiguous_replay": true
+}

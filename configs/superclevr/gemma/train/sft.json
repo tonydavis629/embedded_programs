@@ -1,0 +1,70 @@
+{
+ "task": "superclevr",
+ "method": "SFT",
+ "phase": "final",
+ "backbone": "gemma",
+ "seed": 0,
+ "device": "cuda:1",
+ "supervision": {
+  "answers": false,
+  "program": "direct",
+  "program_sources": [
+   "Frozen training reference programs and geometrically matched part labels in data/superclevr/fresh_arguments/manifest.json"
+  ],
+  "inherited": []
+ },
+ "manifest": "data/superclevr/fresh_arguments/manifest.json",
+ "public_grammar": "data/superclevr/public_grammar/manifest.json",
+ "input_audit": "data/superclevr/frozen_inputs/input_audit.json",
+ "output_dir": "runs/superclevr/gemma/sft",
+ "cap_seconds": 345600,
+ "learning_rate": 0.0001,
+ "lora_rank": 16,
+ "lora_alpha": 32,
+ "image_scale": 2,
+ "gradient_checkpointing": true,
+ "protocol_version": "superclevr_multimodal_text_public_grammar_v2",
+ "base_identity": {
+  "path": "data/shared/base_identity/gemma.json",
+  "sha256": "cacf3ceb1cba66cb5929d80dd237441b9809f052f3ab9d1c466797d554fd7419"
+ },
+ "max_steps": 1024,
+ "batch_size": 8,
+ "micro_batch": 1,
+ "eval_batch": 8,
+ "validation_limit": 128,
+ "data_marks": [
+  512,
+  1024,
+  2048,
+  4096,
+  8192
+ ],
+ "evaluate_final": false,
+ "upstream_seconds": 0,
+ "accounting_note": "This pilot records only its own load/train/evaluation work. Shared preprocessing has already run and is reported separately; each final standalone system must charge its full required construction cost.",
+ "standalone_upstream_seconds_for_final": 22378.300459533,
+ "max_new": 1024,
+ "gen_batch": 16,
+ "G": 8,
+ "temperature": 1.0,
+ "w_kl": 0.01,
+ "equal_data_target": 8192,
+ "time_schedule": false,
+ "checkpoint_selection": "Exact 8192 question presentations, seed zero, no test or development checkpoint selection.",
+ "equal_data_design": "All three methods will train for 8192 presentations from the same seeded stream of the 64000-question restricted pool. This is a data-efficiency regime, not a full pass through the pool. Horizon fixed from availability and throughput before final test evaluation; no score-based choice.",
+ "native_tool": {
+  "mode": "call",
+  "max_new": 1024
+ },
+ "clock_marks": [
+  1417.6218865108676
+ ],
+ "native_rerun": {
+  "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count",
+  "overrides": {
+   "backbone": "gemma"
+  }
+ },
+ "stop_after_presentations": 8192
+}

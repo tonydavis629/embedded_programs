@@ -1,0 +1,40 @@
+{
+ "item": "R9",
+ "control_phase": "evaluate",
+ "run_dir": "runs/superclevr/qwen/controls/no_lexical_prior",
+ "data_presentations": 2048,
+ "output_dir": "runs/superclevr/qwen/controls/no_lexical_prior_eval",
+ "device": "cuda:2",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "test_sample": {
+  "n": 512,
+  "stratify": "template"
+ },
+ "test_splits": [
+  "test_small",
+  "test_big"
+ ],
+ "n_boot": 10000,
+ "bootstrap_seed": 0,
+ "latest_start_utc": "2026-09-24T06:15:00+00:00",
+ "base_identity": {
+  "path": "data/shared/base_identity/qwen.json",
+  "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+ },
+ "reference_summary": {
+  "path": "runs/superclevr/qwen/eval/curve/space_2048/summary.json",
+  "sha256": "da038aa974e1cf7835f372f9ba953cdb4ddf966b21ed9072996bd6e1a54a35ca"
+ },
+ "reference_scored": {
+  "test_small": {
+   "path": "runs/superclevr/qwen/eval/curve/space_2048/step_0000256/test_small.scored.jsonl",
+   "sha256": "a9fdc570ae0eab2f8f60f8cdae4a02ca9df3aee85c8dc04e4c50c43a92c4f578"
+  },
+  "test_big": {
+   "path": "runs/superclevr/qwen/eval/curve/space_2048/step_0000256/test_big.scored.jsonl",
+   "sha256": "49e6ce2f9a6ad646903714a77718a1bbfd6a1a6c559c52de9262144a0b7fc817"
+  }
+ },
+ "result_log": "runs/controls/results.md"
+}

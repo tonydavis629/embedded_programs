@@ -1,0 +1,102 @@
+{
+ "job": {
+  "key": "clutrr_qwen_SFT",
+  "task": "clutrr",
+  "backbone": "qwen",
+  "method": "SFT",
+  "source_summary": "runs/clutrr/qwen/eval/sft/summary.json",
+  "training_config": {
+   "task": "clutrr",
+   "method": "SFT",
+   "phase": "final",
+   "backbone": "qwen",
+   "device": "cuda:0",
+   "seed": 0,
+   "supervision": {
+    "answers": false,
+    "program": "direct",
+    "program_sources": [
+     "CLUTRR train edge_types; train.arguments_relations.jsonl"
+    ],
+    "inherited": []
+   },
+   "manifest": "data/shared/splits/clutrr/manifest_relations.json",
+   "output_dir": "runs/clutrr/qwen/sft",
+   "cap_seconds": 21600,
+   "batch_size": 16,
+   "micro_batch": 16,
+   "gen_batch": 16,
+   "max_new": 128,
+   "eval_batch": 16,
+   "validation_limit": 128,
+   "data_marks": [
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768
+   ],
+   "evaluate_final": true,
+   "learning_rate": 0.0001,
+   "lora_rank": 16,
+   "lora_alpha": 32,
+   "cpu_threads": 4,
+   "protocol_version": "clutrr_shared_pool_v3",
+   "time_schedule": true,
+   "warmup_fraction": 0.02,
+   "step_reserve_seconds": 5,
+   "max_gradient_tokens": 4096,
+   "upstream_seconds": 0,
+   "base_identity": {
+    "path": "data/shared/base_identity/qwen.json",
+    "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+   },
+   "native_tool": {
+    "mode": "call",
+    "max_new": 128
+   },
+   "clock_marks": [
+    556.1219025999308
+   ],
+   "native_rerun": {
+    "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count"
+   },
+   "stop_after_presentations": 32768,
+   "config_path": "configs/clutrr/qwen/train/sft.json",
+   "resume": false
+  },
+  "checkpoint": {
+   "step": 2048,
+   "path": "runs/clutrr/qwen/sft/checkpoints/step_0002048",
+   "seconds": 1910.3488136371598,
+   "examples": 32768,
+   "marks": [
+    "data_32768",
+    "pilot_final"
+   ]
+  },
+  "weights_sha256": "f651160c7dc1fb825c3fe4e160da517618d5c000e243b6e00685e95a2a561008",
+  "inputs": {
+   "path": "records/calibration/brier/inputs/clutrr_qwen_SFT.jsonl",
+   "sha256": "41ec7dea7bbedcb05d581a07fb6ad221ce8a22b594f097b9d8f27023570e5b27"
+  },
+  "answers": "data/shared/splits/clutrr/test.answers.jsonl",
+  "split": "test",
+  "generation_batch": 128,
+  "output_dir": "records/calibration/brier/clutrr_qwen_SFT",
+  "cached_calls": "records/calibration/clutrr_brier_pilot/SFT/calls.jsonl"
+ },
+ "status": "complete",
+ "predictions": {
+  "path": "records/calibration/brier/clutrr_qwen_SFT/counts.predictions.jsonl",
+  "sha256": "ca2cf1d8f5f9720ccf5e49e214d216d5a3d0e56d01caa022619d2c0ce9127c71"
+ },
+ "samples_per_question": 32,
+ "scored": {
+  "path": "records/calibration/brier/clutrr_qwen_SFT/counts.scored.jsonl",
+  "sha256": "f13dc7494af358d20107146b3ce9be0a19be2237881e79f37725002359f70cb4"
+ },
+ "reused_calls_sha256": "aa83af966a4e46b7e2d51e8f088f93a0106d07f2b57ef444688ac86923a54fe2"
+}

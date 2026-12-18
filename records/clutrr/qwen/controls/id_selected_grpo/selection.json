@@ -1,0 +1,167 @@
+{
+ "rule": "Highest accuracy on the same 128 ID-development examples; earliest saved step breaks ties; 32768-presentation ceiling.",
+ "selected": {
+  "checkpoint": {
+   "step": 3729,
+   "path": "runs/clutrr/qwen/grpo/checkpoints/step_0003729",
+   "seconds": 32380.777041795664,
+   "examples": 29832,
+   "marks": [
+    "compute_75"
+   ]
+  },
+  "weights_sha256": "2c0edc271700a5a727da75bbfb10db7463aac2f069889ed3e15d7695919a883d",
+  "development_scored": {
+   "path": "runs/clutrr/qwen/grpo/checkpoints/step_0003729/validation.scored.jsonl",
+   "sha256": "ea43e3d536715dc879c8dd4afc031465dede710a6770733fa71f0d0c2b391f99"
+  },
+  "dev_accuracy": 0.953125
+ },
+ "candidates": [
+  {
+   "checkpoint": {
+    "step": 0,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0000000",
+    "seconds": 84.97623135801405,
+    "examples": 0,
+    "marks": [
+     "initial"
+    ]
+   },
+   "dev_accuracy": 0.4765625
+  },
+  {
+   "checkpoint": {
+    "step": 50,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0000050",
+    "seconds": 559.4493887517601,
+    "examples": 400,
+    "marks": [
+     "clock_556.122s"
+    ]
+   },
+   "dev_accuracy": 0.734375
+  },
+  {
+   "checkpoint": {
+    "step": 64,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0000064",
+    "seconds": 671.2709657577798,
+    "examples": 512,
+    "marks": [
+     "data_512"
+    ]
+   },
+   "dev_accuracy": 0.7734375
+  },
+  {
+   "checkpoint": {
+    "step": 128,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0000128",
+    "seconds": 1174.708906026557,
+    "examples": 1024,
+    "marks": [
+     "data_1024"
+    ]
+   },
+   "dev_accuracy": 0.8046875
+  },
+  {
+   "checkpoint": {
+    "step": 256,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0000256",
+    "seconds": 2181.9400333026424,
+    "examples": 2048,
+    "marks": [
+     "data_2048"
+    ]
+   },
+   "dev_accuracy": 0.859375
+  },
+  {
+   "checkpoint": {
+    "step": 512,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0000512",
+    "seconds": 4201.34428649582,
+    "examples": 4096,
+    "marks": [
+     "data_4096"
+    ]
+   },
+   "dev_accuracy": 0.859375
+  },
+  {
+   "checkpoint": {
+    "step": 1024,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0001024",
+    "seconds": 8318.179839793593,
+    "examples": 8192,
+    "marks": [
+     "data_8192"
+    ]
+   },
+   "dev_accuracy": 0.921875
+  },
+  {
+   "checkpoint": {
+    "step": 1318,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0001318",
+    "seconds": 10781.319249994121,
+    "examples": 10544,
+    "marks": [
+     "compute_25"
+    ]
+   },
+   "dev_accuracy": 0.90625
+  },
+  {
+   "checkpoint": {
+    "step": 2048,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0002048",
+    "seconds": 17151.76391542796,
+    "examples": 16384,
+    "marks": [
+     "data_16384"
+    ]
+   },
+   "dev_accuracy": 0.9296875
+  },
+  {
+   "checkpoint": {
+    "step": 2547,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0002547",
+    "seconds": 21582.873497541063,
+    "examples": 20376,
+    "marks": [
+     "compute_50"
+    ]
+   },
+   "dev_accuracy": 0.9453125
+  },
+  {
+   "checkpoint": {
+    "step": 3729,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0003729",
+    "seconds": 32380.777041795664,
+    "examples": 29832,
+    "marks": [
+     "compute_75"
+    ]
+   },
+   "dev_accuracy": 0.953125
+  },
+  {
+   "checkpoint": {
+    "step": 4096,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0004096",
+    "seconds": 35800.436948959716,
+    "examples": 32768,
+    "marks": [
+     "data_32768",
+     "pilot_final"
+    ]
+   },
+   "dev_accuracy": 0.953125
+  }
+ ]
+}

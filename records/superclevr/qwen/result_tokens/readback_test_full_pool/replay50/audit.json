@@ -1,0 +1,67 @@
+{
+ "metric_version": "emitted_result_v2",
+ "n": 50,
+ "n_with_token": 49,
+ "no_token_count": 1,
+ "groups": 49,
+ "bootstrap_replicates": 2000,
+ "adherence_bootstrap_valid_replicates": 2000,
+ "adherence": {
+  "estimate": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "direct_accuracy": {
+  "estimate": 0.64,
+  "ci95": [
+   0.5,
+   0.7647058823529411
+  ]
+ },
+ "audit": {
+  "published_task_accuracy": 0.6656687590535973,
+  "strict_adherence": {
+   "estimate": 0.98,
+   "ci95": [
+    0.9387755102040817,
+    1.0
+   ]
+  },
+  "accuracy_product": {
+   "estimate": 0.6523553838725253,
+   "ci95": [
+    0.6249135289074588,
+    0.6656687590535973
+   ]
+  },
+  "product_minus_direct": {
+   "estimate": 0.012355383872525327,
+   "ci95": [
+    -0.11427286335103816,
+    0.14944270741613852
+   ]
+  },
+  "product_definition": "published task accuracy times historical strict adherence",
+  "product_direct_disagreement": false,
+  "legacy_argmax_adherence": 0.98
+ },
+ "frozen_generations": {
+  "path": "records/superclevr/qwen/result_tokens/readback_test_full_pool/replay50/generations.jsonl",
+  "sha256": "71487577291a99ea3d748ed48bfb3c8113a4e70f6b0406afb882fcab14b18bf0"
+ },
+ "reference_artifact": {
+  "path": "data/shared/splits/superclevr/test_big.answers.jsonl",
+  "sha256": "5363a0f4803398c83580fc24e288e6a7efd59909e4e0708a9bce82223e2f2a5b"
+ },
+ "reference_diagnostics": {
+  "subset_program_accuracy": 0.64,
+  "speaker_corrects_program_error": 0,
+  "speaker_harms_correct_program": 0,
+  "adherence_when_program_correct": 1.0,
+  "adherence_when_program_wrong": 0.9444444444444444
+ },
+ "program_agreement_with_published": 1.0,
+ "program_disagreement_ids": []
+}

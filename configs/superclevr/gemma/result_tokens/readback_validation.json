@@ -1,0 +1,16 @@
+{
+ "device": "cuda:1",
+ "cpu_threads": 4,
+ "examples": 512,
+ "max_new_tokens": 32,
+ "pool": 1000000,
+ "seed": 1140373649,
+ "runs": [
+  "runs/superclevr/gemma/result_tokens/readback_r4"
+ ],
+ "output_dir": "records/superclevr/gemma/result_tokens/readback_validation",
+ "artifact": "records/superclevr/gemma/result_tokens/readback_validation/summary.json",
+ "report": "records/superclevr/gemma/result_tokens/readback_validation/validation.md",
+ "output_tex": "records/superclevr/gemma/result_tokens/readback_validation/validation.tex",
+ "output_table": "records/superclevr/gemma/result_tokens/readback_validation/validation_table.tex"
+}

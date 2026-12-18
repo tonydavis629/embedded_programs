@@ -1,0 +1,24 @@
+{
+ "run_dir": "runs/superclevr/qwen/grpo_plain_text",
+ "data_presentations": 0,
+ "output_dir": "runs/superclevr/gemma/eval/zero_shot_sample_thinking",
+ "device": "cuda:0",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "base_identity": {
+  "path": "data/shared/base_identity/gemma.json",
+  "sha256": "913a151e5487a1c4cb2ca01fbc35a4050fb5d5e43114df8471a21f2a24e1a7dd"
+ },
+ "native_tool": {
+  "mode": "think",
+  "thinking_budget": 1024,
+  "max_new": 1024
+ },
+ "backbone": "gemma",
+ "test_sample": {
+  "n": 128,
+  "stratify": "template"
+ },
+ "eval_batch": 16,
+ "inference_gen_batch": 16
+}

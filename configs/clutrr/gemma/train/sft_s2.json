@@ -1,0 +1,61 @@
+{
+ "task": "clutrr",
+ "method": "SFT",
+ "phase": "final",
+ "backbone": "gemma",
+ "device": "cuda:1",
+ "seed": 2,
+ "supervision": {
+  "answers": false,
+  "program": "direct",
+  "program_sources": [
+   "CLUTRR train edge_types; train.arguments_relations.jsonl"
+  ],
+  "inherited": []
+ },
+ "manifest": "data/shared/splits/clutrr/manifest_relations.json",
+ "output_dir": "runs/clutrr/gemma/sft_s2",
+ "cap_seconds": 21600,
+ "batch_size": 16,
+ "micro_batch": 16,
+ "gen_batch": 16,
+ "max_new": 128,
+ "eval_batch": 16,
+ "validation_limit": 128,
+ "data_marks": [
+  512,
+  1024,
+  2048,
+  4096,
+  8192,
+  16384,
+  32768
+ ],
+ "evaluate_final": true,
+ "learning_rate": 0.0001,
+ "lora_rank": 16,
+ "lora_alpha": 32,
+ "cpu_threads": 4,
+ "protocol_version": "clutrr_shared_pool_v3",
+ "time_schedule": true,
+ "warmup_fraction": 0.02,
+ "step_reserve_seconds": 5,
+ "max_gradient_tokens": 4096,
+ "upstream_seconds": 0,
+ "base_identity": {
+  "path": "data/20261109_193000_baseline_seed_base_identity/gemma.json",
+  "sha256": "4525e8781432db9c5e03f444fdc4cc94ce706777bd73131d093aa9b173d27333"
+ },
+ "native_tool": {
+  "mode": "call",
+  "max_new": 128
+ },
+ "clock_marks": [
+  625.0164569858462
+ ],
+ "native_rerun": {
+  "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count",
+  "overrides": {}
+ },
+ "stop_after_presentations": 32768
+}

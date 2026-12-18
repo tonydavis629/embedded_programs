@@ -1,0 +1,159 @@
+{
+ "config": {
+  "timestamp": "20260925_170800",
+  "backbone": "gemma",
+  "plan": "records/result_tokens/full_pool/plan.json",
+  "require_all": false,
+  "output_dir": "runs/cub/gemma/result_tokens/reader_lora/selection",
+  "reader_run": "runs/cub/gemma/space/run.json",
+  "full_pool_template": "configs/cub/gemma/result_tokens/readback_test_full_pool.json",
+  "perplexity_template": "configs/cub/gemma/result_tokens/perplexity.json",
+  "base_identity": {
+   "path": "records/result_tokens/full_pool/gemma_base_identity.json",
+   "sha256": "ce11043cb095cfedf59b8b05383aa198499a75b77351ecd76f512f6947339ee8"
+  },
+  "device": "cuda:1",
+  "full_output": "records/cub/gemma/result_tokens/reader_lora/readback_test",
+  "perplexity_output": "records/cub/gemma/result_tokens/reader_lora/perplexity",
+  "job_manifest": "records/result_tokens/full_pool/gemma_later_jobs.json",
+  "imports": "runs/20260925_170800_cub_adopt_e2e/imported/imports.json",
+  "selection_cutoff_utc": "2026-09-25T18:40:00+00:00",
+  "perplexity_device": "cuda:0"
+ },
+ "selection": {
+  "run": "runs/cub/gemma/result_tokens/reader_lora/readback",
+  "validation_adherence": 0.996661101836394,
+  "validation_n": 599,
+  "validation_result_n": 599,
+  "validation_no_token_count": 0,
+  "metric_version": "emitted_result_v2",
+  "validation_artifact": "records/cub/gemma/result_tokens/reader_lora/readback_validation/summary.json",
+  "validation_sha256": "d6cccdac974ec44f3c7e9b4b011b42a9a3dc3baddefca514331747cff3ec18bf",
+  "speaker_sha256": "61cf0f3c1864de707f0119347f393bd278da75585c4d60d6cfa0d94aaff8276f",
+  "frozen_at_utc": "2026-09-25T18:40:53.729467+00:00",
+  "candidates_considered": [
+   {
+    "seed": 0,
+    "stage": "r1",
+    "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s0_r1",
+    "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s0_r1.json",
+    "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s0_r1_validation",
+    "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s0_r1_validation.json",
+    "backbone": "gemma",
+    "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s0_r1",
+    "speaker_sha256": "fadd71815d4640f9b4ad5cd72a9e7645b02ea11eea94a84256cd735eb27e257c",
+    "validation_clock": {
+     "path": "records/cub/gemma/result_tokens/reader_lora/readback_s0_r1_validation/clock.json",
+     "sha256": "b80c2bcb289c65981e5668ccb08411152d9a9f28ab077de52b4def5dd702ccd3"
+    }
+   },
+   {
+    "seed": 0,
+    "stage": "r2",
+    "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback",
+    "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback.json",
+    "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_validation",
+    "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_validation.json",
+    "backbone": "gemma",
+    "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback",
+    "speaker_sha256": "61cf0f3c1864de707f0119347f393bd278da75585c4d60d6cfa0d94aaff8276f",
+    "validation_clock": {
+     "path": "records/cub/gemma/result_tokens/reader_lora/readback_validation/clock.json",
+     "sha256": "20f541a5f9bddd5cff14fab81e12624e8c7528e7b0da3fbf4a4f534f79790110"
+    }
+   },
+   {
+    "seed": 1,
+    "stage": "r1",
+    "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r1",
+    "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r1.json",
+    "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r1_validation",
+    "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r1_validation.json",
+    "backbone": "gemma",
+    "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r1",
+    "speaker_sha256": "5090790ccade39fd3a27dfa83c51575adfb80f98c762221d05fe1880512d4df1",
+    "validation_clock": {
+     "path": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r1_validation/clock.json",
+     "sha256": "97947d7ade089a53e1c065763199fd24f1d602140a78a6da2178e1bd115e95ae"
+    }
+   },
+   {
+    "seed": 1,
+    "stage": "r2",
+    "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r2",
+    "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r2.json",
+    "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r2_validation",
+    "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r2_validation.json",
+    "backbone": "gemma",
+    "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r2",
+    "speaker_sha256": "03f6fae22b165ed5b7aadb4c76502f3edf9791c1d464865f227a94278e99916a",
+    "validation_clock": {
+     "path": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r2_validation/clock.json",
+     "sha256": "6c494e2b6443388a86293eab72f09db1773771c4c54e06a8a0819e34bc943fb6"
+    }
+   },
+   {
+    "seed": 2,
+    "stage": "r3",
+    "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s2_r3",
+    "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s2_r3.json",
+    "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s2_r3_validation",
+    "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s2_r3_validation.json",
+    "backbone": "gemma",
+    "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s2_r3",
+    "speaker_sha256": "1136e34964dbf7224aaee5e985f1425871c6fc7dfc9c591f1366642d94978975",
+    "validation_clock": {
+     "path": "records/cub/gemma/result_tokens/reader_lora/readback_s2_r3_validation/clock.json",
+     "sha256": "e2b882fa2c140433e412f828da2c0a09401c1d0ffdf088a60a6b94dfd9f05e9b"
+    }
+   },
+   {
+    "backbone": "gemma",
+    "seed": 3,
+    "stage": "r3",
+    "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s3_r3",
+    "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r3.json",
+    "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s3_r3_validation",
+    "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r3_validation.json",
+    "validation_clock": {
+     "path": "records/cub/gemma/result_tokens/reader_lora/readback_s3_r3_validation/clock.json",
+     "sha256": "fbbefc521f09e42a4f5e1dd3804b4d6a54177236beaf85d10b67325ad57a99e5"
+    }
+   },
+   {
+    "backbone": "gemma",
+    "seed": 3,
+    "stage": "r4",
+    "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r4.json",
+    "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s3_r4",
+    "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r4_validation.json",
+    "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s3_r4_validation",
+    "validation_clock": {
+     "path": "records/cub/gemma/result_tokens/reader_lora/readback_s3_r4_validation/clock.json",
+     "sha256": "c3a7cd516ec6b13d1bb612aa2ae8a96144c4e915a77ae1c0bc78ba9b8b439c3e"
+    }
+   },
+   {
+    "backbone": "gemma",
+    "seed": 5,
+    "stage": "r5",
+    "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s5_r5.json",
+    "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s5_r5",
+    "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s5_r5_validation.json",
+    "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s5_r5_validation",
+    "validation_clock": {
+     "path": "records/cub/gemma/result_tokens/reader_lora/readback_s5_r5_validation/clock.json",
+     "sha256": "b8d1f7ebeb70045a16321fbcf9e5a4544a819fe4398011230f57fdfe3b3b2521"
+    }
+   }
+  ]
+ },
+ "selection_artifact": "runs/cub/gemma/result_tokens/reader_lora/selection/selection.json",
+ "full_config": "configs/cub/gemma/result_tokens/reader_lora/readback_test.json",
+ "perplexity_config": "configs/cub/gemma/result_tokens/reader_lora/perplexity.json",
+ "reader_artifact": {
+  "path": "runs/cub/gemma/space/checkpoints/epoch_040.pt",
+  "sha256": "14f89585afb8d1642f8c6b4a0fb0cd06e5e00e4cf0f69f4e26dc1cd29bcd7ca7"
+ },
+ "excluded_candidates": []
+}

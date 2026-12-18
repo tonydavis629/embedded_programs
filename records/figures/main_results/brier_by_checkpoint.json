@@ -1,0 +1,5538 @@
+{
+ "config": "configs/calibration/brier.json",
+ "config_sha256": "28719c5e4cb9e360583a6adbe1c63c88f106e8fe830ee6e289456155f708e819",
+ "expansion_config": "configs/figures/main_results.json",
+ "updated_unix": 1790236818.7227297,
+ "score": "multiclass Brier; lower is better; sum over categories, range 0 to 2",
+ "estimator": "exact SPACE law; unbiased fair multicategory estimator for independent text samples",
+ "accuracy_policy": "Accuracy comes only from separate checkpoint evaluations; Brier never replaces it.",
+ "by_run": {
+  "runs/clutrr/qwen/sft": {
+   "2048": {
+    "run_dir": "runs/clutrr/qwen/sft",
+    "step": 2048,
+    "checkpoint_path": "runs/clutrr/qwen/sft/checkpoints/step_0002048",
+    "training_examples": 32768,
+    "training_seconds": 1910.3488136371598,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.859375,
+       "low": 0.7106584821428571,
+       "high": 1.013392857142857,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_SFT/k8.metrics.json",
+      "metric_sha256": "0937a8b894d08bc08c01186aee99ddc37ab813128513fc65d4072b5ecbe752c9",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_qwen_SFT/summary.json",
+       "calls": {
+        "path": "records/calibration/clutrr_brier_pilot/SFT/calls.jsonl",
+        "sha256": "aa83af966a4e46b7e2d51e8f088f93a0106d07f2b57ef444688ac86923a54fe2"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_SFT/k8.scored.jsonl",
+        "sha256": "933483fc8ad5d12b94322570ad0f3930e4bfde2228ec8ed0be6c23075a9f3543"
+       },
+       "checkpoint": {
+        "step": 2048,
+        "path": "runs/clutrr/qwen/sft/checkpoints/step_0002048",
+        "seconds": 1910.3488136371598,
+        "examples": 32768,
+        "marks": [
+         "data_32768",
+         "pilot_final"
+        ]
+       },
+       "weights_sha256": "f651160c7dc1fb825c3fe4e160da517618d5c000e243b6e00685e95a2a561008"
+      }
+     }
+    }
+   },
+   "32": {
+    "run_dir": "runs/clutrr/qwen/sft",
+    "step": 32,
+    "checkpoint_path": "runs/clutrr/qwen/sft/checkpoints/step_0000032",
+    "training_examples": 512,
+    "training_seconds": 40.56235312577337,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.8900669642857142,
+       "low": 0.78515625,
+       "high": 0.9983258928571428,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_SFT_curve512/k8.metrics.json",
+      "metric_sha256": "d49ba6f7e2cdee10e94e0a2482243039487d4881b4ff6227be9587c0d4ef2a6b",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_qwen_SFT_curve512/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_qwen_SFT_curve512/calls.jsonl",
+        "sha256": "b22dae5b327cfb2ee82ffa4ecff5682a5becb62da8c92f30f64ef21f143e6f0c"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_SFT_curve512/k8.scored.jsonl",
+        "sha256": "28db5baab6fa8ed52d15ac5594b41de96add73c713e289fe7c6d225f94a35b97"
+       },
+       "checkpoint": {
+        "step": 32,
+        "path": "runs/clutrr/qwen/sft/checkpoints/step_0000032",
+        "seconds": 40.56235312577337,
+        "examples": 512,
+        "marks": [
+         "data_512"
+        ]
+       },
+       "weights_sha256": "2f311db4b411b9900621201c289b3d80c3e22414b26ed17b464c7828bfb89f32"
+      }
+     }
+    }
+   },
+   "64": {
+    "run_dir": "runs/clutrr/qwen/sft",
+    "step": 64,
+    "checkpoint_path": "runs/clutrr/qwen/sft/checkpoints/step_0000064",
+    "training_examples": 1024,
+    "training_seconds": 70.34359256457537,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.6802455357142856,
+       "low": 0.5638950892857142,
+       "high": 0.8002232142857142,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_SFT_curve1024/k8.metrics.json",
+      "metric_sha256": "d3729d6df6c6d4ccefb00e885cac3b3d9dca861e2f8ad51892815241406e2a1b",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_qwen_SFT_curve1024/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_qwen_SFT_curve1024/calls.jsonl",
+        "sha256": "1bb20b299509ccece542dfedf79e066f38ed21a64f4db3d9d527c4eb74c6036b"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_SFT_curve1024/k8.scored.jsonl",
+        "sha256": "bfbab29769103a0a0966e2474e89c18911932ce00f0f80c0707b597c08836316"
+       },
+       "checkpoint": {
+        "step": 64,
+        "path": "runs/clutrr/qwen/sft/checkpoints/step_0000064",
+        "seconds": 70.34359256457537,
+        "examples": 1024,
+        "marks": [
+         "data_1024"
+        ]
+       },
+       "weights_sha256": "1b5be50d466343b18c841bc0f1db3c567ca869ffcae5a6b2cdcf35dadf47569e"
+      }
+     }
+    }
+   },
+   "128": {
+    "run_dir": "runs/clutrr/qwen/sft",
+    "step": 128,
+    "checkpoint_path": "runs/clutrr/qwen/sft/checkpoints/step_0000128",
+    "training_examples": 2048,
+    "training_seconds": 129.81260602921247,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.5711495535714286,
+       "low": 0.45200892857142855,
+       "high": 0.695033482142857,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_SFT_curve2048/k8.metrics.json",
+      "metric_sha256": "05a048f48106694564724ca5a70fa7f18e69a23a4660241aedfc311e8e983ae2",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_qwen_SFT_curve2048/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_qwen_SFT_curve2048/calls.jsonl",
+        "sha256": "5a2dc4aa1b6966a076d28168e3ee5d8cbcccb3c16692c7701b1dc122586236d6"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_SFT_curve2048/k8.scored.jsonl",
+        "sha256": "394ac027bcfc7833cae2187114467d3c794c6ace77d946b075d705650e3e2abd"
+       },
+       "checkpoint": {
+        "step": 128,
+        "path": "runs/clutrr/qwen/sft/checkpoints/step_0000128",
+        "seconds": 129.81260602921247,
+        "examples": 2048,
+        "marks": [
+         "data_2048"
+        ]
+       },
+       "weights_sha256": "db5e48dad1aa852454831683954789a9c1b657826ee2fae301da0d604fe6ff07"
+      }
+     }
+    }
+   },
+   "256": {
+    "run_dir": "runs/clutrr/qwen/sft",
+    "step": 256,
+    "checkpoint_path": "runs/clutrr/qwen/sft/checkpoints/step_0000256",
+    "training_examples": 4096,
+    "training_seconds": 248.57701880764216,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.5588727678571428,
+       "low": 0.4517299107142857,
+       "high": 0.665736607142857,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_SFT_curve4096/k8.metrics.json",
+      "metric_sha256": "355ecaad5bcbaa105e30b7443b36361deb86ba39661597c8436663fdf77add5c",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_qwen_SFT_curve4096/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_qwen_SFT_curve4096/calls.jsonl",
+        "sha256": "f8ecec4bd369231e64aa3875ee9cf3f3819ea4a685ab2129f4faeda42be547f6"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_SFT_curve4096/k8.scored.jsonl",
+        "sha256": "4ec280001cf65144088acd7b388f16488610a9cd1f53490f288d928cf1af0a4a"
+       },
+       "checkpoint": {
+        "step": 256,
+        "path": "runs/clutrr/qwen/sft/checkpoints/step_0000256",
+        "seconds": 248.57701880764216,
+        "examples": 4096,
+        "marks": [
+         "data_4096"
+        ]
+       },
+       "weights_sha256": "dcc5d47f0152fce6d48186ebc7bbf17599a94ec54661d1fed3943cf9c1c7614e"
+      }
+     }
+    }
+   },
+   "512": {
+    "run_dir": "runs/clutrr/qwen/sft",
+    "step": 512,
+    "checkpoint_path": "runs/clutrr/qwen/sft/checkpoints/step_0000512",
+    "training_examples": 8192,
+    "training_seconds": 486.47928156051785,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.5758928571428571,
+       "low": 0.4467075892857143,
+       "high": 0.7106584821428572,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_SFT_curve8192/k8.metrics.json",
+      "metric_sha256": "0e8e23c1cc86fcb593ac9e81744c05b9c64e5dedf58b2d6972b942f1d64e758b",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_qwen_SFT_curve8192/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_qwen_SFT_curve8192/calls.jsonl",
+        "sha256": "8d15f9a03fd53b7b58feb7af0751f3e496d007ca6648e2f8d0993d18df61adab"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_SFT_curve8192/k8.scored.jsonl",
+        "sha256": "8c385ea54df2bc52579d73b1675df0e174aef0f97bc89256f7c1ec7255944c32"
+       },
+       "checkpoint": {
+        "step": 512,
+        "path": "runs/clutrr/qwen/sft/checkpoints/step_0000512",
+        "seconds": 486.47928156051785,
+        "examples": 8192,
+        "marks": [
+         "data_8192"
+        ]
+       },
+       "weights_sha256": "13029ce7a0295fdfaf510142e22507fbf9d47e77c1987ea5ac3906dec0e6f95c"
+      }
+     }
+    }
+   },
+   "1024": {
+    "run_dir": "runs/clutrr/qwen/sft",
+    "step": 1024,
+    "checkpoint_path": "runs/clutrr/qwen/sft/checkpoints/step_0001024",
+    "training_examples": 16384,
+    "training_seconds": 960.9338130159304,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.671875,
+       "low": 0.5237165178571428,
+       "high": 0.8217075892857142,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_SFT_curve16384/k8.metrics.json",
+      "metric_sha256": "7f4c911d23b3a6ff478f9c6584e5e880be12c03a89939223702658bd742f7bd5",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_qwen_SFT_curve16384/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_qwen_SFT_curve16384/calls.jsonl",
+        "sha256": "86ab65a87351b4ce8be33d957ea92bba6ef4a96ba5424bf4343177b92fe703de"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_SFT_curve16384/k8.scored.jsonl",
+        "sha256": "8f0169b42bb2c4ce11f7e3c6f68d434c68689e23e28f1deeda226bae60c8fb46"
+       },
+       "checkpoint": {
+        "step": 1024,
+        "path": "runs/clutrr/qwen/sft/checkpoints/step_0001024",
+        "seconds": 960.9338130159304,
+        "examples": 16384,
+        "marks": [
+         "data_16384"
+        ]
+       },
+       "weights_sha256": "4e5d6afdf51393d970a5996d014405c94e3e63fb61ccee23b6164b39e6dac33a"
+      }
+     }
+    }
+   }
+  },
+  "runs/clutrr/qwen/grpo": {
+   "4096": {
+    "run_dir": "runs/clutrr/qwen/grpo",
+    "step": 4096,
+    "checkpoint_path": "runs/clutrr/qwen/grpo/checkpoints/step_0004096",
+    "training_examples": 32768,
+    "training_seconds": 35800.436948959716,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.4623325892857143,
+       "low": 0.33203125,
+       "high": 0.6004464285714286,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_GRPO/k8.metrics.json",
+      "metric_sha256": "74131824a0ad5df1d631861f4daa0dcd6244c96e6e9ef5aa226a22cf85170017",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_qwen_GRPO/summary.json",
+       "calls": {
+        "path": "records/calibration/clutrr_brier_pilot/GRPO/calls.jsonl",
+        "sha256": "1c9307dce5af9374d06999f1108bb472324573834d4022d9b99eb8aa4eaa0f28"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_GRPO/k8.scored.jsonl",
+        "sha256": "4db5f9e770828a56e4ea913a89515cfac0b6193a7542a5413cb5a34e4a3f4716"
+       },
+       "checkpoint": {
+        "step": 4096,
+        "path": "runs/clutrr/qwen/grpo/checkpoints/step_0004096",
+        "seconds": 35800.436948959716,
+        "examples": 32768,
+        "marks": [
+         "data_32768",
+         "pilot_final"
+        ]
+       },
+       "weights_sha256": "895435a67d8358402701d1a8505dfeb3415260c396609ccb71547b2bf1c51a68"
+      }
+     }
+    }
+   },
+   "64": {
+    "run_dir": "runs/clutrr/qwen/grpo",
+    "step": 64,
+    "checkpoint_path": "runs/clutrr/qwen/grpo/checkpoints/step_0000064",
+    "training_examples": 512,
+    "training_seconds": 671.2709657577798,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.9015066964285714,
+       "low": 0.7589285714285714,
+       "high": 1.0465959821428572,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_GRPO_curve512/k8.metrics.json",
+      "metric_sha256": "96a830402b25f697958844829573599c891348d099010a1a0854b28b7a98f2c6",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_qwen_GRPO_curve512/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_qwen_GRPO_curve512/calls.jsonl",
+        "sha256": "9a9b87997c555e2c61a24ab533480c17489869a162ed3ffff4fff1b7d7d7485c"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_GRPO_curve512/k8.scored.jsonl",
+        "sha256": "9a89ce11a108228ead0cb63bfc7ad9f1d08bb3dba34a30e205f3c295f48a8388"
+       },
+       "checkpoint": {
+        "step": 64,
+        "path": "runs/clutrr/qwen/grpo/checkpoints/step_0000064",
+        "seconds": 671.2709657577798,
+        "examples": 512,
+        "marks": [
+         "data_512"
+        ]
+       },
+       "weights_sha256": "583d4b07014799671fafc1df0eae54cf5858d5b8fc1bc34026fbc15afe925127"
+      }
+     }
+    }
+   },
+   "128": {
+    "run_dir": "runs/clutrr/qwen/grpo",
+    "step": 128,
+    "checkpoint_path": "runs/clutrr/qwen/grpo/checkpoints/step_0000128",
+    "training_examples": 1024,
+    "training_seconds": 1174.708906026557,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.7020089285714285,
+       "low": 0.5661272321428572,
+       "high": 0.8431919642857142,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_GRPO_curve1024/k8.metrics.json",
+      "metric_sha256": "8d4de380d576d24d0a5094b05bd428e058cda48ea13c57328c5c33a6938d0baa",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_qwen_GRPO_curve1024/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_qwen_GRPO_curve1024/calls.jsonl",
+        "sha256": "8cef8eef0f1821a1915389490d6eb322796e6937579f4fcfd86b91b7fb6ef18c"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_GRPO_curve1024/k8.scored.jsonl",
+        "sha256": "9d7e1af63d62a57eed6ccfca808275ba9b3ab6eef851f29013a98be9f5817100"
+       },
+       "checkpoint": {
+        "step": 128,
+        "path": "runs/clutrr/qwen/grpo/checkpoints/step_0000128",
+        "seconds": 1174.708906026557,
+        "examples": 1024,
+        "marks": [
+         "data_1024"
+        ]
+       },
+       "weights_sha256": "a242ee32eeba02a3edeac48974077844443435e98df149486a8344464d275c67"
+      }
+     }
+    }
+   },
+   "256": {
+    "run_dir": "runs/clutrr/qwen/grpo",
+    "step": 256,
+    "checkpoint_path": "runs/clutrr/qwen/grpo/checkpoints/step_0000256",
+    "training_examples": 2048,
+    "training_seconds": 2181.9400333026424,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.625,
+       "low": 0.48130580357142855,
+       "high": 0.7745535714285714,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_GRPO_curve2048/k8.metrics.json",
+      "metric_sha256": "2730854365c687500de0de8e2e84f3169a19b2247410db6804c9cfbdfb9b64e5",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_qwen_GRPO_curve2048/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_qwen_GRPO_curve2048/calls.jsonl",
+        "sha256": "e64772eaef97d9ab3ecc2baecfaf7de555b7420242b9ec13b13a676ee4b1e662"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_GRPO_curve2048/k8.scored.jsonl",
+        "sha256": "182a3968040329e1acee810295d5773f15a2fddb782737849c03cf286487a346"
+       },
+       "checkpoint": {
+        "step": 256,
+        "path": "runs/clutrr/qwen/grpo/checkpoints/step_0000256",
+        "seconds": 2181.9400333026424,
+        "examples": 2048,
+        "marks": [
+         "data_2048"
+        ]
+       },
+       "weights_sha256": "999280433ee056b702e75afbb2832c9ccdf2ff4a2bec4fe7db4b1caba21809ac"
+      }
+     }
+    }
+   },
+   "512": {
+    "run_dir": "runs/clutrr/qwen/grpo",
+    "step": 512,
+    "checkpoint_path": "runs/clutrr/qwen/grpo/checkpoints/step_0000512",
+    "training_examples": 4096,
+    "training_seconds": 4201.34428649582,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.6037946428571429,
+       "low": 0.4614955357142857,
+       "high": 0.7486049107142857,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_GRPO_curve4096/k8.metrics.json",
+      "metric_sha256": "3dcfc330fb8095bdbe383db14f19f3b07f262fdd6687defb6f26cf612e910234",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_qwen_GRPO_curve4096/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_qwen_GRPO_curve4096/calls.jsonl",
+        "sha256": "1a3c1c6785afe8f361d750eec29050baf01558e1a4a2758475d107c9600c3a7c"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_GRPO_curve4096/k8.scored.jsonl",
+        "sha256": "d2b2cf1189be8f140ee150fa5ebea5488ff52cfa74cd6f01cbf026da294e500d"
+       },
+       "checkpoint": {
+        "step": 512,
+        "path": "runs/clutrr/qwen/grpo/checkpoints/step_0000512",
+        "seconds": 4201.34428649582,
+        "examples": 4096,
+        "marks": [
+         "data_4096"
+        ]
+       },
+       "weights_sha256": "ed241749521d4483d6f62aca6d3ec758777d2067e4a67225cca683aaa19b2331"
+      }
+     }
+    }
+   },
+   "1024": {
+    "run_dir": "runs/clutrr/qwen/grpo",
+    "step": 1024,
+    "checkpoint_path": "runs/clutrr/qwen/grpo/checkpoints/step_0001024",
+    "training_examples": 8192,
+    "training_seconds": 8318.179839793593,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.5064174107142857,
+       "low": 0.3724888392857143,
+       "high": 0.6476004464285714,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_GRPO_curve8192/k8.metrics.json",
+      "metric_sha256": "80a814c900e2d3f9a3bdd93cb25e7ca45f3ad7632469a806dcbcbc79dfcf00a6",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_qwen_GRPO_curve8192/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_qwen_GRPO_curve8192/calls.jsonl",
+        "sha256": "ea2081eeb581219033402171c030a770723a51fd3280dcdf87928bf9d4036583"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_GRPO_curve8192/k8.scored.jsonl",
+        "sha256": "d9be45c9ec2d76436ab5c2fc29a86d1090fda1ff1b0132ef03ee1f70a753c836"
+       },
+       "checkpoint": {
+        "step": 1024,
+        "path": "runs/clutrr/qwen/grpo/checkpoints/step_0001024",
+        "seconds": 8318.179839793593,
+        "examples": 8192,
+        "marks": [
+         "data_8192"
+        ]
+       },
+       "weights_sha256": "02e2723d33eeea93f3623f818bad51418bccb61d2b907df98e32945e772f50ce"
+      }
+     }
+    }
+   },
+   "2048": {
+    "run_dir": "runs/clutrr/qwen/grpo",
+    "step": 2048,
+    "checkpoint_path": "runs/clutrr/qwen/grpo/checkpoints/step_0002048",
+    "training_examples": 16384,
+    "training_seconds": 17151.76391542796,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.48325892857142855,
+       "low": 0.3482142857142857,
+       "high": 0.6258370535714286,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_GRPO_curve16384/k8.metrics.json",
+      "metric_sha256": "8532f9f3ca125b109e4fc3bbfb0e65854d067872f5f25aee997ad07ac73d7eb3",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_qwen_GRPO_curve16384/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_qwen_GRPO_curve16384/calls.jsonl",
+        "sha256": "b78da3c8b3bb83747c503aded42f0d6f148610acc6689948ed185d8a2ff84fb7"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_GRPO_curve16384/k8.scored.jsonl",
+        "sha256": "83defe4aec9fa55101ed9efc65c3787255252e9a254623bbdcb693d5853e7915"
+       },
+       "checkpoint": {
+        "step": 2048,
+        "path": "runs/clutrr/qwen/grpo/checkpoints/step_0002048",
+        "seconds": 17151.76391542796,
+        "examples": 16384,
+        "marks": [
+         "data_16384"
+        ]
+       },
+       "weights_sha256": "c517c976bfee59e3cce423783ccea944192bfa4780a9efd183b190c11d7a60cb"
+      }
+     }
+    }
+   }
+  },
+  "runs/clutrr/qwen/space": {
+   "2048": {
+    "run_dir": "runs/clutrr/qwen/space",
+    "step": 2048,
+    "checkpoint_path": "runs/clutrr/qwen/space/checkpoints/step_0002048",
+    "training_examples": 32768,
+    "training_seconds": 556.1219025999308,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.3679207994290382,
+       "low": 0.24893456966124403,
+       "high": 0.4933110189183084,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_SPACE/soft.metrics.json",
+      "metric_sha256": "f1b6c66f2e837f34a3053857350e6b5ef35770aa60db112d0c48531f5f9e4c61",
+      "provenance": {
+       "source": {
+        "task": "clutrr",
+        "backbone": "qwen",
+        "method": "SPACE",
+        "summary": "runs/clutrr/qwen/eval/space/summary.json",
+        "examples": 32768,
+        "splits": {
+         "ID": "test",
+         "OOD": "test"
+        }
+       },
+       "summary_sha256": "22a36f4c0b2218aaa92da0b8a7fa9e275f3bf15500afaf3f55b843e7f1bf32db",
+       "checkpoint": {
+        "step": 2048,
+        "path": "runs/clutrr/qwen/space/checkpoints/step_0002048",
+        "seconds": 556.1219025999308,
+        "examples": 32768,
+        "marks": [
+         "data_32768"
+        ]
+       },
+       "predictions": {
+        "path": "runs/clutrr/qwen/eval/space/step_0002048/test.predictions.jsonl",
+        "sha256": "4389f2ebf215e53d303c0f60d136402f5f11bea29b4fc1a5aba0473e6f8f49c9"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_SPACE/full.scored.jsonl",
+        "sha256": "0ad4e0b04e1b2940c8b0189a32703ca52023496dc0e9a498f906c089a40da170"
+       }
+      }
+     },
+     "commit": {
+      "arm": "Commit",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.71875,
+       "low": 0.5625,
+       "high": 0.890625,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_SPACE/commit.metrics.json",
+      "metric_sha256": "dfe508345630a6dca49594eaf4f7c155b71ffd28e63632567c9f3d4e18bc5cac",
+      "provenance": {
+       "source": {
+        "task": "clutrr",
+        "backbone": "qwen",
+        "method": "SPACE",
+        "summary": "runs/clutrr/qwen/eval/space/summary.json",
+        "examples": 32768,
+        "splits": {
+         "ID": "test",
+         "OOD": "test"
+        }
+       },
+       "summary_sha256": "22a36f4c0b2218aaa92da0b8a7fa9e275f3bf15500afaf3f55b843e7f1bf32db",
+       "checkpoint": {
+        "step": 2048,
+        "path": "runs/clutrr/qwen/space/checkpoints/step_0002048",
+        "seconds": 556.1219025999308,
+        "examples": 32768,
+        "marks": [
+         "data_32768"
+        ]
+       },
+       "predictions": {
+        "path": "runs/clutrr/qwen/eval/space/step_0002048/test.predictions.jsonl",
+        "sha256": "4389f2ebf215e53d303c0f60d136402f5f11bea29b4fc1a5aba0473e6f8f49c9"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_SPACE/full.scored.jsonl",
+        "sha256": "0ad4e0b04e1b2940c8b0189a32703ca52023496dc0e9a498f906c089a40da170"
+       }
+      }
+     }
+    }
+   },
+   "32": {
+    "run_dir": "runs/clutrr/qwen/space",
+    "step": 32,
+    "checkpoint_path": "runs/clutrr/qwen/space/checkpoints/step_0000032",
+    "training_examples": 512,
+    "training_seconds": 20.588410270400345,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.9146518936644658,
+       "low": 0.8991114755454662,
+       "high": 0.9294549597053275,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_SPACE_curve512/soft.metrics.json",
+      "metric_sha256": "179d50b1fd49373bb5941b07c63df78f4d9b0589299a1aa61396ed7d99c41130",
+      "provenance": {
+       "source": {
+        "key": "clutrr_qwen_SPACE_curve512",
+        "task": "clutrr",
+        "backbone": "qwen",
+        "method": "SPACE",
+        "summary": "runs/clutrr/qwen/eval/space/summary.json",
+        "examples": 512
+       },
+       "summary_sha256": "22a36f4c0b2218aaa92da0b8a7fa9e275f3bf15500afaf3f55b843e7f1bf32db",
+       "checkpoint": {
+        "step": 32,
+        "path": "runs/clutrr/qwen/space/checkpoints/step_0000032",
+        "seconds": 20.588410270400345,
+        "examples": 512,
+        "marks": [
+         "data_512"
+        ]
+       },
+       "predictions": {
+        "path": "runs/clutrr/qwen/eval/space/step_0000032/test.predictions.jsonl",
+        "sha256": "f78e74f72c9aafe2633ecd8a1e8bc3a241c9475dc219211c986c257d3f3ae093"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_SPACE_curve512/full.scored.jsonl",
+        "sha256": "c88ba4730fd59a26e9abf205a8f4808aaf82db0756af52bfa712af2a66778c07"
+       }
+      }
+     }
+    }
+   },
+   "64": {
+    "run_dir": "runs/clutrr/qwen/space",
+    "step": 64,
+    "checkpoint_path": "runs/clutrr/qwen/space/checkpoints/step_0000064",
+    "training_examples": 1024,
+    "training_seconds": 30.316564213484526,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.8554800070233134,
+       "low": 0.8204114299590329,
+       "high": 0.8894310471669375,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_SPACE_curve1024/soft.metrics.json",
+      "metric_sha256": "954ef73d06a2f13daa16452e2d0fd083babb35c17547fa32915134e57d77baca",
+      "provenance": {
+       "source": {
+        "key": "clutrr_qwen_SPACE_curve1024",
+        "task": "clutrr",
+        "backbone": "qwen",
+        "method": "SPACE",
+        "summary": "runs/clutrr/qwen/eval/space/summary.json",
+        "examples": 1024
+       },
+       "summary_sha256": "22a36f4c0b2218aaa92da0b8a7fa9e275f3bf15500afaf3f55b843e7f1bf32db",
+       "checkpoint": {
+        "step": 64,
+        "path": "runs/clutrr/qwen/space/checkpoints/step_0000064",
+        "seconds": 30.316564213484526,
+        "examples": 1024,
+        "marks": [
+         "data_1024"
+        ]
+       },
+       "predictions": {
+        "path": "runs/clutrr/qwen/eval/space/step_0000064/test.predictions.jsonl",
+        "sha256": "c30e8b676efbab548f942f6dc8401a951f23225f6d199dcf53468ce36aa58f45"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_SPACE_curve1024/full.scored.jsonl",
+        "sha256": "95626b162f1a5a0bd9581e270c75a1e5ab23b83310c73c2c0ce1cc9b2a524c61"
+       }
+      }
+     }
+    }
+   },
+   "128": {
+    "run_dir": "runs/clutrr/qwen/space",
+    "step": 128,
+    "checkpoint_path": "runs/clutrr/qwen/space/checkpoints/step_0000128",
+    "training_examples": 2048,
+    "training_seconds": 47.514979938045144,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.6064897477643976,
+       "low": 0.5400968210892484,
+       "high": 0.6737380679891402,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_SPACE_curve2048/soft.metrics.json",
+      "metric_sha256": "d485e5734fae505e49097c9b07b8346b5b43fd403a8ffbc939061df922240d3c",
+      "provenance": {
+       "source": {
+        "key": "clutrr_qwen_SPACE_curve2048",
+        "task": "clutrr",
+        "backbone": "qwen",
+        "method": "SPACE",
+        "summary": "runs/clutrr/qwen/eval/space/summary.json",
+        "examples": 2048
+       },
+       "summary_sha256": "22a36f4c0b2218aaa92da0b8a7fa9e275f3bf15500afaf3f55b843e7f1bf32db",
+       "checkpoint": {
+        "step": 128,
+        "path": "runs/clutrr/qwen/space/checkpoints/step_0000128",
+        "seconds": 47.514979938045144,
+        "examples": 2048,
+        "marks": [
+         "data_2048"
+        ]
+       },
+       "predictions": {
+        "path": "runs/clutrr/qwen/eval/space/step_0000128/test.predictions.jsonl",
+        "sha256": "da9ed14c44047b0a0fc7152012c59fc9d0759018dadedd836ba115d7281406d1"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_SPACE_curve2048/full.scored.jsonl",
+        "sha256": "7d4f0b65d98db5e73a006f2d70bde536af09d3e9f511230f363c056b68efd669"
+       }
+      }
+     }
+    }
+   },
+   "256": {
+    "run_dir": "runs/clutrr/qwen/space",
+    "step": 256,
+    "checkpoint_path": "runs/clutrr/qwen/space/checkpoints/step_0000256",
+    "training_examples": 4096,
+    "training_seconds": 81.88746294565499,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.3576932331628966,
+       "low": 0.27020429482334085,
+       "high": 0.44717236299684754,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_SPACE_curve4096/soft.metrics.json",
+      "metric_sha256": "87c0f5a0765c46753021f7e335f54feee03d8cbe49668d6d8898d083d93fb569",
+      "provenance": {
+       "source": {
+        "key": "clutrr_qwen_SPACE_curve4096",
+        "task": "clutrr",
+        "backbone": "qwen",
+        "method": "SPACE",
+        "summary": "runs/clutrr/qwen/eval/space/summary.json",
+        "examples": 4096
+       },
+       "summary_sha256": "22a36f4c0b2218aaa92da0b8a7fa9e275f3bf15500afaf3f55b843e7f1bf32db",
+       "checkpoint": {
+        "step": 256,
+        "path": "runs/clutrr/qwen/space/checkpoints/step_0000256",
+        "seconds": 81.88746294565499,
+        "examples": 4096,
+        "marks": [
+         "data_4096"
+        ]
+       },
+       "predictions": {
+        "path": "runs/clutrr/qwen/eval/space/step_0000256/test.predictions.jsonl",
+        "sha256": "73c1dd5a08e704391e3150003779e4f808b1dfcf4527d73758c6561f2cc1e199"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_SPACE_curve4096/full.scored.jsonl",
+        "sha256": "e9b79a429eef3034b0eda332e3d1513027ad93103b728d1e2cd49a5cdfad4a68"
+       }
+      }
+     }
+    }
+   },
+   "512": {
+    "run_dir": "runs/clutrr/qwen/space",
+    "step": 512,
+    "checkpoint_path": "runs/clutrr/qwen/space/checkpoints/step_0000512",
+    "training_examples": 8192,
+    "training_seconds": 150.11384171899408,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.29215924199051385,
+       "low": 0.1906843741090336,
+       "high": 0.4031150095082282,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_SPACE_curve8192/soft.metrics.json",
+      "metric_sha256": "2b4abafe09761da8cea60a2da196b437517342edd52a019c97812584c4e59d85",
+      "provenance": {
+       "source": {
+        "key": "clutrr_qwen_SPACE_curve8192",
+        "task": "clutrr",
+        "backbone": "qwen",
+        "method": "SPACE",
+        "summary": "runs/clutrr/qwen/eval/space/summary.json",
+        "examples": 8192
+       },
+       "summary_sha256": "22a36f4c0b2218aaa92da0b8a7fa9e275f3bf15500afaf3f55b843e7f1bf32db",
+       "checkpoint": {
+        "step": 512,
+        "path": "runs/clutrr/qwen/space/checkpoints/step_0000512",
+        "seconds": 150.11384171899408,
+        "examples": 8192,
+        "marks": [
+         "data_8192"
+        ]
+       },
+       "predictions": {
+        "path": "runs/clutrr/qwen/eval/space/step_0000512/test.predictions.jsonl",
+        "sha256": "a5b8629751a510f28af5b10725a482ccd33b2107b4b8da2af699a6e66d628cfe"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_SPACE_curve8192/full.scored.jsonl",
+        "sha256": "2afe361954b068587457f9f8adb3714324120bac24d50e7962dfa47ea4b4a6b9"
+       }
+      }
+     }
+    }
+   },
+   "1024": {
+    "run_dir": "runs/clutrr/qwen/space",
+    "step": 1024,
+    "checkpoint_path": "runs/clutrr/qwen/space/checkpoints/step_0001024",
+    "training_examples": 16384,
+    "training_seconds": 285.5476824147627,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.33162198919796704,
+       "low": 0.2146869680437763,
+       "high": 0.45884095188841184,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_SPACE_curve16384/soft.metrics.json",
+      "metric_sha256": "db31f52c1a14b233ecf42fb75df80a15395077764bfdee4b7621685c8b5bd933",
+      "provenance": {
+       "source": {
+        "key": "clutrr_qwen_SPACE_curve16384",
+        "task": "clutrr",
+        "backbone": "qwen",
+        "method": "SPACE",
+        "summary": "runs/clutrr/qwen/eval/space/summary.json",
+        "examples": 16384
+       },
+       "summary_sha256": "22a36f4c0b2218aaa92da0b8a7fa9e275f3bf15500afaf3f55b843e7f1bf32db",
+       "checkpoint": {
+        "step": 1024,
+        "path": "runs/clutrr/qwen/space/checkpoints/step_0001024",
+        "seconds": 285.5476824147627,
+        "examples": 16384,
+        "marks": [
+         "data_16384"
+        ]
+       },
+       "predictions": {
+        "path": "runs/clutrr/qwen/eval/space/step_0001024/test.predictions.jsonl",
+        "sha256": "03b59d05a9ff92708777021981380d6f86c9311f0afe9b5ad842340a58bb18d8"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_SPACE_curve16384/full.scored.jsonl",
+        "sha256": "fad64a3dea1a0542712c92a8f8b71cd131c8f7fb4467931f95b04c256cbc21c9"
+       }
+      }
+     }
+    }
+   }
+  },
+  "runs/clutrr/qwen/grpo_plain_text": {
+   "0": {
+    "run_dir": "runs/clutrr/qwen/grpo_plain_text",
+    "step": 0,
+    "checkpoint_path": "runs/clutrr/qwen/grpo_plain_text/checkpoints/step_0000000",
+    "training_examples": 0,
+    "training_seconds": 84.14776209834963,
+    "task": "clutrr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "ZeroShot",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 1.3339843749999998,
+       "low": 1.240234375,
+       "high": 1.4221540178571428,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_qwen_ZeroShot/k8.metrics.json",
+      "metric_sha256": "5e95cf177460ab7c64dd4714f5cfa36d212c99ab6cbc559d9a9e79cbdd89d4a4",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_qwen_ZeroShot/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_qwen_ZeroShot/calls.jsonl",
+        "sha256": "7f8647ffd8b22d2bb94b1b23820bd6bf1e1864dfbf421440ab629e24a67f6bcc"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_qwen_ZeroShot/k8.scored.jsonl",
+        "sha256": "6b86781d84b50aab13c734127c2c9018cf0eec8c29f8cf8d2eaebd2eadab9775"
+       },
+       "checkpoint": {
+        "step": 0,
+        "path": "runs/clutrr/qwen/grpo_plain_text/checkpoints/step_0000000",
+        "seconds": 84.14776209834963,
+        "examples": 0,
+        "marks": [
+         "initial"
+        ]
+       },
+       "weights_sha256": "5e9528f8945a89f981397d238f252246383e57963cdb69ab598bf5742da04e35"
+      }
+     }
+    }
+   }
+  },
+  "runs/clutrr/gemma/sft": {
+   "2048": {
+    "run_dir": "runs/clutrr/gemma/sft",
+    "step": 2048,
+    "checkpoint_path": "runs/clutrr/gemma/sft/checkpoints/step_0002048",
+    "training_examples": 32768,
+    "training_seconds": 1759.0682114325464,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.486328125,
+       "low": 0.35016741071428575,
+       "high": 0.6286272321428571,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_SFT/k8.metrics.json",
+      "metric_sha256": "4f228eb8fd19c1af45ad56e2fc6663b80036f37f9b6146edcc815618b1d6fe0c",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_gemma_SFT/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_gemma_SFT/calls.jsonl",
+        "sha256": "834a09733d2b39f7dae85bf7195bd77a5099e3047933dfaeb951bcac78561e64"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_SFT/k8.scored.jsonl",
+        "sha256": "976e8b860ec5d616d82ac18215d7c126ff96564dff4fc0fa6c6ac535e2c6e7d3"
+       },
+       "checkpoint": {
+        "step": 2048,
+        "path": "runs/clutrr/gemma/sft/checkpoints/step_0002048",
+        "seconds": 1759.0682114325464,
+        "examples": 32768,
+        "marks": [
+         "data_32768",
+         "pilot_final"
+        ]
+       },
+       "weights_sha256": "24d8beecee77d40259e6380079cb3ead586139997239e0bfdf3fa1c2d81ee8dd"
+      }
+     }
+    }
+   },
+   "32": {
+    "run_dir": "runs/clutrr/gemma/sft",
+    "step": 32,
+    "checkpoint_path": "runs/clutrr/gemma/sft/checkpoints/step_0000032",
+    "training_examples": 512,
+    "training_seconds": 36.14813653752208,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.7181919642857143,
+       "low": 0.5851004464285714,
+       "high": 0.8577008928571428,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_SFT_curve512/k8.metrics.json",
+      "metric_sha256": "663d47f980be13d5d34c6135bae8627125d1e3ea8719ac5fad6404b3f3e2d823",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_gemma_SFT_curve512/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_gemma_SFT_curve512/calls.jsonl",
+        "sha256": "bd71020c3ff281b15e89227f1523de26a9a687bf2975460fb6efffc4042fbd6c"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_SFT_curve512/k8.scored.jsonl",
+        "sha256": "95cae0b1177816c762b3596485356ccefc5b18ed25fe32005e91d417c9f913d7"
+       },
+       "checkpoint": {
+        "step": 32,
+        "path": "runs/clutrr/gemma/sft/checkpoints/step_0000032",
+        "seconds": 36.14813653752208,
+        "examples": 512,
+        "marks": [
+         "data_512"
+        ]
+       },
+       "weights_sha256": "3022417993dd696ee370741e428fb2a368d7a67d88ca281bf768b00620bb9407"
+      }
+     }
+    }
+   },
+   "64": {
+    "run_dir": "runs/clutrr/gemma/sft",
+    "step": 64,
+    "checkpoint_path": "runs/clutrr/gemma/sft/checkpoints/step_0000064",
+    "training_examples": 1024,
+    "training_seconds": 63.832166377454996,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.642578125,
+       "low": 0.5256696428571428,
+       "high": 0.7659040178571428,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_SFT_curve1024/k8.metrics.json",
+      "metric_sha256": "12950e3dced20f585edf64fb6f3f8077449a48023ef9d75dd893be1d877de7d9",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_gemma_SFT_curve1024/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_gemma_SFT_curve1024/calls.jsonl",
+        "sha256": "e69a81fbb1222a100c5a8d9002a62831742c96cfaac4766460d7f3808f13ff3d"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_SFT_curve1024/k8.scored.jsonl",
+        "sha256": "400689e3dce592ba3441bb5012a65e7ef0287abd19e72ff384c82e2e58e8303f"
+       },
+       "checkpoint": {
+        "step": 64,
+        "path": "runs/clutrr/gemma/sft/checkpoints/step_0000064",
+        "seconds": 63.832166377454996,
+        "examples": 1024,
+        "marks": [
+         "data_1024"
+        ]
+       },
+       "weights_sha256": "3fdc354194ccbd27dd0311bb07bb86cce98b0ac6e934d9de2c2fb5000b1aef2c"
+      }
+     }
+    }
+   },
+   "128": {
+    "run_dir": "runs/clutrr/gemma/sft",
+    "step": 128,
+    "checkpoint_path": "runs/clutrr/gemma/sft/checkpoints/step_0000128",
+    "training_examples": 2048,
+    "training_seconds": 119.105224205181,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.6252790178571428,
+       "low": 0.5047433035714285,
+       "high": 0.751953125,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_SFT_curve2048/k8.metrics.json",
+      "metric_sha256": "1a2ee38d18423ddbc5a5881e5149678c602827df835d0402f03d18851081f943",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_gemma_SFT_curve2048/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_gemma_SFT_curve2048/calls.jsonl",
+        "sha256": "f4f3c9f021cb8b8968297781e45bc617bb286950719add1c51a3f3429bd80d16"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_SFT_curve2048/k8.scored.jsonl",
+        "sha256": "9612b3e8a76f38bd36c87c0f9096faa7d26212329e44accd1ab36bf1cbe527ef"
+       },
+       "checkpoint": {
+        "step": 128,
+        "path": "runs/clutrr/gemma/sft/checkpoints/step_0000128",
+        "seconds": 119.105224205181,
+        "examples": 2048,
+        "marks": [
+         "data_2048"
+        ]
+       },
+       "weights_sha256": "dd5c456104cfa136af33ad373c2405279830222709da1f8e36753baf8b2b6463"
+      }
+     }
+    }
+   },
+   "256": {
+    "run_dir": "runs/clutrr/gemma/sft",
+    "step": 256,
+    "checkpoint_path": "runs/clutrr/gemma/sft/checkpoints/step_0000256",
+    "training_examples": 4096,
+    "training_seconds": 228.70107383467257,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.5705915178571428,
+       "low": 0.4598214285714286,
+       "high": 0.6861049107142856,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_SFT_curve4096/k8.metrics.json",
+      "metric_sha256": "b4e3f3fcb8c76a121482bdfbe1b18f3267fc4c9c66473bb21908ff417d453c2f",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_gemma_SFT_curve4096/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_gemma_SFT_curve4096/calls.jsonl",
+        "sha256": "46e8f03616122bf62653d44ec4bbf75c4271aef4c1e71ce93ff31c8cb446d978"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_SFT_curve4096/k8.scored.jsonl",
+        "sha256": "22993d0b7fccde2dfbae188b1f622990980d3b2086ccd1cedf4fa3b28a3f82f4"
+       },
+       "checkpoint": {
+        "step": 256,
+        "path": "runs/clutrr/gemma/sft/checkpoints/step_0000256",
+        "seconds": 228.70107383467257,
+        "examples": 4096,
+        "marks": [
+         "data_4096"
+        ]
+       },
+       "weights_sha256": "f83057d47b5b1b54c292d33f8e7e01e6421519c7b49e3debe6066459a321803f"
+      }
+     }
+    }
+   },
+   "512": {
+    "run_dir": "runs/clutrr/gemma/sft",
+    "step": 512,
+    "checkpoint_path": "runs/clutrr/gemma/sft/checkpoints/step_0000512",
+    "training_examples": 8192,
+    "training_seconds": 447.8395475866273,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.4751674107142857,
+       "low": 0.34654017857142855,
+       "high": 0.607421875,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_SFT_curve8192/k8.metrics.json",
+      "metric_sha256": "5fede62d87d014b83275f1298bda983e55f7504e810d984b221d244fff40045c",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_gemma_SFT_curve8192/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_gemma_SFT_curve8192/calls.jsonl",
+        "sha256": "17aae59fdcbb57be143ce45198813324f9cd683fa1124647f0178747c0ad51d8"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_SFT_curve8192/k8.scored.jsonl",
+        "sha256": "90cca7dea1abdcf1d1175606be94dee839c0a758761a6996ef238a6366ef8003"
+       },
+       "checkpoint": {
+        "step": 512,
+        "path": "runs/clutrr/gemma/sft/checkpoints/step_0000512",
+        "seconds": 447.8395475866273,
+        "examples": 8192,
+        "marks": [
+         "data_8192"
+        ]
+       },
+       "weights_sha256": "a35dd75fdba7a33d7cd170d23b2d1c5369246048684a49885e1b549ca63e0c79"
+      }
+     }
+    }
+   },
+   "1024": {
+    "run_dir": "runs/clutrr/gemma/sft",
+    "step": 1024,
+    "checkpoint_path": "runs/clutrr/gemma/sft/checkpoints/step_0001024",
+    "training_examples": 16384,
+    "training_seconds": 886.0947088673711,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.4068080357142857,
+       "low": 0.2879464285714286,
+       "high": 0.533203125,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_SFT_curve16384/k8.metrics.json",
+      "metric_sha256": "6b04bbdf7e32b16d31bbedc8ec6afcf15c46dfdc153c4924ada5d7b22bf8ac84",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_gemma_SFT_curve16384/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_gemma_SFT_curve16384/calls.jsonl",
+        "sha256": "550f7f90a610325e47d1d00614775e697b1b1974afd830444bb4d8c831ec6642"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_SFT_curve16384/k8.scored.jsonl",
+        "sha256": "38bc5d5f70f5e60c9e19dd6dae5ba9cf9cb775da0e5e880461791b7de39bd6fc"
+       },
+       "checkpoint": {
+        "step": 1024,
+        "path": "runs/clutrr/gemma/sft/checkpoints/step_0001024",
+        "seconds": 886.0947088673711,
+        "examples": 16384,
+        "marks": [
+         "data_16384"
+        ]
+       },
+       "weights_sha256": "5a925e5b8ac7844ce0c14c895f5aa65e0cb041928ca5e3c0d1a769e2fa122c83"
+      }
+     }
+    }
+   }
+  },
+  "runs/clutrr/gemma/grpo": {
+   "4096": {
+    "run_dir": "runs/clutrr/gemma/grpo",
+    "step": 4096,
+    "checkpoint_path": "runs/clutrr/gemma/grpo/checkpoints/step_0004096",
+    "training_examples": 32768,
+    "training_seconds": 31283.82639851421,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.6322544642857142,
+       "low": 0.48493303571428564,
+       "high": 0.78515625,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_GRPO/k8.metrics.json",
+      "metric_sha256": "6b2e484a5605af7805a638798fdc5903697a622a54a94c08ae26943cfb144e74",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_gemma_GRPO/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_gemma_GRPO/calls.jsonl",
+        "sha256": "c5b5c0843f923b80403b52627ff32463eb4924aa94c556ccc8e78bfe3993b198"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_GRPO/k8.scored.jsonl",
+        "sha256": "1e56c9c8dc51ac7852f8250361bb15a81e8fe25a376971bddb03d464bdcf0f71"
+       },
+       "checkpoint": {
+        "step": 4096,
+        "path": "runs/clutrr/gemma/grpo/checkpoints/step_0004096",
+        "seconds": 31283.82639851421,
+        "examples": 32768,
+        "marks": [
+         "data_32768",
+         "pilot_final"
+        ]
+       },
+       "weights_sha256": "a232504c6c6b646cb342db77e05375939f2f1723ec6c9cf2c3c2fa6138a2e6f4"
+      }
+     }
+    }
+   },
+   "64": {
+    "run_dir": "runs/clutrr/gemma/grpo",
+    "step": 64,
+    "checkpoint_path": "runs/clutrr/gemma/grpo/checkpoints/step_0000064",
+    "training_examples": 512,
+    "training_seconds": 547.1921228691936,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.6872209821428571,
+       "low": 0.5474330357142856,
+       "high": 0.8306361607142856,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_GRPO_curve512/k8.metrics.json",
+      "metric_sha256": "4e0f12dfda46258191b5ab29e21043f10c341ce1ce38a7acd0b3762603a68b50",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_gemma_GRPO_curve512/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_gemma_GRPO_curve512/calls.jsonl",
+        "sha256": "7754a42f228496f7764256a326c63a248c17069882b5b921ffd002cbdf89510c"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_GRPO_curve512/k8.scored.jsonl",
+        "sha256": "f3c6ec22861da6025e5a827225c8ad19e1edcd8d39e83500d939c85ff86a433f"
+       },
+       "checkpoint": {
+        "step": 64,
+        "path": "runs/clutrr/gemma/grpo/checkpoints/step_0000064",
+        "seconds": 547.1921228691936,
+        "examples": 512,
+        "marks": [
+         "data_512"
+        ]
+       },
+       "weights_sha256": "fe9064aa6658f13558ecd2e158b3c4c38b1be50f81902f79e9c3d8ba156b99ff"
+      }
+     }
+    }
+   },
+   "128": {
+    "run_dir": "runs/clutrr/gemma/grpo",
+    "step": 128,
+    "checkpoint_path": "runs/clutrr/gemma/grpo/checkpoints/step_0000128",
+    "training_examples": 1024,
+    "training_seconds": 1040.4058510465547,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.6961495535714286,
+       "low": 0.5499441964285714,
+       "high": 0.8512834821428572,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_GRPO_curve1024/k8.metrics.json",
+      "metric_sha256": "86382bb8b8e5fbaa24f72ae98d7949912a63ea2153e191c16b1a8db7cd4653d9",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_gemma_GRPO_curve1024/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_gemma_GRPO_curve1024/calls.jsonl",
+        "sha256": "6ed421ed3f0c79daa6fddfc85a7ea0a6d214787e8f5907c30819a936b20bb643"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_GRPO_curve1024/k8.scored.jsonl",
+        "sha256": "f5ba78fc045a84a615da2960f1820a7fc59a5d4069f071cde6dbe6a65c752081"
+       },
+       "checkpoint": {
+        "step": 128,
+        "path": "runs/clutrr/gemma/grpo/checkpoints/step_0000128",
+        "seconds": 1040.4058510465547,
+        "examples": 1024,
+        "marks": [
+         "data_1024"
+        ]
+       },
+       "weights_sha256": "8775f564aefce539bc0dde6feddee0b8a135e1b0f122de6bdcb979e2c52e398c"
+      }
+     }
+    }
+   },
+   "256": {
+    "run_dir": "runs/clutrr/gemma/grpo",
+    "step": 256,
+    "checkpoint_path": "runs/clutrr/gemma/grpo/checkpoints/step_0000256",
+    "training_examples": 2048,
+    "training_seconds": 2035.389758175239,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.7993861607142858,
+       "low": 0.6422991071428572,
+       "high": 0.9623325892857143,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_GRPO_curve2048/k8.metrics.json",
+      "metric_sha256": "d724e0a5a64f415d7bd5d61d983d4bbeda361859e5ab57be8b7022baa72e15f6",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_gemma_GRPO_curve2048/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_gemma_GRPO_curve2048/calls.jsonl",
+        "sha256": "66229905dd1662a7a1fcd181e540d613b819ffbe8abcb1d43b82455e674bb02e"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_GRPO_curve2048/k8.scored.jsonl",
+        "sha256": "827556da75f303fb03ab1149a3cc04e6fa3305a750407ee7001ea45c2311a805"
+       },
+       "checkpoint": {
+        "step": 256,
+        "path": "runs/clutrr/gemma/grpo/checkpoints/step_0000256",
+        "seconds": 2035.389758175239,
+        "examples": 2048,
+        "marks": [
+         "data_2048"
+        ]
+       },
+       "weights_sha256": "e64eaf5ee2e1f890e6dd31e7a194faf3e259ff35a89d73a8042b9f22ebf70efe"
+      }
+     }
+    }
+   },
+   "512": {
+    "run_dir": "runs/clutrr/gemma/grpo",
+    "step": 512,
+    "checkpoint_path": "runs/clutrr/gemma/grpo/checkpoints/step_0000512",
+    "training_examples": 4096,
+    "training_seconds": 3990.00001309067,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.8189174107142857,
+       "low": 0.66015625,
+       "high": 0.984375,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_GRPO_curve4096/k8.metrics.json",
+      "metric_sha256": "4dd0aecd111a4a3cc6b851ddb5546fd5ac267a69740e2bb31ab0f310e9bffcd6",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_gemma_GRPO_curve4096/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_gemma_GRPO_curve4096/calls.jsonl",
+        "sha256": "73029fdfc41fbcc9b5a55b7aeb2d7a97eb3e33488509f20c12ac4da00ed6115e"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_GRPO_curve4096/k8.scored.jsonl",
+        "sha256": "46272be3a28f16a7b4aa47abd0d1a6910dfa44586e067ee69037b02053cab5d8"
+       },
+       "checkpoint": {
+        "step": 512,
+        "path": "runs/clutrr/gemma/grpo/checkpoints/step_0000512",
+        "seconds": 3990.00001309067,
+        "examples": 4096,
+        "marks": [
+         "data_4096"
+        ]
+       },
+       "weights_sha256": "8410e44a6884881448ce3852697381477e8124bffbb282227e79c2f235c96d3d"
+      }
+     }
+    }
+   },
+   "1024": {
+    "run_dir": "runs/clutrr/gemma/grpo",
+    "step": 1024,
+    "checkpoint_path": "runs/clutrr/gemma/grpo/checkpoints/step_0001024",
+    "training_examples": 8192,
+    "training_seconds": 7962.0774587560445,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.6768973214285714,
+       "low": 0.5256696428571428,
+       "high": 0.8323102678571428,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_GRPO_curve8192/k8.metrics.json",
+      "metric_sha256": "55dd2356c2fdd84aca76cb2b56ec517478a27e34d86728e94d27309ac8dc700c",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_gemma_GRPO_curve8192/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_gemma_GRPO_curve8192/calls.jsonl",
+        "sha256": "952077904ed3ac025fa1c3e5eec0d70364aee990a02a8f13147c347b2ed072b9"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_GRPO_curve8192/k8.scored.jsonl",
+        "sha256": "2d9b7409e6cb17259b330ebec481ce7732245f13519cbba90c1c1868e1bb01b9"
+       },
+       "checkpoint": {
+        "step": 1024,
+        "path": "runs/clutrr/gemma/grpo/checkpoints/step_0001024",
+        "seconds": 7962.0774587560445,
+        "examples": 8192,
+        "marks": [
+         "data_8192"
+        ]
+       },
+       "weights_sha256": "0604126979af86171ec0b3c62b8e8f1487ac76d09ee3ac5204f2e3553321536f"
+      }
+     }
+    }
+   },
+   "2048": {
+    "run_dir": "runs/clutrr/gemma/grpo",
+    "step": 2048,
+    "checkpoint_path": "runs/clutrr/gemma/grpo/checkpoints/step_0002048",
+    "training_examples": 16384,
+    "training_seconds": 15810.926750349812,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.5853794642857142,
+       "low": 0.4369419642857143,
+       "high": 0.7421875,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_GRPO_curve16384/k8.metrics.json",
+      "metric_sha256": "5ef65e902083a33b49725c2207a9d468fc44821e7feae579536fef5d66be0869",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_gemma_GRPO_curve16384/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_gemma_GRPO_curve16384/calls.jsonl",
+        "sha256": "a020ee760beadaf077c72a59bec653ff1f34c44e7fa328c2dec61eb0eb1b01f9"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_GRPO_curve16384/k8.scored.jsonl",
+        "sha256": "8c4ab829fe2765a505fd8ac90fd37d545aa120754be676547c68498a2ed2c1c5"
+       },
+       "checkpoint": {
+        "step": 2048,
+        "path": "runs/clutrr/gemma/grpo/checkpoints/step_0002048",
+        "seconds": 15810.926750349812,
+        "examples": 16384,
+        "marks": [
+         "data_16384"
+        ]
+       },
+       "weights_sha256": "58723735d8f4d1cc8f8e610fc24539735e9bcfe54c0ed9464fef0fe889bdca4f"
+      }
+     }
+    }
+   }
+  },
+  "runs/clutrr/gemma/space": {
+   "2048": {
+    "run_dir": "runs/clutrr/gemma/space",
+    "step": 2048,
+    "checkpoint_path": "runs/clutrr/gemma/space/checkpoints/step_0002048",
+    "training_examples": 32768,
+    "training_seconds": 625.0164569858462,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.4260616748033017,
+       "low": 0.30191071441007744,
+       "high": 0.556618368822852,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_SPACE/soft.metrics.json",
+      "metric_sha256": "49ce370e13ca791d93a52e91bdd4dc26811f945a188a2b30c903388bad094d4e",
+      "provenance": {
+       "source": {
+        "task": "clutrr",
+        "backbone": "gemma",
+        "method": "SPACE",
+        "summary": "runs/clutrr/gemma/eval/space/summary.json",
+        "examples": 32768,
+        "splits": {
+         "ID": "test",
+         "OOD": "test"
+        }
+       },
+       "summary_sha256": "db8cb1ef24d2583a3102d6e2c25089adcb0248601f99ab8d8c42f176c9dfd351",
+       "checkpoint": {
+        "step": 2048,
+        "path": "runs/clutrr/gemma/space/checkpoints/step_0002048",
+        "seconds": 625.0164569858462,
+        "examples": 32768,
+        "marks": [
+         "data_32768"
+        ]
+       },
+       "predictions": {
+        "path": "runs/clutrr/gemma/eval/space/step_0002048/test.predictions.jsonl",
+        "sha256": "95ff926b017a091358e71e10a0567931c1a63a521a4334bcb2d0378a570d4b4e"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_SPACE/full.scored.jsonl",
+        "sha256": "b1911b2aa54e2ec733ffa06b68c8a0113984f5ea689baa6e8143d49f5a03b953"
+       }
+      }
+     },
+     "commit": {
+      "arm": "Commit",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.953125,
+       "low": 0.78125,
+       "high": 1.125,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_SPACE/commit.metrics.json",
+      "metric_sha256": "411d40078cc235c6f55e2f2d8194f9cdeba012f2ad817cfd6895248f39adfd95",
+      "provenance": {
+       "source": {
+        "task": "clutrr",
+        "backbone": "gemma",
+        "method": "SPACE",
+        "summary": "runs/clutrr/gemma/eval/space/summary.json",
+        "examples": 32768,
+        "splits": {
+         "ID": "test",
+         "OOD": "test"
+        }
+       },
+       "summary_sha256": "db8cb1ef24d2583a3102d6e2c25089adcb0248601f99ab8d8c42f176c9dfd351",
+       "checkpoint": {
+        "step": 2048,
+        "path": "runs/clutrr/gemma/space/checkpoints/step_0002048",
+        "seconds": 625.0164569858462,
+        "examples": 32768,
+        "marks": [
+         "data_32768"
+        ]
+       },
+       "predictions": {
+        "path": "runs/clutrr/gemma/eval/space/step_0002048/test.predictions.jsonl",
+        "sha256": "95ff926b017a091358e71e10a0567931c1a63a521a4334bcb2d0378a570d4b4e"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_SPACE/full.scored.jsonl",
+        "sha256": "b1911b2aa54e2ec733ffa06b68c8a0113984f5ea689baa6e8143d49f5a03b953"
+       }
+      }
+     }
+    }
+   },
+   "32": {
+    "run_dir": "runs/clutrr/gemma/space",
+    "step": 32,
+    "checkpoint_path": "runs/clutrr/gemma/space/checkpoints/step_0000032",
+    "training_examples": 512,
+    "training_seconds": 17.812915353104472,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.9408077216718096,
+       "low": 0.9270003935628,
+       "high": 0.9536347060331851,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_SPACE_curve512/soft.metrics.json",
+      "metric_sha256": "ed32f668706102e4193e907ec266474ecd88523234864daacb347745eeb5cc1a",
+      "provenance": {
+       "source": {
+        "key": "clutrr_gemma_SPACE_curve512",
+        "task": "clutrr",
+        "backbone": "gemma",
+        "method": "SPACE",
+        "summary": "runs/clutrr/gemma/eval/space/summary.json",
+        "examples": 512
+       },
+       "summary_sha256": "db8cb1ef24d2583a3102d6e2c25089adcb0248601f99ab8d8c42f176c9dfd351",
+       "checkpoint": {
+        "step": 32,
+        "path": "runs/clutrr/gemma/space/checkpoints/step_0000032",
+        "seconds": 17.812915353104472,
+        "examples": 512,
+        "marks": [
+         "data_512"
+        ]
+       },
+       "predictions": {
+        "path": "runs/clutrr/gemma/eval/space/step_0000032/test.predictions.jsonl",
+        "sha256": "61b0a1e6cb03c8a05fcda7a6faf8e948c5b1d168858f9d9339349bdee164e13f"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_SPACE_curve512/full.scored.jsonl",
+        "sha256": "2dcc4684dfbfc4ba7a61c62ed46630111b6500f7a9387c42843426e4978698dc"
+       }
+      }
+     }
+    }
+   },
+   "64": {
+    "run_dir": "runs/clutrr/gemma/space",
+    "step": 64,
+    "checkpoint_path": "runs/clutrr/gemma/space/checkpoints/step_0000064",
+    "training_examples": 1024,
+    "training_seconds": 27.68139388039708,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.9397542323783777,
+       "low": 0.9255863072743682,
+       "high": 0.9531641504076565,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_SPACE_curve1024/soft.metrics.json",
+      "metric_sha256": "473b2eefdb5894ed7a4fc82db05a7e393c9231ce1802c74b424a0ea7becec8d7",
+      "provenance": {
+       "source": {
+        "key": "clutrr_gemma_SPACE_curve1024",
+        "task": "clutrr",
+        "backbone": "gemma",
+        "method": "SPACE",
+        "summary": "runs/clutrr/gemma/eval/space/summary.json",
+        "examples": 1024
+       },
+       "summary_sha256": "db8cb1ef24d2583a3102d6e2c25089adcb0248601f99ab8d8c42f176c9dfd351",
+       "checkpoint": {
+        "step": 64,
+        "path": "runs/clutrr/gemma/space/checkpoints/step_0000064",
+        "seconds": 27.68139388039708,
+        "examples": 1024,
+        "marks": [
+         "data_1024"
+        ]
+       },
+       "predictions": {
+        "path": "runs/clutrr/gemma/eval/space/step_0000064/test.predictions.jsonl",
+        "sha256": "36760ece570223173e5d0d16eb37b6f1206e11a82a9205d57bb3476d122a8f5d"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_SPACE_curve1024/full.scored.jsonl",
+        "sha256": "f23e86850a9666be5165a0d3d6430503f6686a53fbb1b4d4a47e0ee0133f4727"
+       }
+      }
+     }
+    }
+   },
+   "128": {
+    "run_dir": "runs/clutrr/gemma/space",
+    "step": 128,
+    "checkpoint_path": "runs/clutrr/gemma/space/checkpoints/step_0000128",
+    "training_examples": 2048,
+    "training_seconds": 46.777197217568755,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.9299216455666951,
+       "low": 0.9135039135498944,
+       "high": 0.9453374747127155,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_SPACE_curve2048/soft.metrics.json",
+      "metric_sha256": "6d5d98d2fb5bbba7d46367ac0935f92cac70233ed59a20c61b826531da0efaf1",
+      "provenance": {
+       "source": {
+        "key": "clutrr_gemma_SPACE_curve2048",
+        "task": "clutrr",
+        "backbone": "gemma",
+        "method": "SPACE",
+        "summary": "runs/clutrr/gemma/eval/space/summary.json",
+        "examples": 2048
+       },
+       "summary_sha256": "db8cb1ef24d2583a3102d6e2c25089adcb0248601f99ab8d8c42f176c9dfd351",
+       "checkpoint": {
+        "step": 128,
+        "path": "runs/clutrr/gemma/space/checkpoints/step_0000128",
+        "seconds": 46.777197217568755,
+        "examples": 2048,
+        "marks": [
+         "data_2048"
+        ]
+       },
+       "predictions": {
+        "path": "runs/clutrr/gemma/eval/space/step_0000128/test.predictions.jsonl",
+        "sha256": "95edae832b909245d381f7abc9a9aef1192140c8faae70537af42473c9a20406"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_SPACE_curve2048/full.scored.jsonl",
+        "sha256": "21607db5785c102b049dd7d05e4b5e45850c14b0b84742283d64c3a533e3245a"
+       }
+      }
+     }
+    }
+   },
+   "256": {
+    "run_dir": "runs/clutrr/gemma/space",
+    "step": 256,
+    "checkpoint_path": "runs/clutrr/gemma/space/checkpoints/step_0000256",
+    "training_examples": 4096,
+    "training_seconds": 85.52450474072248,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.8829233950039286,
+       "low": 0.8535992568214019,
+       "high": 0.9109445706059051,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_SPACE_curve4096/soft.metrics.json",
+      "metric_sha256": "255655e54c81aded8eb2383878b43cf916e118ef17dbcc62b7fab4a73ba91b6c",
+      "provenance": {
+       "source": {
+        "key": "clutrr_gemma_SPACE_curve4096",
+        "task": "clutrr",
+        "backbone": "gemma",
+        "method": "SPACE",
+        "summary": "runs/clutrr/gemma/eval/space/summary.json",
+        "examples": 4096
+       },
+       "summary_sha256": "db8cb1ef24d2583a3102d6e2c25089adcb0248601f99ab8d8c42f176c9dfd351",
+       "checkpoint": {
+        "step": 256,
+        "path": "runs/clutrr/gemma/space/checkpoints/step_0000256",
+        "seconds": 85.52450474072248,
+        "examples": 4096,
+        "marks": [
+         "data_4096"
+        ]
+       },
+       "predictions": {
+        "path": "runs/clutrr/gemma/eval/space/step_0000256/test.predictions.jsonl",
+        "sha256": "912027663a78dae00760d9153d93c8c923bbef93d76cfbca05f6c01eb91e6ac8"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_SPACE_curve4096/full.scored.jsonl",
+        "sha256": "b0980294511faf558188f226aaad29a6461467710b4aa7419cc4d34ce7007be6"
+       }
+      }
+     }
+    }
+   },
+   "512": {
+    "run_dir": "runs/clutrr/gemma/space",
+    "step": 512,
+    "checkpoint_path": "runs/clutrr/gemma/space/checkpoints/step_0000512",
+    "training_examples": 8192,
+    "training_seconds": 162.9464280717075,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.505445743990738,
+       "low": 0.40779810062703314,
+       "high": 0.6042527384943459,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_SPACE_curve8192/soft.metrics.json",
+      "metric_sha256": "9fc2346f9a903785ebb0b9bf72d0a30811bf7115084701b709a5cd22d7f2fa6a",
+      "provenance": {
+       "source": {
+        "key": "clutrr_gemma_SPACE_curve8192",
+        "task": "clutrr",
+        "backbone": "gemma",
+        "method": "SPACE",
+        "summary": "runs/clutrr/gemma/eval/space/summary.json",
+        "examples": 8192
+       },
+       "summary_sha256": "db8cb1ef24d2583a3102d6e2c25089adcb0248601f99ab8d8c42f176c9dfd351",
+       "checkpoint": {
+        "step": 512,
+        "path": "runs/clutrr/gemma/space/checkpoints/step_0000512",
+        "seconds": 162.9464280717075,
+        "examples": 8192,
+        "marks": [
+         "data_8192"
+        ]
+       },
+       "predictions": {
+        "path": "runs/clutrr/gemma/eval/space/step_0000512/test.predictions.jsonl",
+        "sha256": "9719999521d12413ddbd7d6ed81142824f89a47696bac6aa727d600249ba4b70"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_SPACE_curve8192/full.scored.jsonl",
+        "sha256": "f4f97c5868d509939b8e6c1f35a89930d2bcc625b4445c663bae8ac848b4941f"
+       }
+      }
+     }
+    }
+   },
+   "1024": {
+    "run_dir": "runs/clutrr/gemma/space",
+    "step": 1024,
+    "checkpoint_path": "runs/clutrr/gemma/space/checkpoints/step_0001024",
+    "training_examples": 16384,
+    "training_seconds": 317.5305694937706,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.4297107537541979,
+       "low": 0.3056978336101749,
+       "high": 0.557942413137595,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_SPACE_curve16384/soft.metrics.json",
+      "metric_sha256": "45880e9d46c017265781de2aef59d4de3ee13cc53fe7899f7700bf985ab405aa",
+      "provenance": {
+       "source": {
+        "key": "clutrr_gemma_SPACE_curve16384",
+        "task": "clutrr",
+        "backbone": "gemma",
+        "method": "SPACE",
+        "summary": "runs/clutrr/gemma/eval/space/summary.json",
+        "examples": 16384
+       },
+       "summary_sha256": "db8cb1ef24d2583a3102d6e2c25089adcb0248601f99ab8d8c42f176c9dfd351",
+       "checkpoint": {
+        "step": 1024,
+        "path": "runs/clutrr/gemma/space/checkpoints/step_0001024",
+        "seconds": 317.5305694937706,
+        "examples": 16384,
+        "marks": [
+         "data_16384"
+        ]
+       },
+       "predictions": {
+        "path": "runs/clutrr/gemma/eval/space/step_0001024/test.predictions.jsonl",
+        "sha256": "1948827086bac7507693c35bb134874a6f613882b04b3f729b3ff5add5e1a786"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_SPACE_curve16384/full.scored.jsonl",
+        "sha256": "ae491759fa47bf520c19d6cbfbcc63be9808bf870537ed935ca23e189cf1b3e3"
+       }
+      }
+     }
+    }
+   }
+  },
+  "runs/clutrr/gemma/grpo_plain_text": {
+   "0": {
+    "run_dir": "runs/clutrr/gemma/grpo_plain_text",
+    "step": 0,
+    "checkpoint_path": "runs/clutrr/gemma/grpo_plain_text/checkpoints/step_0000000",
+    "training_examples": 0,
+    "training_seconds": 6.752033413387835,
+    "task": "clutrr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "ZeroShot",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.7806919642857142,
+       "low": 0.6509486607142856,
+       "high": 0.9165736607142858,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/clutrr_gemma_ZeroShot/k8.metrics.json",
+      "metric_sha256": "87e245e952046eb7aea74ab9d703bf14a6f460e5a138565a2a306fb9379e675e",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/clutrr_gemma_ZeroShot/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/clutrr_gemma_ZeroShot/calls.jsonl",
+        "sha256": "a524ace3757e932d5f6dee2bb477a99b69e05bce84bbc0f51a0ceaffc49a79ff"
+       },
+       "scored": {
+        "path": "records/calibration/brier/clutrr_gemma_ZeroShot/k8.scored.jsonl",
+        "sha256": "467801c96521b3d3938f0f547d73e1bf581f5980bc2b6acb400f929579a2c8f4"
+       },
+       "checkpoint": {
+        "step": 0,
+        "path": "runs/clutrr/gemma/grpo_plain_text/checkpoints/step_0000000",
+        "seconds": 6.752033413387835,
+        "examples": 0,
+        "marks": [
+         "initial"
+        ]
+       },
+       "weights_sha256": "2f031ba68a3543cacdc0a5de48ffa21ba41f479060c82026dba4301deb453a01"
+      }
+     }
+    }
+   }
+  },
+  "runs/cub/qwen/sft": {
+   "27000": {
+    "run_dir": "runs/cub/qwen/sft",
+    "step": 27000,
+    "checkpoint_path": "runs/cub/qwen/sft/checkpoints/step_0027000",
+    "training_examples": 215800,
+    "training_seconds": 58862.309506813996,
+    "task": "cub",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.6830357142857143,
+       "low": 0.564453125,
+       "high": 0.8010602678571428,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/cub_qwen_SFT/k8.metrics.json",
+      "metric_sha256": "803ef627f0adf06cdc9c0b47b07e43d6af152174f3f0932243e313f3655062ce",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/cub_qwen_SFT/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/cub_qwen_SFT/calls.jsonl",
+        "sha256": "4ff13e1d67cb58fc46e7198f8466648ae767f5a73bdf386cdee4515319baae74"
+       },
+       "scored": {
+        "path": "records/calibration/brier/cub_qwen_SFT/k8.scored.jsonl",
+        "sha256": "2d7d45067156cda195d4629ce67c75bc79cd5b1cd23b521caaf5667674c9a067"
+       },
+       "checkpoint": {
+        "step": 27000,
+        "path": "runs/cub/qwen/sft/checkpoints/step_0027000",
+        "seconds": 58862.309506813996,
+        "examples": 215800,
+        "marks": [
+         "data_215800",
+         "pilot_final"
+        ]
+       },
+       "weights_sha256": "c5d594f992192ad16a2ed4317ea4d8820e469ef86ab176d08401ccc0ce61bd61"
+      }
+     }
+    }
+   },
+   "0": {
+    "run_dir": "runs/cub/qwen/sft",
+    "step": 0,
+    "checkpoint_path": "runs/cub/qwen/sft/checkpoints/step_0000000",
+    "training_examples": 0,
+    "training_seconds": 9.724540388211608,
+    "task": "cub",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "ZeroShot",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 1.0359933035714286,
+       "low": 0.9751674107142856,
+       "high": 1.095703125,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/cub_qwen_ZeroShot/k8.metrics.json",
+      "metric_sha256": "454a9230928d5cc5d2f60317d389eedaca1019bd945f7f2abf1cc679c93a09e6",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/cub_qwen_ZeroShot/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/cub_qwen_ZeroShot/calls.jsonl",
+        "sha256": "28b3db637c01236b600e7b93a930cfd094b4440df9b4e4f02765088c1cdb1eac"
+       },
+       "scored": {
+        "path": "records/calibration/brier/cub_qwen_ZeroShot/k8.scored.jsonl",
+        "sha256": "1a7c0366468a930fbcde30d0dc3bb6bf188b171633ea4a9aaf24452650faf2ee"
+       },
+       "checkpoint": {
+        "step": 0,
+        "path": "runs/cub/qwen/sft/checkpoints/step_0000000",
+        "seconds": 9.724540388211608,
+        "examples": 0,
+        "marks": [
+         "initial"
+        ]
+       },
+       "weights_sha256": "a75acf99c3c9e95069eab0d28ea59fff23307517bb9f37ef576a743be7fb3512"
+      }
+     }
+    }
+   }
+  },
+  "runs/cub/gemma/sft": {
+   "27000": {
+    "run_dir": "runs/cub/gemma/sft",
+    "step": 27000,
+    "checkpoint_path": "runs/cub/gemma/sft/checkpoints/step_0027000",
+    "training_examples": 215800,
+    "training_seconds": 118806.31286222674,
+    "task": "cub",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.7056361607142857,
+       "low": 0.5837053571428572,
+       "high": 0.8278459821428571,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/cub_gemma_SFT/k8.metrics.json",
+      "metric_sha256": "280b8f623175cf94ff94c8d1ceafba0e57dcc9e39c4a63b6455a925fb36de2a5",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/cub_gemma_SFT/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/cub_gemma_SFT/calls.jsonl",
+        "sha256": "5cf73242a7b5d34ad8faf36b79fa8e95b2dacaeb3b284f235d662a7b5cd55236"
+       },
+       "scored": {
+        "path": "records/calibration/brier/cub_gemma_SFT/k8.scored.jsonl",
+        "sha256": "f959edfbd19ddba173c73221622de904330a054ed38a977629e8b9f11b4ec922"
+       },
+       "checkpoint": {
+        "step": 27000,
+        "path": "runs/cub/gemma/sft/checkpoints/step_0027000",
+        "seconds": 118806.31286222674,
+        "examples": 215800,
+        "marks": [
+         "data_215800",
+         "pilot_final"
+        ]
+       },
+       "weights_sha256": "b973746a0ff9887860f97305ffc8d309203c679a5ac441c10101fa0fdad7ad0f"
+      }
+     }
+    }
+   }
+  },
+  "runs/cub/gemma/sft_plain_text": {
+   "0": {
+    "run_dir": "runs/cub/gemma/sft_plain_text",
+    "step": 0,
+    "checkpoint_path": "runs/cub/gemma/sft_plain_text/checkpoints/step_0000000",
+    "training_examples": 0,
+    "training_seconds": 11.010298063978553,
+    "task": "cub",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "ZeroShot",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 1.4274553571428572,
+       "low": 1.3225446428571428,
+       "high": 1.5281808035714286,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/cub_gemma_ZeroShot/k8.metrics.json",
+      "metric_sha256": "ba1308a04ddbf5f282b78776d929c0bbf6b48aca62222981a1c170f8c45188ec",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/cub_gemma_ZeroShot/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/cub_gemma_ZeroShot/calls.jsonl",
+        "sha256": "34753e39bab5dec661b91f6efbd7c0010dd57fcfff251c5c90306064ba4120f0"
+       },
+       "scored": {
+        "path": "records/calibration/brier/cub_gemma_ZeroShot/k8.scored.jsonl",
+        "sha256": "de2443708f13e75ac2b0b632b867a165fa6f3d155dbefead6f8c5739cd519893"
+       },
+       "checkpoint": {
+        "step": 0,
+        "path": "runs/cub/gemma/sft_plain_text/checkpoints/step_0000000",
+        "seconds": 11.010298063978553,
+        "examples": 0,
+        "marks": [
+         "initial"
+        ]
+       },
+       "weights_sha256": "2f031ba68a3543cacdc0a5de48ffa21ba41f479060c82026dba4301deb453a01"
+      }
+     }
+    }
+   }
+  },
+  "runs/superclevr/qwen/sft": {
+   "1024": {
+    "run_dir": "runs/superclevr/qwen/sft",
+    "step": 1024,
+    "checkpoint_path": "runs/superclevr/qwen/sft/checkpoints/step_0001024",
+    "training_examples": 8192,
+    "training_seconds": 8049.152964308858,
+    "task": "superclevr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.6316964285714285,
+       "low": 0.4991694352159468,
+       "high": 0.7690092165898617,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_qwen_SFT/k8.metrics.json",
+      "metric_sha256": "439e4d2b4d712a3fde94a2ee501cd9dd8b94b436e7ad1de2af16ab3cd6eaf110",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_qwen_SFT/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_qwen_SFT/calls.jsonl",
+        "sha256": "5a265eda6478d71600a59c8517b9416432b02059346c2ef09040d38cdaff1a16"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_qwen_SFT/k8.scored.jsonl",
+        "sha256": "e4c7ab8c4de5e95b0d713fe0d3f8a886a5ac501a7c7e3461e55c6fc716398628"
+       },
+       "checkpoint": {
+        "step": 1024,
+        "path": "runs/superclevr/qwen/sft/checkpoints/step_0001024",
+        "seconds": 8049.152964308858,
+        "examples": 8192,
+        "marks": [
+         "data_8192",
+         "pilot_final"
+        ]
+       },
+       "weights_sha256": "93e5c50d0bdb5d719393d2b6e9db1c5cc0ff13d42346d8f8fc793387fe574a7d"
+      }
+     }
+    }
+   },
+   "64": {
+    "run_dir": "runs/superclevr/qwen/sft",
+    "step": 64,
+    "checkpoint_path": "runs/superclevr/qwen/sft/checkpoints/step_0000064",
+    "training_examples": 512,
+    "training_seconds": 519.3690673187375,
+    "task": "superclevr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.9665178571428571,
+       "low": 0.842469545957918,
+       "high": 1.098,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_qwen_SFT_curve512/k8.metrics.json",
+      "metric_sha256": "f472751ea28defd0cb8404461dc3e478e05d3decc2429fc78718737dc92447a7",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_qwen_SFT_curve512/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_qwen_SFT_curve512/calls.jsonl",
+        "sha256": "0367d03dd03bd65950d910a564f9c4cfd5182a3369445eb02e268c84432b86ea"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_qwen_SFT_curve512/k8.scored.jsonl",
+        "sha256": "6aca376ac5549b129ddcdaf65fb9fac1ce73bf63bef5b15cfd568a5cc421a5b2"
+       },
+       "checkpoint": {
+        "step": 64,
+        "path": "runs/superclevr/qwen/sft/checkpoints/step_0000064",
+        "seconds": 519.3690673187375,
+        "examples": 512,
+        "marks": [
+         "data_512"
+        ]
+       },
+       "weights_sha256": "6afe4e084df68de8766e788d316017706c56a1b572b1706d413636771576b278"
+      }
+     }
+    }
+   },
+   "128": {
+    "run_dir": "runs/superclevr/qwen/sft",
+    "step": 128,
+    "checkpoint_path": "runs/superclevr/qwen/sft/checkpoints/step_0000128",
+    "training_examples": 1024,
+    "training_seconds": 1023.8651932897046,
+    "task": "superclevr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.825892857142857,
+       "low": 0.7012471655328797,
+       "high": 0.9514508928571427,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_qwen_SFT_curve1024/k8.metrics.json",
+      "metric_sha256": "5ffeee4d6237b992ee6de2e979897fa98427d87bd65fb3ecc75383b3f4dbb578",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_qwen_SFT_curve1024/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_qwen_SFT_curve1024/calls.jsonl",
+        "sha256": "4d09fdd0fa393c3c25884e63f15d6806c75adf179e7c4e200416d146d5f82845"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_qwen_SFT_curve1024/k8.scored.jsonl",
+        "sha256": "a7723e9601f967e73bf37b3f67b0eb9da8947760355d8c2532c425793fe23a1e"
+       },
+       "checkpoint": {
+        "step": 128,
+        "path": "runs/superclevr/qwen/sft/checkpoints/step_0000128",
+        "seconds": 1023.8651932897046,
+        "examples": 1024,
+        "marks": [
+         "data_1024"
+        ]
+       },
+       "weights_sha256": "3b8caeeb02b0736afbd197e899cf52a6893863c7fedaf9c3649b935f0181f7e8"
+      }
+     }
+    }
+   },
+   "256": {
+    "run_dir": "runs/superclevr/qwen/sft",
+    "step": 256,
+    "checkpoint_path": "runs/superclevr/qwen/sft/checkpoints/step_0000256",
+    "training_examples": 2048,
+    "training_seconds": 2037.7757566394284,
+    "task": "superclevr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.7276785714285714,
+       "low": 0.6025081788440567,
+       "high": 0.8593238822246456,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_qwen_SFT_curve2048/k8.metrics.json",
+      "metric_sha256": "f70706be7f4560e10ce8fd4e1bd69b2e5c4a2df3b2752fa483193c0674af2890",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_qwen_SFT_curve2048/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_qwen_SFT_curve2048/calls.jsonl",
+        "sha256": "6d4e7fa9d811659060e9928862e80952683812c2aa68b335a3034c23f863cf13"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_qwen_SFT_curve2048/k8.scored.jsonl",
+        "sha256": "b45fbe0297d3e45d37304a97397aee25866df8b9b1877d1e70acffb7c197ab5d"
+       },
+       "checkpoint": {
+        "step": 256,
+        "path": "runs/superclevr/qwen/sft/checkpoints/step_0000256",
+        "seconds": 2037.7757566394284,
+        "examples": 2048,
+        "marks": [
+         "data_2048"
+        ]
+       },
+       "weights_sha256": "c9b39012f969cc351d4e50c18ecf2e643e3d861b37a78ad0df3d40974e4d1608"
+      }
+     }
+    }
+   },
+   "512": {
+    "run_dir": "runs/superclevr/qwen/sft",
+    "step": 512,
+    "checkpoint_path": "runs/superclevr/qwen/sft/checkpoints/step_0000512",
+    "training_examples": 4096,
+    "training_seconds": 4050.3832817878574,
+    "task": "superclevr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.6537388392857142,
+       "low": 0.5262276785714285,
+       "high": 0.7846237731733914,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_qwen_SFT_curve4096/k8.metrics.json",
+      "metric_sha256": "35c91188e685d2866696917e90766637d6679ea9fb036e11d28fefc2714a1d66",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_qwen_SFT_curve4096/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_qwen_SFT_curve4096/calls.jsonl",
+        "sha256": "43fc294057a6fb41bb9537e829265291b0dd409de148321d5411b87bc8967908"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_qwen_SFT_curve4096/k8.scored.jsonl",
+        "sha256": "bff51820519fd4646d52a852ce7fe7e9910ba6deca63838ca305c74a1ef817b9"
+       },
+       "checkpoint": {
+        "step": 512,
+        "path": "runs/superclevr/qwen/sft/checkpoints/step_0000512",
+        "seconds": 4050.3832817878574,
+        "examples": 4096,
+        "marks": [
+         "data_4096"
+        ]
+       },
+       "weights_sha256": "64a3e5183ad3db51cdf2bd37b9510912cbebabddee74e2e0a2f766de02eb9a3b"
+      }
+     }
+    }
+   },
+   "225": {
+    "run_dir": "runs/superclevr/qwen/sft",
+    "step": 225,
+    "checkpoint_path": "runs/superclevr/qwen/sft/checkpoints/step_0000225",
+    "training_examples": 1800,
+    "training_seconds": 1792.311504488811,
+    "task": "superclevr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.7885044642857143,
+       "low": 0.663548752834467,
+       "high": 0.9168571428571429,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_qwen_SFT_curve1800/k8.metrics.json",
+      "metric_sha256": "8acf5ae3ccc2cf6365051115849043f885ae8c361ccb6a54aabe52d5b9f4f707",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_qwen_SFT_curve1800/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_qwen_SFT_curve1800/calls.jsonl",
+        "sha256": "d3323830bfe558199463b3dcce49e8b94d0bb2d67221d1a473d52086ffbda5aa"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_qwen_SFT_curve1800/k8.scored.jsonl",
+        "sha256": "59be702b4d13bb74c3efe24d5199c815f9077ac47af29a48a6726474b5e61725"
+       },
+       "checkpoint": {
+        "step": 225,
+        "path": "runs/superclevr/qwen/sft/checkpoints/step_0000225",
+        "seconds": 1792.311504488811,
+        "examples": 1800,
+        "marks": [
+         "clock_1789.83s"
+        ]
+       },
+       "weights_sha256": "d41f3796617dbb6684de9857e6a5200059beb7176ad2164af1e44a78ab50c0b6"
+      }
+     }
+    }
+   }
+  },
+  "runs/superclevr/qwen/grpo": {
+   "1024": {
+    "run_dir": "runs/superclevr/qwen/grpo",
+    "step": 1024,
+    "checkpoint_path": "runs/superclevr/qwen/grpo/checkpoints/step_0001024",
+    "training_examples": 8192,
+    "training_seconds": 103158.991850717,
+    "task": "superclevr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.8247767857142857,
+       "low": 0.6741071428571428,
+       "high": 0.9789088863892014,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_qwen_GRPO/k8.metrics.json",
+      "metric_sha256": "6bb6bc6bd00d669ef7113f01f06416f957198d846d00d3cd70550fb36cb0673e",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_qwen_GRPO/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_qwen_GRPO/calls.jsonl",
+        "sha256": "cbf2699a4b91697b6ce9e89aeb3541e0ee5754dd1f0308c2540d198d049cabd5"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_qwen_GRPO/k8.scored.jsonl",
+        "sha256": "10235f4da822db1c1863fb9d77dbbe572c11d18a210f6e53485dd1e504adc553"
+       },
+       "checkpoint": {
+        "step": 1024,
+        "path": "runs/superclevr/qwen/grpo/checkpoints/step_0001024",
+        "seconds": 103158.991850717,
+        "examples": 8192,
+        "marks": [
+         "data_8192",
+         "pilot_final"
+        ]
+       },
+       "weights_sha256": "6d3df3896ca8411a16d0a6868abe58d6377f529d72b98ee090589664f64b1dfe"
+      }
+     }
+    }
+   },
+   "64": {
+    "run_dir": "runs/superclevr/qwen/grpo",
+    "step": 64,
+    "checkpoint_path": "runs/superclevr/qwen/grpo/checkpoints/step_0000064",
+    "training_examples": 512,
+    "training_seconds": 7425.368399078958,
+    "task": "superclevr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 1.205078125,
+       "low": 1.0841638981173864,
+       "high": 1.3195201744820064,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_qwen_GRPO_curve512/k8.metrics.json",
+      "metric_sha256": "312b51d194d8f9d65eeed02b256916ec0da616e20633184f9379b935d662b320",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_qwen_GRPO_curve512/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_qwen_GRPO_curve512/calls.jsonl",
+        "sha256": "646280a3425d568701c15c62597ff6d6347ac05352e4ee9fee2551f4f7b4b188"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_qwen_GRPO_curve512/k8.scored.jsonl",
+        "sha256": "8497d17d2b25efc2f6925b55b40032d67fb2b33e0dd0146f8bd99ce94dc03af2"
+       },
+       "checkpoint": {
+        "step": 64,
+        "path": "runs/superclevr/qwen/grpo/checkpoints/step_0000064",
+        "seconds": 7425.368399078958,
+        "examples": 512,
+        "marks": [
+         "data_512"
+        ]
+       },
+       "weights_sha256": "410c157b7d7bc6f0e4d6d09ae38e5b02fd49307a5a1482544d82d7716f770a8e"
+      }
+     }
+    }
+   },
+   "128": {
+    "run_dir": "runs/superclevr/qwen/grpo",
+    "step": 128,
+    "checkpoint_path": "runs/superclevr/qwen/grpo/checkpoints/step_0000128",
+    "training_examples": 1024,
+    "training_seconds": 13528.356004364789,
+    "task": "superclevr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 1.009765625,
+       "low": 0.8725714285714286,
+       "high": 1.1463700234192038,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_qwen_GRPO_curve1024/k8.metrics.json",
+      "metric_sha256": "39ea45cb3b849112526cb05b4daac945f382d34957fb81e07022f22486c14263",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_qwen_GRPO_curve1024/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_qwen_GRPO_curve1024/calls.jsonl",
+        "sha256": "a41cc096355d0e76bad4dc0a3c14d34b3ce2b208bcd4f5670154fcce868941c2"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_qwen_GRPO_curve1024/k8.scored.jsonl",
+        "sha256": "c92d4174e6995004408a8bbfba61fa7576088c8dced9882c71c044b218dd4b30"
+       },
+       "checkpoint": {
+        "step": 128,
+        "path": "runs/superclevr/qwen/grpo/checkpoints/step_0000128",
+        "seconds": 13528.356004364789,
+        "examples": 1024,
+        "marks": [
+         "data_1024"
+        ]
+       },
+       "weights_sha256": "f059bdb7f5cd995427f9433d0d6d6eca3a3468b3adac9d4d7e3d052c8ed5baf3"
+      }
+     }
+    }
+   },
+   "256": {
+    "run_dir": "runs/superclevr/qwen/grpo",
+    "step": 256,
+    "checkpoint_path": "runs/superclevr/qwen/grpo/checkpoints/step_0000256",
+    "training_examples": 2048,
+    "training_seconds": 25930.004978260957,
+    "task": "superclevr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.9115513392857143,
+       "low": 0.7719780219780219,
+       "high": 1.052437641723356,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_qwen_GRPO_curve2048/k8.metrics.json",
+      "metric_sha256": "cd91a4b1ee6a4f5777225b91729e08276bccc5994d49af5e27a5f9d79c4c928d",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_qwen_GRPO_curve2048/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_qwen_GRPO_curve2048/calls.jsonl",
+        "sha256": "38c9342d9c2653f57b39acf3aa54a17b40c8464968af549896d28a47c7dcc04c"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_qwen_GRPO_curve2048/k8.scored.jsonl",
+        "sha256": "dab88046e9ce03ec3cf2c349273987347d67157097ebe9a361db72d70c25ba44"
+       },
+       "checkpoint": {
+        "step": 256,
+        "path": "runs/superclevr/qwen/grpo/checkpoints/step_0000256",
+        "seconds": 25930.004978260957,
+        "examples": 2048,
+        "marks": [
+         "data_2048"
+        ]
+       },
+       "weights_sha256": "e8dab4c29111569d5ebcf9ad4c40cdc40eb3bc537bc1ee54c5eb2adc2e12185e"
+      }
+     }
+    }
+   },
+   "512": {
+    "run_dir": "runs/superclevr/qwen/grpo",
+    "step": 512,
+    "checkpoint_path": "runs/superclevr/qwen/grpo/checkpoints/step_0000512",
+    "training_examples": 4096,
+    "training_seconds": 52573.706588693894,
+    "task": "superclevr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.8646763392857142,
+       "low": 0.7178571428571427,
+       "high": 1.0107709750566893,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_qwen_GRPO_curve4096/k8.metrics.json",
+      "metric_sha256": "d9944d1e09c15b1463c6ff490f9fd2b7323433fa4078b4335c03e3f5b8ec1df7",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_qwen_GRPO_curve4096/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_qwen_GRPO_curve4096/calls.jsonl",
+        "sha256": "192421234a04992d566f504b8b7fa00ae9d6a3e2ba684ec09e1fa72e22e89e6a"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_qwen_GRPO_curve4096/k8.scored.jsonl",
+        "sha256": "ddc8f27080e7e1b76d96cfd7cc5f28261270d96e749785a654a341739de2ccf4"
+       },
+       "checkpoint": {
+        "step": 512,
+        "path": "runs/superclevr/qwen/grpo/checkpoints/step_0000512",
+        "seconds": 52573.706588693894,
+        "examples": 4096,
+        "marks": [
+         "data_4096"
+        ]
+       },
+       "weights_sha256": "9f2aaae8116cc70a0d28388b56c97b26dfa7c8e685da217a8dbbdbfff7563854"
+      }
+     }
+    }
+   },
+   "11": {
+    "run_dir": "runs/superclevr/qwen/grpo",
+    "step": 11,
+    "checkpoint_path": "runs/superclevr/qwen/grpo/checkpoints/step_0000011",
+    "training_examples": 88,
+    "training_seconds": 1792.8187538255006,
+    "task": "superclevr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 1.5518973214285714,
+       "low": 1.4890326209223845,
+       "high": 1.6119614512471654,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_qwen_GRPO_curve88/k8.metrics.json",
+      "metric_sha256": "e7a77248534b8b5c1d3d52b16433f01cbec97a7de823d7e602e8d66069246c86",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_qwen_GRPO_curve88/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_qwen_GRPO_curve88/calls.jsonl",
+        "sha256": "251a063808946f43db3c54f1beb3af9924200be2df1570eda469ab5f6ef294b6"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_qwen_GRPO_curve88/k8.scored.jsonl",
+        "sha256": "820fa8399565c49bf351eaea5b0a0c35d3409bad39946e9858480f7df1ea6d3e"
+       },
+       "checkpoint": {
+        "step": 11,
+        "path": "runs/superclevr/qwen/grpo/checkpoints/step_0000011",
+        "seconds": 1792.8187538255006,
+        "examples": 88,
+        "marks": [
+         "clock_1789.83s"
+        ]
+       },
+       "weights_sha256": "233b1ccd14acc31e51dfe53084634714eb93009dd0c28e4504b0632b9a8b0b9c"
+      }
+     }
+    }
+   }
+  },
+  "runs/superclevr/qwen/space": {
+   "1024": {
+    "run_dir": "runs/superclevr/qwen/space",
+    "step": 1024,
+    "checkpoint_path": "runs/superclevr/qwen/space/checkpoints/step_0001024",
+    "training_examples": 8192,
+    "training_seconds": 1789.8345322115347,
+    "task": "superclevr",
+    "backbone": "qwen",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.692576644679181,
+       "low": 0.5745513202034379,
+       "high": 0.8131772504682215,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_qwen_SPACE/soft.metrics.json",
+      "metric_sha256": "7bb2994e06befdc402c8659775e9a283906d925eec031920ba953a383bb25f8d",
+      "provenance": {
+       "source": {
+        "task": "superclevr",
+        "backbone": "qwen",
+        "method": "SPACE",
+        "summary": "runs/superclevr/qwen/eval/space/summary.json",
+        "splits": {
+         "ID": "test_small",
+         "OOD": "test_big"
+        }
+       },
+       "summary_sha256": "f8001bca75fe5c0239007dacb85a55a377e66019b168cb2eebd65597bd97d184",
+       "checkpoint": {
+        "step": 1024,
+        "path": "runs/superclevr/qwen/space/checkpoints/step_0001024",
+        "seconds": 1789.8345322115347,
+        "examples": 8192,
+        "marks": [
+         "data_8192"
+        ]
+       },
+       "predictions": {
+        "path": "runs/superclevr/qwen/eval/space/step_0001024/test_big.predictions.jsonl",
+        "sha256": "439fc4eb3365567a2326588f602e98219c429c7977bdcbe757610a18c22fa0e1"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_qwen_SPACE/full.scored.jsonl",
+        "sha256": "eadfe41499debb36504c06874b2b668737271247180b655672c2a2a6e699764e"
+       }
+      }
+     },
+     "commit": {
+      "arm": "Commit",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.875,
+       "low": 0.7096774193548387,
+       "high": 1.0461538461538462,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_qwen_SPACE/commit.metrics.json",
+      "metric_sha256": "29e1cc97588572804924c758d741001c5fec589e2d20dea4889e73bb0215436e",
+      "provenance": {
+       "source": {
+        "task": "superclevr",
+        "backbone": "qwen",
+        "method": "SPACE",
+        "summary": "runs/superclevr/qwen/eval/space/summary.json",
+        "splits": {
+         "ID": "test_small",
+         "OOD": "test_big"
+        }
+       },
+       "summary_sha256": "f8001bca75fe5c0239007dacb85a55a377e66019b168cb2eebd65597bd97d184",
+       "checkpoint": {
+        "step": 1024,
+        "path": "runs/superclevr/qwen/space/checkpoints/step_0001024",
+        "seconds": 1789.8345322115347,
+        "examples": 8192,
+        "marks": [
+         "data_8192"
+        ]
+       },
+       "predictions": {
+        "path": "runs/superclevr/qwen/eval/space/step_0001024/test_big.predictions.jsonl",
+        "sha256": "439fc4eb3365567a2326588f602e98219c429c7977bdcbe757610a18c22fa0e1"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_qwen_SPACE/full.scored.jsonl",
+        "sha256": "eadfe41499debb36504c06874b2b668737271247180b655672c2a2a6e699764e"
+       }
+      }
+     }
+    }
+   },
+   "64": {
+    "run_dir": "runs/superclevr/qwen/space",
+    "step": 64,
+    "checkpoint_path": "runs/superclevr/qwen/space/checkpoints/step_0000064",
+    "training_examples": 512,
+    "training_seconds": 116.68685216736048,
+    "task": "superclevr",
+    "backbone": "qwen",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 1.1680692338791303,
+       "low": 1.0503321809703658,
+       "high": 1.2831324123894086,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_qwen_SPACE_curve512/soft.metrics.json",
+      "metric_sha256": "fc9be2e7b2023913c6828c841f7a28274d6df485ecf276df6ed228089232b77c",
+      "provenance": {
+       "source": {
+        "key": "superclevr_qwen_SPACE_curve512",
+        "task": "superclevr",
+        "backbone": "qwen",
+        "method": "SPACE",
+        "summary": "runs/superclevr/qwen/eval/curve/space_512/summary.json",
+        "examples": 512
+       },
+       "summary_sha256": "205126db391ff5130bee55f78d3a98c2e7701eed4350451f1f299f8e44d05e3d",
+       "checkpoint": {
+        "step": 64,
+        "path": "runs/superclevr/qwen/space/checkpoints/step_0000064",
+        "seconds": 116.68685216736048,
+        "examples": 512,
+        "marks": [
+         "data_512"
+        ]
+       },
+       "predictions": {
+        "path": "runs/superclevr/qwen/eval/curve/space_512/step_0000064/test_big.predictions.jsonl",
+        "sha256": "a1af3ea41876a2b1d0bb9e06c908ad44c3f909f55c9605d286fcd6dcfa188dde"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_qwen_SPACE_curve512/full.scored.jsonl",
+        "sha256": "8d741c85d64f893fa480ffaacd41310b2e441b9e3bd9835dd38d4babc32375fe"
+       }
+      }
+     }
+    }
+   },
+   "128": {
+    "run_dir": "runs/superclevr/qwen/space",
+    "step": 128,
+    "checkpoint_path": "runs/superclevr/qwen/space/checkpoints/step_0000128",
+    "training_examples": 1024,
+    "training_seconds": 225.24020228534937,
+    "task": "superclevr",
+    "backbone": "qwen",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 1.0458580943795024,
+       "low": 0.9319760454357188,
+       "high": 1.1611677322390896,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_qwen_SPACE_curve1024/soft.metrics.json",
+      "metric_sha256": "65d4f486f3e568746be00d545894a0604e578ff649e248ee7c338af9a1904826",
+      "provenance": {
+       "source": {
+        "key": "superclevr_qwen_SPACE_curve1024",
+        "task": "superclevr",
+        "backbone": "qwen",
+        "method": "SPACE",
+        "summary": "runs/superclevr/qwen/eval/curve/space_1024/summary.json",
+        "examples": 1024
+       },
+       "summary_sha256": "12567f63f24c37aef36627f42ea6f9995ee70399f9093f4d0c862af240ed7cea",
+       "checkpoint": {
+        "step": 128,
+        "path": "runs/superclevr/qwen/space/checkpoints/step_0000128",
+        "seconds": 225.24020228534937,
+        "examples": 1024,
+        "marks": [
+         "data_1024"
+        ]
+       },
+       "predictions": {
+        "path": "runs/superclevr/qwen/eval/curve/space_1024/step_0000128/test_big.predictions.jsonl",
+        "sha256": "d165a8f0c66506bc0c712eb6665aaec8d9859e3a38db145cfef9817d5ec38210"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_qwen_SPACE_curve1024/full.scored.jsonl",
+        "sha256": "aa8ec46c7c8bb882aa604c485844d6fb98f5e93f2f80815a58c558b4ee98fa30"
+       }
+      }
+     }
+    }
+   },
+   "256": {
+    "run_dir": "runs/superclevr/qwen/space",
+    "step": 256,
+    "checkpoint_path": "runs/superclevr/qwen/space/checkpoints/step_0000256",
+    "training_examples": 2048,
+    "training_seconds": 449.11825421638787,
+    "task": "superclevr",
+    "backbone": "qwen",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.8591157550988321,
+       "low": 0.7457554675061443,
+       "high": 0.9731713295874597,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_qwen_SPACE_curve2048/soft.metrics.json",
+      "metric_sha256": "b7f5b2add34f82fff816a2612f41e5743873ff45e6b595ce4a434ccb65818ecf",
+      "provenance": {
+       "source": {
+        "key": "superclevr_qwen_SPACE_curve2048",
+        "task": "superclevr",
+        "backbone": "qwen",
+        "method": "SPACE",
+        "summary": "runs/superclevr/qwen/eval/curve/space_2048/summary.json",
+        "examples": 2048
+       },
+       "summary_sha256": "da038aa974e1cf7835f372f9ba953cdb4ddf966b21ed9072996bd6e1a54a35ca",
+       "checkpoint": {
+        "step": 256,
+        "path": "runs/superclevr/qwen/space/checkpoints/step_0000256",
+        "seconds": 449.11825421638787,
+        "examples": 2048,
+        "marks": [
+         "data_2048"
+        ]
+       },
+       "predictions": {
+        "path": "runs/superclevr/qwen/eval/curve/space_2048/step_0000256/test_big.predictions.jsonl",
+        "sha256": "0cc4bdcd1fdf835a28fc9b8717761e84c5802dbe9336b0049c16f5a25bf2095a"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_qwen_SPACE_curve2048/full.scored.jsonl",
+        "sha256": "7b0648fd2074ee45fa5f972c716133d0c361edcc11be0cfe662b7c8fe366b78f"
+       }
+      }
+     }
+    }
+   },
+   "512": {
+    "run_dir": "runs/superclevr/qwen/space",
+    "step": 512,
+    "checkpoint_path": "runs/superclevr/qwen/space/checkpoints/step_0000512",
+    "training_examples": 4096,
+    "training_seconds": 899.4202850265428,
+    "task": "superclevr",
+    "backbone": "qwen",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.9273273255412355,
+       "low": 0.8123018940405535,
+       "high": 1.045793907646445,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_qwen_SPACE_curve4096/soft.metrics.json",
+      "metric_sha256": "7e002ea3473f4e408e141948ecdf0f653f2486856dc6e46261fd8a6f5fcd45ca",
+      "provenance": {
+       "source": {
+        "key": "superclevr_qwen_SPACE_curve4096",
+        "task": "superclevr",
+        "backbone": "qwen",
+        "method": "SPACE",
+        "summary": "runs/superclevr/qwen/eval/curve/space_4096/summary.json",
+        "examples": 4096
+       },
+       "summary_sha256": "d76a68b643e7da2cbd114daa949602ddbc12279ec7be082afc852a53d7607b30",
+       "checkpoint": {
+        "step": 512,
+        "path": "runs/superclevr/qwen/space/checkpoints/step_0000512",
+        "seconds": 899.4202850265428,
+        "examples": 4096,
+        "marks": [
+         "data_4096"
+        ]
+       },
+       "predictions": {
+        "path": "runs/superclevr/qwen/eval/curve/space_4096/step_0000512/test_big.predictions.jsonl",
+        "sha256": "1d26a9a3df9c4a280692e8df096d9b7c29f29606b95fdca39084129acbe41818"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_qwen_SPACE_curve4096/full.scored.jsonl",
+        "sha256": "f1e6a9e871eb2ff9d18a442cab39a15c27930eb7579c90ca860912289cdf9f4c"
+       }
+      }
+     }
+    }
+   },
+   "2048": {
+    "run_dir": "runs/superclevr/qwen/space",
+    "step": 2048,
+    "checkpoint_path": "runs/superclevr/qwen/space/checkpoints/step_0002048",
+    "training_examples": 16384,
+    "training_seconds": 3853.2684989357367,
+    "task": "superclevr",
+    "backbone": "qwen",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.6891693533305318,
+       "low": 0.5688714014908338,
+       "high": 0.8113602958326432,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_qwen_SPACE_curve16384/soft.metrics.json",
+      "metric_sha256": "d22873f0a0ff15bd4d3b54c7886b6c64085a53da8ef72425ba905b1871481e17",
+      "provenance": {
+       "source": {
+        "key": "superclevr_qwen_SPACE_curve16384",
+        "task": "superclevr",
+        "backbone": "qwen",
+        "method": "SPACE",
+        "summary": "runs/superclevr/qwen/eval/curve/space_16384/summary.json",
+        "examples": 16384
+       },
+       "summary_sha256": "e197413b04ecaef5a275c678f086529a107692a0054082ab7cbf753d5b06e004",
+       "checkpoint": {
+        "step": 2048,
+        "path": "runs/superclevr/qwen/space/checkpoints/step_0002048",
+        "seconds": 3853.2684989357367,
+        "examples": 16384,
+        "marks": [
+         "data_16384"
+        ]
+       },
+       "predictions": {
+        "path": "runs/superclevr/qwen/eval/curve/space_16384/step_0002048/test_big.predictions.jsonl",
+        "sha256": "35f5a7fffc09396a7fec4e7093b8e8ebc15495117f7199a41c4b33b5a658eef4"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_qwen_SPACE_curve16384/full.scored.jsonl",
+        "sha256": "255e2651f5437d41d7ab4390e8e1ac7d2b228cde9a7593fc7056a697519bf806"
+       }
+      }
+     }
+    }
+   },
+   "4096": {
+    "run_dir": "runs/superclevr/qwen/space",
+    "step": 4096,
+    "checkpoint_path": "runs/superclevr/qwen/space/checkpoints/step_0004096",
+    "training_examples": 32768,
+    "training_seconds": 7222.198243258521,
+    "task": "superclevr",
+    "backbone": "qwen",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.6730400867657185,
+       "low": 0.5545385236986654,
+       "high": 0.7932837443627114,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_qwen_SPACE_curve32768/soft.metrics.json",
+      "metric_sha256": "90fb637a5834c05ade855fc5afbcaa9490958e662e61eeec40597ce350623c0f",
+      "provenance": {
+       "source": {
+        "key": "superclevr_qwen_SPACE_curve32768",
+        "task": "superclevr",
+        "backbone": "qwen",
+        "method": "SPACE",
+        "summary": "runs/superclevr/qwen/eval/curve/space_32768/summary.json",
+        "examples": 32768
+       },
+       "summary_sha256": "c571264457af40d0ad91d6e4e31b62168c2ec6132f126517fec44e114f1ecbbb",
+       "checkpoint": {
+        "step": 4096,
+        "path": "runs/superclevr/qwen/space/checkpoints/step_0004096",
+        "seconds": 7222.198243258521,
+        "examples": 32768,
+        "marks": [
+         "data_32768",
+         "pilot_final"
+        ]
+       },
+       "predictions": {
+        "path": "runs/superclevr/qwen/eval/curve/space_32768/step_0004096/test_big.predictions.jsonl",
+        "sha256": "054bd0dcbef8b9ceb8c3382d28c52c1c1140c521860cbd352650e1e119164d0b"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_qwen_SPACE_curve32768/full.scored.jsonl",
+        "sha256": "6ef932658b64e13991a71cfc2cece3d10238dd83c5af036dda5cd72b4af550ed"
+       }
+      }
+     }
+    }
+   }
+  },
+  "runs/superclevr/qwen/grpo_plain_text": {
+   "0": {
+    "run_dir": "runs/superclevr/qwen/grpo_plain_text",
+    "step": 0,
+    "checkpoint_path": "runs/superclevr/qwen/grpo_plain_text/checkpoints/step_0000000",
+    "training_examples": 0,
+    "training_seconds": 8.877326973713934,
+    "task": "superclevr",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "ZeroShot",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 1.7388392857142858,
+       "low": 1.6598502304147467,
+       "high": 1.8093317972350231,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_gemma_ZeroShot/k8.metrics.json",
+      "metric_sha256": "682248f9324e26f594d29967a86a75acaf4af372cdcab8f9ca64213bbe24ae0b",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_gemma_ZeroShot/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_gemma_ZeroShot/calls.jsonl",
+        "sha256": "93a37c76ac0226709eae940f9dbb60c33e2db777d60be80179875d9233e11f3c"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_gemma_ZeroShot/k8.scored.jsonl",
+        "sha256": "d44a649d212241f8ef821cf28bf756e6acd733867f5b9544020a1d18dcb4d1f8"
+       },
+       "checkpoint": {
+        "step": 0,
+        "path": "runs/superclevr/qwen/grpo_plain_text/checkpoints/step_0000000",
+        "seconds": 8.877326973713934,
+        "examples": 0,
+        "marks": [
+         "initial"
+        ]
+       },
+       "weights_sha256": "d27a657ef49e9794e495daf0e75ee7bab3e2a6abdf79f2592d7f9f2d5723cca7"
+      }
+     }
+    }
+   }
+  },
+  "runs/superclevr/gemma/sft": {
+   "1024": {
+    "run_dir": "runs/superclevr/gemma/sft",
+    "step": 1024,
+    "checkpoint_path": "runs/superclevr/gemma/sft/checkpoints/step_0001024",
+    "training_examples": 8192,
+    "training_seconds": null,
+    "task": "superclevr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.701171875,
+       "low": 0.5571428571428572,
+       "high": 0.8519585253456221,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_gemma_SFT/k8.metrics.json",
+      "metric_sha256": "410ede56f3e09e487bc2b5c0f967e462d6cf85c4189035b197dd4a122a2c632d",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_gemma_SFT/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_gemma_SFT/calls.jsonl",
+        "sha256": "9ac2e263f4ee8a7ee48b378c25b095e2cece7a36fce5b64e9e443c9e93899efe"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_gemma_SFT/k8.scored.jsonl",
+        "sha256": "6ebbdbf3cb5db8151cb15d482a665711537b006151902e62b4f9918c606576b7"
+       },
+       "checkpoint": {
+        "step": 1024,
+        "examples": 8192,
+        "path": "runs/superclevr/gemma/sft/checkpoints/step_0001024"
+       },
+       "weights_sha256": "4ce61ccf12a903309289bd7fb53f9dae6b2a5905c6a10ca8a8deab0fffafd4e2"
+      }
+     }
+    }
+   },
+   "64": {
+    "run_dir": "runs/superclevr/gemma/sft",
+    "step": 64,
+    "checkpoint_path": "runs/superclevr/gemma/sft/checkpoints/step_0000064",
+    "training_examples": 512,
+    "training_seconds": 875.4978194744326,
+    "task": "superclevr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 1.0454799107142856,
+       "low": 0.9285714285714284,
+       "high": 1.1646673936750271,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_gemma_SFT_curve512/k8.metrics.json",
+      "metric_sha256": "516dce7943bc5dbda34252e7746fd8bbb469632123fe0fc59cf9c147155949a7",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_gemma_SFT_curve512/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_gemma_SFT_curve512/calls.jsonl",
+        "sha256": "088071f8ed09f1b74e97d3ddf33d97d520a0332731469bf5ae34cd53314e7f31"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_gemma_SFT_curve512/k8.scored.jsonl",
+        "sha256": "9121cc27907988a30af01d3446408d2afbe8056204710ea0ee0d3718d64db35e"
+       },
+       "checkpoint": {
+        "path": "runs/superclevr/gemma/sft/checkpoints/step_0000064",
+        "step": 64,
+        "examples": 512,
+        "seconds": 875.4978194744326,
+        "marks": [
+         "data_512"
+        ]
+       },
+       "weights_sha256": "9000c584365782c9d32362c2dd12da5d56b7956a397c59fb0c2861ba63180474"
+      }
+     }
+    }
+   },
+   "105": {
+    "run_dir": "runs/superclevr/gemma/sft",
+    "step": 105,
+    "checkpoint_path": "runs/superclevr/gemma/sft/checkpoints/step_0000105",
+    "training_examples": 840,
+    "training_seconds": 1429.804013824556,
+    "task": "superclevr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.989955357142857,
+       "low": 0.8586186540731995,
+       "high": 1.1207087486157252,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_gemma_SFT_curve840/k8.metrics.json",
+      "metric_sha256": "3e88d832e6e9080b5faf9798040f378b797ce165f0a940761e4198cf54eb2a8a",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_gemma_SFT_curve840/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_gemma_SFT_curve840/calls.jsonl",
+        "sha256": "21ffa42e4c9ef8dcc3ee6abf0a7e6e7cdc671cd37f4b0e7e3e3a9efa6a0fce25"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_gemma_SFT_curve840/k8.scored.jsonl",
+        "sha256": "46f7bb3567f882af0746d866ed1e05a8be47fa7a230911fc141a2ce059507390"
+       },
+       "checkpoint": {
+        "path": "runs/superclevr/gemma/sft/checkpoints/step_0000105",
+        "step": 105,
+        "examples": 840,
+        "seconds": 1429.804013824556,
+        "marks": [
+         "clock_1417.62s"
+        ]
+       },
+       "weights_sha256": "d6b84673dee59d09e9d62a359bc904b38f6eae97b016743a109bebcebb29cb44"
+      }
+     }
+    }
+   },
+   "128": {
+    "run_dir": "runs/superclevr/gemma/sft",
+    "step": 128,
+    "checkpoint_path": "runs/superclevr/gemma/sft/checkpoints/step_0000128",
+    "training_examples": 1024,
+    "training_seconds": 1735.5072472030297,
+    "task": "superclevr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.7977120535714286,
+       "low": 0.6650731158605174,
+       "high": 0.9344769403824521,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_gemma_SFT_curve1024/k8.metrics.json",
+      "metric_sha256": "c5a8ad648473dcfe57980ae53456bff7e125b2f34447247e75c23c373927b4ca",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_gemma_SFT_curve1024/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_gemma_SFT_curve1024/calls.jsonl",
+        "sha256": "8ccae15dafc11646402b0edd52a761b6b36d36e5f77fdd9747dfd694cc1cf8e3"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_gemma_SFT_curve1024/k8.scored.jsonl",
+        "sha256": "66208a2f438e86f711405a2eb1cf710eba9e93ee3f9ea3446eeb9ce66c143c02"
+       },
+       "checkpoint": {
+        "path": "runs/superclevr/gemma/sft/checkpoints/step_0000128",
+        "step": 128,
+        "examples": 1024,
+        "seconds": 1735.5072472030297,
+        "marks": [
+         "data_1024"
+        ]
+       },
+       "weights_sha256": "6108c67bdc8981c53808b183356b788029696ce3282531b746fba93301e77679"
+      }
+     }
+    }
+   },
+   "256": {
+    "run_dir": "runs/superclevr/gemma/sft",
+    "step": 256,
+    "checkpoint_path": "runs/superclevr/gemma/sft/checkpoints/step_0000256",
+    "training_examples": 2048,
+    "training_seconds": 3480.1837786417454,
+    "task": "superclevr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.9115513392857143,
+       "low": 0.7781954887218046,
+       "high": 1.0496031746031746,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_gemma_SFT_curve2048/k8.metrics.json",
+      "metric_sha256": "829c96240d5e2943de4f147b007266ba9ba6aa2dd73606ca1b570eb9614e0130",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_gemma_SFT_curve2048/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_gemma_SFT_curve2048/calls.jsonl",
+        "sha256": "02ca9245d9db72666449281e01d22b5878314996b52ae3b581a35c11b58c0a4b"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_gemma_SFT_curve2048/k8.scored.jsonl",
+        "sha256": "561e46fb3db330d2696e2732e04479ed6d775849f704441647f1634eddc045f8"
+       },
+       "checkpoint": {
+        "path": "runs/superclevr/gemma/sft/checkpoints/step_0000256",
+        "step": 256,
+        "examples": 2048,
+        "seconds": 3480.1837786417454,
+        "marks": [
+         "data_2048"
+        ]
+       },
+       "weights_sha256": "f931a61e6f9f76dc876eef73e0d96441d336a100c9843139f3f5a6ede43b42a1"
+      }
+     }
+    }
+   },
+   "512": {
+    "run_dir": "runs/superclevr/gemma/sft",
+    "step": 512,
+    "checkpoint_path": "runs/superclevr/gemma/sft/checkpoints/step_0000512",
+    "training_examples": 4096,
+    "training_seconds": 6951.350152122788,
+    "task": "superclevr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.7103794642857143,
+       "low": 0.5739397321428571,
+       "high": 0.8493303571428572,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_gemma_SFT_curve4096/k8.metrics.json",
+      "metric_sha256": "ab0c566ac216db8ff4ad921ecc4f73fab62d33d219e86c6edff70587b576a8a9",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_gemma_SFT_curve4096/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_gemma_SFT_curve4096/calls.jsonl",
+        "sha256": "07f04db6afd678dea090865471339a2fd43aa25d666ba0d67aae0f079ad8d265"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_gemma_SFT_curve4096/k8.scored.jsonl",
+        "sha256": "01f2868f7bbb54596f98dc3b8bd0683bfcb039b6fa9d6578d94c0489a50606c9"
+       },
+       "checkpoint": {
+        "path": "runs/superclevr/gemma/sft/checkpoints/step_0000512",
+        "step": 512,
+        "examples": 4096,
+        "seconds": 6951.350152122788,
+        "marks": [
+         "data_4096"
+        ]
+       },
+       "weights_sha256": "1145299642e31809fb8c8ac725edc2f65e8632bacf713a91fffa57612a817ed0"
+      }
+     }
+    }
+   }
+  },
+  "runs/superclevr/gemma/grpo": {
+   "1024": {
+    "run_dir": "runs/superclevr/gemma/grpo",
+    "step": 1024,
+    "checkpoint_path": "runs/superclevr/gemma/grpo/checkpoints/step_0001024",
+    "training_examples": 8192,
+    "training_seconds": 130562.13832607027,
+    "task": "superclevr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.8459821428571429,
+       "low": 0.7165354330708661,
+       "high": 0.9781284606866001,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_gemma_GRPO/k8.metrics.json",
+      "metric_sha256": "74dccb580afd8f55b34089c25d3b1f93843cad4db79db81d87bb507a2fb3f5b2",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_gemma_GRPO/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_gemma_GRPO/calls.jsonl",
+        "sha256": "0c2be2f02d9be8915e172c44118fd461fa0d50be7b74fe2e1ca569978f6ab643"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_gemma_GRPO/k8.scored.jsonl",
+        "sha256": "838dfd5fc886e40e669920edbb26aabb65a73caf72a2689888a197384a83131f"
+       },
+       "checkpoint": {
+        "path": "runs/superclevr/gemma/grpo/checkpoints/step_0001024",
+        "step": 1024,
+        "examples": 8192,
+        "seconds": 130562.13832607027,
+        "marks": [
+         "data_8192",
+         "pilot_final"
+        ]
+       },
+       "weights_sha256": "5f744ed0c68574d42f1150e9168153046c2a0334c07dafe45133fffe41c266ad"
+      }
+     }
+    }
+   },
+   "8": {
+    "run_dir": "runs/superclevr/gemma/grpo",
+    "step": 8,
+    "checkpoint_path": "runs/superclevr/gemma/grpo/checkpoints/step_0000008",
+    "training_examples": 64,
+    "training_seconds": 1516.6882439530455,
+    "task": "superclevr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 1.9634486607142856,
+       "low": 1.9441609977324263,
+       "high": 1.98046875,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_gemma_GRPO_curve64/k8.metrics.json",
+      "metric_sha256": "9661c84240a7b8ccfa8a683345f8baf0ded02edc645b2e654a2366648d575185",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_gemma_GRPO_curve64/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_gemma_GRPO_curve64/calls.jsonl",
+        "sha256": "27d3253a5623f47b85489de8345a903bcb82d0ab79ee6a4854666ea6e9b6df36"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_gemma_GRPO_curve64/k8.scored.jsonl",
+        "sha256": "0f8523f0b43605ecd51f82238cf7c2c40ce3a3a748782fe6bbe53070425f1191"
+       },
+       "checkpoint": {
+        "path": "runs/superclevr/gemma/grpo/checkpoints/step_0000008",
+        "step": 8,
+        "examples": 64,
+        "seconds": 1516.6882439530455,
+        "marks": [
+         "clock_1417.62s"
+        ]
+       },
+       "weights_sha256": "a0327feb8692c1531df563ab6dc29722dfba7137cac7262200eab22ae08ff195"
+      }
+     }
+    }
+   },
+   "64": {
+    "run_dir": "runs/superclevr/gemma/grpo",
+    "step": 64,
+    "checkpoint_path": "runs/superclevr/gemma/grpo/checkpoints/step_0000064",
+    "training_examples": 512,
+    "training_seconds": 11203.259445580188,
+    "task": "superclevr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 1.4623325892857144,
+       "low": 1.382967032967033,
+       "high": 1.537325456498389,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_gemma_GRPO_curve512/k8.metrics.json",
+      "metric_sha256": "a1b115486a9fb5ef0a6ff440215766d040d059c498b393c1646bb774ba8b06b4",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_gemma_GRPO_curve512/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_gemma_GRPO_curve512/calls.jsonl",
+        "sha256": "cc3cdcd10f43b4653edbd859100a5619c1a97b0b96d6fc3dbb0997cac3551130"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_gemma_GRPO_curve512/k8.scored.jsonl",
+        "sha256": "405cb2ec7d5785786669e8df56166265253900bae9a797e9d313a153843572f3"
+       },
+       "checkpoint": {
+        "path": "runs/superclevr/gemma/grpo/checkpoints/step_0000064",
+        "step": 64,
+        "examples": 512,
+        "seconds": 11203.259445580188,
+        "marks": [
+         "data_512"
+        ]
+       },
+       "weights_sha256": "42275e978b1100e8a16c5a0cd92661c7e3182cfd50c039b83a1ea261ed5f2b10"
+      }
+     }
+    }
+   },
+   "128": {
+    "run_dir": "runs/superclevr/gemma/grpo",
+    "step": 128,
+    "checkpoint_path": "runs/superclevr/gemma/grpo/checkpoints/step_0000128",
+    "training_examples": 1024,
+    "training_seconds": 21389.065030702855,
+    "task": "superclevr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 1.3161272321428572,
+       "low": 1.2165714285714286,
+       "high": 1.4147919010123735,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_gemma_GRPO_curve1024/k8.metrics.json",
+      "metric_sha256": "cd9427dbb3289b424b9b390bab89a752f0e9b014c06d078436894adc9959e0bc",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_gemma_GRPO_curve1024/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_gemma_GRPO_curve1024/calls.jsonl",
+        "sha256": "5ee4d48dfc5ff3eb5837d76087cc46a5e54006716b08974f31ec7d6027f2ca29"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_gemma_GRPO_curve1024/k8.scored.jsonl",
+        "sha256": "91fb9b4cbe35f40fa0c9d252fe29c2543e71f412ebdecc85537313886b1e27a7"
+       },
+       "checkpoint": {
+        "path": "runs/superclevr/gemma/grpo/checkpoints/step_0000128",
+        "step": 128,
+        "examples": 1024,
+        "seconds": 21389.065030702855,
+        "marks": [
+         "data_1024"
+        ]
+       },
+       "weights_sha256": "655e85fd6559dd39d2684f293d11f7c6c72363d4fd6070ded0aeac71e10c8b06"
+      }
+     }
+    }
+   },
+   "256": {
+    "run_dir": "runs/superclevr/gemma/grpo",
+    "step": 256,
+    "checkpoint_path": "runs/superclevr/gemma/grpo/checkpoints/step_0000256",
+    "training_examples": 2048,
+    "training_seconds": 37576.73577137897,
+    "task": "superclevr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 1.2555803571428572,
+       "low": 1.1362857142857141,
+       "high": 1.3736049107142856,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_gemma_GRPO_curve2048/k8.metrics.json",
+      "metric_sha256": "431e075159fb729e4095e0f34391ea9f6e6e9f9528e9c5407e5c61a0bddd1b84",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_gemma_GRPO_curve2048/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_gemma_GRPO_curve2048/calls.jsonl",
+        "sha256": "c9c8211448c11c54a9370ace1432a02e28d379bb83e471988d634e4749f0a1a5"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_gemma_GRPO_curve2048/k8.scored.jsonl",
+        "sha256": "72b8690659d110a04709b7f11106c1806ea04266368874eb0e808606968794ec"
+       },
+       "checkpoint": {
+        "path": "runs/superclevr/gemma/grpo/checkpoints/step_0000256",
+        "step": 256,
+        "examples": 2048,
+        "seconds": 37576.73577137897,
+        "marks": [
+         "data_2048"
+        ]
+       },
+       "weights_sha256": "01f1bd0147c8d6401e6ec2c10760de3988d24f49f7685e2342a7749f3051c91f"
+      }
+     }
+    }
+   },
+   "512": {
+    "run_dir": "runs/superclevr/gemma/grpo",
+    "step": 512,
+    "checkpoint_path": "runs/superclevr/gemma/grpo/checkpoints/step_0000512",
+    "training_examples": 4096,
+    "training_seconds": 69335.08263501199,
+    "task": "superclevr",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 1.0086495535714286,
+       "low": 0.8767995570321152,
+       "high": 1.1405895691609977,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_gemma_GRPO_curve4096/k8.metrics.json",
+      "metric_sha256": "36a7490e5ceee542762d7c074543916c120c72eb0c1cc1e511ce439ae2b5d05a",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/superclevr_gemma_GRPO_curve4096/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/superclevr_gemma_GRPO_curve4096/calls.jsonl",
+        "sha256": "b12b2283c1ef706030431c6948ddbcd960dc07bca648f25002797e172c4cbd01"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_gemma_GRPO_curve4096/k8.scored.jsonl",
+        "sha256": "1d19162a2b54930866e43b7fa73b326aaa2623b4b48eb87ffa545b90ef1d23d1"
+       },
+       "checkpoint": {
+        "path": "runs/superclevr/gemma/grpo/checkpoints/step_0000512",
+        "step": 512,
+        "examples": 4096,
+        "seconds": 69335.08263501199,
+        "marks": [
+         "data_4096"
+        ]
+       },
+       "weights_sha256": "a5f369312b08342a1296bf8ebb102348cd8962eac8a5f7eacb2aeeb36aebc262"
+      }
+     }
+    }
+   }
+  },
+  "runs/superclevr/gemma/space": {
+   "1024": {
+    "run_dir": "runs/superclevr/gemma/space",
+    "step": 1024,
+    "checkpoint_path": "runs/superclevr/gemma/space/checkpoints/step_0001024",
+    "training_examples": 8192,
+    "training_seconds": 1417.6218865108676,
+    "task": "superclevr",
+    "backbone": "gemma",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.7539156000808223,
+       "low": 0.6332025071089221,
+       "high": 0.8797373402528027,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_gemma_SPACE/soft.metrics.json",
+      "metric_sha256": "6fa8dc874928e5c52417242004a4bf983e49afb1bdd34933821b806df03ad51f",
+      "provenance": {
+       "source": {
+        "task": "superclevr",
+        "backbone": "gemma",
+        "method": "SPACE",
+        "summary": "runs/superclevr/gemma/eval/space/summary.json",
+        "splits": {
+         "ID": "test_small",
+         "OOD": "test_big"
+        }
+       },
+       "summary_sha256": "a9228522f679cba3cabfdaad0dba1e74e3ba864de57119006ca74e24995cef77",
+       "checkpoint": {
+        "step": 1024,
+        "path": "runs/superclevr/gemma/space/checkpoints/step_0001024",
+        "seconds": 1417.6218865108676,
+        "examples": 8192,
+        "marks": [
+         "data_8192",
+         "pilot_final"
+        ]
+       },
+       "predictions": {
+        "path": "runs/superclevr/gemma/eval/space/step_0001024/test_big.predictions.jsonl",
+        "sha256": "dd4225014f1e5b3f49cec35455e9440553c7e206eeba952bbf87c5d3eb04280f"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_gemma_SPACE/full.scored.jsonl",
+        "sha256": "aa4fa20728c14c981988e529e5db232cf9efd51cd1c3c183f292ad67caa6e66f"
+       }
+      }
+     },
+     "commit": {
+      "arm": "Commit",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.921875,
+       "low": 0.7596899224806202,
+       "high": 1.088,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_gemma_SPACE/commit.metrics.json",
+      "metric_sha256": "2eff4138d1b66b9d0346357631e36b90ac76f7733f7edced36c4636feec96900",
+      "provenance": {
+       "source": {
+        "task": "superclevr",
+        "backbone": "gemma",
+        "method": "SPACE",
+        "summary": "runs/superclevr/gemma/eval/space/summary.json",
+        "splits": {
+         "ID": "test_small",
+         "OOD": "test_big"
+        }
+       },
+       "summary_sha256": "a9228522f679cba3cabfdaad0dba1e74e3ba864de57119006ca74e24995cef77",
+       "checkpoint": {
+        "step": 1024,
+        "path": "runs/superclevr/gemma/space/checkpoints/step_0001024",
+        "seconds": 1417.6218865108676,
+        "examples": 8192,
+        "marks": [
+         "data_8192",
+         "pilot_final"
+        ]
+       },
+       "predictions": {
+        "path": "runs/superclevr/gemma/eval/space/step_0001024/test_big.predictions.jsonl",
+        "sha256": "dd4225014f1e5b3f49cec35455e9440553c7e206eeba952bbf87c5d3eb04280f"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_gemma_SPACE/full.scored.jsonl",
+        "sha256": "aa4fa20728c14c981988e529e5db232cf9efd51cd1c3c183f292ad67caa6e66f"
+       }
+      }
+     }
+    }
+   },
+   "64": {
+    "run_dir": "runs/superclevr/gemma/space",
+    "step": 64,
+    "checkpoint_path": "runs/superclevr/gemma/space/checkpoints/step_0000064",
+    "training_examples": 512,
+    "training_seconds": 98.935662899632,
+    "task": "superclevr",
+    "backbone": "gemma",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 1.2184805448301828,
+       "low": 1.1061709943313425,
+       "high": 1.330619281129034,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_gemma_SPACE_curve512/soft.metrics.json",
+      "metric_sha256": "1a5e9d044be47d0b0216b7a5c42e2781cf3fa55836afa5dc2ac2ae06f1048ca5",
+      "provenance": {
+       "source": {
+        "key": "superclevr_gemma_SPACE_curve512",
+        "task": "superclevr",
+        "backbone": "gemma",
+        "method": "SPACE",
+        "summary": "runs/superclevr/gemma/eval/curve/space_512/summary.json",
+        "examples": 512
+       },
+       "summary_sha256": "154b38980598f2927fdc93d2d7176750e3b9df91396a169a983cfd4aa8bdb496",
+       "checkpoint": {
+        "step": 64,
+        "path": "runs/superclevr/gemma/space/checkpoints/step_0000064",
+        "seconds": 98.935662899632,
+        "examples": 512,
+        "marks": [
+         "data_512"
+        ]
+       },
+       "predictions": {
+        "path": "runs/superclevr/gemma/eval/curve/space_512/step_0000064/test_big.predictions.jsonl",
+        "sha256": "3e43b615fb50e5c89475420d33e782e599e56a118669a0337ecfdf6d78160f61"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_gemma_SPACE_curve512/full.scored.jsonl",
+        "sha256": "f3272016a673f7af2d0f9fb1ea0f84b2b7014d0aca17b40a655cdd0ad740ab11"
+       }
+      }
+     }
+    }
+   },
+   "128": {
+    "run_dir": "runs/superclevr/gemma/space",
+    "step": 128,
+    "checkpoint_path": "runs/superclevr/gemma/space/checkpoints/step_0000128",
+    "training_examples": 1024,
+    "training_seconds": 185.84983567381278,
+    "task": "superclevr",
+    "backbone": "gemma",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 1.1560206953400054,
+       "low": 1.048911651287471,
+       "high": 1.2643404745221907,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_gemma_SPACE_curve1024/soft.metrics.json",
+      "metric_sha256": "dc7a0368e420ece17d5ac4166900a161a8eb476bbeb05464dc491dea73dc4076",
+      "provenance": {
+       "source": {
+        "key": "superclevr_gemma_SPACE_curve1024",
+        "task": "superclevr",
+        "backbone": "gemma",
+        "method": "SPACE",
+        "summary": "runs/superclevr/gemma/eval/curve/space_1024/summary.json",
+        "examples": 1024
+       },
+       "summary_sha256": "45448409ec92324eb619869f84824603d3154a51edd1853bee82936cd7128d9d",
+       "checkpoint": {
+        "step": 128,
+        "path": "runs/superclevr/gemma/space/checkpoints/step_0000128",
+        "seconds": 185.84983567381278,
+        "examples": 1024,
+        "marks": [
+         "data_1024"
+        ]
+       },
+       "predictions": {
+        "path": "runs/superclevr/gemma/eval/curve/space_1024/step_0000128/test_big.predictions.jsonl",
+        "sha256": "0c0557e204212c3fae2739c573064501fd3ffeae65377b1227efe6e9feabf7a2"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_gemma_SPACE_curve1024/full.scored.jsonl",
+        "sha256": "5c3b7a2e79ad0c121c9e28bd1957d3ad007f36f5a328e7f534c51528969bd9ce"
+       }
+      }
+     }
+    }
+   },
+   "256": {
+    "run_dir": "runs/superclevr/gemma/space",
+    "step": 256,
+    "checkpoint_path": "runs/superclevr/gemma/space/checkpoints/step_0000256",
+    "training_examples": 2048,
+    "training_seconds": 358.9887002040632,
+    "task": "superclevr",
+    "backbone": "gemma",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.9017195470848449,
+       "low": 0.7893272077224243,
+       "high": 1.015328023976528,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_gemma_SPACE_curve2048/soft.metrics.json",
+      "metric_sha256": "347a155de573d78b414b2dc790266e6b615ae435d5ddabf3652b3e961d48ce4a",
+      "provenance": {
+       "source": {
+        "key": "superclevr_gemma_SPACE_curve2048",
+        "task": "superclevr",
+        "backbone": "gemma",
+        "method": "SPACE",
+        "summary": "runs/superclevr/gemma/eval/curve/space_2048/summary.json",
+        "examples": 2048
+       },
+       "summary_sha256": "54d430f7ac2a4aa7acd8843a52b17dbb9f2c56ec55c993f0d300f33fe1bccf77",
+       "checkpoint": {
+        "step": 256,
+        "path": "runs/superclevr/gemma/space/checkpoints/step_0000256",
+        "seconds": 358.9887002040632,
+        "examples": 2048,
+        "marks": [
+         "data_2048"
+        ]
+       },
+       "predictions": {
+        "path": "runs/superclevr/gemma/eval/curve/space_2048/step_0000256/test_big.predictions.jsonl",
+        "sha256": "05d09cf657aee8bea51e9880ffd46bed3702c9a10a0785c8ec49a1114cada3c4"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_gemma_SPACE_curve2048/full.scored.jsonl",
+        "sha256": "8c28c33ab3190fbedeef1c9e3c902fff64e620310b652ab306933a3efa367c1d"
+       }
+      }
+     }
+    }
+   },
+   "512": {
+    "run_dir": "runs/superclevr/gemma/space",
+    "step": 512,
+    "checkpoint_path": "runs/superclevr/gemma/space/checkpoints/step_0000512",
+    "training_examples": 4096,
+    "training_seconds": 708.6480114124715,
+    "task": "superclevr",
+    "backbone": "gemma",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 0.8055212971033385,
+       "low": 0.6883263620560767,
+       "high": 0.9268564134251431,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 120
+      },
+      "metric_artifact": "records/calibration/brier/superclevr_gemma_SPACE_curve4096/soft.metrics.json",
+      "metric_sha256": "61f8826ee41bed921db6c0620a9be4d061c42b046abf32fad68fd69dd8678682",
+      "provenance": {
+       "source": {
+        "key": "superclevr_gemma_SPACE_curve4096",
+        "task": "superclevr",
+        "backbone": "gemma",
+        "method": "SPACE",
+        "summary": "runs/superclevr/gemma/eval/curve/space_4096/summary.json",
+        "examples": 4096
+       },
+       "summary_sha256": "484c72f146b9a264599d909318cc6223a385625370774508ec1a5b369ec1c466",
+       "checkpoint": {
+        "step": 512,
+        "path": "runs/superclevr/gemma/space/checkpoints/step_0000512",
+        "seconds": 708.6480114124715,
+        "examples": 4096,
+        "marks": [
+         "data_4096"
+        ]
+       },
+       "predictions": {
+        "path": "runs/superclevr/gemma/eval/curve/space_4096/step_0000512/test_big.predictions.jsonl",
+        "sha256": "3c00e52c4d71113b25503c74ee879e8d203854a7574faa26dacc4ec41f2eaa27"
+       },
+       "scored": {
+        "path": "records/calibration/brier/superclevr_gemma_SPACE_curve4096/full.scored.jsonl",
+        "sha256": "3f40102f031b94574b55758e82201faf54b68608006242a9fe358c3f31add912"
+       }
+      }
+     }
+    }
+   }
+  },
+  "runs/gsm8k/qwen/sft": {
+   "512": {
+    "run_dir": "runs/gsm8k/qwen/sft",
+    "step": 512,
+    "checkpoint_path": "runs/gsm8k/qwen/sft/checkpoints/step_0000512",
+    "training_examples": 8192,
+    "training_seconds": 407.7596033597365,
+    "task": "gsm8k",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.4609375,
+       "low": 0.3911830357142857,
+       "high": 0.5340401785714286,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/gsm8k_qwen_SFT/k8.metrics.json",
+      "metric_sha256": "d7350a65f6d5cb30f9c7f1ca6cd512035f9ae70a3ecf13ec19874dcf799634bf",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/gsm8k_qwen_SFT/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/gsm8k_qwen_SFT/calls.jsonl",
+        "sha256": "35fba3f70f8463b0543eb6d1f59c8cc58a81af5b55761fda4678daaf61b24664"
+       },
+       "scored": {
+        "path": "records/calibration/brier/gsm8k_qwen_SFT/k8.scored.jsonl",
+        "sha256": "fd6a1c3598e1bf99a5db9a7a8094185557b4a1f255b2519d6835b848da254bdc"
+       },
+       "checkpoint": {
+        "step": 512,
+        "path": "runs/gsm8k/qwen/sft/checkpoints/step_0000512",
+        "seconds": 407.7596033597365,
+        "examples": 8192,
+        "marks": [
+         "data_8192",
+         "pilot_final"
+        ]
+       },
+       "weights_sha256": "6c81e5b9b09db3aaffdb0846079ac9add4d6c544d519f89dbeb42270e5047077"
+      }
+     }
+    }
+   }
+  },
+  "runs/gsm8k/qwen/grpo": {
+   "1024": {
+    "run_dir": "runs/gsm8k/qwen/grpo",
+    "step": 1024,
+    "checkpoint_path": "runs/gsm8k/qwen/grpo/checkpoints/step_0001024",
+    "training_examples": 8192,
+    "training_seconds": 27088.819692684337,
+    "task": "gsm8k",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.21763392857142855,
+       "low": 0.14369419642857142,
+       "high": 0.296875,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/gsm8k_qwen_GRPO/k8.metrics.json",
+      "metric_sha256": "78809407ca39d7ba5eefd3151fbdc8897c3f963363e9d4dd8866dbf70b60db2a",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/gsm8k_qwen_GRPO/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/gsm8k_qwen_GRPO/calls.jsonl",
+        "sha256": "e7d25966e3e65e682763eca99cdc1fb153dc171fc4e446ca85af8a9f9f4df4b4"
+       },
+       "scored": {
+        "path": "records/calibration/brier/gsm8k_qwen_GRPO/k8.scored.jsonl",
+        "sha256": "ef544e3acf30cfea5581eabed01de3d9287c4030e5bb8e8d98c018dcc53da73e"
+       },
+       "checkpoint": {
+        "step": 1024,
+        "path": "runs/gsm8k/qwen/grpo/checkpoints/step_0001024",
+        "seconds": 27088.819692684337,
+        "examples": 8192,
+        "marks": [
+         "data_8192",
+         "pilot_final"
+        ]
+       },
+       "weights_sha256": "16929ab63f7dd94de16c1fae40ddcbd2a08185875129fa294c20e25c595bcc4d"
+      }
+     }
+    }
+   }
+  },
+  "runs/gsm8k/qwen/grpo_plain_text": {
+   "0": {
+    "run_dir": "runs/gsm8k/qwen/grpo_plain_text",
+    "step": 0,
+    "checkpoint_path": "runs/gsm8k/qwen/grpo_plain_text/checkpoints/step_0000000",
+    "training_examples": 0,
+    "training_seconds": 7.328394521027803,
+    "task": "gsm8k",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "ZeroShot",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.4274553571428571,
+       "low": 0.33872767857142855,
+       "high": 0.5206473214285714,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/gsm8k_qwen_ZeroShot/k8.metrics.json",
+      "metric_sha256": "f095660966da69425f310bc8cd69cab50ab5f9e350c62ec6a2b67d2ad776183a",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/gsm8k_qwen_ZeroShot/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/gsm8k_qwen_ZeroShot/calls.jsonl",
+        "sha256": "14447549267316247f05effaa8d0db04096071079b27e4fb4a2c061d89378d6a"
+       },
+       "scored": {
+        "path": "records/calibration/brier/gsm8k_qwen_ZeroShot/k8.scored.jsonl",
+        "sha256": "63e7b2402298bf67f5f4ce25e9b30a2d3b2cbc984d0acfb98870c289971e32e5"
+       },
+       "checkpoint": {
+        "step": 0,
+        "path": "runs/gsm8k/qwen/grpo_plain_text/checkpoints/step_0000000",
+        "seconds": 7.328394521027803,
+        "examples": 0,
+        "marks": [
+         "initial"
+        ]
+       },
+       "weights_sha256": "5e9528f8945a89f981397d238f252246383e57963cdb69ab598bf5742da04e35"
+      }
+     }
+    }
+   }
+  },
+  "runs/gsm8k/gemma/sft": {
+   "512": {
+    "run_dir": "runs/gsm8k/gemma/sft",
+    "step": 512,
+    "checkpoint_path": "runs/gsm8k/gemma/sft/checkpoints/step_0000512",
+    "training_examples": 8192,
+    "training_seconds": 357.7688340926543,
+    "task": "gsm8k",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.4840959821428571,
+       "low": 0.4168526785714285,
+       "high": 0.5544084821428572,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/gsm8k_gemma_SFT/k8.metrics.json",
+      "metric_sha256": "4292fcf848f6c90c39041b55252af8fa9e689708b6faf1129cf658459c590c6d",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/gsm8k_gemma_SFT/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/gsm8k_gemma_SFT/calls.jsonl",
+        "sha256": "611c265287acfeb813b69e1a022297aada948fe46e57cdcc5c2a9b2fa45378e6"
+       },
+       "scored": {
+        "path": "records/calibration/brier/gsm8k_gemma_SFT/k8.scored.jsonl",
+        "sha256": "161b6773350679c6ad2b332bc57c23ef2788f1a5a7cfff364f045aca05733087"
+       },
+       "checkpoint": {
+        "step": 512,
+        "path": "runs/gsm8k/gemma/sft/checkpoints/step_0000512",
+        "seconds": 357.7688340926543,
+        "examples": 8192,
+        "marks": [
+         "data_8192",
+         "pilot_final"
+        ]
+       },
+       "weights_sha256": "45f120e754100dfa5b08772b4a32a8247b08a5ef7f3b52278d465522bf948c44"
+      }
+     }
+    }
+   }
+  },
+  "runs/gsm8k/gemma/grpo": {
+   "1024": {
+    "run_dir": "runs/gsm8k/gemma/grpo",
+    "step": 1024,
+    "checkpoint_path": "runs/gsm8k/gemma/grpo/checkpoints/step_0001024",
+    "training_examples": 8192,
+    "training_seconds": 20997.158975450322,
+    "task": "gsm8k",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.32645089285714285,
+       "low": 0.22991071428571427,
+       "high": 0.43247767857142855,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/gsm8k_gemma_GRPO/k8.metrics.json",
+      "metric_sha256": "2abcfeed7c8ed06470f4bdb45e56c051ff3590e80336eba00f8e9fdae5c19f16",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/gsm8k_gemma_GRPO/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/gsm8k_gemma_GRPO/calls.jsonl",
+        "sha256": "f2665a65fccc9780d6e1aa6cf49a9241fcf04f8e2ad2d9b1e7c742c96f909881"
+       },
+       "scored": {
+        "path": "records/calibration/brier/gsm8k_gemma_GRPO/k8.scored.jsonl",
+        "sha256": "9deaada74d33cdb0d1ee5128200935abe00982cec5ee1cdf18f59a24d370064f"
+       },
+       "checkpoint": {
+        "step": 1024,
+        "path": "runs/gsm8k/gemma/grpo/checkpoints/step_0001024",
+        "seconds": 20997.158975450322,
+        "examples": 8192,
+        "marks": [
+         "data_8192",
+         "pilot_final"
+        ]
+       },
+       "weights_sha256": "9b23456b9843aaf41cad7c5df9838efcd2d060e2abcc05e6e6182889086f9eeb"
+      }
+     }
+    }
+   }
+  },
+  "runs/gsm8k/gemma/grpo_plain_text": {
+   "0": {
+    "run_dir": "runs/gsm8k/gemma/grpo_plain_text",
+    "step": 0,
+    "checkpoint_path": "runs/gsm8k/gemma/grpo_plain_text/checkpoints/step_0000000",
+    "training_examples": 0,
+    "training_seconds": 7.095905529335141,
+    "task": "gsm8k",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "ZeroShot",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 1.5708705357142856,
+       "low": 1.466796875,
+       "high": 1.6690848214285716,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/gsm8k_gemma_ZeroShot/k8.metrics.json",
+      "metric_sha256": "d2c480a1d45b0d199a0381c6b483a27d92ee0022ac5fdd4896fb6b708c167ac5",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/gsm8k_gemma_ZeroShot/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/gsm8k_gemma_ZeroShot/calls.jsonl",
+        "sha256": "79fa9c27487e8a1c95efb0cfd74a762e24ed044249bf203d4efa2eaa16035998"
+       },
+       "scored": {
+        "path": "records/calibration/brier/gsm8k_gemma_ZeroShot/k8.scored.jsonl",
+        "sha256": "ad5389ee85999752b3a44672ef021b3025ad6cabbd5079737523caa5976cb6cd"
+       },
+       "checkpoint": {
+        "step": 0,
+        "path": "runs/gsm8k/gemma/grpo_plain_text/checkpoints/step_0000000",
+        "seconds": 7.095905529335141,
+        "examples": 0,
+        "marks": [
+         "initial"
+        ]
+       },
+       "weights_sha256": "2f031ba68a3543cacdc0a5de48ffa21ba41f479060c82026dba4301deb453a01"
+      }
+     }
+    }
+   }
+  },
+  "runs/sat/qwen/sft": {
+   "400": {
+    "run_dir": "runs/sat/qwen/sft",
+    "step": 400,
+    "checkpoint_path": "runs/sat/qwen/sft/checkpoints/step_0000400",
+    "training_examples": 3200,
+    "training_seconds": 856.1829563677311,
+    "task": "sat",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.08537946428571429,
+       "low": 0.039062499999999986,
+       "high": 0.14341517857142858,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/sat_qwen_SFT/k8.metrics.json",
+      "metric_sha256": "0a6c78c39bfe91550e5bd00de604db9bb6e381294da8f142f10b28f687960786",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/sat_qwen_SFT/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/sat_qwen_SFT/calls.jsonl",
+        "sha256": "06ec8914ed6c019aa16be4fa820019aa0732ea5987832e1baad13c29c1013325"
+       },
+       "scored": {
+        "path": "records/calibration/brier/sat_qwen_SFT/k8.scored.jsonl",
+        "sha256": "c570672dfffdfc72b6763fa336ab934f6202027159671c9ac035d8774957fa05"
+       },
+       "checkpoint": {
+        "step": 400,
+        "path": "runs/sat/qwen/sft/checkpoints/step_0000400",
+        "seconds": 856.1829563677311,
+        "examples": 3200,
+        "marks": [
+         "data_3200",
+         "pilot_final"
+        ]
+       },
+       "weights_sha256": "40e3403db9485a0ea2b46930fef3ca5edfe8bb8d391440075b7260560f4c3be9"
+      }
+     }
+    }
+   }
+  },
+  "runs/sat/qwen/grpo": {
+   "400": {
+    "run_dir": "runs/sat/qwen/grpo",
+    "step": 400,
+    "checkpoint_path": "runs/sat/qwen/grpo/checkpoints/step_0000400",
+    "training_examples": 3200,
+    "training_seconds": 68352.27531147562,
+    "task": "sat",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.057756696428571425,
+       "low": 0.015066964285714284,
+       "high": 0.11300223214285715,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/sat_qwen_GRPO/k8.metrics.json",
+      "metric_sha256": "63ba3ddd86e0f5ffdbf6735be90dbe3b99d489fa524b664e420aded7f4986d9c",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/sat_qwen_GRPO/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/sat_qwen_GRPO/calls.jsonl",
+        "sha256": "a53a061c86f677e4c325d1e55897ea11898ce0fee35e2dbfcebd4ead78a7b510"
+       },
+       "scored": {
+        "path": "records/calibration/brier/sat_qwen_GRPO/k8.scored.jsonl",
+        "sha256": "0693c13cd5023bea7e21be4837814d791998817a419e67601f1eb87ffbc4c065"
+       },
+       "checkpoint": {
+        "step": 400,
+        "path": "runs/sat/qwen/grpo/checkpoints/step_0000400",
+        "seconds": 68352.27531147562,
+        "examples": 3200,
+        "marks": [
+         "data_3200",
+         "pilot_final"
+        ]
+       },
+       "weights_sha256": "b26bdef58c2c33aad19d8e554e9ee480649b5546cd9c35f805991eaa3c07e6c7"
+      }
+     }
+    }
+   }
+  },
+  "runs/sat/qwen/space": {
+   "400": {
+    "run_dir": "runs/sat/qwen/space",
+    "step": 400,
+    "checkpoint_path": "runs/sat/qwen/space/checkpoints/step_0000400",
+    "training_examples": 3200,
+    "training_seconds": 6747.782644273713,
+    "task": "sat",
+    "backbone": "qwen",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 1.046875,
+       "low": 0.875,
+       "high": 1.21875,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/sat_qwen_SPACE/soft.metrics.json",
+      "metric_sha256": "0277a7b1deadfb682bfcb0549de484a457df62debfe47afed4216612ae737dac",
+      "provenance": {
+       "source": {
+        "task": "sat",
+        "backbone": "qwen",
+        "method": "SPACE",
+        "summary": "runs/sat/qwen/eval/space/summary.json",
+        "splits": {
+         "test": "test"
+        }
+       },
+       "summary_sha256": "c8458c6a926a4d00d2e1e9602e8e4bf1b9f958cb2aa6e61987e1583aa72f2937",
+       "checkpoint": {
+        "step": 400,
+        "path": "runs/sat/qwen/space/checkpoints/step_0000400",
+        "seconds": 6747.782644273713,
+        "examples": 3200,
+        "marks": [
+         "data_3200",
+         "pilot_final"
+        ]
+       },
+       "predictions": {
+        "path": "runs/sat/qwen/eval/space/step_0000400/test.predictions.jsonl",
+        "sha256": "2bccab26e20f4ff9342de192c66db112987f0095c165259ff6dc1dd3b33a16dc"
+       },
+       "scored": {
+        "path": "records/calibration/brier/sat_qwen_SPACE/full.scored.jsonl",
+        "sha256": "1188b259fb3e2ee2ec95f199dcb244e89e2037529f9d493ca0faccecb145271c"
+       }
+      }
+     },
+     "commit": {
+      "arm": "Commit",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 1.046875,
+       "low": 0.875,
+       "high": 1.21875,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/sat_qwen_SPACE/commit.metrics.json",
+      "metric_sha256": "1e3ff770854127e489ebfcfc703f289da724a62aff46d40721c5bf5033eff930",
+      "provenance": {
+       "source": {
+        "task": "sat",
+        "backbone": "qwen",
+        "method": "SPACE",
+        "summary": "runs/sat/qwen/eval/space/summary.json",
+        "splits": {
+         "test": "test"
+        }
+       },
+       "summary_sha256": "c8458c6a926a4d00d2e1e9602e8e4bf1b9f958cb2aa6e61987e1583aa72f2937",
+       "checkpoint": {
+        "step": 400,
+        "path": "runs/sat/qwen/space/checkpoints/step_0000400",
+        "seconds": 6747.782644273713,
+        "examples": 3200,
+        "marks": [
+         "data_3200",
+         "pilot_final"
+        ]
+       },
+       "predictions": {
+        "path": "runs/sat/qwen/eval/space/step_0000400/test.predictions.jsonl",
+        "sha256": "2bccab26e20f4ff9342de192c66db112987f0095c165259ff6dc1dd3b33a16dc"
+       },
+       "scored": {
+        "path": "records/calibration/brier/sat_qwen_SPACE/full.scored.jsonl",
+        "sha256": "1188b259fb3e2ee2ec95f199dcb244e89e2037529f9d493ca0faccecb145271c"
+       }
+      }
+     }
+    }
+   }
+  },
+  "runs/sat/qwen/grpo_plain_text": {
+   "0": {
+    "run_dir": "runs/sat/qwen/grpo_plain_text",
+    "step": 0,
+    "checkpoint_path": "runs/sat/qwen/grpo_plain_text/checkpoints/step_0000000",
+    "training_examples": 0,
+    "training_seconds": 10.363890456035733,
+    "task": "sat",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "ZeroShot",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.3568638392857143,
+       "low": 0.27064732142857145,
+       "high": 0.44921875,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/sat_qwen_ZeroShot/k8.metrics.json",
+      "metric_sha256": "2d34c723289119f1322652cdca5815e3b42c8ce80ae9666d3c1fe1c5c8783766",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/sat_qwen_ZeroShot/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/sat_qwen_ZeroShot/calls.jsonl",
+        "sha256": "c9dd874fcb1d55b6c2af6aff16fe7c6eeebb65ed3dbe73b6e1fa97fd3bfcb477"
+       },
+       "scored": {
+        "path": "records/calibration/brier/sat_qwen_ZeroShot/k8.scored.jsonl",
+        "sha256": "346ec84fcf44fa355d7d66201609e3528c40e5aa04123c3fd14ebaca4a430308"
+       },
+       "checkpoint": {
+        "step": 0,
+        "path": "runs/sat/qwen/grpo_plain_text/checkpoints/step_0000000",
+        "seconds": 10.363890456035733,
+        "examples": 0,
+        "marks": [
+         "initial"
+        ]
+       },
+       "weights_sha256": "4c410882f1e17835a2a34bd4da48baedcbb12edf3fc787cc84a7c8570d800ec8"
+      }
+     }
+    }
+   }
+  },
+  "runs/sat/gemma/sft": {
+   "400": {
+    "run_dir": "runs/sat/gemma/sft",
+    "step": 400,
+    "checkpoint_path": "runs/sat/gemma/sft/checkpoints/step_0000400",
+    "training_examples": 3200,
+    "training_seconds": 1371.446818202734,
+    "task": "sat",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "SFT",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.2943638392857143,
+       "low": 0.1939174107142857,
+       "high": 0.40401785714285715,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/sat_gemma_SFT/k8.metrics.json",
+      "metric_sha256": "ee8a25895f7c234549d037a443e69890bfc5502c9e06bd6275a5c0fe7203581a",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/sat_gemma_SFT/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/sat_gemma_SFT/calls.jsonl",
+        "sha256": "2d5b8d02cd5ebcec0eb2e6b929e000c8ce4a429c874cd172ed58466905c8a1fd"
+       },
+       "scored": {
+        "path": "records/calibration/brier/sat_gemma_SFT/k8.scored.jsonl",
+        "sha256": "2970eed9ab228c87cbf9ec53ae86080a7c46cc09e27e6e890b94fcab2fdc712b"
+       },
+       "checkpoint": {
+        "step": 400,
+        "path": "runs/sat/gemma/sft/checkpoints/step_0000400",
+        "seconds": 1371.446818202734,
+        "examples": 3200,
+        "marks": [
+         "data_3200",
+         "pilot_final"
+        ]
+       },
+       "weights_sha256": "4b7a047e391220411dc6a7ab777b20d08de4cf635eeb992867ff363a58fd2983"
+      }
+     }
+    }
+   },
+   "0": {
+    "run_dir": "runs/sat/gemma/sft",
+    "step": 0,
+    "checkpoint_path": "runs/sat/gemma/sft/checkpoints/step_0000000",
+    "training_examples": 0,
+    "training_seconds": 12.876836254959926,
+    "task": "sat",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "ZeroShot",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.6339285714285715,
+       "low": 0.4910714285714286,
+       "high": 0.7818080357142856,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/sat_gemma_ZeroShot/k8.metrics.json",
+      "metric_sha256": "501c51830ac98d45115c8e308113fff7e3454ea70df3c3032be34731c975a740",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/sat_gemma_ZeroShot/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/sat_gemma_ZeroShot/calls.jsonl",
+        "sha256": "7c2774d518eda48867e1d868b09760230ea64bba3e194cdf1f04b31309177a23"
+       },
+       "scored": {
+        "path": "records/calibration/brier/sat_gemma_ZeroShot/k8.scored.jsonl",
+        "sha256": "4ed768b7aa778ff6e59161edc7b6d5d023fcab40e96e0c6094296fcd11fa46bb"
+       },
+       "checkpoint": {
+        "step": 0,
+        "path": "runs/sat/gemma/sft/checkpoints/step_0000000",
+        "seconds": 12.876836254959926,
+        "examples": 0,
+        "marks": [
+         "initial"
+        ]
+       },
+       "weights_sha256": null
+      }
+     }
+    }
+   }
+  },
+  "runs/sat/gemma/grpo": {
+   "400": {
+    "run_dir": "runs/sat/gemma/grpo",
+    "step": 400,
+    "checkpoint_path": "runs/sat/gemma/grpo/checkpoints/step_0000400",
+    "training_examples": 3200,
+    "training_seconds": 235819.0732377225,
+    "task": "sat",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.3688616071428571,
+       "low": 0.25725446428571425,
+       "high": 0.48772321428571425,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/sat_gemma_GRPO/k8.metrics.json",
+      "metric_sha256": "da37e82efee70d4dbbd1609d7f335b9c48edb245ac2f599140dab634f0ce2bde",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/sat_gemma_GRPO/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/sat_gemma_GRPO/calls.jsonl",
+        "sha256": "8e3ae9d53a410241eeb6868a448440d8fe04e46889935cbad3d33d5d46e6f46c"
+       },
+       "scored": {
+        "path": "records/calibration/brier/sat_gemma_GRPO/k8.scored.jsonl",
+        "sha256": "818e91f860b242c1fd69eb7bc79705bae323b625b34dc88645ff3ff36e67ac82"
+       },
+       "checkpoint": {
+        "step": 400,
+        "path": "runs/sat/gemma/grpo/checkpoints/step_0000400",
+        "seconds": 235819.0732377225,
+        "examples": 3200,
+        "marks": [
+         "data_3200",
+         "pilot_final"
+        ]
+       },
+       "weights_sha256": "4263d765fcc285389ae8c6938e0bc905596ef9bf5c36b0af653aabd59d59e97e"
+      }
+     }
+    }
+   }
+  },
+  "runs/sat/gemma/space": {
+   "400": {
+    "run_dir": "runs/sat/gemma/space",
+    "step": 400,
+    "checkpoint_path": "runs/sat/gemma/space/checkpoints/step_0000400",
+    "training_examples": 3200,
+    "training_seconds": 7439.931699707173,
+    "task": "sat",
+    "backbone": "gemma",
+    "readouts": {
+     "soft": {
+      "arm": "Soft",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 1.046875,
+       "low": 0.875,
+       "high": 1.21875,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/sat_gemma_SPACE/soft.metrics.json",
+      "metric_sha256": "9fc8ea50dda783e5458f9f99f37d37c5b1a2112031154a473a9f0bb22e7d9ad5",
+      "provenance": {
+       "source": {
+        "task": "sat",
+        "backbone": "gemma",
+        "method": "SPACE",
+        "summary": "runs/sat/gemma/eval/space/summary.json",
+        "splits": {
+         "test": "test"
+        }
+       },
+       "summary_sha256": "8d619c02c375a400441d7ce491fab39dca73862ca595fbc02fe7e0e345c7c19e",
+       "checkpoint": {
+        "step": 400,
+        "path": "runs/sat/gemma/space/checkpoints/step_0000400",
+        "seconds": 7439.931699707173,
+        "examples": 3200,
+        "marks": [
+         "data_3200",
+         "pilot_final"
+        ]
+       },
+       "predictions": {
+        "path": "runs/sat/gemma/eval/space/step_0000400/test.predictions.jsonl",
+        "sha256": "47954429714211c142db82a1f0ff47a9d3ec433035e7390f98d0af0b9d15a933"
+       },
+       "scored": {
+        "path": "records/calibration/brier/sat_gemma_SPACE/full.scored.jsonl",
+        "sha256": "56d7f4a386ee4e29d5c482af38a5122fe458684a9831fac28f62a14722e74613"
+       }
+      }
+     },
+     "commit": {
+      "arm": "Commit",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": null,
+      "brier": {
+       "mean": 1.046875,
+       "low": 0.875,
+       "high": 1.21875,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/sat_gemma_SPACE/commit.metrics.json",
+      "metric_sha256": "fe6915e3b125349b836d4e9de751b191fbb30fd51e9fd66958bde5029b7bab25",
+      "provenance": {
+       "source": {
+        "task": "sat",
+        "backbone": "gemma",
+        "method": "SPACE",
+        "summary": "runs/sat/gemma/eval/space/summary.json",
+        "splits": {
+         "test": "test"
+        }
+       },
+       "summary_sha256": "8d619c02c375a400441d7ce491fab39dca73862ca595fbc02fe7e0e345c7c19e",
+       "checkpoint": {
+        "step": 400,
+        "path": "runs/sat/gemma/space/checkpoints/step_0000400",
+        "seconds": 7439.931699707173,
+        "examples": 3200,
+        "marks": [
+         "data_3200",
+         "pilot_final"
+        ]
+       },
+       "predictions": {
+        "path": "runs/sat/gemma/eval/space/step_0000400/test.predictions.jsonl",
+        "sha256": "47954429714211c142db82a1f0ff47a9d3ec433035e7390f98d0af0b9d15a933"
+       },
+       "scored": {
+        "path": "records/calibration/brier/sat_gemma_SPACE/full.scored.jsonl",
+        "sha256": "56d7f4a386ee4e29d5c482af38a5122fe458684a9831fac28f62a14722e74613"
+       }
+      }
+     }
+    }
+   }
+  },
+  "runs/cub/qwen/grpo": {
+   "5": {
+    "run_dir": "runs/cub/qwen/grpo",
+    "step": 5,
+    "checkpoint_path": "runs/cub/qwen/grpo/checkpoints/step_0000005",
+    "training_examples": 40,
+    "training_seconds": 288.9871486816555,
+    "task": "cub",
+    "backbone": "qwen",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 0.9026227678571429,
+       "low": 0.837890625,
+       "high": 0.9654017857142857,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/cub_qwen_GRPO_clock/k8.metrics.json",
+      "metric_sha256": "1b53c32d4ea99150e8eea57ab37dc9de200f2642d77235deeca0db9baa0f3109",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/cub_qwen_GRPO_clock/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/cub_qwen_GRPO_clock/calls.jsonl",
+        "sha256": "c5643eab0eb1ae1a61dfbdbf863742386723298aaeeda7169f5936cbc0c1ee9a"
+       },
+       "scored": {
+        "path": "records/calibration/brier/cub_qwen_GRPO_clock/k8.scored.jsonl",
+        "sha256": "740d07fecb3ad82489e9797ce9260b3d9403ebe771331aee7cc16b860857b0e3"
+       },
+       "checkpoint": {
+        "step": 5,
+        "path": "runs/cub/qwen/grpo/checkpoints/step_0000005",
+        "seconds": 288.9871486816555,
+        "examples": 40,
+        "marks": [
+         "clock_272.495s",
+         "pilot_final"
+        ]
+       },
+       "weights_sha256": "9b5888d70bc1ebf95f343483818c98c7b81ead0b0b7c201b46bc16a1feaf2344"
+      }
+     }
+    }
+   }
+  },
+  "runs/cub/gemma/grpo": {
+   "5": {
+    "run_dir": "runs/cub/gemma/grpo",
+    "step": 5,
+    "checkpoint_path": "runs/cub/gemma/grpo/checkpoints/step_0000005",
+    "training_examples": 40,
+    "training_seconds": 404.65340403979644,
+    "task": "cub",
+    "backbone": "gemma",
+    "readouts": {
+     "text": {
+      "arm": "GRPO",
+      "status": "complete",
+      "reason": "",
+      "n_questions": 128,
+      "samples_per_question": 8,
+      "brier": {
+       "mean": 1.4151785714285716,
+       "low": 1.3058035714285714,
+       "high": 1.5170200892857144,
+       "excludes_zero": true,
+       "n": 128,
+       "n_groups": 128
+      },
+      "metric_artifact": "records/calibration/brier/cub_gemma_GRPO_clock/k8.metrics.json",
+      "metric_sha256": "74d72fb913a2597e2e27409a597400d08198e03596f8947a1a9efd9b605c9493",
+      "provenance": {
+       "sampling_summary": "records/calibration/brier/cub_gemma_GRPO_clock/summary.json",
+       "calls": {
+        "path": "records/calibration/brier/cub_gemma_GRPO_clock/calls.jsonl",
+        "sha256": "f7395fa8fa155728cff71c6623480a634eb310e8b535c483f0487481157c3acd"
+       },
+       "scored": {
+        "path": "records/calibration/brier/cub_gemma_GRPO_clock/k8.scored.jsonl",
+        "sha256": "6806556245486985d4214bc27cf66dea1617f78c23f780112d4b33c040ce0b77"
+       },
+       "checkpoint": {
+        "step": 5,
+        "path": "runs/cub/gemma/grpo/checkpoints/step_0000005",
+        "seconds": 404.65340403979644,
+        "examples": 40,
+        "marks": [
+         "clock_385.462s",
+         "pilot_final"
+        ]
+       },
+       "weights_sha256": "f4768fda52358eea162c5369d04ebb64faed4f750d1cbacfa2aa795f5f4d4eb8"
+      }
+     }
+    }
+   }
+  }
+ }
+}

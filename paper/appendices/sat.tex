@@ -1,0 +1,55 @@
+\section{SATBench}
+\label{app:sat}
+
+\paragraph{Data}
+An input-only audit found 110 normalized condition sets shared between the
+source and held-out data, covering 206 training rows; those rows were removed before
+reserving development and removing further repeated conditions, leaving 13,031
+training rows disjoint from development and test. Of these, 12,913 (Qwen) and 12,917 (Gemma)
+fit the reader's tokenizer and span limits and form the training order. The audit compares condition text
+and IDs with saved hashes. Every method uses the first 3,200 presentations of the
+frozen training order and is evaluated on all 2,100 test questions, which are balanced
+between SAT and UNSAT.
+
+\paragraph{Compiled satisfiability search}
+The adapter assigns a distribution to each literal slot within each condition span,
+including activity, sign and entity coordinates (Table~\ref{tab:config}). Compiled token operations detect
+conditions; predicted nonempty clauses are packed before padding to avoid introducing
+false empty clauses. The DPLL network has capacity for 130 variables and 130 clauses,
+nine literals per clause and 31 bounded search steps (Figure~\ref{fig:sat_solver}).
+An unresolved search or a formula beyond those bounds counts as an error.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/sat_solver.tikz}}
+\caption{SAT tensor program. Literal-slot distributions yield weighted formula
+hypotheses, packed clause tensors enter bounded DPLL state updates, and verdicts
+are aggregated with the retained formula weights. The symbol $\bot$ denotes an
+unresolved search.}
+\label{fig:sat_solver}
+\end{figure}
+
+\paragraph{The retained formula mixture}
+Soft normalizes weights within the top-32 formula beam. This approximates the full
+formula marginal, and probability mass outside the beam is recorded separately.
+A retained hypothesis that exceeds the solver budget makes the mixture unresolved.
+Training minimizes the negative log probability of the final verdict through this
+same mixture.
+
+\paragraph{Text baselines}
+The text baselines write one \texttt{cnf} call with one clause per condition and named literals
+(Table~\ref{tab:tools}), and the compiled solver executes the parsed clauses. Argument SFT reaches
+\unbold{\onePassSatQwenSftAcc}{} on Qwen and \unbold{\onePassSatGemmaSftAcc}{} on Gemma, and text GRPO
+\unbold{\onePassSatQwenGrpoAcc}{} and \unbold{\onePassSatGemmaGrpoAcc}{}.
+
+\paragraph{Answer-only training failure}
+SPACE trains fresh task adapters and reader LoRAs from SAT/UNSAT answers only, without formula
+supervision. After 400 updates, Soft and Commit each score 0.4981 on both backbones.
+Table~\ref{tab:results} reports multiclass Brier on 128 shared questions, including
+failures; its evaluation pool is distinct from this full-pool accuracy result.
+Both readers predict SAT on 2,092 questions; eight input-preparation failures
+remain errors. The recorded task-loss gradient is zero on every update: all retained formula
+hypotheses return the same verdict, making their normalized verdict mixture
+locally constant. A toy check with opposite-verdict hypotheses confirms that the
+loss can carry gradients when the retained support distinguishes the answers.
+This diagnoses a failure of the tested truncated-mixture training procedure.

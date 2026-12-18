@@ -1,0 +1,101 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 128,
+   "acc": 0.0234375,
+   "ece": 0.9765625,
+   "binary_log_loss": Infinity,
+   "brier": 0.9765625,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 0.07692307692307693,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 0.0625,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.046875,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.03125,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.0234375,
+     "min_conf": 1.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 1.0
+  },
+  "soft": {
+   "n": 128,
+   "acc": 0.03125,
+   "ece": 0.07512015983229503,
+   "binary_log_loss": 0.17850990211375906,
+   "brier": 0.03757075952867577,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 0.0,
+     "min_conf": 0.16203945875167847
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 0.0625,
+     "min_conf": 0.13280776143074036
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.03125,
+     "min_conf": 0.09260516613721848
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.03125,
+     "min_conf": 0.07483331859111786
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.03125,
+     "min_conf": 0.03407277166843414
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 1.0
+  }
+ },
+ "seconds": 3.568666784092784,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (answer-only; no program supervision)",
+  "answer_supervised": true,
+  "program_supervised": false,
+  "direct_program_supervision": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "runs/gsm8k/qwen/eval/space_s1/step_0000512/validation.predictions.jsonl",
+  "sha256": "5556ad4862e27d8e5ab2399bf3d6f6ca234a96c485772f859f72a35fd0647252"
+ },
+ "split": "validation"
+}

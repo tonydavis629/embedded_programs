@@ -1,0 +1,22 @@
+{
+ "manifest": "data/shared/splits/superclevr/manifest.json",
+ "output": "data/superclevr/input_audit.json",
+ "sources": {
+  "train": {
+   "listings": "data/superclevr/big_questions/listings_train.json",
+   "features": "data/superclevr/big_questions/object_tokens_train.pt"
+  },
+  "validation": {
+   "listings": "data/superclevr/big_questions/listings_val.json",
+   "features": "data/superclevr/big_questions/object_tokens_val.pt"
+  },
+  "test_small": {
+   "listings": "data/superclevr/big_questions/listings_test.json",
+   "features": "data/superclevr/big_questions/object_tokens_test.pt"
+  },
+  "test_big": {
+   "listings": "data/superclevr/big_questions/listings_test.json",
+   "features": "data/superclevr/big_questions/object_tokens_test.pt"
+  }
+ }
+}

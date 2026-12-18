@@ -1,0 +1,101 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 3000,
+   "acc": 0.13433333333333333,
+   "ece": 0.22933333333333336,
+   "binary_log_loss": Infinity,
+   "brier": 0.22933333333333333,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 300,
+     "acc": 0.38666666666666666,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.25,
+     "n": 750,
+     "acc": 0.364,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.5,
+     "n": 1500,
+     "acc": 0.26866666666666666,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 2250,
+     "acc": 0.1791111111111111,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 3000,
+     "acc": 0.13433333333333333,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.3636666666666667
+  },
+  "soft": {
+   "n": 3000,
+   "acc": 0.12466666666666666,
+   "ece": 0.0947254638125499,
+   "binary_log_loss": 0.37034816739422527,
+   "brier": 0.1080209514578257,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 300,
+     "acc": 0.4,
+     "min_conf": 0.649890124797821
+    },
+    {
+     "coverage": 0.25,
+     "n": 750,
+     "acc": 0.43466666666666665,
+     "min_conf": 0.4795489013195038
+    },
+    {
+     "coverage": 0.5,
+     "n": 1500,
+     "acc": 0.24933333333333332,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 2250,
+     "acc": 0.16622222222222222,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 3000,
+     "acc": 0.12466666666666666,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.3636666666666667
+  }
+ },
+ "seconds": 838.2460698951036,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (answer-only; no program supervision)",
+  "answer_supervised": true,
+  "program_supervised": false,
+  "direct_program_supervision": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "runs/superclevr/qwen/controls/no_lexical_prior_8192_eval/step_0001024/test_big.predictions.jsonl",
+  "sha256": "3381ddab463a3a6604e711a15f18f2f5209ee212f451492de20957da077da2f6"
+ },
+ "split": "test_big"
+}

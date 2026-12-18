@@ -1,0 +1,57 @@
+{
+ "status": "complete",
+ "config": {
+  "config_path": "configs/superclevr/qwen/controls/no_lexical_prior_training.json",
+  "output_dir": "records/superclevr/qwen/controls/no_lexical_prior_training",
+  "sources": [
+   {
+    "path": "runs/superclevr/qwen/controls/no_lexical_prior/history.jsonl",
+    "sha256": "3b71b230be867792d88a6d38bd8f361ea0d95906a7ef720ca8a88a0b0ac19630"
+   },
+   {
+    "path": "runs/superclevr/qwen/controls/no_lexical_prior/summary.json",
+    "sha256": "2c4888044d178cb68437b9f83029da6da3e8553f7c6e4eb9ef1e44d8e3fc5e33"
+   }
+  ]
+ },
+ "presentations": 2048,
+ "steps": 256,
+ "training_budget_seconds": 322.6097094062716,
+ "finite_losses_and_gradients": true,
+ "statistics": {
+  "all": {
+   "steps": 256,
+   "mean_loss": 46.31059151585214,
+   "mean_captured": 0.3054102387116018,
+   "mean_training_answer_mass_coverage": 0.33935546875,
+   "median_gradient_norms": {
+    "trunk": 0.028888383851268223,
+    "program": 2.2811680734914224,
+    "parts": 3.498579819563863e-08
+   }
+  },
+  "first64": {
+   "steps": 64,
+   "mean_loss": 47.70365987159312,
+   "mean_captured": 0.16106876762296451,
+   "mean_training_answer_mass_coverage": 0.326171875,
+   "median_gradient_norms": {
+    "trunk": 0.028891367078467622,
+    "program": 2.803461478370249,
+    "parts": 4.784388491885409e-08
+   }
+  },
+  "last64": {
+   "steps": 64,
+   "mean_loss": 44.976237412542105,
+   "mean_captured": 0.4046752713875321,
+   "mean_training_answer_mass_coverage": 0.35546875,
+   "median_gradient_norms": {
+    "trunk": 0.04799340034065169,
+    "program": 2.071716639624661,
+    "parts": 3.0898438917465785e-08
+   }
+  }
+ },
+ "interpretation": "Loss remains high and training answer-mass coverage remains low, despite finite nonzero program/trunk gradients. This is the declared ablation outcome; do not tune the recipe on test results."
+}

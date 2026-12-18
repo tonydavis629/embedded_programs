@@ -1,0 +1,15 @@
+# Object-count shift, in-distribution side: scenes with 3-6 objects only, count answers capped at 3
+# (flat over 0-3). Same families as the parts set. Test split = in-distribution control.
+output_dir: data/superclevr/big_questions
+tag: small
+seed: 10
+objects: [3, 6]
+max_count: 3
+splits:
+  train: [0, 24000]
+  val: [24000, 27000]
+  test: [27000, 30000]
+id_base: {train: 5000000, val: 6000000, test: 7000000}
+per_image: {part_query: 3, part_count: 3, part_exist: 1, part_equal: 1, part_compare: 1, deep_query: 1, deep_count: 2}
+tries: 4
+count_targets: {"0": 0.25, "1": 0.25, "2": 0.25, "3": 0.25, rest: 0.0}

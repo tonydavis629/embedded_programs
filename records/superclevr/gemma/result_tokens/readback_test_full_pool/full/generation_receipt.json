@@ -1,0 +1,42 @@
+{
+ "artifact": {
+  "path": "records/superclevr/gemma/result_tokens/readback_test_full_pool/full/generations.jsonl",
+  "sha256": "1ba52ba8687bc24724358fbb3f4f0c4f8ae026b38630ca0ca324bd9cc2a75ee0"
+ },
+ "selection": {
+  "run": "runs/superclevr/gemma/result_tokens/readback_r4",
+  "validation_adherence": 0.9959677419354839,
+  "validation_n": 512,
+  "validation_result_n": 496,
+  "validation_no_token_count": 16,
+  "metric_version": "emitted_result_v2",
+  "validation_artifact": "records/superclevr/gemma/result_tokens/readback_validation/summary.json",
+  "validation_sha256": "b1435d0d044833582ad423cbdf7dc2e7be3ee7e366af2a862435dfb21624d642",
+  "speaker_sha256": "fdbdff71626eee993de8155d6b1423bb93369a8c3ce007feaa05d3b2dbccbbfd",
+  "frozen_at_utc": "2026-09-24T17:52:04.353381+00:00"
+ },
+ "metrics": {
+  "n": 10355,
+  "n_with_token": 9790,
+  "no_token_count": 565,
+  "agreement": 0.9898876404494382,
+  "metric_version": "emitted_result_v2"
+ },
+ "seconds": 5035.692054435029,
+ "reuse": {
+  "checked_n": 50,
+  "difference_ids": [],
+  "comparison": "exact generated text, program answer, emitted-result state",
+  "reused_n": 2000,
+  "source_summary": {
+   "path": "records/superclevr/gemma/result_tokens/readback_test/summary.json",
+   "sha256": "13636cfda32373c76ac6918e3ad1fb28c6205732513bccfbcdba15aa3a468a19"
+  },
+  "source_generations": {
+   "path": "records/superclevr/gemma/result_tokens/readback_test/generations.jsonl",
+   "sha256": "e4b860dc25f2fdfc5675959761b08e883bb621793ba5cd7a7dc35aeb8f62ff91"
+  },
+  "policy": "If any replay differs, regenerate the entire pool; never patch by reference answers."
+ },
+ "completed_at_utc": "2026-09-25T17:44:10.626883+00:00"
+}

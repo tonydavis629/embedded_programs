@@ -1,0 +1,822 @@
+{
+ "key": "superclevr_qwen_SPACE_curve1024_Soft",
+ "task": "superclevr",
+ "backbone": "qwen",
+ "arm": "Soft",
+ "status": "complete",
+ "estimator": "exact complete answer law",
+ "samples_per_question": null,
+ "provenance": {
+  "source": {
+   "key": "superclevr_qwen_SPACE_curve1024",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "method": "SPACE",
+   "summary": "runs/superclevr/qwen/eval/curve/space_1024/summary.json",
+   "examples": 1024
+  },
+  "summary_sha256": "12567f63f24c37aef36627f42ea6f9995ee70399f9093f4d0c862af240ed7cea",
+  "checkpoint": {
+   "step": 128,
+   "path": "runs/superclevr/qwen/space/checkpoints/step_0000128",
+   "seconds": 225.24020228534937,
+   "examples": 1024,
+   "marks": [
+    "data_1024"
+   ]
+  },
+  "predictions": {
+   "path": "runs/superclevr/qwen/eval/curve/space_1024/step_0000128/test_big.predictions.jsonl",
+   "sha256": "d165a8f0c66506bc0c712eb6665aaec8d9859e3a38db145cfef9817d5ec38210"
+  },
+  "scored": {
+   "path": "records/calibration/brier/superclevr_qwen_SPACE_curve1024/full.scored.jsonl",
+   "sha256": "aa8ec46c7c8bb882aa604c485844d6fb98f5e93f2f80815a58c558b4ee98fa30"
+  }
+ },
+ "n": 128,
+ "brier": {
+  "mean": 1.0458580943795024,
+  "low": 0.9319760454357188,
+  "high": 1.1611677322390896,
+  "excludes_zero": true,
+  "n": 128,
+  "n_groups": 120
+ },
+ "failure_probability": 0.46600512292151314,
+ "question_scores": [
+  {
+   "id": "superclevr:9008889",
+   "group": "superclevr_image:29569",
+   "brier": 1.9620363941706862,
+   "failure": 0.987454510293901
+  },
+  {
+   "id": "superclevr:9009953",
+   "group": "superclevr_image:29879",
+   "brier": 0.7499031782099617,
+   "failure": 0.012518341577344994
+  },
+  {
+   "id": "superclevr:9002692",
+   "group": "superclevr_image:27776",
+   "brier": 1.4085608303943795,
+   "failure": 0.53395637365552
+  },
+  {
+   "id": "superclevr:9004886",
+   "group": "superclevr_image:28418",
+   "brier": 0.3702587648128211,
+   "failure": 0.19838061401969753
+  },
+  {
+   "id": "superclevr:9004696",
+   "group": "superclevr_image:28367",
+   "brier": 0.1315646646201436,
+   "failure": 0.24715685658156872
+  },
+  {
+   "id": "superclevr:9006100",
+   "group": "superclevr_image:28761",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "superclevr:9004394",
+   "group": "superclevr_image:28277",
+   "brier": 1.9998048174290586,
+   "failure": 0.9999024014571465
+  },
+  {
+   "id": "superclevr:9006016",
+   "group": "superclevr_image:28723",
+   "brier": 1.9188753485249488,
+   "failure": 0.9788735686055846
+  },
+  {
+   "id": "superclevr:9005178",
+   "group": "superclevr_image:28485",
+   "brier": 1.0764629302953623,
+   "failure": 0.08011247070680838
+  },
+  {
+   "id": "superclevr:9006232",
+   "group": "superclevr_image:28804",
+   "brier": 0.03354420063724571,
+   "failure": 0.00914045768897842
+  },
+  {
+   "id": "superclevr:9008883",
+   "group": "superclevr_image:29569",
+   "brier": 0.34850946267290095,
+   "failure": 0.2927057223459997
+  },
+  {
+   "id": "superclevr:9002407",
+   "group": "superclevr_image:27679",
+   "brier": 1.4575087491053316,
+   "failure": 0.8271231092512608
+  },
+  {
+   "id": "superclevr:9004530",
+   "group": "superclevr_image:28312",
+   "brier": 1.3086830794665558,
+   "failure": 0.7047737687826157
+  },
+  {
+   "id": "superclevr:9005098",
+   "group": "superclevr_image:28471",
+   "brier": 0.9339051089210509,
+   "failure": 0.5630208150075995
+  },
+  {
+   "id": "superclevr:9009248",
+   "group": "superclevr_image:29663",
+   "brier": 1.9993599890444842,
+   "failure": 0.9996799261753613
+  },
+  {
+   "id": "superclevr:9008166",
+   "group": "superclevr_image:29378",
+   "brier": 1.4529605414497482,
+   "failure": 0.8340720303272064
+  },
+  {
+   "id": "superclevr:9002553",
+   "group": "superclevr_image:27735",
+   "brier": 1.500366069193415,
+   "failure": 0.8040012975604043
+  },
+  {
+   "id": "superclevr:9000918",
+   "group": "superclevr_image:27248",
+   "brier": 1.999995926090691,
+   "failure": 0.999998723818635
+  },
+  {
+   "id": "superclevr:9007722",
+   "group": "superclevr_image:29242",
+   "brier": 1.994810506035737,
+   "failure": 0.997400447590824
+  },
+  {
+   "id": "superclevr:9010313",
+   "group": "superclevr_image:29985",
+   "brier": 0.974500984013736,
+   "failure": 0.017203575487581557
+  },
+  {
+   "id": "superclevr:9005235",
+   "group": "superclevr_image:28493",
+   "brier": 1.9994248700209436,
+   "failure": 0.9998181867194944
+  },
+  {
+   "id": "superclevr:9007325",
+   "group": "superclevr_image:29106",
+   "brier": 0.35312352856851703,
+   "failure": 0.33665966987609863
+  },
+  {
+   "id": "superclevr:9004994",
+   "group": "superclevr_image:28446",
+   "brier": 0.040430713060220315,
+   "failure": 0.010038475332309282
+  },
+  {
+   "id": "superclevr:9007850",
+   "group": "superclevr_image:29290",
+   "brier": 1.0108260362592072,
+   "failure": 0.5785059664710366
+  },
+  {
+   "id": "superclevr:9005293",
+   "group": "superclevr_image:28505",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "superclevr:9008226",
+   "group": "superclevr_image:29386",
+   "brier": 1.4305326044337097,
+   "failure": 0.5709421532678567
+  },
+  {
+   "id": "superclevr:9009878",
+   "group": "superclevr_image:29846",
+   "brier": 0.07102932015281087,
+   "failure": 0.05657961378818399
+  },
+  {
+   "id": "superclevr:9008581",
+   "group": "superclevr_image:29494",
+   "brier": 0.031170511289475927,
+   "failure": 0.12208609692318506
+  },
+  {
+   "id": "superclevr:9002266",
+   "group": "superclevr_image:27653",
+   "brier": 1.707077398191259,
+   "failure": 0.866386162533245
+  },
+  {
+   "id": "superclevr:9003877",
+   "group": "superclevr_image:28123",
+   "brier": 0.49260011039975443,
+   "failure": 0.03414180208301132
+  },
+  {
+   "id": "superclevr:9001315",
+   "group": "superclevr_image:27361",
+   "brier": 1.6088460041677248,
+   "failure": 0.7696533172986206
+  },
+  {
+   "id": "superclevr:9000935",
+   "group": "superclevr_image:27255",
+   "brier": 1.2243326431977377,
+   "failure": 0.20082424581050873
+  },
+  {
+   "id": "superclevr:9004681",
+   "group": "superclevr_image:28360",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "superclevr:9005634",
+   "group": "superclevr_image:28610",
+   "brier": 0.40952250447046684,
+   "failure": 0.3494555459037656
+  },
+  {
+   "id": "superclevr:9001247",
+   "group": "superclevr_image:27341",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "superclevr:9004753",
+   "group": "superclevr_image:28379",
+   "brier": 1.6780312498741679,
+   "failure": 0.9158909790889487
+  },
+  {
+   "id": "superclevr:9003642",
+   "group": "superclevr_image:28047",
+   "brier": 1.517160914983096,
+   "failure": 0.8206262807982342
+  },
+  {
+   "id": "superclevr:9002714",
+   "group": "superclevr_image:27781",
+   "brier": 0.5557858195070623,
+   "failure": 0.011010425882659547
+  },
+  {
+   "id": "superclevr:9007291",
+   "group": "superclevr_image:29099",
+   "brier": 1.69876859526808,
+   "failure": 0.9131798448150487
+  },
+  {
+   "id": "superclevr:9006524",
+   "group": "superclevr_image:28884",
+   "brier": 1.1984715053775885,
+   "failure": 0.05499471408620593
+  },
+  {
+   "id": "superclevr:9002202",
+   "group": "superclevr_image:27627",
+   "brier": 1.2493035271951822,
+   "failure": 0.2167376785328088
+  },
+  {
+   "id": "superclevr:9001094",
+   "group": "superclevr_image:27301",
+   "brier": 1.1769390986426833,
+   "failure": 0.7671138550382857
+  },
+  {
+   "id": "superclevr:9008832",
+   "group": "superclevr_image:29552",
+   "brier": 1.1525640332579008,
+   "failure": 0.5534609109163284
+  },
+  {
+   "id": "superclevr:9001654",
+   "group": "superclevr_image:27452",
+   "brier": 0.5841876480267345,
+   "failure": 0.4908010137684786
+  },
+  {
+   "id": "superclevr:9006428",
+   "group": "superclevr_image:28863",
+   "brier": 0.13532103891484107,
+   "failure": 0.22287834788638594
+  },
+  {
+   "id": "superclevr:9000539",
+   "group": "superclevr_image:27142",
+   "brier": 0.9591793018876237,
+   "failure": 0.1469720788172708
+  },
+  {
+   "id": "superclevr:9005153",
+   "group": "superclevr_image:28480",
+   "brier": 0.5062070335918372,
+   "failure": 0.4172561317682266
+  },
+  {
+   "id": "superclevr:9010113",
+   "group": "superclevr_image:29915",
+   "brier": 1.4041088802178439,
+   "failure": 0.40183979249230695
+  },
+  {
+   "id": "superclevr:9007437",
+   "group": "superclevr_image:29150",
+   "brier": 1.010661038851714,
+   "failure": 0.7081641195090924
+  },
+  {
+   "id": "superclevr:9001358",
+   "group": "superclevr_image:27369",
+   "brier": 0.7691047079192584,
+   "failure": 0.015657054859495423
+  },
+  {
+   "id": "superclevr:9007554",
+   "group": "superclevr_image:29205",
+   "brier": 1.019018984047264,
+   "failure": 0.6314637394758285
+  },
+  {
+   "id": "superclevr:9005124",
+   "group": "superclevr_image:28476",
+   "brier": 1.1757260173474309,
+   "failure": 0.7203239928535614
+  },
+  {
+   "id": "superclevr:9007544",
+   "group": "superclevr_image:29192",
+   "brier": 1.3578786861481151,
+   "failure": 0.7121503644044175
+  },
+  {
+   "id": "superclevr:9002888",
+   "group": "superclevr_image:27838",
+   "brier": 1.999730943179976,
+   "failure": 0.9999288706374223
+  },
+  {
+   "id": "superclevr:9002664",
+   "group": "superclevr_image:27771",
+   "brier": 0.14877438395267462,
+   "failure": 0.1988023892045021
+  },
+  {
+   "id": "superclevr:9005254",
+   "group": "superclevr_image:28497",
+   "brier": 0.7765021916340453,
+   "failure": 0.6225394458742812
+  },
+  {
+   "id": "superclevr:9004236",
+   "group": "superclevr_image:28229",
+   "brier": 0.18970156305641972,
+   "failure": 0.05863479527909021
+  },
+  {
+   "id": "superclevr:9008296",
+   "group": "superclevr_image:29413",
+   "brier": 1.4478238676333244,
+   "failure": 0.4142384361475706
+  },
+  {
+   "id": "superclevr:9000265",
+   "group": "superclevr_image:27061",
+   "brier": 1.0030707668860237,
+   "failure": 0.015646284598733073
+  },
+  {
+   "id": "superclevr:9004936",
+   "group": "superclevr_image:28431",
+   "brier": 1.01822476926436,
+   "failure": 0.25054486915905727
+  },
+  {
+   "id": "superclevr:9010175",
+   "group": "superclevr_image:29935",
+   "brier": 1.6093712591256804,
+   "failure": 0.896341086623579
+  },
+  {
+   "id": "superclevr:9004658",
+   "group": "superclevr_image:28358",
+   "brier": 0.05725062054450772,
+   "failure": 0.12257657462254978
+  },
+  {
+   "id": "superclevr:9003947",
+   "group": "superclevr_image:28140",
+   "brier": 1.1287049846602277,
+   "failure": 0.3480816150258761
+  },
+  {
+   "id": "superclevr:9005596",
+   "group": "superclevr_image:28598",
+   "brier": 0.895508588642246,
+   "failure": 0.5117061387571855
+  },
+  {
+   "id": "superclevr:9004706",
+   "group": "superclevr_image:28371",
+   "brier": 0.04243357166369644,
+   "failure": 0.03886043309466913
+  },
+  {
+   "id": "superclevr:9009527",
+   "group": "superclevr_image:29750",
+   "brier": 0.40488925414324395,
+   "failure": 0.2869469796278281
+  },
+  {
+   "id": "superclevr:9005496",
+   "group": "superclevr_image:28564",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "superclevr:9005376",
+   "group": "superclevr_image:28530",
+   "brier": 0.7463406791240763,
+   "failure": 0.008846590064194637
+  },
+  {
+   "id": "superclevr:9010227",
+   "group": "superclevr_image:29958",
+   "brier": 1.9997219346023813,
+   "failure": 0.9999263806654036
+  },
+  {
+   "id": "superclevr:9006527",
+   "group": "superclevr_image:28884",
+   "brier": 0.014463405942220583,
+   "failure": 0.05536793929786654
+  },
+  {
+   "id": "superclevr:9005881",
+   "group": "superclevr_image:28674",
+   "brier": 1.8532849478201876,
+   "failure": 0.9414233185230069
+  },
+  {
+   "id": "superclevr:9005038",
+   "group": "superclevr_image:28456",
+   "brier": 1.966650634694454,
+   "failure": 0.9879524172283709
+  },
+  {
+   "id": "superclevr:9002781",
+   "group": "superclevr_image:27795",
+   "brier": 1.9375133103798063,
+   "failure": 0.9829171148594469
+  },
+  {
+   "id": "superclevr:9001027",
+   "group": "superclevr_image:27286",
+   "brier": 0.6679220887558126,
+   "failure": 0.020379038410327954
+  },
+  {
+   "id": "superclevr:9005774",
+   "group": "superclevr_image:28649",
+   "brier": 1.950571180135253,
+   "failure": 0.9843738861382008
+  },
+  {
+   "id": "superclevr:9000902",
+   "group": "superclevr_image:27240",
+   "brier": 1.591029082323621,
+   "failure": 0.792148319300532
+  },
+  {
+   "id": "superclevr:9000965",
+   "group": "superclevr_image:27262",
+   "brier": 1.5703594874498978,
+   "failure": 0.8823613731338643
+  },
+  {
+   "id": "superclevr:9002685",
+   "group": "superclevr_image:27776",
+   "brier": 0.5736146599905834,
+   "failure": 0.00977589431022352
+  },
+  {
+   "id": "superclevr:9009502",
+   "group": "superclevr_image:29739",
+   "brier": 0.6154416279476009,
+   "failure": 0.03320372966632057
+  },
+  {
+   "id": "superclevr:9007514",
+   "group": "superclevr_image:29188",
+   "brier": 1.0529224166875102,
+   "failure": 0.3150300371689809
+  },
+  {
+   "id": "superclevr:9002667",
+   "group": "superclevr_image:27771",
+   "brier": 0.41663084579649523,
+   "failure": 0.42337426135562595
+  },
+  {
+   "id": "superclevr:9009840",
+   "group": "superclevr_image:29836",
+   "brier": 0.07316751709280588,
+   "failure": 0.14353945251150435
+  },
+  {
+   "id": "superclevr:9006584",
+   "group": "superclevr_image:28895",
+   "brier": 0.3684490939416293,
+   "failure": 0.3093182453485497
+  },
+  {
+   "id": "superclevr:9003168",
+   "group": "superclevr_image:27916",
+   "brier": 1.270646358753997,
+   "failure": 0.5623973831534386
+  },
+  {
+   "id": "superclevr:9002213",
+   "group": "superclevr_image:27629",
+   "brier": 1.0787482867888836,
+   "failure": 0.2767178933136165
+  },
+  {
+   "id": "superclevr:9000658",
+   "group": "superclevr_image:27179",
+   "brier": 1.2978119119296108,
+   "failure": 0.13911063969135284
+  },
+  {
+   "id": "superclevr:9007830",
+   "group": "superclevr_image:29279",
+   "brier": 0.31809015450785605,
+   "failure": 0.010266983505232474
+  },
+  {
+   "id": "superclevr:9005310",
+   "group": "superclevr_image:28511",
+   "brier": 0.24795953866914516,
+   "failure": 0.07061839925154345
+  },
+  {
+   "id": "superclevr:9005096",
+   "group": "superclevr_image:28471",
+   "brier": 0.32651611665778546,
+   "failure": 0.34638452529907227
+  },
+  {
+   "id": "superclevr:9007689",
+   "group": "superclevr_image:29236",
+   "brier": 1.6936410701794433,
+   "failure": 0.8147963476556456
+  },
+  {
+   "id": "superclevr:9005212",
+   "group": "superclevr_image:28491",
+   "brier": 0.10057574865838767,
+   "failure": 0.14883577923137636
+  },
+  {
+   "id": "superclevr:9004253",
+   "group": "superclevr_image:28237",
+   "brier": 1.8564437949654597,
+   "failure": 0.9546371278591684
+  },
+  {
+   "id": "superclevr:9009572",
+   "group": "superclevr_image:29758",
+   "brier": 1.2503116398762235,
+   "failure": 0.5492564588785172
+  },
+  {
+   "id": "superclevr:9003336",
+   "group": "superclevr_image:27957",
+   "brier": 1.8790881594073978,
+   "failure": 0.9692455556723871
+  },
+  {
+   "id": "superclevr:9001745",
+   "group": "superclevr_image:27488",
+   "brier": 0.04106038594875418,
+   "failure": 0.14087512841797434
+  },
+  {
+   "id": "superclevr:9000270",
+   "group": "superclevr_image:27061",
+   "brier": 1.7665955671150106,
+   "failure": 0.9349166944569399
+  },
+  {
+   "id": "superclevr:9005158",
+   "group": "superclevr_image:28483",
+   "brier": 0.9799324053966934,
+   "failure": 0.2365747024960001
+  },
+  {
+   "id": "superclevr:9007467",
+   "group": "superclevr_image:29169",
+   "brier": 1.2450921113634243,
+   "failure": 0.013018040714086965
+  },
+  {
+   "id": "superclevr:9006842",
+   "group": "superclevr_image:28956",
+   "brier": 0.010323875035926442,
+   "failure": 0.06620723702150177
+  },
+  {
+   "id": "superclevr:9006905",
+   "group": "superclevr_image:28981",
+   "brier": 1.038997298487294,
+   "failure": 0.17585381008393597
+  },
+  {
+   "id": "superclevr:9003190",
+   "group": "superclevr_image:27921",
+   "brier": 0.23513754278782822,
+   "failure": 0.19047234532990842
+  },
+  {
+   "id": "superclevr:9000481",
+   "group": "superclevr_image:27116",
+   "brier": 1.999999744883557,
+   "failure": 0.9999998724417622
+  },
+  {
+   "id": "superclevr:9007000",
+   "group": "superclevr_image:28995",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "superclevr:9005735",
+   "group": "superclevr_image:28645",
+   "brier": 1.2967747387341324,
+   "failure": 0.549474648204523
+  },
+  {
+   "id": "superclevr:9009673",
+   "group": "superclevr_image:29784",
+   "brier": 0.39043512235308353,
+   "failure": 0.1344172776744017
+  },
+  {
+   "id": "superclevr:9004813",
+   "group": "superclevr_image:28396",
+   "brier": 0.8132960040763475,
+   "failure": 0.37640830874443054
+  },
+  {
+   "id": "superclevr:9003153",
+   "group": "superclevr_image:27909",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "superclevr:9005543",
+   "group": "superclevr_image:28584",
+   "brier": 0.09029344090780449,
+   "failure": 0.1670590662615723
+  },
+  {
+   "id": "superclevr:9002388",
+   "group": "superclevr_image:27676",
+   "brier": 0.9483487221060851,
+   "failure": 0.011490703941489433
+  },
+  {
+   "id": "superclevr:9004885",
+   "group": "superclevr_image:28415",
+   "brier": 1.5347086138386894,
+   "failure": 0.818633613411158
+  },
+  {
+   "id": "superclevr:9002177",
+   "group": "superclevr_image:27622",
+   "brier": 1.2004039427159712,
+   "failure": 0.706663653254509
+  },
+  {
+   "id": "superclevr:9009722",
+   "group": "superclevr_image:29804",
+   "brier": 0.01364294864147232,
+   "failure": 0.07011385698917127
+  },
+  {
+   "id": "superclevr:9009134",
+   "group": "superclevr_image:29632",
+   "brier": 0.2707843457988626,
+   "failure": 0.020388127189070016
+  },
+  {
+   "id": "superclevr:9007533",
+   "group": "superclevr_image:29191",
+   "brier": 1.6912789475737298,
+   "failure": 0.8092676042563596
+  },
+  {
+   "id": "superclevr:9008374",
+   "group": "superclevr_image:29435",
+   "brier": 1.3925263373255623,
+   "failure": 0.7508595511317253
+  },
+  {
+   "id": "superclevr:9003291",
+   "group": "superclevr_image:27945",
+   "brier": 1.4384018637965326,
+   "failure": 0.6315166987478733
+  },
+  {
+   "id": "superclevr:9000966",
+   "group": "superclevr_image:27262",
+   "brier": 1.3743291921530756,
+   "failure": 0.5461111921339921
+  },
+  {
+   "id": "superclevr:9005421",
+   "group": "superclevr_image:28541",
+   "brier": 0.6884740850817106,
+   "failure": 0.01175151924048179
+  },
+  {
+   "id": "superclevr:9010224",
+   "group": "superclevr_image:29958",
+   "brier": 0.012743845812733898,
+   "failure": 0.06916123237795979
+  },
+  {
+   "id": "superclevr:9004182",
+   "group": "superclevr_image:28215",
+   "brier": 0.00916446769882535,
+   "failure": 0.05719772370503051
+  },
+  {
+   "id": "superclevr:9003548",
+   "group": "superclevr_image:28020",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "superclevr:9007976",
+   "group": "superclevr_image:29322",
+   "brier": 0.001097398008030515,
+   "failure": 0.020793771799549887
+  },
+  {
+   "id": "superclevr:9009030",
+   "group": "superclevr_image:29608",
+   "brier": 1.058929831177436,
+   "failure": 0.23149919509887695
+  },
+  {
+   "id": "superclevr:9003158",
+   "group": "superclevr_image:27914",
+   "brier": 1.0412881118074608,
+   "failure": 0.6097601652145386
+  },
+  {
+   "id": "superclevr:9006491",
+   "group": "superclevr_image:28875",
+   "brier": 0.011448963859063181,
+   "failure": 0.013075650233070668
+  },
+  {
+   "id": "superclevr:9007708",
+   "group": "superclevr_image:29241",
+   "brier": 0.09719774905397016,
+   "failure": 0.05655902825261616
+  },
+  {
+   "id": "superclevr:9007158",
+   "group": "superclevr_image:29045",
+   "brier": 1.962528126924153,
+   "failure": 0.016636894084513187
+  },
+  {
+   "id": "superclevr:9010347",
+   "group": "superclevr_image:29990",
+   "brier": 0.6257520222895918,
+   "failure": 0.011757838963603717
+  }
+ ],
+ "full_pool": {
+  "n": 10355,
+  "brier": 1.0251401178637773,
+  "failure_probability": 0.461477637081192
+ }
+}

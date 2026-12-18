@@ -1,0 +1,12 @@
+# Extra part_query training questions on the 3-6 object scenes (dense answer-only part signal).
+output_dir: data/superclevr/big_questions
+tag: small_extra
+seed: 11
+objects: [3, 6]
+max_count: 3
+splits:
+  train: [0, 24000]
+id_base: {train: 8000000}
+per_image: {part_query: 12}
+tries: 3
+count_targets: {"0": 0.25, "1": 0.25, "2": 0.25, "3": 0.25, rest: 0.0}

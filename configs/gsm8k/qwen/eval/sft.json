@@ -1,0 +1,14 @@
+{
+ "run_dir": "runs/gsm8k/qwen/sft",
+ "device": "cuda:0",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "base_identity": {
+  "path": "data/shared/base_identity/qwen.json",
+  "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+ },
+ "eval_batch": 64,
+ "inference_gen_batch": 64,
+ "data_presentations": 8192,
+ "output_dir": "runs/gsm8k/qwen/eval/sft"
+}

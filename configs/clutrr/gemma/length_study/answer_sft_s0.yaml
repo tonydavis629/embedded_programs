@@ -1,0 +1,22 @@
+# CLUTRR text fine-tune baseline: LoRA on the answer string of the same 12,064 training stories
+# (chains of 2-4) the adapters see; closed-vocabulary scoring over the 18 relations at test
+# (chains 2-10). The text-side counterpart of the Super-CLEVR text LoRA fine-tune.
+task: clutrr
+backbone: gemma
+seed: 0
+device: cuda:2
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_linear_attention: true
+batch_size: 16
+micro_batch: 4
+learning_rate: 1.0e-4
+weight_decay: 0.01
+warmup_fraction: 0.03
+epochs: 2
+eval_every: 200
+eval_limit: 512
+eval_batch: 8
+log_every: 20
+output_dir: runs/clutrr/gemma/length_study/answer_sft_s0

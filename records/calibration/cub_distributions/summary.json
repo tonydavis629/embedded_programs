@@ -1,0 +1,92 @@
+{
+ "config": {
+  "cpu_threads": 4,
+  "sources": [
+   {
+    "task": "cub",
+    "backbone": "gemma",
+    "method": "SPACE",
+    "summary": "runs/cub/gemma/controls/frozen_reader_eval/summary.json",
+    "splits": {
+     "test": "test"
+    }
+   },
+   {
+    "task": "cub",
+    "backbone": "qwen",
+    "method": "SPACE",
+    "summary": "runs/cub/qwen/controls/frozen_reader_eval/summary.json",
+    "splits": {
+     "test": "test"
+    }
+   }
+  ],
+  "output_dir": "records/calibration/cub_distributions",
+  "config_path": "configs/calibration/cub_distributions.json"
+ },
+ "sources": [
+  {
+   "backbone": "gemma",
+   "summary": "runs/cub/gemma/controls/frozen_reader_eval/summary.json",
+   "summary_sha256": "515d1aa5dae1941710cee12a39ce67a7b3e330a610e22887ce87bbd179de5554",
+   "checkpoint": {
+    "path": "runs/cub/gemma/controls/frozen_reader/checkpoints/epoch_040.pt",
+    "sha256": "aa3de2f92c87d7e7071c855d0d2683af637694dd82cc4217557753ef955870e5",
+    "epoch": 40,
+    "presentations": 215800
+   },
+   "replay": {
+    "validation": {
+     "n": 1198,
+     "changed_answers": 0,
+     "max_absolute_confidence_change": 2.086162567138672e-06
+    },
+    "test": {
+     "n": 11588,
+     "changed_answers": 0,
+     "max_absolute_confidence_change": 3.6954879760742188e-06
+    }
+   },
+   "predictions": {
+    "path": "records/calibration/cub_distributions/gemma/test.predictions.jsonl",
+    "sha256": "20b5f43fd2edb8a16abbcee9c2c049519a066beb8906d258f6273211dcf3eee1"
+   },
+   "statistics": {
+    "path": "records/calibration/cub_distributions/gemma/distribution.scored.jsonl",
+    "sha256": "d5b4c5c867c044c291e1aacb122c533c34cbd974267e23082ae57d9da37c8b9d"
+   }
+  },
+  {
+   "backbone": "qwen",
+   "summary": "runs/cub/qwen/controls/frozen_reader_eval/summary.json",
+   "summary_sha256": "e1288e5664f51c81ba95eae12842c05955cc7ee9d78dc300c4ba2c44f1595c91",
+   "checkpoint": {
+    "path": "runs/cub/qwen/controls/frozen_reader/checkpoints/epoch_040.pt",
+    "sha256": "14905cbee2b628e920b76db61aa53fb3d62e77cd9f3d1aef21ebfb83a3f45b46",
+    "epoch": 40,
+    "presentations": 215800
+   },
+   "replay": {
+    "validation": {
+     "n": 1198,
+     "changed_answers": 0,
+     "max_absolute_confidence_change": 1.8775463104248047e-06
+    },
+    "test": {
+     "n": 11588,
+     "changed_answers": 0,
+     "max_absolute_confidence_change": 2.205371856689453e-06
+    }
+   },
+   "predictions": {
+    "path": "records/calibration/cub_distributions/qwen/test.predictions.jsonl",
+    "sha256": "639ab12caf8092019e0dc98401568fe59e8376fc5b6d1033ad9261ed14267798"
+   },
+   "statistics": {
+    "path": "records/calibration/cub_distributions/qwen/distribution.scored.jsonl",
+    "sha256": "ccee61c1b98b5ee50ebf762e8d2d7affb43cfd870fb3dbdf2cb0c177fbef1b6a"
+   }
+  }
+ ],
+ "wall_seconds": 111.88419849332422
+}

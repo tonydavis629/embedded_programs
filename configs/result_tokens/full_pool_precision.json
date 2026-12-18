@@ -1,0 +1,39 @@
+{
+ "plan": "records/result_tokens/full_pool/plan.json",
+ "imports": "runs/20260925_170800_cub_adopt_e2e/imported/imports.json",
+ "output": "runs/result_tokens/full_pool_precision.json",
+ "families": {
+  "qwen": {
+   "reader_config": "configs/cub/qwen/train/space.json",
+   "predictions": "runs/cub/qwen/space/epoch_040/validation.predictions.jsonl",
+   "batch_one_predictions": "records/cub/qwen/result_tokens/reader_lora/precision_batch1/validation.predictions.jsonl"
+  },
+  "gemma": {
+   "reader_config": "configs/cub/gemma/train/space.json",
+   "predictions": "runs/cub/gemma/space/epoch_040/validation.predictions.jsonl",
+   "batch_one_predictions": "records/cub/gemma/result_tokens/reader_lora/precision_batch1/validation.predictions.jsonl"
+  }
+ },
+ "precision_replays": {
+  "qwen": {
+   "readback_tf32_enabled": {
+    "path": "records/cub/qwen/result_tokens/reader_lora/readback_validation/summary.json",
+    "run": "runs/cub/qwen/result_tokens/reader_lora/readback"
+   },
+   "readback_tf32_disabled": {
+    "path": "records/cub/qwen/result_tokens/reader_lora/precision_tf32_off/summary.json",
+    "run": "runs/cub/qwen/result_tokens/reader_lora/readback"
+   }
+  },
+  "gemma": {
+   "readback_tf32_enabled": {
+    "path": "records/cub/gemma/result_tokens/reader_lora/readback_validation_h100/summary.json",
+    "run": "runs/cub/gemma/result_tokens/reader_lora/readback"
+   },
+   "readback_tf32_disabled": {
+    "path": "records/cub/gemma/result_tokens/reader_lora/precision_tf32_off/summary.json",
+    "run": "runs/cub/gemma/result_tokens/reader_lora/readback"
+   }
+  }
+ }
+}

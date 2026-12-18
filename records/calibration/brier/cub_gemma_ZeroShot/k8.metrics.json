@@ -1,0 +1,810 @@
+{
+ "key": "cub_gemma_ZeroShot",
+ "task": "cub",
+ "backbone": "gemma",
+ "arm": "ZeroShot",
+ "status": "complete",
+ "estimator": "unbiased fair multicategory Brier",
+ "samples_per_question": 8,
+ "provenance": {
+  "sampling_summary": "records/calibration/brier/cub_gemma_ZeroShot/summary.json",
+  "calls": {
+   "path": "records/calibration/brier/cub_gemma_ZeroShot/calls.jsonl",
+   "sha256": "34753e39bab5dec661b91f6efbd7c0010dd57fcfff251c5c90306064ba4120f0"
+  },
+  "scored": {
+   "path": "records/calibration/brier/cub_gemma_ZeroShot/k8.scored.jsonl",
+   "sha256": "de2443708f13e75ac2b0b632b867a165fa6f3d155dbefead6f8c5739cd519893"
+  },
+  "checkpoint": {
+   "step": 0,
+   "path": "runs/cub/gemma/sft_plain_text/checkpoints/step_0000000",
+   "seconds": 11.010298063978553,
+   "examples": 0,
+   "marks": [
+    "initial"
+   ]
+  },
+  "weights_sha256": "2f031ba68a3543cacdc0a5de48ffa21ba41f479060c82026dba4301deb453a01"
+ },
+ "n": 128,
+ "brier": {
+  "mean": 1.4274553571428572,
+  "low": 1.3225446428571428,
+  "high": 1.5281808035714286,
+  "excludes_zero": true,
+  "n": 128,
+  "n_groups": 128
+ },
+ "failure_probability": 0.626953125,
+ "question_scores": [
+  {
+   "id": "2000",
+   "group": "cub_image:4121",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "2881",
+   "group": "cub_image:5907",
+   "brier": 1.0714285714285714,
+   "failure": 0.5
+  },
+  {
+   "id": "3774",
+   "group": "cub_image:7724",
+   "brier": 1.5357142857142856,
+   "failure": 0.75
+  },
+  {
+   "id": "2035",
+   "group": "cub_image:4196",
+   "brier": 1.3571428571428572,
+   "failure": 0.625
+  },
+  {
+   "id": "5055",
+   "group": "cub_image:10297",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "2824",
+   "group": "cub_image:5786",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "1940",
+   "group": "cub_image:4002",
+   "brier": 0.7857142857142857,
+   "failure": 0.5
+  },
+  {
+   "id": "4228",
+   "group": "cub_image:8627",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "1443",
+   "group": "cub_image:2997",
+   "brier": 0.2142857142857143,
+   "failure": 0.375
+  },
+  {
+   "id": "754",
+   "group": "cub_image:1612",
+   "brier": 0.0714285714285714,
+   "failure": 0.25
+  },
+  {
+   "id": "638",
+   "group": "cub_image:1385",
+   "brier": 1.3928571428571428,
+   "failure": 0.125
+  },
+  {
+   "id": "816",
+   "group": "cub_image:1733",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "461",
+   "group": "cub_image:1005",
+   "brier": 0.2142857142857143,
+   "failure": 0.375
+  },
+  {
+   "id": "1829",
+   "group": "cub_image:3782",
+   "brier": 0.4642857142857143,
+   "failure": 0.125
+  },
+  {
+   "id": "1705",
+   "group": "cub_image:3526",
+   "brier": 1.4642857142857144,
+   "failure": 0.625
+  },
+  {
+   "id": "2275",
+   "group": "cub_image:4679",
+   "brier": 1.1785714285714286,
+   "failure": 0.375
+  },
+  {
+   "id": "2111",
+   "group": "cub_image:4351",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "2917",
+   "group": "cub_image:5983",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "937",
+   "group": "cub_image:1984",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "4169",
+   "group": "cub_image:8504",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "5558",
+   "group": "cub_image:11315",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "5470",
+   "group": "cub_image:11141",
+   "brier": 1.0357142857142858,
+   "failure": 0.125
+  },
+  {
+   "id": "5764",
+   "group": "cub_image:11729",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "1884",
+   "group": "cub_image:3895",
+   "brier": 1.5357142857142856,
+   "failure": 0.75
+  },
+  {
+   "id": "660",
+   "group": "cub_image:1422",
+   "brier": 0.2142857142857143,
+   "failure": 0.375
+  },
+  {
+   "id": "5069",
+   "group": "cub_image:10323",
+   "brier": 1.1785714285714286,
+   "failure": 0.25
+  },
+  {
+   "id": "309",
+   "group": "cub_image:684",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "1887",
+   "group": "cub_image:3899",
+   "brier": 1.4642857142857144,
+   "failure": 0.625
+  },
+  {
+   "id": "4278",
+   "group": "cub_image:8727",
+   "brier": 0.2142857142857143,
+   "failure": 0.375
+  },
+  {
+   "id": "4974",
+   "group": "cub_image:10135",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "1781",
+   "group": "cub_image:3679",
+   "brier": 0.5,
+   "failure": 0.0
+  },
+  {
+   "id": "4099",
+   "group": "cub_image:8362",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "3695",
+   "group": "cub_image:7560",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "5483",
+   "group": "cub_image:11169",
+   "brier": 1.3928571428571428,
+   "failure": 0.125
+  },
+  {
+   "id": "5702",
+   "group": "cub_image:11603",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "446",
+   "group": "cub_image:968",
+   "brier": 1.2857142857142856,
+   "failure": 0.75
+  },
+  {
+   "id": "3192",
+   "group": "cub_image:6545",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "4723",
+   "group": "cub_image:9631",
+   "brier": 1.1428571428571428,
+   "failure": 0.625
+  },
+  {
+   "id": "4645",
+   "group": "cub_image:9472",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "2793",
+   "group": "cub_image:5728",
+   "brier": 0.5,
+   "failure": 0.375
+  },
+  {
+   "id": "2481",
+   "group": "cub_image:5101",
+   "brier": 0.8928571428571428,
+   "failure": 0.375
+  },
+  {
+   "id": "2224",
+   "group": "cub_image:4588",
+   "brier": 0.5714285714285714,
+   "failure": 0.125
+  },
+  {
+   "id": "5571",
+   "group": "cub_image:11340",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "3319",
+   "group": "cub_image:6806",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "3511",
+   "group": "cub_image:7190",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "1246",
+   "group": "cub_image:2604",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "3485",
+   "group": "cub_image:7137",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "5438",
+   "group": "cub_image:11080",
+   "brier": 1.2857142857142856,
+   "failure": 0.0
+  },
+  {
+   "id": "812",
+   "group": "cub_image:1725",
+   "brier": 0.32142857142857145,
+   "failure": 0.375
+  },
+  {
+   "id": "1015",
+   "group": "cub_image:2142",
+   "brier": 0.8928571428571428,
+   "failure": 0.375
+  },
+  {
+   "id": "1749",
+   "group": "cub_image:3619",
+   "brier": 0.42857142857142855,
+   "failure": 0.5
+  },
+  {
+   "id": "287",
+   "group": "cub_image:638",
+   "brier": 0.0714285714285714,
+   "failure": 0.25
+  },
+  {
+   "id": "3500",
+   "group": "cub_image:7172",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "5664",
+   "group": "cub_image:11528",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "1518",
+   "group": "cub_image:3146",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "1359",
+   "group": "cub_image:2830",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "5534",
+   "group": "cub_image:11267",
+   "brier": 1.3928571428571428,
+   "failure": 0.625
+  },
+  {
+   "id": "2699",
+   "group": "cub_image:5532",
+   "brier": 0.8928571428571428,
+   "failure": 0.625
+  },
+  {
+   "id": "3680",
+   "group": "cub_image:7531",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "1558",
+   "group": "cub_image:3228",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "545",
+   "group": "cub_image:1176",
+   "brier": 0.9642857142857143,
+   "failure": 0.125
+  },
+  {
+   "id": "3012",
+   "group": "cub_image:6176",
+   "brier": 0.75,
+   "failure": 0.375
+  },
+  {
+   "id": "5042",
+   "group": "cub_image:10276",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "5248",
+   "group": "cub_image:10684",
+   "brier": 1.2857142857142856,
+   "failure": 0.75
+  },
+  {
+   "id": "3715",
+   "group": "cub_image:7602",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "5421",
+   "group": "cub_image:11046",
+   "brier": 0.35714285714285715,
+   "failure": 0.0
+  },
+  {
+   "id": "2542",
+   "group": "cub_image:5220",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "931",
+   "group": "cub_image:1967",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "247",
+   "group": "cub_image:553",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "3087",
+   "group": "cub_image:6331",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "5553",
+   "group": "cub_image:11308",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "5536",
+   "group": "cub_image:11273",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "5639",
+   "group": "cub_image:11481",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "2499",
+   "group": "cub_image:5133",
+   "brier": 1.25,
+   "failure": 0.25
+  },
+  {
+   "id": "5430",
+   "group": "cub_image:11063",
+   "brier": 0.21428571428571427,
+   "failure": 0.0
+  },
+  {
+   "id": "5344",
+   "group": "cub_image:10879",
+   "brier": 1.25,
+   "failure": 0.375
+  },
+  {
+   "id": "5638",
+   "group": "cub_image:11478",
+   "brier": 1.3214285714285714,
+   "failure": 0.5
+  },
+  {
+   "id": "5576",
+   "group": "cub_image:11349",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "4011",
+   "group": "cub_image:8190",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "4554",
+   "group": "cub_image:9289",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "3139",
+   "group": "cub_image:6434",
+   "brier": 1.3214285714285714,
+   "failure": 0.375
+  },
+  {
+   "id": "4712",
+   "group": "cub_image:9604",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "1043",
+   "group": "cub_image:2201",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "526",
+   "group": "cub_image:1138",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "185",
+   "group": "cub_image:430",
+   "brier": 1.75,
+   "failure": 0.125
+  },
+  {
+   "id": "5478",
+   "group": "cub_image:11163",
+   "brier": 1.3214285714285714,
+   "failure": 0.375
+  },
+  {
+   "id": "2182",
+   "group": "cub_image:4493",
+   "brier": 0.8214285714285714,
+   "failure": 0.25
+  },
+  {
+   "id": "604",
+   "group": "cub_image:1301",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "2247",
+   "group": "cub_image:4624",
+   "brier": 0.75,
+   "failure": 0.125
+  },
+  {
+   "id": "1848",
+   "group": "cub_image:3826",
+   "brier": 1.2142857142857142,
+   "failure": 0.125
+  },
+  {
+   "id": "5175",
+   "group": "cub_image:10538",
+   "brier": 1.25,
+   "failure": 0.5
+  },
+  {
+   "id": "60",
+   "group": "cub_image:126",
+   "brier": 1.2857142857142856,
+   "failure": 0.25
+  },
+  {
+   "id": "1045",
+   "group": "cub_image:2204",
+   "brier": 1.3928571428571428,
+   "failure": 0.625
+  },
+  {
+   "id": "5361",
+   "group": "cub_image:10912",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "2422",
+   "group": "cub_image:4980",
+   "brier": 1.1428571428571428,
+   "failure": 0.375
+  },
+  {
+   "id": "2911",
+   "group": "cub_image:5972",
+   "brier": 1.4285714285714286,
+   "failure": 0.5
+  },
+  {
+   "id": "3243",
+   "group": "cub_image:6652",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "2439",
+   "group": "cub_image:5010",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "2776",
+   "group": "cub_image:5687",
+   "brier": 1.2142857142857142,
+   "failure": 0.375
+  },
+  {
+   "id": "4344",
+   "group": "cub_image:8867",
+   "brier": 1.5357142857142856,
+   "failure": 0.75
+  },
+  {
+   "id": "2464",
+   "group": "cub_image:5066",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "775",
+   "group": "cub_image:1649",
+   "brier": 1.75,
+   "failure": 0.125
+  },
+  {
+   "id": "5585",
+   "group": "cub_image:11371",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "1734",
+   "group": "cub_image:3582",
+   "brier": 1.5,
+   "failure": 0.875
+  },
+  {
+   "id": "3182",
+   "group": "cub_image:6522",
+   "brier": 1.5357142857142856,
+   "failure": 0.75
+  },
+  {
+   "id": "3069",
+   "group": "cub_image:6297",
+   "brier": 1.3928571428571428,
+   "failure": 0.0
+  },
+  {
+   "id": "1732",
+   "group": "cub_image:3580",
+   "brier": 0.0357142857142857,
+   "failure": 0.125
+  },
+  {
+   "id": "2400",
+   "group": "cub_image:4931",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "4683",
+   "group": "cub_image:9549",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "1655",
+   "group": "cub_image:3420",
+   "brier": 1.3214285714285714,
+   "failure": 0.375
+  },
+  {
+   "id": "3278",
+   "group": "cub_image:6722",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "4976",
+   "group": "cub_image:10137",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "2954",
+   "group": "cub_image:6056",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "2409",
+   "group": "cub_image:4949",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "5219",
+   "group": "cub_image:10631",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "5461",
+   "group": "cub_image:11126",
+   "brier": 1.2142857142857142,
+   "failure": 0.375
+  },
+  {
+   "id": "2907",
+   "group": "cub_image:5959",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "5661",
+   "group": "cub_image:11525",
+   "brier": 1.5,
+   "failure": 0.875
+  },
+  {
+   "id": "4048",
+   "group": "cub_image:8268",
+   "brier": 0.7142857142857143,
+   "failure": 0.625
+  },
+  {
+   "id": "5308",
+   "group": "cub_image:10812",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "1615",
+   "group": "cub_image:3344",
+   "brier": 1.25,
+   "failure": 0.5
+  },
+  {
+   "id": "1269",
+   "group": "cub_image:2650",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "5047",
+   "group": "cub_image:10288",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "756",
+   "group": "cub_image:1614",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "685",
+   "group": "cub_image:1473",
+   "brier": 1.5714285714285714,
+   "failure": 0.25
+  },
+  {
+   "id": "731",
+   "group": "cub_image:1560",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "4070",
+   "group": "cub_image:8315",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "2135",
+   "group": "cub_image:4395",
+   "brier": 1.3928571428571428,
+   "failure": 0.625
+  }
+ ]
+}

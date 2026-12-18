@@ -1,0 +1,63 @@
+\FloatBarrier
+\subsection{Exact Legal MAP}
+\label{app:exact_legal_map}
+Legal MAP runs the program on the most probable reading that the program accepts. The best of 128 sampled readings approximates it and scores \rbLmSuperclevrQwenSampledMapOneTwentyEightAcc{} (Qwen) and \rbLmSuperclevrGemmaSampledMapOneTwentyEightAcc{} (Gemma) on the large scenes. We use an exact search instead, the max-product limit of the same scene executor, which certifies the answer on \rbLmSuperclevrQwenCertified{} (Qwen) and \rbLmSuperclevrGemmaCertified{} (Gemma) of questions. Soft itself is a mixture over 118 candidate programs per question, the eight most probable joint programs plus the best program of each of the 111 skeletons; for each program the scene executor sums exactly over the object, relation and part beliefs. The program mass outside these candidates has a median of 2.1\% (Qwen) and 4.2\% (Gemma) and is not renormalized, so it can only lower Soft's reported confidence. On the large scenes, mean top-label confidence is below accuracy (0.61 against 0.67 on Qwen, 0.57 against 0.65 on Gemma), and moving all left-out mass onto the predicted answer changes top-label ECE by at most 0.03, from 0.109 to 0.108 (Qwen) and from 0.127 to 0.097 (Gemma).
+Soft minus exact Legal MAP is \rbLmSuperclevrQwenSoftMinusLegalMap{} and \rbLmSuperclevrGemmaSoftMinusLegalMap{} points overall (Table~\ref{tab:rb_legal_map}), and Legal MAP recovers \rbLmSuperclevrQwenRecovered{} of the \rbLmSuperclevrQwenSoftOverCommit{} points (Qwen) and \rbLmSuperclevrGemmaRecovered{} of the \rbLmSuperclevrGemmaSoftOverCommit{} points (Gemma) between Commit and Soft, so most of Soft's gain over Commit comes from conditioning on readings that the program accepts, not from summing over them. The difference between the sum and the best reading is concentrated in three part templates. On part counting, Soft minus Legal MAP is \rbLmSuperclevrQwenPartCountSoftMinusLegalMap{} and \rbLmSuperclevrGemmaPartCountSoftMinusLegalMap{} points, and on part existence and part comparison it trails by up to 3.1 points; on all other templates the two agree within 1.2 points.
+The cause is a learned base rate rather than per-image uncertainty: the answer-trained part adapter gives almost every part the same belief, a probability of about 0.46 (Qwen) and 0.42 (Gemma) that the part has its object's attributes, with the rest spread thinly over the colored states. Summing this base rate helps questions that read every part of an object (any-part counts gain 28.5 and 29.5 points) and hurts questions about one named part, where Soft answers ``yes'' or ``not equal'' when the answer is ``no'' or ``equal''.
+Committing only the part beliefs reproduces Legal MAP on these templates. Over all questions, Soft's Brier score is lower than that of the best legal reading (each answer scored by its most probable legal reading, normalized): the difference is \rbLmSuperclevrQwenBrierSoftMinusMaxLaw{} and \rbLmSuperclevrGemmaBrierSoftMinusMaxLaw{} points; a one-hot Legal MAP forecast scores \rbLmSuperclevrQwenBrierLegalMapOneHot{} and \rbLmSuperclevrGemmaBrierLegalMapOneHot. This advantage comes from the part questions: on the relation-chain questions the best legal reading has the lower Brier score (0.459 against 0.528 for Soft on Qwen).
+
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Readouts of the same SPACE beliefs on Super-CLEVR large scenes (OOD accuracy). Legal MAP is exact (max-product limit of the scene executor). $\Delta$ is Soft minus Legal MAP in points; intervals resample scenes. The Brier row compares raw Soft with the best legal reading, each answer scored by its most probable legal reading and normalized.}
+\label{tab:rb_legal_map}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrcccccccc}
+\toprule
+ & & \multicolumn{4}{c}{Qwen} & \multicolumn{4}{c}{Gemma} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Template & $n$ & Commit & Legal MAP & Soft & $\Delta$ & Commit & Legal MAP & Soft & $\Delta$ \\
+\midrule
+All & 10,355 & \rbLmSuperclevrQwenCommitAcc & \rbLmSuperclevrQwenLegalMapAcc & \rbLmSuperclevrQwenSoftAcc & \rbLmSuperclevrQwenSoftMinusLegalMap{}\,\rbLmSuperclevrQwenSoftMinusLegalMapCi & \rbLmSuperclevrGemmaCommitAcc & \rbLmSuperclevrGemmaLegalMapAcc & \rbLmSuperclevrGemmaSoftAcc & \rbLmSuperclevrGemmaSoftMinusLegalMap{}\,\rbLmSuperclevrGemmaSoftMinusLegalMapCi \\
+\midrule
+deep count & 2,490 & 0.534 & 0.662 & 0.657 & $-0.5\,[-0.9,-0.1]$ & 0.534 & 0.660 & 0.655 & $-0.5\,[-0.9,-0.2]$ \\
+deep query & 1,086 & 0.622 & 0.835 & 0.833 & $-0.2\,[-0.6,+0.2]$ & 0.622 & 0.839 & 0.841 & $+0.2\,[-0.2,+0.6]$ \\
+part count & \rbLmSuperclevrQwenPartCountN & 0.461 & \rbLmSuperclevrQwenPartCountLegalMapAcc & \rbLmSuperclevrQwenPartCountSoftAcc & \rbLmSuperclevrQwenPartCountSoftMinusLegalMap{}\,\rbLmSuperclevrQwenPartCountSoftMinusLegalMapCi & 0.457 & \rbLmSuperclevrGemmaPartCountLegalMapAcc & \rbLmSuperclevrGemmaPartCountSoftAcc & \rbLmSuperclevrGemmaPartCountSoftMinusLegalMap{}\,\rbLmSuperclevrGemmaPartCountSoftMinusLegalMapCi \\
+part exist & \rbLmSuperclevrQwenPartExistN & 0.905 & \rbLmSuperclevrQwenPartExistLegalMapAcc & \rbLmSuperclevrQwenPartExistSoftAcc & \rbLmSuperclevrQwenPartExistSoftMinusLegalMap{}\,\rbLmSuperclevrQwenPartExistSoftMinusLegalMapCi & 0.881 & \rbLmSuperclevrGemmaPartExistLegalMapAcc & \rbLmSuperclevrGemmaPartExistSoftAcc & \rbLmSuperclevrGemmaPartExistSoftMinusLegalMap{}\,\rbLmSuperclevrGemmaPartExistSoftMinusLegalMapCi \\
+part compare & \rbLmSuperclevrQwenPartCompareN & 0.851 & \rbLmSuperclevrQwenPartCompareLegalMapAcc & \rbLmSuperclevrQwenPartCompareSoftAcc & \rbLmSuperclevrQwenPartCompareSoftMinusLegalMap{}\,\rbLmSuperclevrQwenPartCompareSoftMinusLegalMapCi & 0.837 & \rbLmSuperclevrGemmaPartCompareLegalMapAcc & \rbLmSuperclevrGemmaPartCompareSoftAcc & \rbLmSuperclevrGemmaPartCompareSoftMinusLegalMap{}\,\rbLmSuperclevrGemmaPartCompareSoftMinusLegalMapCi \\
+part equal & 1,067 & 0.545 & 0.627 & 0.627 & $+0.0\,[-0.5,+0.5]$ & 0.360 & 0.487 & 0.475 & $-1.2\,[-3.0,+0.6]$ \\
+part query & 2,172 & 0.457 & 0.487 & 0.486 & $-0.1\,[-0.5,+0.1]$ & 0.456 & 0.487 & 0.485 & $-0.2\,[-0.6,+0.1]$ \\
+\midrule
+Sampled MAP@128 & & & \rbLmSuperclevrQwenSampledMapOneTwentyEightAcc & & & & \rbLmSuperclevrGemmaSampledMapOneTwentyEightAcc & & \\
+Certified share & & & \rbLmSuperclevrQwenCertified & & & & \rbLmSuperclevrGemmaCertified & & \\
+\midrule
+Brier, Soft / best legal & & \multicolumn{4}{c}{\rbLmSuperclevrQwenBrierSoft{} / \rbLmSuperclevrQwenBrierMaxLaw, $\Delta=$\,\rbLmSuperclevrQwenBrierSoftMinusMaxLaw{}\,\rbLmSuperclevrQwenBrierSoftMinusMaxLawCi} & \multicolumn{4}{c}{\rbLmSuperclevrGemmaBrierSoft{} / \rbLmSuperclevrGemmaBrierMaxLaw, $\Delta=$\,\rbLmSuperclevrGemmaBrierSoftMinusMaxLaw{}\,\rbLmSuperclevrGemmaBrierSoftMinusMaxLawCi} \\
+\bottomrule
+\end{tabular}
+\end{table}
+Where the best legal reading holds less than 10\% of the answer's probability (46\% and 48\% of questions), Soft leads by 2.4 and 2.0 points; above that share the two readouts agree within 0.3 points.
+
+\subsection{Training without lexical priors}
+\label{app:no_lexical_priors}
+This control trains SPACE with the same recipe and 8,192 answer-only questions, but removes the fixed lexical biases on values and pointers and the synonym file; the skeleton mask by canonical names and the learned pointer corrections remain. Both arms are scored on the same 3,000-question test sample (Table~\ref{tab:rb_no_priors}).
+Without the priors OOD accuracy falls to \rbNoPriorQwenAcc{} (Qwen) and \rbNoPriorGemmaAcc{} (Gemma), more than 52 points below SPACE, and the program returns no answer on about 64\% of OOD questions. A Qwen run with a quarter of the data scores \rbNoPriorQwenTwoKAcc{} at 2,048 questions, and the training loss stays flat. Relation chains and part queries score 0.0; part counts score 0.188 (Qwen) and 0.119 (Gemma), mostly on the most frequent counts, and part existence and part comparison questions score 0.47 to 0.57, near chance.
+The reason is reachability: the adapter gives the correct answer nonzero probability on only about 30\% of training questions, against 95\% with the priors, so the exact gradient has nothing to follow on the rest.
+The priors are therefore a requirement for training to start, not a small gain in accuracy, and we state this as a limitation. The same lexical rule applied to the text baselines does not help them (Table~\ref{tab:rb_constrained}).
+
+\begin{table}[ht]
+\centering\scriptsize
+\caption{SPACE on Super-CLEVR with and without lexical priors, scored on a 3,000-question sample of each test split (512 questions for the 2,048-question run). ``No answer'' is the share of OOD questions on which the program returns no answer. $\Delta$ is the paired OOD difference (no priors minus SPACE), in points, with a 95\% interval from 10,000 bootstrap resamples of scenes.}
+\label{tab:rb_no_priors}
+\begin{tabular}{llcccc}
+\toprule
+Backbone, training & Adapter & ID (small) & OOD (large) & No answer (OOD) & $\Delta$ OOD \\
+\midrule
+Qwen, 8,192 & no priors & \rbNoPriorQwenIDAcc & \rbNoPriorQwenAcc & 63.6\% & \rbNoPriorQwenMinusSpace{}\,\rbNoPriorQwenMinusSpaceCi \\
+            & SPACE & \rbNoPriorQwenSpaceIDAcc & \rbNoPriorQwenSpaceAcc & 4.7\% & \\
+Gemma, 8,192 & no priors & \rbNoPriorGemmaIDAcc & \rbNoPriorGemmaAcc & \rbNoPriorGemmaNoAnswer & \rbNoPriorGemmaMinusSpace{}\,\rbNoPriorGemmaMinusSpaceCi \\
+             & SPACE & \rbNoPriorGemmaSpaceIDAcc & \rbNoPriorGemmaSpaceAcc & \rbNoPriorGemmaSpaceNoAnswer & \\
+\midrule
+Qwen, 2,048 & no priors & 0.172 & \rbNoPriorQwenTwoKAcc & 63.7\% & $-51.0\,[-55.9,-45.9]$ \\
+            & SPACE & 0.656 & 0.623 & 5.3\% & \\
+\bottomrule
+\end{tabular}
+\end{table}

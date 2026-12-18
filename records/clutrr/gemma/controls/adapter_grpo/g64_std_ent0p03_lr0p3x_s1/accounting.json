@@ -1,0 +1,92 @@
+{
+ "step": 2048,
+ "active_operation": null,
+ "evaluation_seconds": 30.924063373357058,
+ "checkpoint_seconds": 3.2277276553213596,
+ "checkpoints": [
+  {
+   "step": 0,
+   "path": "runs/clutrr/gemma/controls/adapter_grpo/g64_std_ent0p03_lr0p3x_s1/checkpoints/step_0000000",
+   "seconds": 19.80397977679968,
+   "examples": 0,
+   "marks": [
+    "initial"
+   ]
+  },
+  {
+   "step": 32,
+   "path": "runs/clutrr/gemma/controls/adapter_grpo/g64_std_ent0p03_lr0p3x_s1/checkpoints/step_0000032",
+   "seconds": 40.84058265015483,
+   "examples": 512,
+   "marks": [
+    "data_512"
+   ]
+  },
+  {
+   "step": 64,
+   "path": "runs/clutrr/gemma/controls/adapter_grpo/g64_std_ent0p03_lr0p3x_s1/checkpoints/step_0000064",
+   "seconds": 61.59835509583354,
+   "examples": 1024,
+   "marks": [
+    "data_1024"
+   ]
+  },
+  {
+   "step": 128,
+   "path": "runs/clutrr/gemma/controls/adapter_grpo/g64_std_ent0p03_lr0p3x_s1/checkpoints/step_0000128",
+   "seconds": 102.94604656659067,
+   "examples": 2048,
+   "marks": [
+    "data_2048"
+   ]
+  },
+  {
+   "step": 256,
+   "path": "runs/clutrr/gemma/controls/adapter_grpo/g64_std_ent0p03_lr0p3x_s1/checkpoints/step_0000256",
+   "seconds": 185.11110353842378,
+   "examples": 4096,
+   "marks": [
+    "data_4096"
+   ]
+  },
+  {
+   "step": 512,
+   "path": "runs/clutrr/gemma/controls/adapter_grpo/g64_std_ent0p03_lr0p3x_s1/checkpoints/step_0000512",
+   "seconds": 346.4369772616774,
+   "examples": 8192,
+   "marks": [
+    "data_8192"
+   ]
+  },
+  {
+   "step": 1024,
+   "path": "runs/clutrr/gemma/controls/adapter_grpo/g64_std_ent0p03_lr0p3x_s1/checkpoints/step_0001024",
+   "seconds": 671.8362098112702,
+   "examples": 16384,
+   "marks": [
+    "data_16384"
+   ]
+  },
+  {
+   "step": 2048,
+   "path": "runs/clutrr/gemma/controls/adapter_grpo/g64_std_ent0p03_lr0p3x_s1/checkpoints/step_0002048",
+   "seconds": 1323.7312508989125,
+   "examples": 32768,
+   "marks": [
+    "data_32768",
+    "pilot_final"
+   ]
+  }
+ ],
+ "selection": [
+  {
+   "mark": "pilot_final",
+   "path": "runs/clutrr/gemma/controls/adapter_grpo/g64_std_ent0p03_lr0p3x_s1/checkpoints/step_0002048",
+   "step": 2048,
+   "seconds": 1323.7312508989125,
+   "validation_acc": 0.65625
+  }
+ ],
+ "max_step_seconds": 3,
+ "operation_started_at": null
+}

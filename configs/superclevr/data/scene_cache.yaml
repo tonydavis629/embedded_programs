@@ -1,0 +1,10 @@
+# Super-CLEVR compact cache: image-disjoint splits, train-only skeleton inventory, eval subsets.
+output_dir: data/superclevr/big_questions
+splits:                      # by image_index (half-open)
+  train: [0, 24000]
+  val: [24000, 27000]
+  test: [27000, 30000]
+drop_junk_shape: addi        # out-of-vocabulary filter value; these questions are dropped
+val1k_size: 1000             # zero-shot gate: stratified by question family
+test5k_images: 500           # test5k: every question of 500 random test images
+seed: 0

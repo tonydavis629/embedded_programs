@@ -1,0 +1,39 @@
+{
+ "item": "R4_SELECTED_PAIRS",
+ "device": "cpu",
+ "cpu_threads": 4,
+ "n_boot": 10000,
+ "bootstrap_seed": 0,
+ "output_dir": "records/clutrr/controls/id_selected_pairs",
+ "result_log": "runs/controls/results.md",
+ "sources": {
+  "qwen": {
+   "SFT": {
+    "path": "records/clutrr/qwen/controls/id_selected_sft/summary.json",
+    "sha256": "b4a0e9c3964ea0874e0464b2016bde27be735c06e3a0475d0329ae7730763d5f"
+   },
+   "GRPO": {
+    "path": "records/clutrr/qwen/controls/id_selected_grpo/summary.json",
+    "sha256": "d41217c04b0fba8a51615d92d62de00c6b40fec6cd4b7514bad12594ccdd2e97"
+   },
+   "SPACE": {
+    "path": "records/clutrr/qwen/controls/id_selected_space/summary.json",
+    "sha256": "5fb7cd63fdd4cb4f70f1542bf0f99033dfd0f7813f83b671497ff11a9bbb11f3"
+   }
+  },
+  "gemma": {
+   "SFT": {
+    "path": "records/clutrr/gemma/controls/id_selected_sft/summary.json",
+    "sha256": "8d0c64c1ae218c18578980a55f2b3dcba3f4d1212d8f15a0869f972edbaebc5f"
+   },
+   "GRPO": {
+    "path": "records/clutrr/gemma/controls/id_selected_grpo/summary.json",
+    "sha256": "60ba719d5231f5db24de0b8ea5208f8b78ffbedfeaee145709f4c9c9dd99ae39"
+   },
+   "SPACE": {
+    "path": "records/clutrr/gemma/controls/id_selected_space/summary.json",
+    "sha256": "a7c387825500975b74ef18b7e7a527bf96611bd5b01c49b884bf8e42da779acc"
+   }
+  }
+ }
+}

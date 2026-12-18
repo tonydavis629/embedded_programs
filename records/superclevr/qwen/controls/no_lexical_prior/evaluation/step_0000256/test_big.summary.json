@@ -1,0 +1,101 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 512,
+   "acc": 0.119140625,
+   "ece": 0.24414062500000003,
+   "binary_log_loss": Infinity,
+   "brier": 0.244140625,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 51,
+     "acc": 0.21568627450980393,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.25,
+     "n": 128,
+     "acc": 0.3203125,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.5,
+     "n": 256,
+     "acc": 0.23828125,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 384,
+     "acc": 0.15885416666666666,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 512,
+     "acc": 0.119140625,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.36328125
+  },
+  "soft": {
+   "n": 512,
+   "acc": 0.11328125,
+   "ece": 0.05573259710217826,
+   "binary_log_loss": 0.2523333406236344,
+   "brier": 0.0856061149099332,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 51,
+     "acc": 0.49019607843137253,
+     "min_conf": 0.6190292835235596
+    },
+    {
+     "coverage": 0.25,
+     "n": 128,
+     "acc": 0.390625,
+     "min_conf": 0.33000171184539795
+    },
+    {
+     "coverage": 0.5,
+     "n": 256,
+     "acc": 0.2265625,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 384,
+     "acc": 0.15104166666666666,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 512,
+     "acc": 0.11328125,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.36328125
+  }
+ },
+ "seconds": 55.28050168603659,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (answer-only; no program supervision)",
+  "answer_supervised": true,
+  "program_supervised": false,
+  "direct_program_supervision": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "runs/superclevr/qwen/controls/no_lexical_prior_eval/step_0000256/test_big.predictions.jsonl",
+  "sha256": "003f8873b3365bbe3ad028699909886772c8672155e2d483f23d16050495f180"
+ },
+ "split": "test_big"
+}

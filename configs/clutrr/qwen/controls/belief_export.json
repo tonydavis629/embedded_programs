@@ -1,0 +1,19 @@
+{
+ "source_summary": "runs/clutrr/qwen/eval/space/summary.json",
+ "source_sha256": "22a36f4c0b2218aaa92da0b8a7fa9e275f3bf15500afaf3f55b843e7f1bf32db",
+ "backbone": "qwen",
+ "examples": 32768,
+ "inputs": {
+  "path": "records/calibration/corp/clutrr.inputs.jsonl",
+  "sha256": "f96fdfde6e85f367027275b00c1b9ba6773712b93e6e6806ff23a76a8f57b31a"
+ },
+ "n_questions": 512,
+ "base_identity": {
+  "path": "data/shared/base_identity/qwen.json",
+  "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+ },
+ "device": "cuda:1",
+ "cpu_threads": 4,
+ "eval_batch": 16,
+ "output_dir": "runs/clutrr/qwen/controls/belief_export"
+}

@@ -1,0 +1,35 @@
+{
+ "timestamp": "20260925_170800",
+ "output_dir": "records/result_tokens/full_pool",
+ "full_pool_summary": "records/result_tokens/spoken_full_pool/summary.json",
+ "speaker_master": "configs/result_tokens/end_to_end.json",
+ "full_pool_results_config": "configs/result_tokens/spoken_full_pool_results.json",
+ "perplexity_results_config": "configs/result_tokens/perplexity_results.json",
+ "domain_config": "configs/figures/domains.json",
+ "figure_template": "configs/figures/spoken_full_pool.json",
+ "pdf_template": "configs/20260925_154556_spoken_full_pool_pdf.json",
+ "original_speakers": {
+  "qwen": "runs/cub/qwen/result_tokens/readback_r2",
+  "gemma": "runs/cub/gemma/result_tokens/readback_r3"
+ },
+ "cub": {
+  "qwen": {
+   "summary": "records/cub/qwen/result_tokens/reader_lora/readback_test/full/summary.json",
+   "selection": "runs/cub/qwen/result_tokens/reader_lora/selection/selection.json",
+   "perplexity": "records/cub/qwen/result_tokens/reader_lora/perplexity/summary.json",
+   "reader_run": "runs/cub/qwen/space/run.json"
+  },
+  "gemma": {
+   "summary": "records/cub/gemma/result_tokens/reader_lora/readback_test/full/summary.json",
+   "selection": "runs/cub/gemma/result_tokens/reader_lora/selection/selection.json",
+   "perplexity": "records/cub/gemma/result_tokens/reader_lora/perplexity/summary.json",
+   "reader_run": "runs/cub/gemma/space/run.json"
+  }
+ },
+ "attention_proposal": {
+  "recommended_qwen_figure": "records/figures/cub_attention_reader_lora/fig_cub_attention.pdf",
+  "caption": "records/result_tokens/full_pool/attention_comparison/recommended_caption.md",
+  "comparison_sheet": "records/result_tokens/full_pool/attention_comparison/comparison_sheet.png",
+  "recommendation": "records/result_tokens/full_pool/attention_recommendation.md"
+ }
+}

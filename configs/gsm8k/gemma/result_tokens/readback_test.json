@@ -1,0 +1,44 @@
+{
+ "task": "gsm8k",
+ "backbone": "gemma",
+ "reader_artifact": {
+  "path": "runs/gsm8k/gemma/space/checkpoints/step_0000512/trainable.pt",
+  "sha256": "523f94869fae477570283a49e8a880688eb986ed18d1890428641b0f0782fdc5"
+ },
+ "base_identity": {
+  "path": "data/shared/base_identity/gemma.json",
+  "sha256": "913a151e5487a1c4cb2ca01fbc35a4050fb5d5e43114df8471a21f2a24e1a7dd"
+ },
+ "base_content_sha256": "0ff049d84f71ac3fba4c17cadd0ab9b1602a2df7f859848b145b7afbbf9e1448",
+ "manifest": "data/gsm8k/common_pool/manifest.json",
+ "evaluation_split": "test",
+ "minimum_length": 0,
+ "published_accuracy": 0.025018953752843062,
+ "published_predictions": {
+  "path": "runs/gsm8k/gemma/eval/space/step_0000512/test.scored.jsonl",
+  "sha256": "80c84ad54b023258bdeddbb0374b753c2a4f43a2af53e8d707d4ea94bccd01dd"
+ },
+ "sample_artifact": {
+  "path": "records/result_tokens/end_to_end/gsm8k_gemma/test_sample.json",
+  "sha256": "6b194dacabde266b9a171f53221005f7b196aaf0ed1e0cb9ef7c159b05ac7bc7"
+ },
+ "device": "cuda:0",
+ "cpu_threads": 4,
+ "selection": {
+  "run": "runs/gsm8k/gemma/result_tokens/readback_r2",
+  "validation_adherence": 0.9977578475336323,
+  "validation_n": 446,
+  "validation_artifact": "records/gsm8k/gemma/result_tokens/readback_validation/summary.json",
+  "validation_sha256": "b8ba646cbf3f4aea6d53b21ca4d5725174daa3d5e6cc55a62732e6dfac50a2ce",
+  "speaker_sha256": "351deb8eb16a13d45bdabba2f6e3d08b92238b1c0a30be55b76d02e16fadfca9",
+  "frozen_at_utc": "2026-09-24T16:47:49.213936+00:00"
+ },
+ "examples": 2000,
+ "pool": 1000000,
+ "hash_sample": true,
+ "seed": "523f94869fae477570283a49e8a880688eb986ed18d1890428641b0f0782fdc5",
+ "bootstrap_seed": 1379898502,
+ "bootstrap_replicates": 2000,
+ "max_new_tokens": 64,
+ "output_dir": "records/gsm8k/gemma/result_tokens/readback_test"
+}

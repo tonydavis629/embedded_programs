@@ -1,0 +1,66 @@
+\section{GSM8K}
+\label{app:gsm}
+
+\paragraph{Data}
+The common pool contains 3,396 original GSM8K training questions with verified operation and
+operand-reference targets; all methods receive the same 8,192 samples in the same order, with no
+generated variants or inherited task-supervised checkpoint. Reference programs supervise SFT only;
+SPACE and GRPO receive final answers. Selecting for target availability restricts the training
+population, while the official test retains all 1,319 questions, including unsupported inputs.
+
+\paragraph{Program and adapter}
+The arithmetic operations keep a distribution over exact fixed-point values and sum the
+probability of every assignment that reaches the same value (Figure~\ref{fig:lowering}). The program has ten
+instruction steps with pointers to text numbers, fixed constants and previous results. Four latent tokens per step collect
+operation and routing information through backbone attention. The executor carries
+bounded candidate value distributions and sums equal answers, so this multistep top-$K$
+computation approximates the full program marginal. Commit selects the most probable operation and
+operand pointer values and uses these one-hot inputs in the same arithmetic kernels.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/lowering.png}
+\caption{Lowering symbolic operations to tensor operations on the GSM8K arithmetic
+program. \textsc{Read} indexes a value pool with a soft pointer $p_i$, producing a
+distribution over values. \textsc{Apply} multiplies operation and operand beliefs to
+weight each result. \textsc{Merge} sums probability on equal values across assignments.
+\textsc{Write} places the result distribution into the pool at a soft position.
+\textsc{Branch} routes probability mass between continuing, skipping (NOP) and halting
+(invalid). The bottom row shows the compiled ONNX trace: each named stage maps to a
+block of fixed tensor operations with no learned weights.}
+\label{fig:lowering}
+\end{figure}
+
+\paragraph{Text baseline}
+The \texttt{calculate} argument is one arithmetic expression over the literal numbers of the
+question (Table~\ref{tab:tools}). SFT targets are the reference programs rewritten as such
+expressions; every target returns the training answer on the compiled program.
+
+\paragraph{Results}
+At 8,192 samples, GRPO exceeds SFT by 21.68 percentage points on Qwen (question-paired 95\% interval
+$[19.11,24.26]$) and by 17.36 points on Gemma ($[14.78,19.94]$); SPACE trails SFT by 60.50 points
+($[57.77,63.15]$) and 58.30 points ($[55.50,61.03]$). At the clock budget set by SPACE's full training
+time, the ordering on Gemma reverses (SFT \approxGsmGemmaSftAcc, GRPO \approxGsmGemmaGrpoAcc), because
+after 80 training questions the GRPO policy still answers in text instead of calling the tool on most
+questions. Qwen Soft improves accuracy over Commit by 1.14 points ($[0.15,2.12]$), whereas the Gemma
+difference is unresolved ($-0.53\ [-1.67,0.53]$ points).
+Table~\ref{tab:results} evaluates complete answer distributions using multiclass Brier
+on 128 shared test questions, retaining failures.
+
+\paragraph{Wiring diagnostics}
+A separate GSM-Symbolic diagnostic, with an earlier adapter recipe, compares number reading, operation
+choices and operand routing. The number reader's top value agrees with the compiled extractor
+on 0.91--0.99 of operands across question sizes. Probability on answer-consistent
+wiring is 0.338 for three numbers, 0.108 for four, 0.015 for five and 0.042 for six;
+operation-choice mass does not show this decline. Four-number training-template
+accuracy reaches 0.307 while held-out-template accuracy is 0.035. In that diagnostic, number reading
+holds while the probability of answer-consistent wiring is low beyond three numbers.
+On the paper recipe, we also supplied the reference operation order and result wiring. When they are
+fixed in training and at test, so that answers train only the number and constant pointers, Soft accuracy
+on the \rbOrderSubsetN{} test questions with a reference program rises from \rbOrderQwenSpaceSubsetAcc{} to
+\rbOrderQwenClampSubsetAcc{} on Qwen and from \rbOrderGemmaSpaceSubsetAcc{} to \rbOrderGemmaClampSubsetAcc{}
+on Gemma, against \rbOrderQwenSftSubsetAcc{} and \rbOrderGemmaSftSubsetAcc{} for argument SFT. When the
+order is supervised in training only, accuracy on all 1,319 test questions is \rbOrderQwenCeAllAcc{} on Qwen
+and \rbOrderGemmaCeAllAcc{} on Gemma, level with answer-only SPACE
+(Table~\ref{tab:results}). On the paper recipe the wiring is therefore not the only limit: with the wiring
+given, answers teach only part of the number choice.

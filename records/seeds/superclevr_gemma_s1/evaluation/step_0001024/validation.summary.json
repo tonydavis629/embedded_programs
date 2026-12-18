@@ -1,0 +1,101 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 128,
+   "acc": 0.6796875,
+   "ece": 0.26562499999999994,
+   "binary_log_loss": Infinity,
+   "brier": 0.265625,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 0.8461538461538461,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 0.65625,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.609375,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.6770833333333334,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.6796875,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.9453125
+  },
+  "soft": {
+   "n": 128,
+   "acc": 0.6953125,
+   "ece": 0.11101958070403137,
+   "binary_log_loss": 0.5097198840816562,
+   "brier": 0.16945640544488016,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 1.0,
+     "min_conf": 0.9493891596794128
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 0.96875,
+     "min_conf": 0.8218134641647339
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.875,
+     "min_conf": 0.6917770504951477
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.7708333333333334,
+     "min_conf": 0.5411268472671509
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.6953125,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.9765625
+  }
+ },
+ "seconds": 17.67423054948449,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (answer-only; no program supervision)",
+  "answer_supervised": true,
+  "program_supervised": false,
+  "direct_program_supervision": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "runs/superclevr/gemma/eval/space_s1/step_0001024/validation.predictions.jsonl",
+  "sha256": "b97e77d96805d662377ce1e079148f2998c5031d9b8df3f4c8140dc470933609"
+ },
+ "split": "validation"
+}

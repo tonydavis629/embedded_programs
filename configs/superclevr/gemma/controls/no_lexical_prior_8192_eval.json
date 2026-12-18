@@ -1,0 +1,35 @@
+{
+ "item": "superclevr_no_lexical_priors",
+ "control_phase": "evaluate",
+ "run_dir": "runs/superclevr/gemma/controls/no_lexical_prior_8192",
+ "data_presentations": 8192,
+ "output_dir": "runs/superclevr/gemma/controls/no_lexical_prior_8192_eval",
+ "device": "cuda:2",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "test_sample": {
+  "n": 3000
+ },
+ "test_splits": [
+  "test_small",
+  "test_big"
+ ],
+ "n_boot": 10000,
+ "bootstrap_seed": 0,
+ "latest_start_utc": "2027-01-01T00:00:00+00:00",
+ "base_identity": {
+  "path": "data/base_identity/no_lexical_prior/gemma.json",
+  "sha256": "f0e3ca944d510c401b057ef036a19fc8e63ce8f73e564398b7aa842f17b2e5ea"
+ },
+ "reference_scored": {
+  "test_small": {
+   "path": "runs/superclevr/gemma/eval/space/step_0001024/test_small.scored.jsonl",
+   "sha256": "7bb0275d0d40926cc0ba1db3f68ce5c556b8b603d10585eb9e11b0521677f052"
+  },
+  "test_big": {
+   "path": "runs/superclevr/gemma/eval/space/step_0001024/test_big.scored.jsonl",
+   "sha256": "a2a6d1d58e8b22067ca9beedb4ec9444d43f0754f7f389359a071e0b422a89cd"
+  }
+ },
+ "result_log": "records/controls/superclevr_no_lexical_priors/script_log.md"
+}

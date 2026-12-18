@@ -1,0 +1,166 @@
+{
+ "status": "complete",
+ "config": "configs/seeds/aggregation.json",
+ "cell_config": {
+  "task": "sat",
+  "backbone": "qwen",
+  "presentations": 3200,
+  "source_training_config": "configs/sat/qwen/train/space.json",
+  "source_training_sha256": "4bbae4cdb37255159371b903e4df8888ab36014f6d7d91474ebbf2e4f4d1311d",
+  "source_evaluation_config": "configs/sat/qwen/eval/space.json",
+  "source_evaluation_sha256": "36abd96a28c584fca3a79c730fb7768c86b40c4f13897333c95671b5c9a4373c",
+  "seeds": [
+   {
+    "seed": 20260602,
+    "evaluation_summary": "runs/sat/qwen/eval/space/summary.json",
+    "original": true
+   },
+   {
+    "seed": 20260603,
+    "training_config": "configs/sat/qwen/train/space_s1.json",
+    "training_config_sha256": "a8b8945befbe065b3dd91b018d75d65c0c3ea6ecc312055248f20bb216b06a1b",
+    "training_dir": "runs/sat/qwen/space_s1",
+    "evaluation_config": "configs/sat/qwen/eval/space_s1.json",
+    "evaluation_summary": "runs/sat/qwen/eval/space_s1/summary.json",
+    "config_changes": {
+     "seed": {
+      "original": 20260602,
+      "new": 20260603
+     },
+     "device": {
+      "original": "cuda:0",
+      "new": "cuda:1"
+     },
+     "output_dir": {
+      "original": "runs/sat/qwen/space",
+      "new": "runs/sat/qwen/space_s1"
+     }
+    }
+   },
+   {
+    "seed": 20260604,
+    "training_config": "configs/sat/qwen/train/space_s2.json",
+    "training_config_sha256": "382c6774a64a2806670aa50e5f04e481ae45e641bbcf8fa632d89292671fd0fb",
+    "training_dir": "runs/sat/qwen/space_s2",
+    "evaluation_config": "configs/sat/qwen/eval/space_s2.json",
+    "evaluation_summary": "runs/sat/qwen/eval/space_s2/summary.json",
+    "config_changes": {
+     "seed": {
+      "original": 20260602,
+      "new": 20260604
+     },
+     "device": {
+      "original": "cuda:0",
+      "new": "cuda:1"
+     },
+     "output_dir": {
+      "original": "runs/sat/qwen/space",
+      "new": "runs/sat/qwen/space_s2"
+     }
+    }
+   }
+  ],
+  "published_reference": {
+   "path": "records/seeds/20260923_234600_one_pass_results.tex",
+   "sha256": "c7c99a988fe61cfd39f0bcf6e924678e634ed1079c0c2663782e098173dc3235",
+   "source_path": "runs/paper/one_pass_results.tex",
+   "macros": {
+    "ID": {
+     "soft": "onePassSatQwenSoftIDAcc",
+     "commit": "onePassSatQwenCommitIDAcc"
+    },
+    "Test": {
+     "soft": "onePassSatQwenSoftAcc",
+     "commit": "onePassSatQwenCommitAcc"
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "task": "sat",
+   "backbone": "qwen",
+   "presentations": 3200,
+   "subset": "ID",
+   "readout": "soft",
+   "n": 128,
+   "n_seeds": 3,
+   "seeds": [
+    20260602,
+    20260603,
+    20260604
+   ],
+   "values": [
+    0.421875,
+    0.421875,
+    0.421875
+   ],
+   "mean": 0.421875,
+   "std": 0.0
+  },
+  {
+   "task": "sat",
+   "backbone": "qwen",
+   "presentations": 3200,
+   "subset": "ID",
+   "readout": "commit",
+   "n": 128,
+   "n_seeds": 3,
+   "seeds": [
+    20260602,
+    20260603,
+    20260604
+   ],
+   "values": [
+    0.421875,
+    0.421875,
+    0.421875
+   ],
+   "mean": 0.421875,
+   "std": 0.0
+  },
+  {
+   "task": "sat",
+   "backbone": "qwen",
+   "presentations": 3200,
+   "subset": "Test",
+   "readout": "soft",
+   "n": 2100,
+   "n_seeds": 3,
+   "seeds": [
+    20260602,
+    20260603,
+    20260604
+   ],
+   "values": [
+    0.4980952380952381,
+    0.4980952380952381,
+    0.4980952380952381
+   ],
+   "mean": 0.4980952380952381,
+   "std": 0.0
+  },
+  {
+   "task": "sat",
+   "backbone": "qwen",
+   "presentations": 3200,
+   "subset": "Test",
+   "readout": "commit",
+   "n": 2100,
+   "n_seeds": 3,
+   "seeds": [
+    20260602,
+    20260603,
+    20260604
+   ],
+   "values": [
+    0.4980952380952381,
+    0.4980952380952381,
+    0.4976190476190476
+   ],
+   "mean": 0.49793650793650795,
+   "std": 0.0002749286996141001
+  }
+ ],
+ "verified_at_utc": "2026-09-24T03:55:55.053991+00:00"
+}

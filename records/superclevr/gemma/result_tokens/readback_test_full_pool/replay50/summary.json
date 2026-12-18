@@ -1,0 +1,230 @@
+{
+ "status": "complete",
+ "config": {
+  "task": "superclevr",
+  "backbone": "gemma",
+  "reader_artifact": {
+   "path": "runs/superclevr/gemma/space/checkpoints/step_0001024/trainable.pt",
+   "sha256": "43f8b891c1608ec9e1b4c356f59b6229abc38bcf2bf14b9483794960f5746c14"
+  },
+  "base_identity": {
+   "path": "runs/spoken_full_pool/20260925_154556/returned/gemma_local_identity.json",
+   "sha256": "874a587f670d1e3339ec5b4d2eff8c13ccfe01cd24da84182bfbcd253d35fc38"
+  },
+  "base_content_sha256": "0ff049d84f71ac3fba4c17cadd0ab9b1602a2df7f859848b145b7afbbf9e1448",
+  "manifest": "data/superclevr/fresh_arguments/manifest.json",
+  "evaluation_split": "test_big",
+  "minimum_length": 0,
+  "published_accuracy": 0.6453887011105746,
+  "published_predictions": {
+   "path": "runs/superclevr/gemma/eval/space/step_0001024/test_big.scored.jsonl",
+   "sha256": "a2a6d1d58e8b22067ca9beedb4ec9444d43f0754f7f389359a071e0b422a89cd"
+  },
+  "sample_artifact": {
+   "path": "records/superclevr/gemma/result_tokens/readback_test_full_pool/replay50/ids.json",
+   "sha256": "587fad937e1c201e67de9402a796c00251f0cf3ad1c10dca6ba1e66a2bca94aa"
+  },
+  "device": "cuda:0",
+  "cpu_threads": 4,
+  "selection": {
+   "run": "runs/superclevr/gemma/result_tokens/readback_r4",
+   "validation_adherence": 0.9959677419354839,
+   "validation_n": 512,
+   "validation_result_n": 496,
+   "validation_no_token_count": 16,
+   "metric_version": "emitted_result_v2",
+   "validation_artifact": "records/superclevr/gemma/result_tokens/readback_validation/summary.json",
+   "validation_sha256": "b1435d0d044833582ad423cbdf7dc2e7be3ee7e366af2a862435dfb21624d642",
+   "speaker_sha256": "fdbdff71626eee993de8155d6b1423bb93369a8c3ce007feaa05d3b2dbccbbfd",
+   "frozen_at_utc": "2026-09-24T17:52:04.353381+00:00"
+  },
+  "examples": 50,
+  "pool": 1000000,
+  "hash_sample": true,
+  "seed": "43f8b891c1608ec9e1b4c356f59b6229abc38bcf2bf14b9483794960f5746c14",
+  "bootstrap_seed": 1140373649,
+  "bootstrap_replicates": 2000,
+  "max_new_tokens": 32,
+  "output_dir": "records/superclevr/gemma/result_tokens/readback_test_full_pool/replay50",
+  "config_path": "configs/20260925_154556_spoken_full_pool_superclevr_gemma_replay50.json",
+  "base_path": "models/gemma4_e4b_it",
+  "row_ids": [
+   "superclevr:9002817",
+   "superclevr:9006021",
+   "superclevr:9005709",
+   "superclevr:9003657",
+   "superclevr:9000674",
+   "superclevr:9004188",
+   "superclevr:9003863",
+   "superclevr:9005790",
+   "superclevr:9001517",
+   "superclevr:9004955",
+   "superclevr:9004643",
+   "superclevr:9001985",
+   "superclevr:9007426",
+   "superclevr:9009451",
+   "superclevr:9005106",
+   "superclevr:9006793",
+   "superclevr:9002635",
+   "superclevr:9008396",
+   "superclevr:9002779",
+   "superclevr:9003591",
+   "superclevr:9004807",
+   "superclevr:9006673",
+   "superclevr:9008762",
+   "superclevr:9001571",
+   "superclevr:9005871",
+   "superclevr:9008453",
+   "superclevr:9009664",
+   "superclevr:9008035",
+   "superclevr:9003170",
+   "superclevr:9007139",
+   "superclevr:9000406",
+   "superclevr:9005950",
+   "superclevr:9002411",
+   "superclevr:9003748",
+   "superclevr:9009112",
+   "superclevr:9005611",
+   "superclevr:9001524",
+   "superclevr:9003372",
+   "superclevr:9010069",
+   "superclevr:9004267",
+   "superclevr:9002124",
+   "superclevr:9000322",
+   "superclevr:9006731",
+   "superclevr:9001235",
+   "superclevr:9002248",
+   "superclevr:9005371",
+   "superclevr:9009796",
+   "superclevr:9004681",
+   "superclevr:9004980",
+   "superclevr:9003820"
+  ]
+ },
+ "selection": {
+  "run": "runs/superclevr/gemma/result_tokens/readback_r4",
+  "validation_adherence": 0.9959677419354839,
+  "validation_n": 512,
+  "validation_result_n": 496,
+  "validation_no_token_count": 16,
+  "metric_version": "emitted_result_v2",
+  "validation_artifact": "records/superclevr/gemma/result_tokens/readback_validation/summary.json",
+  "validation_sha256": "b1435d0d044833582ad423cbdf7dc2e7be3ee7e366af2a862435dfb21624d642",
+  "speaker_sha256": "fdbdff71626eee993de8155d6b1423bb93369a8c3ce007feaa05d3b2dbccbbfd",
+  "frozen_at_utc": "2026-09-24T17:52:04.353381+00:00"
+ },
+ "metrics": {
+  "metric_version": "emitted_result_v2",
+  "n": 50,
+  "n_with_token": 46,
+  "no_token_count": 4,
+  "groups": 50,
+  "bootstrap_replicates": 2000,
+  "adherence_bootstrap_valid_replicates": 2000,
+  "adherence": {
+   "estimate": 0.9347826086956522,
+   "ci95": [
+    0.8541666666666666,
+    1.0
+   ]
+  },
+  "direct_accuracy": {
+   "estimate": 0.68,
+   "ci95": [
+    0.54,
+    0.8
+   ]
+  },
+  "audit": {
+   "published_task_accuracy": 0.6453887011105746,
+   "strict_adherence": {
+    "estimate": 0.86,
+    "ci95": [
+     0.76,
+     0.94
+    ]
+   },
+   "accuracy_product": {
+    "estimate": 0.5550342829550942,
+    "ci95": [
+     0.4904954128440367,
+     0.60666537904394
+    ]
+   },
+   "product_minus_direct": {
+    "estimate": -0.12496571704490589,
+    "ci95": [
+     -0.24499763399324,
+     -0.003689039111540393
+    ]
+   },
+   "product_definition": "published task accuracy times historical strict adherence",
+   "product_direct_disagreement": true,
+   "legacy_argmax_adherence": 0.86
+  },
+  "frozen_generations": {
+   "path": "records/superclevr/gemma/result_tokens/readback_test_full_pool/replay50/generations.jsonl",
+   "sha256": "47f1015b49c0309f5d1200209199807901a131d8d3dadd192c039fcbe33e3c73"
+  },
+  "reference_artifact": {
+   "path": "data/shared/splits/superclevr/test_big.answers.jsonl",
+   "sha256": "5363a0f4803398c83580fc24e288e6a7efd59909e4e0708a9bce82223e2f2a5b"
+  },
+  "reference_diagnostics": {
+   "subset_program_accuracy": 0.64,
+   "speaker_corrects_program_error": 2,
+   "speaker_harms_correct_program": 0,
+   "adherence_when_program_correct": 1.0,
+   "adherence_when_program_wrong": 0.6111111111111112
+  },
+  "program_agreement_with_published": 1.0,
+  "program_disagreement_ids": []
+ },
+ "generation_seconds": 30.342712021025363,
+ "language_development": {
+  "perplexity": 13.1352447965109,
+  "mean_nll": 2.5752990599269814,
+  "total_nll": 53504.41326904297,
+  "scored_tokens": 20776
+ },
+ "language_protocol": {
+  "dataset": "WikiText-103 raw v1",
+  "arrow_root": "data/hf/datasets/wikitext/wikitext-103-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3",
+  "selection": "first nonempty paragraphs with at least 200 stripped characters, in source order",
+  "min_characters": 200,
+  "validation_paragraphs": 128,
+  "test_paragraphs": 128,
+  "train_paragraphs": 4096,
+  "max_length": 512,
+  "sequence_format": "Native special tokens plus explicit BOS when bos_token_id is defined but absent; fresh paragraph context; right padding excluded",
+  "threshold_split": "validation",
+  "final_split": "test"
+ },
+ "reader_artifact": {
+  "path": "runs/superclevr/gemma/space/checkpoints/step_0001024/trainable.pt",
+  "sha256": "43f8b891c1608ec9e1b4c356f59b6229abc38bcf2bf14b9483794960f5746c14"
+ },
+ "base_identity": {
+  "status": "verified",
+  "root": "models/gemma4_e4b_it",
+  "content_sha256": "0ff049d84f71ac3fba4c17cadd0ab9b1602a2df7f859848b145b7afbbf9e1448",
+  "manifest": {
+   "path": "runs/spoken_full_pool/20260925_154556/returned/gemma_local_identity.json",
+   "sha256": "874a587f670d1e3339ec5b4d2eff8c13ccfe01cd24da84182bfbcd253d35fc38"
+  },
+  "observed_at": "2026-09-25T16:17:48.278764+00:00",
+  "checked_at": "2026-09-25T16:18:37.222742+00:00",
+  "verification": "snapshot SHA256 plus unchanged file set, resolved targets, sizes, inodes, mtime and ctime"
+ },
+ "generation_source": {
+  "path": "records/superclevr/gemma/result_tokens/readback_test_full_pool/replay50/generation_source.json",
+  "sha256": "15a54494ccf1411c58bb98c2c08dedaa77b449d76d5ac787675b2b8dfb9f5781"
+ },
+ "source_snapshot_note": "source_sha256 records files at audit time; generation_source, when present, was captured before generation.",
+ "source_sha256": {
+  "scripts/eval/result_tokens/end_to_end.py": "4b2b3bb03b55d7389f7ffa5a66ff547b391fc00b844291122bbf9d80d9826c07",
+  "scripts/eval/result_tokens/adherence.py": "2a1f401c9bfb185bd8f76fef9f5f524716eb4492d837a36bbc9b4350e7c36ef6",
+  "scripts/eval/result_tokens/end_to_end_audit.py": "cf60f6d87feb2b25c47fc1b94e5894596d8d58f2659ebb6186be89144dcd8d48",
+  "embedded_programs/result_tokens/end_to_end.py": "e24e3ec78a31b6b2631e1dd61dc866d6663e900edf36565f529d499096c325ef"
+ }
+}

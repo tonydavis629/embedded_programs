@@ -1,0 +1,50 @@
+{
+ "task": "gsm8k",
+ "method": "SPACE",
+ "phase": "final",
+ "backbone": "qwen",
+ "seed": 0,
+ "device": "cuda:0",
+ "supervision": {
+  "answers": true,
+  "program": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "manifest": "data/gsm8k/common_pool/manifest.json",
+ "output_dir": "runs/gsm8k/qwen/space",
+ "cap_seconds": 57600,
+ "batch_size": 16,
+ "micro_batch": 16,
+ "eval_batch": 16,
+ "validation_limit": 128,
+ "data_marks": [
+  512,
+  1024,
+  2048,
+  4096,
+  8192,
+  16384,
+  32768,
+  65536
+ ],
+ "evaluate_final": true,
+ "learning_rate": 1e-05,
+ "head_learning_rate": 0.0001,
+ "lora_rank": 16,
+ "lora_alpha": 32,
+ "read_layer": 18,
+ "max_ops": 10,
+ "top_k": 32,
+ "k_in": 32,
+ "cpu_threads": 4,
+ "protocol_version": "gsm8k_common_pool_answer_only_v3",
+ "base_identity": {
+  "path": "data/shared/base_identity/qwen.json",
+  "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+ },
+ "time_schedule": true,
+ "warmup_fraction": 0.02,
+ "step_reserve_seconds": 3,
+ "upstream_seconds": 0
+}

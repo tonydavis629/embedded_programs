@@ -1,0 +1,155 @@
+\section{Symbolic programs}
+\label{app:programs}
+
+Each program has two parts. The first is a schema: the argument domains that the adapter predicts,
+fixed knowledge tables, the rules that decide which readings are legal, and the supported program
+skeletons. The compiler (Appendix~\ref{app:compiler}) lowers the schema to fixed tensors without task
+examples or labels. The second part is a hand-written tensor kernel that runs the program on argument
+beliefs inside the forward pass. Because the legality rules are part of the program, running it on the
+beliefs gives no weight to rejected readings, in the same pass that computes the answer. The program
+has no learned weights; the paper's claims concern training the adapter through it with the exact
+gradient. Table~\ref{tab:programs} counts kernel lines as non-blank, non-comment Python lines
+(docstrings included) of each domain's execution code and schema lowering, without adapters, data
+loading or tests; the shared compiler code adds about 170 lines.
+
+\begin{table}[h]
+\centering\scriptsize
+\caption{The five compiled programs. Kernel lines are measured in the released code and rounded.
+Approx.\ marks a Soft readout that does not compute Equation~\ref{eq:marginal} exactly
+(Table~\ref{tab:semantics}).}
+\label{tab:programs}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+Dataset & Schema size & Kernel lines & Hand-written priors & Execution & Outcome \\
+\midrule
+CLUTRR & 14 edge relations read from 2 directions, 16 words, 2 genders; 21 states; 64 rules; one skeleton
+  & 130 & name-swap contrast term & Exact sum over legal bracketings, normalized over legal derivations (approx.) & Works \\
+CUB-200 & 28 categories, 312 values; $200\times312$ species table; one skeleton
+  & 100 & none & Exact expected score; softmax relaxes the argmax (approx.) & Works \\
+Super-CLEVR & 111 skeletons with 39 typed slots; 10 object slots over 672 states; 46 answers
+  & 1{,}070 (+420 DSL) & lexical priors and coverage loss (300 lines); synonym file & Exact for each program; mixture over retained programs (approx.) & Works \\
+GSM8K & 6 operations; 29 registers; 10 steps; one skeleton
+  & 560 & number extractor; constants 1, 2, 100 & Top-32 values per register; repeated reads treated as independent (approx.) & Fails: 60.5 points below SFT (Qwen) \\
+SATBench & 9 literal slots per condition; up to 130 variables, 130 clauses, 31 search steps; one CNF per question
+  & 700 & condition-span detector; first-appearance variable numbering & Exact DPLL for each formula; top-32 formula beam (approx.) & Fails: 49.8\%, zero gradient \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{CLUTRR (Appendix~\ref{app:clutrr})}
+For each sentence, the adapter predicts a direction (2 values), a relation word (16) and a gender
+(2), which a fixed $2\times2\times16\times14$ table maps to one of 14 edge relations.
+CLUTRR's published rules file states 16 compositions over 10 gender-free relations (a child of a
+child is a grandchild); the compiler expands each into four gender combinations, giving the 64 rules
+over 21 relation states (20 relations and ``no legal relation'').
+A pair with no rule composes to the invalid state. The one skeleton composes a chain under any
+binary bracketing. The chart of Equation~\ref{eq:legal_chart} contracts the outer product of two span
+distributions with a $441\times21$ composition tensor at each split, drops the invalid state at every
+span and normalizes the final span; the normalization over legal derivations makes it an approximation
+of Equation~\ref{eq:marginal}. Training adds a hand-written contrast term that swaps the two names of a
+sentence.
+\emph{Example.} Edge beliefs son 0.8 or brother 0.2 (``Bob is Ann's son''), then daughter 0.9 or
+mother 0.1 (``Cara is Bob's daughter''), give granddaughter 0.72, niece 0.18 and mother 0.02; son then
+mother has no rule, so its 0.08 is dropped, and normalization gives 0.78, 0.20 and 0.02.
+
+\paragraph{CUB-200 (Appendix~\ref{app:cub})}
+The arguments are 28 attribute categories, such as bill shape, with 312 values in total (3 to 15
+per category). The public CUB-200-2011 class-attribute table gives, for each of the 200 species and
+each value, the percentage of annotations of that species that mark the value. The compiler groups it
+into a $200\times28\times15$ tensor and, for the log-likelihood rule of the main comparison, takes the
+logarithm of each value's share within its category, floored at $10^{-3}$.
+Every tuple is legal, and the one skeleton is the species score $\overline S$ of
+Appendix~\ref{app:cub}, an exact expectation computed by one contraction, followed by a softmax that
+relaxes the identifier's argmax. The task is to identify the bird. The attribute beliefs are latent
+arguments trained only from species answers; the per-image attribute labels are noisy crowd
+annotations, and we do not claim that the beliefs reproduce them.
+\emph{Example.} The bill-shape weights of cone and all-purpose are $-0.17$ and $-2.83$ for the
+Cardinal and $-0.57$ and $-0.98$ for the Summer Tanager. A belief of cone 0.6 and all-purpose 0.4 adds $-1.23$ and $-0.73$
+to their scores, while committing to cone adds $-0.17$ and $-0.57$, the opposite order.
+
+\paragraph{Super-CLEVR (Appendix~\ref{app:superclevr})}
+The program arguments are one of 111 skeletons and 39 typed slots: six filter blocks of size,
+color, material and shape (2, 8, 2 and 26 values, or ``any''), five relation slots (4 values), two part
+blocks of three part filters and a role (32 values), and two part keys (64 values).
+The scene arguments are $K=10$ object slots over 672 joint attribute states and absent, with
+relation probabilities and part laws. Fixed tables give the shapes of each category, the parts of each
+shape and the 46 answers.
+Skeletons must type-check, a \texttt{unique} must find exactly one object, and \texttt{part\_of}
+must name a part that the object's shape has; other mass is invalid.
+The 90 public question templates of the Super-CLEVR generator give 78 distinct skeletons, and the
+declared part and relation-chain families add 33, for example \texttt{scene count},
+\texttt{scene unique relate unique query\_color} and \texttt{scene parts\_role owners count}.
+The scene executor is exact for each program (Appendix~\ref{app:superclevr}). Program uncertainty
+is handled by a mixture over the eight most probable joint assignments of skeleton and slots plus the
+most probable slots of each of the 111 skeletons, 118 distinct programs per test question, without
+renormalizing pruned or invalid mass; the program mass outside this set has a median of 2.1\% (Qwen)
+and 4.2\% (Gemma) on the large-scene test set. During training, four one-slot variants of each
+skeleton's best assignment are also run.
+\emph{Lexical priors.} Each slot points to one question word or to nothing, and a pointed word scores
+each value by the cosine between the frozen input embeddings of the word and of the value's surface
+forms, plus a learned correction. The surface forms are the value
+names, the size and material synonyms of the public Super-CLEVR synonym file, the generator's
+category nouns, and plurals. A slot reads only a word that names a value of its own attribute type. A
+word-order prior orders the slots: block $b$ prefers words followed by $b$ relation words, which is
+the postfix order of the program. A mask removes a skeleton unless it has one relation slot per
+relation word, one part key or role per part word, and at least as many attribute slots as
+attribute words. A coverage loss with weight 0.3 asks each value word to be read by exactly one slot.
+Without these priors, the correct answer is reachable on only about 30\% of training questions
+instead of 95\%, and OOD accuracy at 8,192 questions falls
+from \rbNoPriorQwenSpaceAcc{} to \rbNoPriorQwenAcc{} (Qwen) and from \rbNoPriorGemmaSpaceAcc{} to \rbNoPriorGemmaAcc{} (Gemma)
+on a 3,000-question test sample (Appendix~\ref{app:no_lexical_priors}).
+\emph{Example.} In ``What color is the car left of the small bus?'', the priors point ``small'' and
+``bus'' (no relation word follows) to block 0, ``car'' to block 1 and ``left'' to the relation slot,
+and the mask keeps skeletons with one \texttt{relate}, such as \texttt{scene unique relate unique
+query\_color}. If the bus is small with probability 0.8 and a red car and a blue car are left of it
+with probabilities 0.9 and 0.2, the executor returns red 0.576, blue 0.016 and invalid mass 0.408.
+
+\paragraph{GSM8K (Appendix~\ref{app:gsm})}
+For each of ten steps, the adapter predicts an operation (the four arithmetic operations and two
+that change nothing) and two operand pointers and a target pointer over 29 registers: 16 question
+numbers found by a compiled number extractor, the constants 1, 2 and 100, and 10 scratch registers.
+The kernels do exact decimal arithmetic on mantissa and exponent, and division by zero, exponent
+overflow and invalid reads or writes become failure mass. The one skeleton is a straight-line register
+program whose answer is the last written register. Each register holds at most 32 values; a step
+applies the operation to each pair of operand values, sums equal results and keeps the 32 most
+probable. Pruned mass is dropped and repeated reads are treated as independent, so the result
+approximates the program marginal.
+\emph{Example.} With numbers 3, 12 and 5, multiplying the first two (0.9) or adding them (0.1) and
+then subtracting 5 gives 31 with probability 0.9 and 10 with 0.1. SPACE fails here: Soft trails SFT by
+60.5 points on Qwen, and in a separate diagnostic number reading holds while answer-consistent wiring
+is rare beyond three numbers; with the wiring given, answers teach only part of the number choice (Appendix~\ref{app:gsm}).
+
+\paragraph{SATBench (Appendix~\ref{app:sat})}
+Each condition is one clause with nine literal slots, each with an activity probability, a sign and
+three coordinates that name the variable (SATBench variables are $x(i)$, $x(i,j)$ or $x(i,j,k)$).
+Identical coordinates become one variable, and a compiled detector finds the condition spans.
+There is no knowledge table; the one skeleton is a CNF solved by bounded DPLL (unit propagation,
+pure literals, branching and backtracking, stack depth 5, at most 31 steps, up to 130 variables and 130
+clauses), and a search beyond these bounds counts as an error. DPLL is exact for each formula; the
+verdicts of the 32 most probable formulas are mixed with weights normalized within this beam, and the
+gradient reaches the adapter only through these weights.
+\emph{Example.} Conditions read as $\neg x_1\lor\neg x_2$, $x_1$, and $x_2$ with sign belief 0.7
+positive and 0.3 negative give an unsatisfiable and a satisfiable formula, so $P(\text{SAT})=0.3$ and
+the loss moves the sign belief toward the stated verdict. When every retained formula has the same
+verdict the gradient is zero, which happened on every update in the paper's runs; SPACE stays at
+49.81\% on a test set balanced between SAT and UNSAT.
+
+\paragraph{Writing and automating programs}
+For these programs the schema was the small part of the work. CLUTRR's rules and CUB's table are
+read from public dataset files, 78 of the 111 Super-CLEVR skeletons are extracted from the public
+question templates by a 69-line script (non-blank, non-comment lines, as in Table~\ref{tab:programs}), and the remaining declarations are a few bounds. The kernels
+were the main cost, in particular keeping execution exact when an intermediate value is used more than
+once: the Super-CLEVR executor conditions on each candidate object and shares relation probabilities
+between hops, and it is the largest kernel. On Super-CLEVR, the lexical priors were also needed for
+training to start.
+We have not automated any of these steps. One possible route fixes a library of verified kernels
+(finite-function contraction, the chart, the scene executor, register arithmetic and bounded search)
+and lets a language model write the schema of a new task, as VisProg and ViperGPT write per-question
+programs over fixed modules \citep{gupta_visprog_2023,suris_vipergpt_2023}. The existing checks (type-checking of skeletons by
+the compiler, and tests of agreement with the discrete program on one-hot inputs and with brute-force
+enumeration on small inputs) could test a generated schema, and the share of training questions whose answer is
+reachable under the initial adapter could test whether training can start. A task that needs a new
+kernel or new priors would still need hand-written code, and we have not tested whether a language
+model can write a correct exact kernel.

@@ -1,0 +1,26 @@
+{
+ "run_dir": "runs/clutrr/qwen/space_s1",
+ "comparison_runs": [
+  "runs/clutrr/qwen/space_s1",
+  "runs/clutrr/qwen/grpo_plain_text",
+  "runs/clutrr/qwen/sft_plain_text"
+ ],
+ "output_dir": "runs/clutrr/qwen/eval/space_s1",
+ "device": "cuda:2",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "inference_profile": {
+  "questions": 64,
+  "batch_sizes": [
+   1,
+   16
+  ],
+  "warmup_questions": 2,
+  "confidence_tolerance": 0.001
+ },
+ "base_identity": {
+  "path": "data/shared/base_identity/qwen.json",
+  "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+ },
+ "data_presentations": 32768
+}

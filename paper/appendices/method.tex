@@ -1,0 +1,336 @@
+\section{Method details}
+\label{app:architecture}
+
+\begin{figure}[t]
+\footnotesize
+\centering
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+$h_\ell$ & hidden states at read layer $\ell$ of $L$ & $F$ & compiled program, fixed (Equation~\ref{eq:marginal}) \\
+$q_i$ & belief over argument $i$ & $P$ & answer distribution $P(\cdot\mid x)$ \\
+$A_\phi$ & argument adapter & $\theta$ & reader LoRA, layers $1$ to $\ell$ \\
+$B_\psi$ & result adapter, writes result token $r$ & $\omega$ & speaker LoRA, layers $\ell+1$ to $L$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{1mm}
+\begin{minipage}[t]{0.49\linewidth}
+\begin{algorithm}[H]
+\caption{SPACE training}
+\label{alg:train}
+\begin{algorithmic}[1]
+\Statex \textbf{Stage 1:} read arguments from answers
+\For{each prompt and answer $(x, y^\star)$}
+  \State $h_\ell \gets \mathrm{Layers}_{1:\ell}(x;\theta)$
+  \State $q_i \gets \mathrm{softmax}\big(A_\phi(h_\ell)_i\big)$ for each $i$
+  \State $P \gets F(q_1,\dots,q_n)$
+  \State update $\phi,\theta$ with $\nabla\big({-\log P(y^\star\mid x)}\big)$
+\EndFor
+\Statex \textbf{Stage 2:} verbalize the result, $\phi,\theta$ fixed
+\For{each prompt and response}
+  \State $h_\ell, P$ as in lines 2--4
+  \State $r \gets B_\psi(P)$, written into layer $\ell$
+  \State update $\psi,\omega$ with the next-token loss
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\begin{algorithm}[H]
+\caption{SPACE inference}
+\label{alg:infer}
+\begin{algorithmic}[1]
+\Require prompt $x$; readout Soft or Commit
+\State $h_\ell \gets \mathrm{Layers}_{1:\ell}(x;\theta)$
+\State $q_i \gets \mathrm{softmax}\big(A_\phi(h_\ell)_i\big)$ for each $i$
+\If{readout is Commit}
+  \State $q_i \gets \mathrm{onehot}(\arg\max_v q_i(v))$ for each $i$
+\EndIf
+\State $P \gets F(q_1,\dots,q_n)$
+\State $r \gets B_\psi(P)$, written into layer $\ell$
+\State text $\gets \mathrm{Head}\big(\mathrm{Layers}_{\ell+1:L}([h_\ell; r];\omega)\big)$
+\State \Return $\hat y{=}\arg\max P$, $P(\hat y)$, text
+\end{algorithmic}
+\end{algorithm}
+\end{minipage}
+\end{figure}
+
+\subsection{Program semantics and training}
+
+\paragraph{The multilinear extension}
+There are two ways to evaluate a program under an uncertain input. One can evaluate it at the mean
+input, or one can evaluate it in every world and average the answers. The mean input is usually a
+world that does not exist, since the average of a reading of 80 and a reading of 300 is a 190 that neither
+reading contains. Averaging answer indicators gives the exact distribution under the specified belief;
+its accuracy still depends on that belief.
+Every function on finite alphabets has exactly one extension that is affine in each input's belief
+and agrees with the function on one-hot inputs, its multilinear extension \citep{owen_multilinear_1972},
+\begin{equation}
+F(q_1,\dots,q_n)=\sum_{a\in\mathcal{A}}\;\prod_{i=1}^{n} q_i(a_i)\; f(a).
+\label{eq:extension}
+\end{equation}
+Applied to the indicator of each answer, this is the answer marginal of Equation~\ref{eq:marginal}.
+For a compiled program that is affine in each original input belief, uniqueness makes agreement
+on one-hot inputs sufficient to certify agreement on every belief. One-hot agreement alone does not
+establish that premise: multiplying dependent intermediate marginals can pass every corner test
+and still assign probability to impossible outcomes, as in forward-marginal approximations
+\citep{gaunt_terpret_2016}. The extension is cheap when the program is a tree of
+lookups and sums, because each input is used once, the extension factorizes gate by gate, and the
+belief propagates at one contraction per gate. When an intermediate value is used twice, its belief
+has to be carried as a distribution and everything downstream has to be conditioned on it.
+
+\paragraph{A chart of legal relation compositions}
+The chain composition of CLUTRR carries a distribution over relation states for every span of the
+chain and fills them in by a dynamic program over bracketings, a polynomial-time chart rather than
+an enumeration of all edge labelings and trees. With the latent bracketing $t$, the chart computes
+\begin{equation}
+W_y(q)=\sum_{a,t}\mathbf{1}\{(a,t)\text{ is legal},\ f(a,t)=y\}
+             \prod_i q_i(a_i),\qquad P_y(q)=\frac{W_y(q)}{\sum_{y'}W_{y'}(q)}.
+\label{eq:legal_chart}
+\end{equation}
+For a positive denominator, each legal derivation contributes once, so labelings with
+more legal derivations can receive more weight. The numerator is multilinear; the
+normalized answer distribution generally is not. Commit replaces each edge belief with a one-hot
+vector at its most probable relation and retains the same sum over bracketings.
+Figure~\ref{fig:clutrr_chart} draws the tensor contractions for one story. Table~\ref{tab:semantics}
+lists what each program computes.
+
+\begin{table}[h]
+\centering\scriptsize
+\caption{What the Soft readout computes on each dataset.}
+\label{tab:semantics}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llll}
+\toprule
+Dataset & Soft computes & Exact Eq.~\ref{eq:marginal}? & Approximation \\
+\midrule
+CLUTRR & Chart over legal bracketings & No & Legal-derivation weighting and normalization \\
+CUB-200 & $\operatorname{softmax}(s\,\overline S)$ & No & Expected-score relaxation of the argmax tool \\
+Super-CLEVR & Scene executor for each program & Yes, for each program & Top-8 programs plus the best of each skeleton; \\
+ & & & pruned and invalid mass not renormalized \\
+GSM8K & Register value distributions & No & Top-$K$ values per step; pruned mass dropped, failure kept \\
+SATBench & DPLL for each formula & Yes, for each formula & Top-32 formulas; normalized within the beam \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The Bayes decision and the disagreement set}
+Write $\hat a=\arg\max_a q(a\mid x)$ for the committed input assignment, so that $f(\hat a)$ is the
+Commit answer, and $y_{\mathrm m}=\arg\max_y P(y\mid x)$ for the Soft answer. We call the set of
+inputs $x$ on which the two answers differ, $\{x: f(\hat a(x))\neq y_{\mathrm m}(x)\}$, the
+disagreement set.
+\begin{remark}[Bayes decision]
+\label{prop:bayes}
+This is the standard Bayes decision under 0-1 loss. If the true assignment is distributed as $q(\cdot\mid x)$, then $y_{\mathrm{m}}(x)$ minimizes the
+expected 0-1 loss on the answer, and $f(\hat a)$ minimizes it only when $\hat a$'s answer is also the
+most probable answer. If the marginal mode is unique, the readouts differ exactly when some other answer
+collects more belief than $f(\hat a)$. Ties may produce different answers with equal risk.
+\end{remark}
+The proof in Appendix~\ref{app:proof} includes the tie case. The disagreement set is computed
+from the adapter's outputs alone, without a label, and outside it the two readouts have identical accuracy, so the entire effect of
+marginalizing is its wins minus its losses inside that set. The remark describes the rows
+of Table~\ref{tab:semantics} that compute Equation~\ref{eq:marginal} exactly; elsewhere the Soft
+answer is the mode of the computed distribution.
+
+\paragraph{Readout controls}
+Commit replaces each argument with its most probable value independently, so its tuple can have no
+legal execution. Table~\ref{tab:readout_controls} separates that effect from marginalization.
+Legal MAP runs the program on the most probable legal assignment: on CLUTRR it is the same chart with
+max in place of sum, and on Super-CLEVR it is the exact max-product limit of the same scene executor, certified on 94--95\% of questions (Appendix~\ref{app:exact_legal_map});
+on CUB-200 every tuple is legal, so it equals Commit. Vote@$N$ draws $N$ assignments from the
+beliefs, runs the discrete program on each and returns the most frequent answer. On CLUTRR, most
+Commit errors have no legal composition, and legal MAP matches Soft; on Super-CLEVR, Soft minus legal
+MAP is \rbLmSuperclevrQwenSoftMinusLegalMap{} (Qwen) and \rbLmSuperclevrGemmaSoftMinusLegalMap{} (Gemma) points, from part counting
+(\rbLmSuperclevrQwenPartCountSoftMinusLegalMap{} / \rbLmSuperclevrGemmaPartCountSoftMinusLegalMap{} there), partly offset by part comparison and existence.
+
+\begin{table}[h]
+\centering\scriptsize
+\caption{Accuracy of readouts of the same adapter beliefs (CLUTRR lengths 5--10, large Super-CLEVR
+scenes, frozen-backbone CUB-200 test). Illegal is the share of Commit errors with no legal composition (CLUTRR) or
+the share of questions whose committed scene fails a uniqueness condition (Super-CLEVR).
+Super-CLEVR Legal MAP is the exact max-product reading, certified on \rbLmSuperclevrQwenCertified{} (Qwen) and \rbLmSuperclevrGemmaCertified{} (Gemma) of questions (Appendix~\ref{app:exact_legal_map}).
+Soft and Commit are recomputed from re-exported beliefs; on CLUTRR Qwen, \rdClutrrQwenReplayChanged{} of \rdClutrrQwenReplayN{} answers differ from the stored predictions behind Table~\ref{tab:results}. Paired intervals are in the diagnostics report.}
+\label{tab:readout_controls}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccc}
+\toprule
+Dataset & Backbone & Soft & Commit & Legal MAP & Vote@1 & Vote@128 & Illegal \\
+\midrule
+CLUTRR & Qwen & \rdClutrrQwenOODSoftAcc & \rdClutrrQwenOODCommitAcc & \rdClutrrQwenOODLegalMapAcc & \rdClutrrQwenOODVoteOneAcc & \rdClutrrQwenOODVoteOneTwentyEightAcc & \rdClutrrQwenOODCommitNoLegalShare \\
+CLUTRR & Gemma & \rdClutrrGemmaOODSoftAcc & \rdClutrrGemmaOODCommitAcc & \rdClutrrGemmaOODLegalMapAcc & \rdClutrrGemmaOODVoteOneAcc & \rdClutrrGemmaOODVoteOneTwentyEightAcc & \rdClutrrGemmaOODCommitNoLegalShare \\
+CUB-200 & Qwen & \rdCubQwenSoftAcc & \rdCubQwenCommitAcc & $=$ Commit & \rdCubQwenVoteOneAcc & \rdCubQwenVoteOneTwentyEightAcc & --- \\
+CUB-200 & Gemma & \rdCubGemmaSoftAcc & \rdCubGemmaCommitAcc & $=$ Commit & \rdCubGemmaVoteOneAcc & \rdCubGemmaVoteOneTwentyEightAcc & --- \\
+Super-CLEVR & Qwen & \rdSuperclevrQwenOODSoftAcc & \rdSuperclevrQwenOODCommitAcc & \rbLmSuperclevrQwenLegalMapAcc & \rdSuperclevrQwenOODVoteOneAcc & \rdSuperclevrQwenOODVoteOneTwentyEightAcc & \rdSuperclevrQwenOODCommitUniqueFailRate \\
+Super-CLEVR & Gemma & \rdSuperclevrGemmaOODSoftAcc & \rdSuperclevrGemmaOODCommitAcc & \rbLmSuperclevrGemmaLegalMapAcc & \rdSuperclevrGemmaOODVoteOneAcc & \rdSuperclevrGemmaOODVoteOneTwentyEightAcc & \rdSuperclevrGemmaOODCommitUniqueFailRate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The analytic gradient is credit per argument}
+With answer supervision $y^\star$ the loss is $-\log P(y^\star\mid x)$, the negative marginal
+likelihood that weakly supervised semantic parsers maximize over latent programs
+\citep{berant_semantic_2013, guu_language_2017}. Because the extension is affine in each argument belief $q_j$,
+its derivative with respect to $q_j(v)$ is the program run with argument $j$ clamped to the
+value $v$ and every other argument left as a belief,
+\begin{equation}
+\frac{\partial F}{\partial q_j(v)}
+=\sum_{a:\,a_j=v}\;\prod_{i\neq j} q_i(a_i)\; f(a)
+=F(q_1,\dots,e_v,\dots,q_n).
+\label{eq:credit}
+\end{equation}
+Here $e_v$ is the one-hot vector at $v$. This is the derivative of $F$, not of its negative log-likelihood. For an answer indicator,
+the log-loss derivative additionally divides by the answer probability. For the conditioned
+chart in Equation~\ref{eq:legal_chart}, training differentiates both the answer weight and
+the normalizer. These derivatives avoid Monte Carlo sampling, but need not be nonzero or
+informative for every input. Under the argmax readout the answer is constant on each region of the simplex where the
+argmax is fixed, so differentiation through the discrete answer supplies no useful learning signal almost
+everywhere. Training can instead use a surrogate or sampled credit.
+The surrogate can be a straight-through estimator, which commits in the forward pass and pretends it
+did not in the backward pass \citep{bengio_straight_through_2013, jang_gumbel_2017}, or the
+score-function estimator \citep{williams_simple_1992}, which samples whole assignments, rewards the
+ones whose answer is right and raises their probability, as GRPO does
+\citep{shao_deepseekmath_2024}. With a group-centered baseline, a group in which every sample earns
+the same reward contributes zero score-function reward credit; entropy or KL
+regularization can still update the policy. If a fraction $p$ of assignments is rewarded and a group has
+$K$ independent samples, that happens with probability
+\begin{equation}
+p^{K}+(1-p)^{K}.
+\label{eq:silent}
+\end{equation}
+Once the adapter has become deterministic every group is silent. Appendix~\ref{sec:gradient}
+measures this on CLUTRR and Appendix~\ref{app:cub} on CUB-200.
+
+\paragraph{Argument labels}
+Answer log loss is proper for the answer distribution, not for each argument belief, so the credit
+above rewards readings that agree with the answer rather than the correct reading.
+Table~\ref{tab:argument_labels} scores the argument beliefs of the answer-trained adapter against
+reference argument labels, which are used here for evaluation only. CLUTRR edge beliefs mostly
+match the reference relations, where the chain composition constrains each edge; frozen-backbone CUB-200 attribute
+beliefs are no more accurate than predicting each category's most frequent value, consistent with
+attributes acting as a code for species (Appendix~\ref{app:cub}). Mean argument entropy predicts
+wrong answers only weakly on every dataset.
+
+\begin{table}[h]
+\centering\scriptsize
+\caption{Argument beliefs against reference argument labels, used for evaluation only: CLUTRR edge
+relations and frozen-backbone CUB-200 image attributes (partial labels retained). Majority predicts each category's
+most frequent training value. AUROC is how well mean argument entropy ranks wrong Soft answers
+above right ones (0.5 is chance), with a 95\% interval.}
+\label{tab:argument_labels}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllcccc}
+\toprule
+Dataset & Backbone & Split & SPACE accuracy & SFT accuracy & Majority & Entropy AUROC \\
+\midrule
+CLUTRR & Qwen & 2--4 & \rdClutrrQwenIDEdgeAcc & \rdClutrrQwenIDSftEdgeAcc & --- & \rdClutrrQwenIDEntropyAuroc{} \rdClutrrQwenIDEntropyAurocCi \\
+CLUTRR & Qwen & 5--10 & \rdClutrrQwenOODEdgeAcc & \rdClutrrQwenOODSftEdgeAcc & --- & \rdClutrrQwenOODEntropyAuroc{} \rdClutrrQwenOODEntropyAurocCi \\
+CLUTRR & Gemma & 2--4 & \rdClutrrGemmaIDEdgeAcc & \rdClutrrGemmaIDSftEdgeAcc & --- & \rdClutrrGemmaIDEntropyAuroc{} \rdClutrrGemmaIDEntropyAurocCi \\
+CLUTRR & Gemma & 5--10 & \rdClutrrGemmaOODEdgeAcc & \rdClutrrGemmaOODSftEdgeAcc & --- & \rdClutrrGemmaOODEntropyAuroc{} \rdClutrrGemmaOODEntropyAurocCi \\
+CUB-200 & Qwen & Test & \rdCubQwenSoftAttrAcc & \rdCubQwenSftAttrAcc & \rdCubQwenMajorityAttrAcc & \rdCubQwenEntropyAuroc{} \rdCubQwenEntropyAurocCi \\
+CUB-200 & Gemma & Test & \rdCubGemmaSoftAttrAcc & \rdCubGemmaSftAttrAcc & \rdCubGemmaMajorityAttrAcc & \rdCubGemmaEntropyAuroc{} \rdCubGemmaEntropyAurocCi \\
+Super-CLEVR & Qwen & Large & --- & --- & --- & \rdSuperclevrQwenOODEntropyAuroc{} \rdSuperclevrQwenOODEntropyAurocCi \\
+Super-CLEVR & Gemma & Large & --- & --- & --- & \rdSuperclevrGemmaOODEntropyAuroc{} \rdSuperclevrGemmaOODEntropyAurocCi \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Compiling neural programs}
+\label{app:compiler}
+
+\paragraph{Source language and compilation boundary}
+Our compiler accepts human-readable schemas describing ordered
+categorical domains, public knowledge tables, composition rules,
+supported program skeletons, and register or search bounds.
+Following RASP's restricted programming primitives
+\citep{weiss_thinking_2021}, Tracr's named categorical representations
+\citep{lindner_tracr_2023}, ALTA's explicit transition rules
+\citep{shaw_alta_2025}, and CoNN's compiled neural networks
+\citep{weng_mastering_2024}, these declarations are lowered into fixed
+tensors and bound to a library of domain-specific tensor execution kernels.
+Schema parsing and table construction occur before inference;
+execution consumes adapter-produced tensors inside the model's
+forward pass. Compilation uses no task examples, answer labels,
+or parameter fitting, and the learned adapters and LoRAs remain separate from it.
+
+\paragraph{Finite functions and rules}
+For a finite function
+$f:A_1\times\cdots\times A_r\rightarrow B$, the compiler assigns
+an index to each declared domain element and constructs
+\[
+T_{i_1,\ldots,i_r,j}
+ = \mathbf{1}\{f(a_{1,i_1},\ldots,a_{r,i_r})=b_j\}.
+\]
+Contracting this tensor with independent input distributions
+computes the function's multilinear extension.
+Functions can be supplied directly for compile-time enumeration
+or as sparse rules with an explicit default outcome.
+Domain order is preserved because it defines the interface to
+the learned adapters. Exact local contractions alone do not
+guarantee an exact program marginal: the executor must also
+preserve dependencies between repeated uses of an argument.
+
+\paragraph{Domain-specific lowering}
+For CUB-200, compilation groups the public class--attribute table
+into categorical score tensors and padding masks.
+For CLUTRR, abstract family rules expand
+into gendered relation-composition tensors, direction mappings
+and an explicit invalid outcome, which the chart recurrence
+executes. For Super-CLEVR, the compiler type-checks
+the supported program skeletons and constructs filter selectors,
+attribute and answer indices, part mappings and slot masks for the
+scene-belief kernels. GSM8K uses a bounded arithmetic register schema:
+compilation emits operation codes, register indices and integer
+decimal-scaling tables for mantissa--exponent kernels, while number
+extraction and the constant-bank reader remain in the adapter.
+SATBench specifies bounded CNF and search registers; compilation
+emits register indices and output offsets for the tensor DPLL transitions
+of propagation, branching and backtracking.
+Compilation does not make an approximate executor exact: the GSM8K top-$K$
+register marginal and the SATBench formula mixture remain approximations
+(Appendices~\ref{app:gsm} and~\ref{app:sat}).
+
+\paragraph{Verification}
+Artifacts store the schema and emitted tensors and reconstruct
+parameter-free solver modules. Equivalence checks compare against
+reference tensors and outputs, including one-hot and
+uncertain inputs, differentiable-interface gradients, invalid
+executions, search-budget exhaustion and serialization.
+
+\subsection{Result tokens}
+\label{app:result_token}
+
+The compiled program returns its result to the language model through a learned
+result token. We reserve a token position after the public prompt and replace
+its residual state at the adapter layer with a learned projection of the computed
+result. The remaining layers attend to that state and generate through the original
+vocabulary head. The placeholder retains an ordinary token ID, including for Gemma's
+per-layer embeddings. Cached generation injects the result during prefill and then
+continues with the model's native decoder. The adapter and program receive only the
+prefix before the reserved position, including during teacher-forced response scoring.
+Reference answers never supply the result-token features.
+
+Gemma's shared-key/value layers require an additional memory write when their
+key/value providers precede the read layer. We project the same result token with
+the frozen provider projections and its rotary position, and replace only the
+reserved slot in the shared attention memory. This restores a gradient path from
+future text tokens to the result bridge without changing the earlier adapter.
+Cached decoding retains that slot subject to the native sliding-window mask.
+
+CLUTRR supplies its relation law, SAT its verdict mixture, and CUB its species-score
+distribution. GSM8K supplies fixed decimal-place features of the computed
+numeric answer. Super-CLEVR supplies its answer distribution from program and part adapters,
+using public predicted listings and frozen crop features, with nonzero answer mass
+normalized to sum to one before projection into the result token.
+Appendix~\ref{app:virtual_token} gives the readback training and its evaluation.
+
+\subsection{Proof of Remark~\ref{prop:bayes}}
+\label{app:proof}
+Let $A\sim q(\cdot\mid x)$ and $Y=f(A)$. For any answer $y$,
+$\Pr[Y=y]=\sum_{a:f(a)=y}q(a\mid x)=P(y\mid x)$. The expected 0-1 loss of answering $y$ is
+$1-P(y\mid x)$, minimized by $y_{\mathrm{m}}=\arg\max_y P(y\mid x)$. The argmax readout answers
+$f(\hat a)$, whose loss is $1-P(f(\hat a)\mid x)$; this equals the minimum exactly when
+$P(f(\hat a)\mid x)=\max_y P(y\mid x)$, and is larger otherwise. With a unique marginal mode, different readouts imply that some $y\ne f(\hat a)$ has
+$P(y\mid x)>P(f(\hat a)\mid x)$. With tied maxima, the readouts can disagree at equal risk.
+If $f$ is injective on the support of $q$, commitment is also optimal; agreement then requires
+compatible tie-breaking. Thus a strict risk improvement requires that several assignments
+share an answer. \qed

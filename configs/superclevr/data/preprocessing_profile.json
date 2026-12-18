@@ -1,0 +1,39 @@
+{
+ "device": "cuda:1",
+ "model_path": "models/qwen35_4b",
+ "manifest": "data/superclevr/arguments/manifest.json",
+ "input_audit": "data/superclevr/input_audit.json",
+ "cache_identity_audit": "data/superclevr/shared_geometry_audit.json",
+ "output_dir": "data/superclevr/preprocessing_profile",
+ "cap_seconds": 1800,
+ "phase_deadline_fractions": {
+  "listings": 0.65,
+  "features": 0.85
+ },
+ "cpu_threads": 4,
+ "image_scale": 2,
+ "margin_tokens": 1,
+ "n_slots": 10,
+ "max_new": 2048,
+ "n_images": 128,
+ "replay_images_per_split": 16,
+ "listing_batches": [
+  16,
+  32,
+  64,
+  8,
+  4
+ ],
+ "feature_batches": [
+  8,
+  16,
+  32,
+  64,
+  128
+ ],
+ "supervision": {
+  "answers": false,
+  "program": "none",
+  "inherited": []
+ }
+}

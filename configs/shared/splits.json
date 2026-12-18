@@ -1,0 +1,20 @@
+{
+ "output_dir": "data/shared/splits",
+ "tasks": {
+  "clutrr": {
+   "root": "data/clutrr",
+   "task": "gen_train234_test2to10"
+  },
+  "gsm8k": {
+   "source": "data/gsm8k_train.json",
+   "historical_train": "records/gsm8k/splits/train.jsonl",
+   "development": "records/gsm8k/splits/development.jsonl",
+   "test": "data/gsm8k_test_answer_only.jsonl"
+  },
+  "superclevr": {
+   "cache": "data/superclevr/big_questions",
+   "manifest_seed": 0,
+   "train_questions": 64000
+  }
+ }
+}

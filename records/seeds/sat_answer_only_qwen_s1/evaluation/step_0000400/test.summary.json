@@ -1,0 +1,101 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 2100,
+   "acc": 0.4980952380952381,
+   "ece": 0.4980950434948688,
+   "binary_log_loss": 34.672021502699685,
+   "brier": 0.4980950013354999,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 210,
+     "acc": 0.5285714285714286,
+     "min_conf": 9.929746614445705e-08
+    },
+    {
+     "coverage": 0.25,
+     "n": 525,
+     "acc": 0.5028571428571429,
+     "min_conf": 4.804170585368661e-11
+    },
+    {
+     "coverage": 0.5,
+     "n": 1050,
+     "acc": 0.5,
+     "min_conf": 9.079979458384163e-22
+    },
+    {
+     "coverage": 0.75,
+     "n": 1575,
+     "acc": 0.5003174603174603,
+     "min_conf": 3.779300820158493e-50
+    },
+    {
+     "coverage": 1.0,
+     "n": 2100,
+     "acc": 0.4980952380952381,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.9961904761904762
+  },
+  "soft": {
+   "n": 2100,
+   "acc": 0.4980952380952381,
+   "ece": 0.4980952380952381,
+   "binary_log_loss": Infinity,
+   "brier": 0.4980952380952381,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 210,
+     "acc": 0.49047619047619045,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.25,
+     "n": 525,
+     "acc": 0.4876190476190476,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.5,
+     "n": 1050,
+     "acc": 0.5009523809523809,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 1575,
+     "acc": 0.5092063492063492,
+     "min_conf": 0.9999999999999999
+    },
+    {
+     "coverage": 1.0,
+     "n": 2100,
+     "acc": 0.4980952380952381,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.9961904761904762
+  }
+ },
+ "seconds": 4469.040341650136,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (answer-only; no program supervision)",
+  "answer_supervised": true,
+  "program_supervised": false,
+  "direct_program_supervision": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "runs/sat/qwen/eval/space_s1/step_0000400/test.predictions.jsonl",
+  "sha256": "60bf7ae97a80e75e7387d909fa12d3fff57e20a3618990d606e6cd92a4a9d4be"
+ },
+ "split": "test"
+}

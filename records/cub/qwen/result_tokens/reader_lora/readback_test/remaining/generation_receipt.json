@@ -1,0 +1,83 @@
+{
+ "artifact": {
+  "path": "records/cub/qwen/result_tokens/reader_lora/readback_test/remaining/generations.jsonl",
+  "sha256": "025111a51c8bd2345ea4fe54d5e3a70966b7bf6e053df5e184c3fd59932b76d3"
+ },
+ "selection": {
+  "run": "runs/cub/qwen/result_tokens/reader_lora/readback",
+  "validation_adherence": 0.998330550918197,
+  "validation_n": 599,
+  "validation_result_n": 599,
+  "validation_no_token_count": 0,
+  "metric_version": "emitted_result_v2",
+  "validation_artifact": "records/cub/qwen/result_tokens/reader_lora/readback_validation/summary.json",
+  "validation_sha256": "ae326e46f95b9421350f48ba10826e3a68c031e516a4ae04991dcc892106be54",
+  "speaker_sha256": "aeef8f8cbb4e0ffe289810b798a8f3e4b96ad9065ccd3233c35da7e421d27e1c",
+  "frozen_at_utc": "2026-09-25T18:11:35.427809+00:00",
+  "candidates_considered": [
+   {
+    "backbone": "qwen",
+    "seed": 0,
+    "stage": "r1",
+    "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s0_r1.json",
+    "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s0_r1",
+    "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s0_r1_validation.json",
+    "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s0_r1_validation"
+   },
+   {
+    "backbone": "qwen",
+    "seed": 0,
+    "stage": "r2",
+    "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback.json",
+    "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback",
+    "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_validation.json",
+    "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_validation"
+   },
+   {
+    "backbone": "qwen",
+    "seed": 1,
+    "stage": "r1",
+    "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r1.json",
+    "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s1_r1",
+    "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r1_validation.json",
+    "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s1_r1_validation"
+   },
+   {
+    "backbone": "qwen",
+    "seed": 1,
+    "stage": "r2",
+    "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r2.json",
+    "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s1_r2",
+    "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r2_validation.json",
+    "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s1_r2_validation"
+   },
+   {
+    "backbone": "qwen",
+    "seed": 2,
+    "stage": "warm",
+    "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s2_warm.json",
+    "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s2_warm",
+    "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s2_warm_validation.json",
+    "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s2_warm_validation"
+   },
+   {
+    "backbone": "qwen",
+    "seed": 3,
+    "stage": "warm",
+    "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s3_warm.json",
+    "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s3_warm",
+    "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s3_warm_validation.json",
+    "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s3_warm_validation"
+   }
+  ]
+ },
+ "metrics": {
+  "n": 5794,
+  "n_with_token": 5794,
+  "no_token_count": 0,
+  "agreement": 0.9970659302726959,
+  "metric_version": "emitted_result_v2"
+ },
+ "seconds": 1538.4220824502409,
+ "completed_at_utc": "2026-09-25T18:37:36.242964+00:00"
+}

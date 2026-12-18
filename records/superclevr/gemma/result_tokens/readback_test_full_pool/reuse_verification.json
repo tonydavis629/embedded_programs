@@ -1,0 +1,15 @@
+{
+ "checked_n": 50,
+ "difference_ids": [],
+ "comparison": "exact generated text, program answer, emitted-result state",
+ "reused_n": 2000,
+ "source_summary": {
+  "path": "records/superclevr/gemma/result_tokens/readback_test/summary.json",
+  "sha256": "13636cfda32373c76ac6918e3ad1fb28c6205732513bccfbcdba15aa3a468a19"
+ },
+ "source_generations": {
+  "path": "records/superclevr/gemma/result_tokens/readback_test/generations.jsonl",
+  "sha256": "e4b860dc25f2fdfc5675959761b08e883bb621793ba5cd7a7dc35aeb8f62ff91"
+ },
+ "policy": "If any replay differs, regenerate the entire pool; never patch by reference answers."
+}

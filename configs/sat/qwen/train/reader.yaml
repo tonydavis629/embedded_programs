@@ -1,0 +1,36 @@
+run:
+  train_data: data/sat/splits/train.jsonl
+  output_dir: runs/sat/qwen/reader
+  base_model_name_or_path: models/qwen35_4b
+  model_family: qwen
+  eval_data: data/sat/splits/dev.jsonl
+  iid_lengths:
+  - 20
+  - 35
+  - 50
+  ood_lengths:
+  - 65
+  - 80
+  - 100
+  device: cuda:3
+  read_layer: 16
+  max_seq_len: 3600
+  epochs: 3
+  max_steps: 0
+  batch_size: 1
+  grad_accum: 8
+  empty_cache_every: 20
+  lr_lora: 0.0002
+  lr_head: 0.001
+  w_coref: 1.0
+  weight_decay: 0.0001
+  max_grad_norm: 1.0
+  warmup_steps: 40
+  head_hidden: 512
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  eval_every: 400
+  max_eval_per_len: 1000
+  seed: 20260602
+  local_files_only: true

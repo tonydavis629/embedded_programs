@@ -1,0 +1,101 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 128,
+   "acc": 0.1484375,
+   "ece": 0.2890625,
+   "binary_log_loss": Infinity,
+   "brier": 0.2890625,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 0.46153846153846156,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 0.28125,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.296875,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.19791666666666666,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.1484375,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.4375
+  },
+  "soft": {
+   "n": 128,
+   "acc": 0.171875,
+   "ece": 0.08136208401992917,
+   "binary_log_loss": 0.34339844759005284,
+   "brier": 0.12769958959938185,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 0.23076923076923078,
+     "min_conf": 0.6264611482620239
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 0.3125,
+     "min_conf": 0.3717155456542969
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.34375,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.22916666666666666,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.171875,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.4375
+  }
+ },
+ "seconds": 14.622812731191516,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (answer-only; no program supervision)",
+  "answer_supervised": true,
+  "program_supervised": false,
+  "direct_program_supervision": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "runs/superclevr/qwen/controls/no_lexical_prior_eval/step_0000256/validation.predictions.jsonl",
+  "sha256": "a4e2487d7432d030be1e99f005ae7bc31c559b07d2e7966ac316d57c30cd98ed"
+ },
+ "split": "validation"
+}

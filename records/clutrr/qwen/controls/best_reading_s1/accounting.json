@@ -1,0 +1,92 @@
+{
+ "step": 2048,
+ "active_operation": null,
+ "evaluation_seconds": 28.72030239738524,
+ "checkpoint_seconds": 2.752949284389615,
+ "checkpoints": [
+  {
+   "step": 0,
+   "path": "runs/clutrr/qwen/controls/best_reading_s1/checkpoints/step_0000000",
+   "seconds": 18.900213968008757,
+   "examples": 0,
+   "marks": [
+    "initial"
+   ]
+  },
+  {
+   "step": 32,
+   "path": "runs/clutrr/qwen/controls/best_reading_s1/checkpoints/step_0000032",
+   "seconds": 33.12965671904385,
+   "examples": 512,
+   "marks": [
+    "data_512"
+   ]
+  },
+  {
+   "step": 64,
+   "path": "runs/clutrr/qwen/controls/best_reading_s1/checkpoints/step_0000064",
+   "seconds": 42.87483165040612,
+   "examples": 1024,
+   "marks": [
+    "data_1024"
+   ]
+  },
+  {
+   "step": 128,
+   "path": "runs/clutrr/qwen/controls/best_reading_s1/checkpoints/step_0000128",
+   "seconds": 60.397807739675045,
+   "examples": 2048,
+   "marks": [
+    "data_2048"
+   ]
+  },
+  {
+   "step": 256,
+   "path": "runs/clutrr/qwen/controls/best_reading_s1/checkpoints/step_0000256",
+   "seconds": 94.51845486462116,
+   "examples": 4096,
+   "marks": [
+    "data_4096"
+   ]
+  },
+  {
+   "step": 512,
+   "path": "runs/clutrr/qwen/controls/best_reading_s1/checkpoints/step_0000512",
+   "seconds": 163.36446848139167,
+   "examples": 8192,
+   "marks": [
+    "data_8192"
+   ]
+  },
+  {
+   "step": 1024,
+   "path": "runs/clutrr/qwen/controls/best_reading_s1/checkpoints/step_0001024",
+   "seconds": 304.52624966204166,
+   "examples": 16384,
+   "marks": [
+    "data_16384"
+   ]
+  },
+  {
+   "step": 2048,
+   "path": "runs/clutrr/qwen/controls/best_reading_s1/checkpoints/step_0002048",
+   "seconds": 585.3262034822255,
+   "examples": 32768,
+   "marks": [
+    "data_32768",
+    "pilot_final"
+   ]
+  }
+ ],
+ "selection": [
+  {
+   "mark": "pilot_final",
+   "path": "runs/clutrr/qwen/controls/best_reading_s1/checkpoints/step_0002048",
+   "step": 2048,
+   "seconds": 585.3262034822255,
+   "validation_acc": 0.9921875
+  }
+ ],
+ "max_step_seconds": 3,
+ "operation_started_at": null
+}

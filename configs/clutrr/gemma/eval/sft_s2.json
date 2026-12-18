@@ -1,0 +1,14 @@
+{
+ "run_dir": "runs/clutrr/gemma/sft_s2",
+ "device": "cuda:1",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "base_identity": {
+  "path": "data/20261109_193000_baseline_seed_base_identity/gemma.json",
+  "sha256": "4525e8781432db9c5e03f444fdc4cc94ce706777bd73131d093aa9b173d27333"
+ },
+ "eval_batch": 64,
+ "inference_gen_batch": 64,
+ "data_presentations": 32768,
+ "output_dir": "runs/clutrr/gemma/eval/sft_s2"
+}

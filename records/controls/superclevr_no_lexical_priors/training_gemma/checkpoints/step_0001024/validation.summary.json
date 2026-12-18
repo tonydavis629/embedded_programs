@@ -1,0 +1,101 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 128,
+   "acc": 0.171875,
+   "ece": 0.265625,
+   "binary_log_loss": Infinity,
+   "brier": 0.265625,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 0.38461538461538464,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 0.46875,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.34375,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.22916666666666666,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.171875,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.4375
+  },
+  "soft": {
+   "n": 128,
+   "acc": 0.1796875,
+   "ece": 0.07927183480933309,
+   "binary_log_loss": 0.29464907935998763,
+   "brier": 0.10517005263086371,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 0.6153846153846154,
+     "min_conf": 0.656878650188446
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 0.46875,
+     "min_conf": 0.5804961919784546
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.359375,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.23958333333333334,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.1796875,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.4375
+  }
+ },
+ "seconds": 58.64125355519354,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (answer-only; no program supervision)",
+  "answer_supervised": true,
+  "program_supervised": false,
+  "direct_program_supervision": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "runs/superclevr/gemma/controls/no_lexical_prior_8192/checkpoints/step_0001024/validation.predictions.jsonl",
+  "sha256": "2ceb831444221e11d78beccd7203caa1a0a46ef611d1dd0f614e95140e51e14d"
+ },
+ "split": "validation"
+}

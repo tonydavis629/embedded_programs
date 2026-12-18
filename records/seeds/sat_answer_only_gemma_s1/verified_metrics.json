@@ -1,0 +1,45 @@
+{
+ "config": "configs/seeds/aggregation.json",
+ "status": "complete",
+ "result": {
+  "seed": 20260602,
+  "metrics": {
+   "ID": {
+    "commit": {
+     "n": 128,
+     "acc": 0.421875
+    },
+    "soft": {
+     "n": 128,
+     "acc": 0.421875
+    }
+   },
+   "Test": {
+    "commit": {
+     "n": 2100,
+     "acc": 0.4980952380952381
+    },
+    "soft": {
+     "n": 2100,
+     "acc": 0.4980952380952381
+    }
+   }
+  },
+  "source": {
+   "path": "runs/sat/gemma/eval/space_s1/summary.json",
+   "sha256": "1e1d177aa72fa6e9132e74bc2db7f4d77a42d65f8fcca5607b3457504ab26e89"
+  },
+  "checkpoint": {
+   "step": 400,
+   "path": "runs/sat/gemma/space_s1/checkpoints/step_0000400",
+   "seconds": 7575.639931192622,
+   "examples": 3200,
+   "marks": [
+    "data_3200",
+    "pilot_final"
+   ]
+  },
+  "base": "0ff049d84f71ac3fba4c17cadd0ab9b1602a2df7f859848b145b7afbbf9e1448"
+ },
+ "verified_at_utc": "2026-09-24T03:13:14.178766+00:00"
+}

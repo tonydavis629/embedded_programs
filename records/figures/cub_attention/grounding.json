@@ -1,0 +1,3416 @@
+{
+ "config": {
+  "split": "test",
+  "read_layer": 18,
+  "tag": "e2b",
+  "sigma": 1.0,
+  "n_perm": 200,
+  "batch": 192,
+  "seed": 0,
+  "limit": 0
+ },
+ "arms": {
+  "untrained": {
+   "accuracy": 0.08935280594594193,
+   "permuted": 0.10832209885120392,
+   "permuted_sd": 0.020941950380802155,
+   "rank": 0.48381933491306517,
+   "rank_permuted": 0.5189071893692017,
+   "rank_permuted_sd": 0.03414116054773331,
+   "n": 134411,
+   "accuracy_ci": [
+    0.0878329906883103,
+    0.09089036333458805
+   ],
+   "lift": -0.01896929290526199,
+   "z_vs_permuted": -0.9058035455308626,
+   "per_category": {
+    "bill_shape": {
+     "accuracy": 0.1668975055217743,
+     "n": 5776,
+     "centroid_err": 0.2923680245876312,
+     "spread_bits": 8.03357219696045
+    },
+    "wing_color": {
+     "accuracy": 0.05556541681289673,
+     "n": 5633,
+     "centroid_err": 0.16136853396892548,
+     "spread_bits": 8.03357219696045
+    },
+    "upperparts_color": {
+     "accuracy": 0.02789115719497204,
+     "n": 4410,
+     "centroid_err": 0.16914409399032593,
+     "spread_bits": 8.03357219696045
+    },
+    "underparts_color": {
+     "accuracy": 0.07604147493839264,
+     "n": 5497,
+     "centroid_err": 0.16152040660381317,
+     "spread_bits": 8.03357219696045
+    },
+    "breast_pattern": {
+     "accuracy": 0.14682981371879578,
+     "n": 5394,
+     "centroid_err": 0.1891452819108963,
+     "spread_bits": 8.03357219696045
+    },
+    "back_color": {
+     "accuracy": 0.008390022441744804,
+     "n": 4410,
+     "centroid_err": 0.16919204592704773,
+     "spread_bits": 8.03357219696045
+    },
+    "tail_shape": {
+     "accuracy": 0.13915137946605682,
+     "n": 5397,
+     "centroid_err": 0.42628213763237,
+     "spread_bits": 8.03357219696045
+    },
+    "upper_tail_color": {
+     "accuracy": 0.3820641040802002,
+     "n": 5397,
+     "centroid_err": 0.426108717918396,
+     "spread_bits": 8.03357219696045
+    },
+    "head_pattern": {
+     "accuracy": 0.16234439611434937,
+     "n": 5784,
+     "centroid_err": 0.1999301314353943,
+     "spread_bits": 8.03357219696045
+    },
+    "breast_color": {
+     "accuracy": 0.039673712104558945,
+     "n": 5394,
+     "centroid_err": 0.18913744390010834,
+     "spread_bits": 8.03357219696045
+    },
+    "throat_color": {
+     "accuracy": 0.03286713361740112,
+     "n": 5720,
+     "centroid_err": 0.22703474760055542,
+     "spread_bits": 8.03357219696045
+    },
+    "eye_color": {
+     "accuracy": 0.009959097020328045,
+     "n": 5623,
+     "centroid_err": 0.2537366449832916,
+     "spread_bits": 8.03357219696045
+    },
+    "bill_length": {
+     "accuracy": 0.0410318560898304,
+     "n": 5776,
+     "centroid_err": 0.29241451621055603,
+     "spread_bits": 8.03357219696045
+    },
+    "forehead_color": {
+     "accuracy": 0.06012269854545593,
+     "n": 5705,
+     "centroid_err": 0.28637897968292236,
+     "spread_bits": 8.03357219696045
+    },
+    "under_tail_color": {
+     "accuracy": 0.06077450513839722,
+     "n": 5397,
+     "centroid_err": 0.4261781573295593,
+     "spread_bits": 8.03357219696045
+    },
+    "nape_color": {
+     "accuracy": 0.09457755088806152,
+     "n": 5551,
+     "centroid_err": 0.209530308842659,
+     "spread_bits": 8.03357219696045
+    },
+    "belly_color": {
+     "accuracy": 0.17619328200817108,
+     "n": 5091,
+     "centroid_err": 0.18697671592235565,
+     "spread_bits": 8.03357219696045
+    },
+    "wing_shape": {
+     "accuracy": 0.06479673087596893,
+     "n": 5633,
+     "centroid_err": 0.16139349341392517,
+     "spread_bits": 8.03357219696045
+    },
+    "size": {
+     "accuracy": null,
+     "n": 0,
+     "centroid_err": null,
+     "spread_bits": 8.03357219696045
+    },
+    "shape": {
+     "accuracy": null,
+     "n": 0,
+     "centroid_err": null,
+     "spread_bits": 8.03357219696045
+    },
+    "back_pattern": {
+     "accuracy": 0.0072562359273433685,
+     "n": 4410,
+     "centroid_err": 0.1692068725824356,
+     "spread_bits": 8.03357219696045
+    },
+    "tail_pattern": {
+     "accuracy": 0.03946636989712715,
+     "n": 5397,
+     "centroid_err": 0.42621976137161255,
+     "spread_bits": 8.03357219696045
+    },
+    "belly_pattern": {
+     "accuracy": 0.016892556101083755,
+     "n": 5091,
+     "centroid_err": 0.18704810738563538,
+     "spread_bits": 8.03357219696045
+    },
+    "primary_color": {
+     "accuracy": null,
+     "n": 0,
+     "centroid_err": null,
+     "spread_bits": 8.03357219696045
+    },
+    "leg_color": {
+     "accuracy": 0.10841625183820724,
+     "n": 4824,
+     "centroid_err": 0.2535536587238312,
+     "spread_bits": 8.03357219696045
+    },
+    "bill_color": {
+     "accuracy": 0.06492382287979126,
+     "n": 5776,
+     "centroid_err": 0.2925420105457306,
+     "spread_bits": 8.03357219696045
+    },
+    "crown_color": {
+     "accuracy": 0.005446240305900574,
+     "n": 5692,
+     "centroid_err": 0.27735280990600586,
+     "spread_bits": 8.03357219696045
+    },
+    "wing_pattern": {
+     "accuracy": 0.2126753032207489,
+     "n": 5633,
+     "centroid_err": 0.16137990355491638,
+     "spread_bits": 8.03357219696045
+    }
+   },
+   "centroid_err": 0.2495824694633484,
+   "spread_local_bits": 8.033573150634766,
+   "spread_global_bits": 8.033573150634766,
+   "plain": {
+    "accuracy": 0.08880969563502987,
+    "permuted": 0.10392727702856064,
+    "permuted_sd": 0.018033303320407867,
+    "rank": 0.487288056781067,
+    "rank_permuted": 0.5130436420440674,
+    "rank_permuted_sd": 0.027209697291254997,
+    "n": 134411,
+    "accuracy_ci": [
+     0.08729408041231583,
+     0.09034307661146888
+    ],
+    "lift": -0.015117581393530768,
+    "z_vs_permuted": -0.8383145963292569,
+    "per_category": {
+     "bill_shape": {
+      "accuracy": 0.18957756459712982,
+      "n": 5776,
+      "centroid_err": 0.2923680245876312,
+      "spread_bits": 8.03357219696045
+     },
+     "wing_color": {
+      "accuracy": 0.05485531687736511,
+      "n": 5633,
+      "centroid_err": 0.16136853396892548,
+      "spread_bits": 8.03357219696045
+     },
+     "upperparts_color": {
+      "accuracy": 0.04285714402794838,
+      "n": 4410,
+      "centroid_err": 0.16914409399032593,
+      "spread_bits": 8.03357219696045
+     },
+     "underparts_color": {
+      "accuracy": 0.071129709482193,
+      "n": 5497,
+      "centroid_err": 0.16152040660381317,
+      "spread_bits": 8.03357219696045
+     },
+     "breast_pattern": {
+      "accuracy": 0.14349277317523956,
+      "n": 5394,
+      "centroid_err": 0.1891452819108963,
+      "spread_bits": 8.03357219696045
+     },
+     "back_color": {
+      "accuracy": 0.01541950087994337,
+      "n": 4410,
+      "centroid_err": 0.16919204592704773,
+      "spread_bits": 8.03357219696045
+     },
+     "tail_shape": {
+      "accuracy": 0.10969056934118271,
+      "n": 5397,
+      "centroid_err": 0.42628213763237,
+      "spread_bits": 8.03357219696045
+     },
+     "upper_tail_color": {
+      "accuracy": 0.20140819251537323,
+      "n": 5397,
+      "centroid_err": 0.426108717918396,
+      "spread_bits": 8.03357219696045
+     },
+     "head_pattern": {
+      "accuracy": 0.18205393850803375,
+      "n": 5784,
+      "centroid_err": 0.1999301314353943,
+      "spread_bits": 8.03357219696045
+     },
+     "breast_color": {
+      "accuracy": 0.03930293023586273,
+      "n": 5394,
+      "centroid_err": 0.18913744390010834,
+      "spread_bits": 8.03357219696045
+     },
+     "throat_color": {
+      "accuracy": 0.061713285744190216,
+      "n": 5720,
+      "centroid_err": 0.22703474760055542,
+      "spread_bits": 8.03357219696045
+     },
+     "eye_color": {
+      "accuracy": 0.013693757355213165,
+      "n": 5623,
+      "centroid_err": 0.2537366449832916,
+      "spread_bits": 8.03357219696045
+     },
+     "bill_length": {
+      "accuracy": 0.049861494451761246,
+      "n": 5776,
+      "centroid_err": 0.29241451621055603,
+      "spread_bits": 8.03357219696045
+     },
+     "forehead_color": {
+      "accuracy": 0.08133216202259064,
+      "n": 5705,
+      "centroid_err": 0.28637897968292236,
+      "spread_bits": 8.03357219696045
+     },
+     "under_tail_color": {
+      "accuracy": 0.04168982803821564,
+      "n": 5397,
+      "centroid_err": 0.4261781573295593,
+      "spread_bits": 8.03357219696045
+     },
+     "nape_color": {
+      "accuracy": 0.10772833973169327,
+      "n": 5551,
+      "centroid_err": 0.209530308842659,
+      "spread_bits": 8.03357219696045
+     },
+     "belly_color": {
+      "accuracy": 0.22156746685504913,
+      "n": 5091,
+      "centroid_err": 0.18697671592235565,
+      "spread_bits": 8.03357219696045
+     },
+     "wing_shape": {
+      "accuracy": 0.07047754526138306,
+      "n": 5633,
+      "centroid_err": 0.16139349341392517,
+      "spread_bits": 8.03357219696045
+     },
+     "size": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 8.03357219696045
+     },
+     "shape": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 8.03357219696045
+     },
+     "back_pattern": {
+      "accuracy": 0.010884353891015053,
+      "n": 4410,
+      "centroid_err": 0.1692068725824356,
+      "spread_bits": 8.03357219696045
+     },
+     "tail_pattern": {
+      "accuracy": 0.027607930824160576,
+      "n": 5397,
+      "centroid_err": 0.42621976137161255,
+      "spread_bits": 8.03357219696045
+     },
+     "belly_pattern": {
+      "accuracy": 0.020035356283187866,
+      "n": 5091,
+      "centroid_err": 0.18704810738563538,
+      "spread_bits": 8.03357219696045
+     },
+     "primary_color": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 8.03357219696045
+     },
+     "leg_color": {
+      "accuracy": 0.12728026509284973,
+      "n": 4824,
+      "centroid_err": 0.2535536587238312,
+      "spread_bits": 8.03357219696045
+     },
+     "bill_color": {
+      "accuracy": 0.09677977859973907,
+      "n": 5776,
+      "centroid_err": 0.2925420105457306,
+      "spread_bits": 8.03357219696045
+     },
+     "crown_color": {
+      "accuracy": 0.008959943428635597,
+      "n": 5692,
+      "centroid_err": 0.27735280990600586,
+      "spread_bits": 8.03357219696045
+     },
+     "wing_pattern": {
+      "accuracy": 0.19776317477226257,
+      "n": 5633,
+      "centroid_err": 0.16137990355491638,
+      "spread_bits": 8.03357219696045
+     }
+    },
+    "centroid_err": 0.2495824694633484,
+    "spread_local_bits": 8.033573150634766,
+    "spread_global_bits": 8.033573150634766
+   },
+   "cross_image": {
+    "accuracy": 0.10020757229691023,
+    "permuted": 0.11235222220420837,
+    "permuted_sd": 0.008887872099876404,
+    "rank": 0.4968817075053381,
+    "rank_permuted": 0.5338594913482666,
+    "rank_permuted_sd": 0.019468948245048523,
+    "n": 134411,
+    "accuracy_ci": [
+     0.09860720343462161,
+     0.10182521152511695
+    ],
+    "lift": -0.012144649907298147,
+    "z_vs_permuted": -1.3664294187432144,
+    "per_category": {
+     "bill_shape": {
+      "accuracy": 0.08933518081903458,
+      "n": 5776,
+      "centroid_err": 0.2923680245876312,
+      "spread_bits": 8.03357219696045
+     },
+     "wing_color": {
+      "accuracy": 0.09746138751506805,
+      "n": 5633,
+      "centroid_err": 0.16136853396892548,
+      "spread_bits": 8.03357219696045
+     },
+     "upperparts_color": {
+      "accuracy": 0.08072562515735626,
+      "n": 4410,
+      "centroid_err": 0.16914409399032593,
+      "spread_bits": 8.03357219696045
+     },
+     "underparts_color": {
+      "accuracy": 0.12625068426132202,
+      "n": 5497,
+      "centroid_err": 0.16152040660381317,
+      "spread_bits": 8.03357219696045
+     },
+     "breast_pattern": {
+      "accuracy": 0.11865035444498062,
+      "n": 5394,
+      "centroid_err": 0.1891452819108963,
+      "spread_bits": 8.03357219696045
+     },
+     "back_color": {
+      "accuracy": 0.028117913752794266,
+      "n": 4410,
+      "centroid_err": 0.16919204592704773,
+      "spread_bits": 8.03357219696045
+     },
+     "tail_shape": {
+      "accuracy": 0.15304799377918243,
+      "n": 5397,
+      "centroid_err": 0.42628213763237,
+      "spread_bits": 8.03357219696045
+     },
+     "upper_tail_color": {
+      "accuracy": 0.4256068170070648,
+      "n": 5397,
+      "centroid_err": 0.426108717918396,
+      "spread_bits": 8.03357219696045
+     },
+     "head_pattern": {
+      "accuracy": 0.271784245967865,
+      "n": 5784,
+      "centroid_err": 0.1999301314353943,
+      "spread_bits": 8.03357219696045
+     },
+     "breast_color": {
+      "accuracy": 0.0839821994304657,
+      "n": 5394,
+      "centroid_err": 0.18913744390010834,
+      "spread_bits": 8.03357219696045
+     },
+     "throat_color": {
+      "accuracy": 0.04842657223343849,
+      "n": 5720,
+      "centroid_err": 0.22703474760055542,
+      "spread_bits": 8.03357219696045
+     },
+     "eye_color": {
+      "accuracy": 0.02383069507777691,
+      "n": 5623,
+      "centroid_err": 0.2537366449832916,
+      "spread_bits": 8.03357219696045
+     },
+     "bill_length": {
+      "accuracy": 0.0550554022192955,
+      "n": 5776,
+      "centroid_err": 0.29241451621055603,
+      "spread_bits": 8.03357219696045
+     },
+     "forehead_color": {
+      "accuracy": 0.03716038540005684,
+      "n": 5705,
+      "centroid_err": 0.28637897968292236,
+      "spread_bits": 8.03357219696045
+     },
+     "under_tail_color": {
+      "accuracy": 0.12266073375940323,
+      "n": 5397,
+      "centroid_err": 0.4261781573295593,
+      "spread_bits": 8.03357219696045
+     },
+     "nape_color": {
+      "accuracy": 0.07097820192575455,
+      "n": 5551,
+      "centroid_err": 0.209530308842659,
+      "spread_bits": 8.03357219696045
+     },
+     "belly_color": {
+      "accuracy": 0.04576703906059265,
+      "n": 5091,
+      "centroid_err": 0.18697671592235565,
+      "spread_bits": 8.03357219696045
+     },
+     "wing_shape": {
+      "accuracy": 0.08361441642045975,
+      "n": 5633,
+      "centroid_err": 0.16139349341392517,
+      "spread_bits": 8.03357219696045
+     },
+     "size": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 8.03357219696045
+     },
+     "shape": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 8.03357219696045
+     },
+     "back_pattern": {
+      "accuracy": 0.022448979318141937,
+      "n": 4410,
+      "centroid_err": 0.1692068725824356,
+      "spread_bits": 8.03357219696045
+     },
+     "tail_pattern": {
+      "accuracy": 0.10339077562093735,
+      "n": 5397,
+      "centroid_err": 0.42621976137161255,
+      "spread_bits": 8.03357219696045
+     },
+     "belly_pattern": {
+      "accuracy": 0.03260656073689461,
+      "n": 5091,
+      "centroid_err": 0.18704810738563538,
+      "spread_bits": 8.03357219696045
+     },
+     "primary_color": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 8.03357219696045
+     },
+     "leg_color": {
+      "accuracy": 0.12002487480640411,
+      "n": 4824,
+      "centroid_err": 0.2535536587238312,
+      "spread_bits": 8.03357219696045
+     },
+     "bill_color": {
+      "accuracy": 0.04224376752972603,
+      "n": 5776,
+      "centroid_err": 0.2925420105457306,
+      "spread_bits": 8.03357219696045
+     },
+     "crown_color": {
+      "accuracy": 0.024771608412265778,
+      "n": 5692,
+      "centroid_err": 0.27735280990600586,
+      "spread_bits": 8.03357219696045
+     },
+     "wing_pattern": {
+      "accuracy": 0.16935913264751434,
+      "n": 5633,
+      "centroid_err": 0.16137990355491638,
+      "spread_bits": 8.03357219696045
+     }
+    },
+    "centroid_err": 0.2495824694633484,
+    "spread_local_bits": 8.033573150634766,
+    "spread_global_bits": 8.033573150634766
+   },
+   "species_accuracy": 0.0053503625094890594,
+   "checkpoint": null,
+   "rule": "tool"
+  },
+  "grpo_0/1": {
+   "accuracy": 0.08767139594229639,
+   "permuted": 0.10680308192968369,
+   "permuted_sd": 0.019717561081051826,
+   "rank": 0.4798342397571627,
+   "rank_permuted": 0.5162656307220459,
+   "rank_permuted_sd": 0.037188686430454254,
+   "n": 134411,
+   "accuracy_ci": [
+    0.08616463926345194,
+    0.0891959678917935
+   ],
+   "lift": -0.019131685987387292,
+   "z_vs_permuted": -0.9702866347792097,
+   "per_category": {
+    "bill_shape": {
+     "accuracy": 0.4120498597621918,
+     "n": 5776,
+     "centroid_err": 0.31025299429893494,
+     "spread_bits": 8.005754470825195
+    },
+    "wing_color": {
+     "accuracy": 0.03266465291380882,
+     "n": 5633,
+     "centroid_err": 0.16918601095676422,
+     "spread_bits": 7.984096050262451
+    },
+    "upperparts_color": {
+     "accuracy": 0.0684807226061821,
+     "n": 4410,
+     "centroid_err": 0.19879832863807678,
+     "spread_bits": 7.953454494476318
+    },
+    "underparts_color": {
+     "accuracy": 0.015644896775484085,
+     "n": 5497,
+     "centroid_err": 0.15150006115436554,
+     "spread_bits": 7.9927778244018555
+    },
+    "breast_pattern": {
+     "accuracy": 0.11902113258838654,
+     "n": 5394,
+     "centroid_err": 0.19762879610061646,
+     "spread_bits": 7.902617931365967
+    },
+    "back_color": {
+     "accuracy": 0.005215419456362724,
+     "n": 4410,
+     "centroid_err": 0.16834184527397156,
+     "spread_bits": 8.033090591430664
+    },
+    "tail_shape": {
+     "accuracy": 0.03965165838599205,
+     "n": 5397,
+     "centroid_err": 0.4091426432132721,
+     "spread_bits": 7.979172706604004
+    },
+    "upper_tail_color": {
+     "accuracy": 0.06151565536856651,
+     "n": 5397,
+     "centroid_err": 0.4002440273761749,
+     "spread_bits": 7.881705284118652
+    },
+    "head_pattern": {
+     "accuracy": 0.09595435857772827,
+     "n": 5784,
+     "centroid_err": 0.24568699300289154,
+     "spread_bits": 7.922231674194336
+    },
+    "breast_color": {
+     "accuracy": 0.010196514427661896,
+     "n": 5394,
+     "centroid_err": 0.1889887899160385,
+     "spread_bits": 8.02762508392334
+    },
+    "throat_color": {
+     "accuracy": 0.003321678377687931,
+     "n": 5720,
+     "centroid_err": 0.23666422069072723,
+     "spread_bits": 8.022783279418945
+    },
+    "eye_color": {
+     "accuracy": 0.024008536711335182,
+     "n": 5623,
+     "centroid_err": 0.29160693287849426,
+     "spread_bits": 7.9471259117126465
+    },
+    "bill_length": {
+     "accuracy": 0.007271468173712492,
+     "n": 5776,
+     "centroid_err": 0.37971797585487366,
+     "spread_bits": 7.545746803283691
+    },
+    "forehead_color": {
+     "accuracy": 0.002278702799230814,
+     "n": 5705,
+     "centroid_err": 0.32161304354667664,
+     "spread_bits": 7.9575700759887695
+    },
+    "under_tail_color": {
+     "accuracy": 0.06688901036977768,
+     "n": 5397,
+     "centroid_err": 0.41302984952926636,
+     "spread_bits": 8.00398063659668
+    },
+    "nape_color": {
+     "accuracy": 0.03206629306077957,
+     "n": 5551,
+     "centroid_err": 0.24972788989543915,
+     "spread_bits": 7.942131042480469
+    },
+    "belly_color": {
+     "accuracy": 0.020035356283187866,
+     "n": 5091,
+     "centroid_err": 0.1714521199464798,
+     "spread_bits": 8.009539604187012
+    },
+    "wing_shape": {
+     "accuracy": 0.039233092218637466,
+     "n": 5633,
+     "centroid_err": 0.16259145736694336,
+     "spread_bits": 8.014001846313477
+    },
+    "size": {
+     "accuracy": null,
+     "n": 0,
+     "centroid_err": null,
+     "spread_bits": 5.467179298400879
+    },
+    "shape": {
+     "accuracy": null,
+     "n": 0,
+     "centroid_err": null,
+     "spread_bits": 7.980317115783691
+    },
+    "back_pattern": {
+     "accuracy": 0.08276644349098206,
+     "n": 4410,
+     "centroid_err": 0.2302091270685196,
+     "spread_bits": 7.761521816253662
+    },
+    "tail_pattern": {
+     "accuracy": 0.07411524653434753,
+     "n": 5397,
+     "centroid_err": 0.40474358201026917,
+     "spread_bits": 7.938133239746094
+    },
+    "belly_pattern": {
+     "accuracy": 0.020624632015824318,
+     "n": 5091,
+     "centroid_err": 0.16527974605560303,
+     "spread_bits": 7.963836669921875
+    },
+    "primary_color": {
+     "accuracy": null,
+     "n": 0,
+     "centroid_err": null,
+     "spread_bits": 7.995016574859619
+    },
+    "leg_color": {
+     "accuracy": 0.2582918703556061,
+     "n": 4824,
+     "centroid_err": 0.20810222625732422,
+     "spread_bits": 7.929422378540039
+    },
+    "bill_color": {
+     "accuracy": 0.3630540072917938,
+     "n": 5776,
+     "centroid_err": 0.2917756736278534,
+     "spread_bits": 8.03348445892334
+    },
+    "crown_color": {
+     "accuracy": 0.2702037990093231,
+     "n": 5692,
+     "centroid_err": 0.24962550401687622,
+     "spread_bits": 7.949449062347412
+    },
+    "wing_pattern": {
+     "accuracy": 0.03355228155851364,
+     "n": 5633,
+     "centroid_err": 0.1635870784521103,
+     "spread_bits": 7.99884557723999
+    }
+   },
+   "centroid_err": 0.25719499588012695,
+   "spread_local_bits": 7.948004245758057,
+   "spread_global_bits": 7.1475043296813965,
+   "plain": {
+    "accuracy": 0.09140620931322585,
+    "permuted": 0.10305135697126389,
+    "permuted_sd": 0.0125265559181571,
+    "rank": 0.5259009679267321,
+    "rank_permuted": 0.5360219478607178,
+    "rank_permuted_sd": 0.024755392223596573,
+    "n": 134411,
+    "accuracy_ci": [
+     0.089870666823969,
+     0.09295940463723415
+    ],
+    "lift": -0.011645147658038035,
+    "z_vs_permuted": -0.9296368238901584,
+    "per_category": {
+     "bill_shape": {
+      "accuracy": 0.0041551245376467705,
+      "n": 5776,
+      "centroid_err": 0.31025299429893494,
+      "spread_bits": 8.005754470825195
+     },
+     "wing_color": {
+      "accuracy": 0.03479495644569397,
+      "n": 5633,
+      "centroid_err": 0.16918601095676422,
+      "spread_bits": 7.984096050262451
+     },
+     "upperparts_color": {
+      "accuracy": 0.08004534989595413,
+      "n": 4410,
+      "centroid_err": 0.19879832863807678,
+      "spread_bits": 7.953454494476318
+     },
+     "underparts_color": {
+      "accuracy": 0.15699473023414612,
+      "n": 5497,
+      "centroid_err": 0.15150006115436554,
+      "spread_bits": 7.9927778244018555
+     },
+     "breast_pattern": {
+      "accuracy": 0.08453837782144547,
+      "n": 5394,
+      "centroid_err": 0.19762879610061646,
+      "spread_bits": 7.902617931365967
+     },
+     "back_color": {
+      "accuracy": 0.014285714365541935,
+      "n": 4410,
+      "centroid_err": 0.16834184527397156,
+      "spread_bits": 8.033090591430664
+     },
+     "tail_shape": {
+      "accuracy": 0.0965351089835167,
+      "n": 5397,
+      "centroid_err": 0.4091426432132721,
+      "spread_bits": 7.979172706604004
+     },
+     "upper_tail_color": {
+      "accuracy": 0.10783768445253372,
+      "n": 5397,
+      "centroid_err": 0.4002440273761749,
+      "spread_bits": 7.881705284118652
+     },
+     "head_pattern": {
+      "accuracy": 0.02610650099813938,
+      "n": 5784,
+      "centroid_err": 0.24568699300289154,
+      "spread_bits": 7.922231674194336
+     },
+     "breast_color": {
+      "accuracy": 0.040600668638944626,
+      "n": 5394,
+      "centroid_err": 0.1889887899160385,
+      "spread_bits": 8.02762508392334
+     },
+     "throat_color": {
+      "accuracy": 0.008041958324611187,
+      "n": 5720,
+      "centroid_err": 0.23666422069072723,
+      "spread_bits": 8.022783279418945
+     },
+     "eye_color": {
+      "accuracy": 0.0017784100491553545,
+      "n": 5623,
+      "centroid_err": 0.29160693287849426,
+      "spread_bits": 7.9471259117126465
+     },
+     "bill_length": {
+      "accuracy": 0.006405817344784737,
+      "n": 5776,
+      "centroid_err": 0.37971797585487366,
+      "spread_bits": 7.545746803283691
+     },
+     "forehead_color": {
+      "accuracy": 0.0,
+      "n": 5705,
+      "centroid_err": 0.32161304354667664,
+      "spread_bits": 7.9575700759887695
+     },
+     "under_tail_color": {
+      "accuracy": 0.0956086739897728,
+      "n": 5397,
+      "centroid_err": 0.41302984952926636,
+      "spread_bits": 8.00398063659668
+     },
+     "nape_color": {
+      "accuracy": 0.01837506704032421,
+      "n": 5551,
+      "centroid_err": 0.24972788989543915,
+      "spread_bits": 7.942131042480469
+     },
+     "belly_color": {
+      "accuracy": 0.08524847775697708,
+      "n": 5091,
+      "centroid_err": 0.1714521199464798,
+      "spread_bits": 8.009539604187012
+     },
+     "wing_shape": {
+      "accuracy": 0.24232202768325806,
+      "n": 5633,
+      "centroid_err": 0.16259145736694336,
+      "spread_bits": 8.014001846313477
+     },
+     "size": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 5.467179298400879
+     },
+     "shape": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 7.980317115783691
+     },
+     "back_pattern": {
+      "accuracy": 0.08276644349098206,
+      "n": 4410,
+      "centroid_err": 0.2302091270685196,
+      "spread_bits": 7.761521816253662
+     },
+     "tail_pattern": {
+      "accuracy": 0.10913470387458801,
+      "n": 5397,
+      "centroid_err": 0.40474358201026917,
+      "spread_bits": 7.938133239746094
+     },
+     "belly_pattern": {
+      "accuracy": 0.07601650059223175,
+      "n": 5091,
+      "centroid_err": 0.16527974605560303,
+      "spread_bits": 7.963836669921875
+     },
+     "primary_color": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 7.995016574859619
+     },
+     "leg_color": {
+      "accuracy": 0.4317993223667145,
+      "n": 4824,
+      "centroid_err": 0.20810222625732422,
+      "spread_bits": 7.929422378540039
+     },
+     "bill_color": {
+      "accuracy": 0.00779085885733366,
+      "n": 5776,
+      "centroid_err": 0.2917756736278534,
+      "spread_bits": 8.03348445892334
+     },
+     "crown_color": {
+      "accuracy": 0.22698524594306946,
+      "n": 5692,
+      "centroid_err": 0.24962550401687622,
+      "spread_bits": 7.949449062347412
+     },
+     "wing_pattern": {
+      "accuracy": 0.2817326486110687,
+      "n": 5633,
+      "centroid_err": 0.1635870784521103,
+      "spread_bits": 7.99884557723999
+     }
+    },
+    "centroid_err": 0.25719499588012695,
+    "spread_local_bits": 7.948004245758057,
+    "spread_global_bits": 7.1475043296813965
+   },
+   "cross_image": {
+    "accuracy": 0.09252218940414103,
+    "permuted": 0.10619108378887177,
+    "permuted_sd": 0.010237776674330235,
+    "rank": 0.4926934690985113,
+    "rank_permuted": 0.5129806995391846,
+    "rank_permuted_sd": 0.013109991326928139,
+    "n": 134411,
+    "accuracy_ci": [
+     0.09097819872686075,
+     0.0940837843964975
+    ],
+    "lift": -0.013668894384730734,
+    "z_vs_permuted": -1.33514285567525,
+    "per_category": {
+     "bill_shape": {
+      "accuracy": 0.1521814465522766,
+      "n": 5776,
+      "centroid_err": 0.31025299429893494,
+      "spread_bits": 8.005754470825195
+     },
+     "wing_color": {
+      "accuracy": 0.08024143427610397,
+      "n": 5633,
+      "centroid_err": 0.16918601095676422,
+      "spread_bits": 7.984096050262451
+     },
+     "upperparts_color": {
+      "accuracy": 0.05532879754900932,
+      "n": 4410,
+      "centroid_err": 0.19879832863807678,
+      "spread_bits": 7.953454494476318
+     },
+     "underparts_color": {
+      "accuracy": 0.07731489837169647,
+      "n": 5497,
+      "centroid_err": 0.15150006115436554,
+      "spread_bits": 7.9927778244018555
+     },
+     "breast_pattern": {
+      "accuracy": 0.12180200219154358,
+      "n": 5394,
+      "centroid_err": 0.19762879610061646,
+      "spread_bits": 7.902617931365967
+     },
+     "back_color": {
+      "accuracy": 0.06712017953395844,
+      "n": 4410,
+      "centroid_err": 0.16834184527397156,
+      "spread_bits": 8.033090591430664
+     },
+     "tail_shape": {
+      "accuracy": 0.05503057315945625,
+      "n": 5397,
+      "centroid_err": 0.4091426432132721,
+      "spread_bits": 7.979172706604004
+     },
+     "upper_tail_color": {
+      "accuracy": 0.18436168134212494,
+      "n": 5397,
+      "centroid_err": 0.4002440273761749,
+      "spread_bits": 7.881705284118652
+     },
+     "head_pattern": {
+      "accuracy": 0.09681881219148636,
+      "n": 5784,
+      "centroid_err": 0.24568699300289154,
+      "spread_bits": 7.922231674194336
+     },
+     "breast_color": {
+      "accuracy": 0.028735632076859474,
+      "n": 5394,
+      "centroid_err": 0.1889887899160385,
+      "spread_bits": 8.02762508392334
+     },
+     "throat_color": {
+      "accuracy": 0.020454544574022293,
+      "n": 5720,
+      "centroid_err": 0.23666422069072723,
+      "spread_bits": 8.022783279418945
+     },
+     "eye_color": {
+      "accuracy": 0.018317624926567078,
+      "n": 5623,
+      "centroid_err": 0.29160693287849426,
+      "spread_bits": 7.9471259117126465
+     },
+     "bill_length": {
+      "accuracy": 0.0289127416908741,
+      "n": 5776,
+      "centroid_err": 0.37971797585487366,
+      "spread_bits": 7.545746803283691
+     },
+     "forehead_color": {
+      "accuracy": 0.019281331449747086,
+      "n": 5705,
+      "centroid_err": 0.32161304354667664,
+      "spread_bits": 7.9575700759887695
+     },
+     "under_tail_color": {
+      "accuracy": 0.079488605260849,
+      "n": 5397,
+      "centroid_err": 0.41302984952926636,
+      "spread_bits": 8.00398063659668
+     },
+     "nape_color": {
+      "accuracy": 0.03188614547252655,
+      "n": 5551,
+      "centroid_err": 0.24972788989543915,
+      "spread_bits": 7.942131042480469
+     },
+     "belly_color": {
+      "accuracy": 0.025535257533192635,
+      "n": 5091,
+      "centroid_err": 0.1714521199464798,
+      "spread_bits": 8.009539604187012
+     },
+     "wing_shape": {
+      "accuracy": 0.09231315553188324,
+      "n": 5633,
+      "centroid_err": 0.16259145736694336,
+      "spread_bits": 8.014001846313477
+     },
+     "size": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 5.467179298400879
+     },
+     "shape": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 7.980317115783691
+     },
+     "back_pattern": {
+      "accuracy": 0.043990928679704666,
+      "n": 4410,
+      "centroid_err": 0.2302091270685196,
+      "spread_bits": 7.761521816253662
+     },
+     "tail_pattern": {
+      "accuracy": 0.14860107004642487,
+      "n": 5397,
+      "centroid_err": 0.40474358201026917,
+      "spread_bits": 7.938133239746094
+     },
+     "belly_pattern": {
+      "accuracy": 0.07483795285224915,
+      "n": 5091,
+      "centroid_err": 0.16527974605560303,
+      "spread_bits": 7.963836669921875
+     },
+     "primary_color": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 7.995016574859619
+     },
+     "leg_color": {
+      "accuracy": 0.2512437701225281,
+      "n": 4824,
+      "centroid_err": 0.20810222625732422,
+      "spread_bits": 7.929422378540039
+     },
+     "bill_color": {
+      "accuracy": 0.17382271587848663,
+      "n": 5776,
+      "centroid_err": 0.2917756736278534,
+      "spread_bits": 8.03348445892334
+     },
+     "crown_color": {
+      "accuracy": 0.2726633846759796,
+      "n": 5692,
+      "centroid_err": 0.24962550401687622,
+      "spread_bits": 7.949449062347412
+     },
+     "wing_pattern": {
+      "accuracy": 0.10260961949825287,
+      "n": 5633,
+      "centroid_err": 0.1635870784521103,
+      "spread_bits": 7.99884557723999
+     }
+    },
+    "centroid_err": 0.25719499588012695,
+    "spread_local_bits": 7.948004245758057,
+    "spread_global_bits": 7.1475043296813965
+   },
+   "species_accuracy": 0.011563686653971672,
+   "checkpoint": "cub15_tool_grpo_L18_e2b",
+   "rule": "tool"
+  },
+  "grpo_shaped": {
+   "accuracy": 0.14338112208078208,
+   "permuted": 0.10340716689825058,
+   "permuted_sd": 0.025045614689588547,
+   "rank": 0.6396660708572959,
+   "rank_permuted": 0.5069862604141235,
+   "rank_permuted_sd": 0.04425192251801491,
+   "n": 134411,
+   "accuracy_ci": [
+    0.14151153657226234,
+    0.145266106181997
+   ],
+   "lift": 0.039973955182531495,
+   "z_vs_permuted": 1.5960460814383068,
+   "per_category": {
+    "bill_shape": {
+     "accuracy": 0.08500692248344421,
+     "n": 5776,
+     "centroid_err": 0.2463359534740448,
+     "spread_bits": 7.047930717468262
+    },
+    "wing_color": {
+     "accuracy": 0.417184442281723,
+     "n": 5633,
+     "centroid_err": 0.12164163589477539,
+     "spread_bits": 6.968075752258301
+    },
+    "upperparts_color": {
+     "accuracy": 0.0843537449836731,
+     "n": 4410,
+     "centroid_err": 0.1264265477657318,
+     "spread_bits": 6.660045623779297
+    },
+    "underparts_color": {
+     "accuracy": 0.1859195977449417,
+     "n": 5497,
+     "centroid_err": 0.13170477747917175,
+     "spread_bits": 5.692521095275879
+    },
+    "breast_pattern": {
+     "accuracy": 0.22358176112174988,
+     "n": 5394,
+     "centroid_err": 0.14142237603664398,
+     "spread_bits": 6.134167671203613
+    },
+    "back_color": {
+     "accuracy": 0.20612244307994843,
+     "n": 4410,
+     "centroid_err": 0.12018417567014694,
+     "spread_bits": 6.462573051452637
+    },
+    "tail_shape": {
+     "accuracy": 0.026496201753616333,
+     "n": 5397,
+     "centroid_err": 0.42378637194633484,
+     "spread_bits": 6.631446361541748
+    },
+    "upper_tail_color": {
+     "accuracy": 0.37205854058265686,
+     "n": 5397,
+     "centroid_err": 0.41649919748306274,
+     "spread_bits": 7.217765808105469
+    },
+    "head_pattern": {
+     "accuracy": 0.20159059762954712,
+     "n": 5784,
+     "centroid_err": 0.1493384689092636,
+     "spread_bits": 6.438340663909912
+    },
+    "breast_color": {
+     "accuracy": 0.10233592987060547,
+     "n": 5394,
+     "centroid_err": 0.14641350507736206,
+     "spread_bits": 6.882801532745361
+    },
+    "throat_color": {
+     "accuracy": 0.05821678414940834,
+     "n": 5720,
+     "centroid_err": 0.1826051026582718,
+     "spread_bits": 6.733858585357666
+    },
+    "eye_color": {
+     "accuracy": 0.0016005691140890121,
+     "n": 5623,
+     "centroid_err": 0.20647677779197693,
+     "spread_bits": 7.78909158706665
+    },
+    "bill_length": {
+     "accuracy": 0.014889196492731571,
+     "n": 5776,
+     "centroid_err": 0.275349885225296,
+     "spread_bits": 6.421803951263428
+    },
+    "forehead_color": {
+     "accuracy": 0.06310254335403442,
+     "n": 5705,
+     "centroid_err": 0.2444431334733963,
+     "spread_bits": 6.106683731079102
+    },
+    "under_tail_color": {
+     "accuracy": 0.38651102781295776,
+     "n": 5397,
+     "centroid_err": 0.393497496843338,
+     "spread_bits": 7.253599643707275
+    },
+    "nape_color": {
+     "accuracy": 0.14772112667560577,
+     "n": 5551,
+     "centroid_err": 0.14920146763324738,
+     "spread_bits": 6.139886856079102
+    },
+    "belly_color": {
+     "accuracy": 0.1469259411096573,
+     "n": 5091,
+     "centroid_err": 0.15169058740139008,
+     "spread_bits": 5.3119611740112305
+    },
+    "wing_shape": {
+     "accuracy": 0.048641931265592575,
+     "n": 5633,
+     "centroid_err": 0.13132548332214355,
+     "spread_bits": 6.682324409484863
+    },
+    "size": {
+     "accuracy": null,
+     "n": 0,
+     "centroid_err": null,
+     "spread_bits": 7.538428783416748
+    },
+    "shape": {
+     "accuracy": null,
+     "n": 0,
+     "centroid_err": null,
+     "spread_bits": 6.846022129058838
+    },
+    "back_pattern": {
+     "accuracy": 0.04625850170850754,
+     "n": 4410,
+     "centroid_err": 0.118476502597332,
+     "spread_bits": 6.144112586975098
+    },
+    "tail_pattern": {
+     "accuracy": 0.22957198321819305,
+     "n": 5397,
+     "centroid_err": 0.3909112513065338,
+     "spread_bits": 6.86955451965332
+    },
+    "belly_pattern": {
+     "accuracy": 0.005696326959878206,
+     "n": 5091,
+     "centroid_err": 0.153169646859169,
+     "spread_bits": 7.156304359436035
+    },
+    "primary_color": {
+     "accuracy": null,
+     "n": 0,
+     "centroid_err": null,
+     "spread_bits": 5.142394542694092
+    },
+    "leg_color": {
+     "accuracy": 0.2153814285993576,
+     "n": 4824,
+     "centroid_err": 0.23212112486362457,
+     "spread_bits": 7.047146797180176
+    },
+    "bill_color": {
+     "accuracy": 0.04536011070013046,
+     "n": 5776,
+     "centroid_err": 0.28634461760520935,
+     "spread_bits": 6.862330436706543
+    },
+    "crown_color": {
+     "accuracy": 0.06254392117261887,
+     "n": 5692,
+     "centroid_err": 0.20468510687351227,
+     "spread_bits": 5.766242027282715
+    },
+    "wing_pattern": {
+     "accuracy": 0.21445055305957794,
+     "n": 5633,
+     "centroid_err": 0.12570820748806,
+     "spread_bits": 3.774533987045288
+    }
+   },
+   "centroid_err": 0.21266311407089233,
+   "spread_local_bits": 6.487804412841797,
+   "spread_global_bits": 6.50894832611084,
+   "plain": {
+    "accuracy": 0.1170588716697294,
+    "permuted": 0.09732760488986969,
+    "permuted_sd": 0.01434560026973486,
+    "rank": 0.5339902542388644,
+    "rank_permuted": 0.5014299154281616,
+    "rank_permuted_sd": 0.015010088682174683,
+    "n": 134411,
+    "accuracy_ci": [
+     0.11534473040654185,
+     0.11878955201214021
+    ],
+    "lift": 0.019731266779859716,
+    "z_vs_permuted": 1.3754228759243405,
+    "per_category": {
+     "bill_shape": {
+      "accuracy": 0.01315789483487606,
+      "n": 5776,
+      "centroid_err": 0.2463359534740448,
+      "spread_bits": 7.047930717468262
+     },
+     "wing_color": {
+      "accuracy": 0.496715784072876,
+      "n": 5633,
+      "centroid_err": 0.12164163589477539,
+      "spread_bits": 6.968075752258301
+     },
+     "upperparts_color": {
+      "accuracy": 0.13832199573516846,
+      "n": 4410,
+      "centroid_err": 0.1264265477657318,
+      "spread_bits": 6.660045623779297
+     },
+     "underparts_color": {
+      "accuracy": 0.17736947536468506,
+      "n": 5497,
+      "centroid_err": 0.13170477747917175,
+      "spread_bits": 5.692521095275879
+     },
+     "breast_pattern": {
+      "accuracy": 0.17630700767040253,
+      "n": 5394,
+      "centroid_err": 0.14142237603664398,
+      "spread_bits": 6.134167671203613
+     },
+     "back_color": {
+      "accuracy": 0.16938775777816772,
+      "n": 4410,
+      "centroid_err": 0.12018417567014694,
+      "spread_bits": 6.462573051452637
+     },
+     "tail_shape": {
+      "accuracy": 0.00018528812506701797,
+      "n": 5397,
+      "centroid_err": 0.42378637194633484,
+      "spread_bits": 6.631446361541748
+     },
+     "upper_tail_color": {
+      "accuracy": 0.0011117287212982774,
+      "n": 5397,
+      "centroid_err": 0.41649919748306274,
+      "spread_bits": 7.217765808105469
+     },
+     "head_pattern": {
+      "accuracy": 0.24464038014411926,
+      "n": 5784,
+      "centroid_err": 0.1493384689092636,
+      "spread_bits": 6.438340663909912
+     },
+     "breast_color": {
+      "accuracy": 0.1331108659505844,
+      "n": 5394,
+      "centroid_err": 0.14641350507736206,
+      "spread_bits": 6.882801532745361
+     },
+     "throat_color": {
+      "accuracy": 0.20262238383293152,
+      "n": 5720,
+      "centroid_err": 0.1826051026582718,
+      "spread_bits": 6.733858585357666
+     },
+     "eye_color": {
+      "accuracy": 0.28579050302505493,
+      "n": 5623,
+      "centroid_err": 0.20647677779197693,
+      "spread_bits": 7.78909158706665
+     },
+     "bill_length": {
+      "accuracy": 0.004847645293921232,
+      "n": 5776,
+      "centroid_err": 0.275349885225296,
+      "spread_bits": 6.421803951263428
+     },
+     "forehead_color": {
+      "accuracy": 0.017703767865896225,
+      "n": 5705,
+      "centroid_err": 0.2444431334733963,
+      "spread_bits": 6.106683731079102
+     },
+     "under_tail_color": {
+      "accuracy": 0.015378913842141628,
+      "n": 5397,
+      "centroid_err": 0.393497496843338,
+      "spread_bits": 7.253599643707275
+     },
+     "nape_color": {
+      "accuracy": 0.1988830864429474,
+      "n": 5551,
+      "centroid_err": 0.14920146763324738,
+      "spread_bits": 6.139886856079102
+     },
+     "belly_color": {
+      "accuracy": 0.04498133808374405,
+      "n": 5091,
+      "centroid_err": 0.15169058740139008,
+      "spread_bits": 5.3119611740112305
+     },
+     "wing_shape": {
+      "accuracy": 0.17397479712963104,
+      "n": 5633,
+      "centroid_err": 0.13132548332214355,
+      "spread_bits": 6.682324409484863
+     },
+     "size": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 7.538428783416748
+     },
+     "shape": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 6.846022129058838
+     },
+     "back_pattern": {
+      "accuracy": 0.1260771006345749,
+      "n": 4410,
+      "centroid_err": 0.118476502597332,
+      "spread_bits": 6.144112586975098
+     },
+     "tail_pattern": {
+      "accuracy": 0.010376134887337685,
+      "n": 5397,
+      "centroid_err": 0.3909112513065338,
+      "spread_bits": 6.86955451965332
+     },
+     "belly_pattern": {
+      "accuracy": 0.011785503476858139,
+      "n": 5091,
+      "centroid_err": 0.153169646859169,
+      "spread_bits": 7.156304359436035
+     },
+     "primary_color": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 5.142394542694092
+     },
+     "leg_color": {
+      "accuracy": 0.0020729685202240944,
+      "n": 4824,
+      "centroid_err": 0.23212112486362457,
+      "spread_bits": 7.047146797180176
+     },
+     "bill_color": {
+      "accuracy": 0.0038088641595095396,
+      "n": 5776,
+      "centroid_err": 0.28634461760520935,
+      "spread_bits": 6.862330436706543
+     },
+     "crown_color": {
+      "accuracy": 0.028812367469072342,
+      "n": 5692,
+      "centroid_err": 0.20468510687351227,
+      "spread_bits": 5.766242027282715
+     },
+     "wing_pattern": {
+      "accuracy": 0.2268773317337036,
+      "n": 5633,
+      "centroid_err": 0.12570820748806,
+      "spread_bits": 3.774533987045288
+     }
+    },
+    "centroid_err": 0.21266311407089233,
+    "spread_local_bits": 6.487804412841797,
+    "spread_global_bits": 6.50894832611084
+   },
+   "cross_image": {
+    "accuracy": 0.13758546547529593,
+    "permuted": 0.10882387310266495,
+    "permuted_sd": 0.014725413173437119,
+    "rank": 0.5753593455892747,
+    "rank_permuted": 0.5144941210746765,
+    "rank_permuted_sd": 0.022150836884975433,
+    "n": 134411,
+    "accuracy_ci": [
+     0.13574806325864158,
+     0.139438517252113
+    ],
+    "lift": 0.028761592372630984,
+    "z_vs_permuted": 1.9531942522681436,
+    "per_category": {
+     "bill_shape": {
+      "accuracy": 0.13573406636714935,
+      "n": 5776,
+      "centroid_err": 0.2463359534740448,
+      "spread_bits": 7.047930717468262
+     },
+     "wing_color": {
+      "accuracy": 0.1540919542312622,
+      "n": 5633,
+      "centroid_err": 0.12164163589477539,
+      "spread_bits": 6.968075752258301
+     },
+     "upperparts_color": {
+      "accuracy": 0.13038548827171326,
+      "n": 4410,
+      "centroid_err": 0.1264265477657318,
+      "spread_bits": 6.660045623779297
+     },
+     "underparts_color": {
+      "accuracy": 0.27742403745651245,
+      "n": 5497,
+      "centroid_err": 0.13170477747917175,
+      "spread_bits": 5.692521095275879
+     },
+     "breast_pattern": {
+      "accuracy": 0.1344086080789566,
+      "n": 5394,
+      "centroid_err": 0.14142237603664398,
+      "spread_bits": 6.134167671203613
+     },
+     "back_color": {
+      "accuracy": 0.20158730447292328,
+      "n": 4410,
+      "centroid_err": 0.12018417567014694,
+      "spread_bits": 6.462573051452637
+     },
+     "tail_shape": {
+      "accuracy": 0.07059477269649506,
+      "n": 5397,
+      "centroid_err": 0.42378637194633484,
+      "spread_bits": 6.631446361541748
+     },
+     "upper_tail_color": {
+      "accuracy": 0.3505651354789734,
+      "n": 5397,
+      "centroid_err": 0.41649919748306274,
+      "spread_bits": 7.217765808105469
+     },
+     "head_pattern": {
+      "accuracy": 0.15439142286777496,
+      "n": 5784,
+      "centroid_err": 0.1493384689092636,
+      "spread_bits": 6.438340663909912
+     },
+     "breast_color": {
+      "accuracy": 0.08509454876184464,
+      "n": 5394,
+      "centroid_err": 0.14641350507736206,
+      "spread_bits": 6.882801532745361
+     },
+     "throat_color": {
+      "accuracy": 0.06381119042634964,
+      "n": 5720,
+      "centroid_err": 0.1826051026582718,
+      "spread_bits": 6.733858585357666
+     },
+     "eye_color": {
+      "accuracy": 0.007291481364518404,
+      "n": 5623,
+      "centroid_err": 0.20647677779197693,
+      "spread_bits": 7.78909158706665
+     },
+     "bill_length": {
+      "accuracy": 0.0652700811624527,
+      "n": 5776,
+      "centroid_err": 0.275349885225296,
+      "spread_bits": 6.421803951263428
+     },
+     "forehead_color": {
+      "accuracy": 0.04715162143111229,
+      "n": 5705,
+      "centroid_err": 0.2444431334733963,
+      "spread_bits": 6.106683731079102
+     },
+     "under_tail_color": {
+      "accuracy": 0.2514359951019287,
+      "n": 5397,
+      "centroid_err": 0.393497496843338,
+      "spread_bits": 7.253599643707275
+     },
+     "nape_color": {
+      "accuracy": 0.09331651777029037,
+      "n": 5551,
+      "centroid_err": 0.14920146763324738,
+      "spread_bits": 6.139886856079102
+     },
+     "belly_color": {
+      "accuracy": 0.149479478597641,
+      "n": 5091,
+      "centroid_err": 0.15169058740139008,
+      "spread_bits": 5.3119611740112305
+     },
+     "wing_shape": {
+      "accuracy": 0.12480028718709946,
+      "n": 5633,
+      "centroid_err": 0.13132548332214355,
+      "spread_bits": 6.682324409484863
+     },
+     "size": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 7.538428783416748
+     },
+     "shape": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 6.846022129058838
+     },
+     "back_pattern": {
+      "accuracy": 0.11655329167842865,
+      "n": 4410,
+      "centroid_err": 0.118476502597332,
+      "spread_bits": 6.144112586975098
+     },
+     "tail_pattern": {
+      "accuracy": 0.15508615970611572,
+      "n": 5397,
+      "centroid_err": 0.3909112513065338,
+      "spread_bits": 6.86955451965332
+     },
+     "belly_pattern": {
+      "accuracy": 0.05401689186692238,
+      "n": 5091,
+      "centroid_err": 0.153169646859169,
+      "spread_bits": 7.156304359436035
+     },
+     "primary_color": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 5.142394542694092
+     },
+     "leg_color": {
+      "accuracy": 0.28544774651527405,
+      "n": 4824,
+      "centroid_err": 0.23212112486362457,
+      "spread_bits": 7.047146797180176
+     },
+     "bill_color": {
+      "accuracy": 0.0429362878203392,
+      "n": 5776,
+      "centroid_err": 0.28634461760520935,
+      "spread_bits": 6.862330436706543
+     },
+     "crown_color": {
+      "accuracy": 0.09082923084497452,
+      "n": 5692,
+      "centroid_err": 0.20468510687351227,
+      "spread_bits": 5.766242027282715
+     },
+     "wing_pattern": {
+      "accuracy": 0.23841647803783417,
+      "n": 5633,
+      "centroid_err": 0.12570820748806,
+      "spread_bits": 3.774533987045288
+     }
+    },
+    "centroid_err": 0.21266311407089233,
+    "spread_local_bits": 6.487804412841797,
+    "spread_global_bits": 6.50894832611084
+   },
+   "species_accuracy": 0.6199516654014587,
+   "checkpoint": "cub15_tool_grpo_shaped_L18_e2b",
+   "rule": "tool"
+  },
+  "exact": {
+   "accuracy": 0.18459054690464322,
+   "permuted": 0.10678066313266754,
+   "permuted_sd": 0.025831539183855057,
+   "rank": 0.6168993213911064,
+   "rank_permuted": 0.5142230987548828,
+   "rank_permuted_sd": 0.04093354940414429,
+   "n": 134411,
+   "accuracy_ci": [
+    0.18251957757879322,
+    0.18667513197149604
+   ],
+   "lift": 0.07780988377197567,
+   "z_vs_permuted": 3.012204701321381,
+   "per_category": {
+    "bill_shape": {
+     "accuracy": 0.03393351659178734,
+     "n": 5776,
+     "centroid_err": 0.2795441150665283,
+     "spread_bits": 5.963278293609619
+    },
+    "wing_color": {
+     "accuracy": 0.46831172704696655,
+     "n": 5633,
+     "centroid_err": 0.11007925868034363,
+     "spread_bits": 5.125807762145996
+    },
+    "upperparts_color": {
+     "accuracy": 0.026757368817925453,
+     "n": 4410,
+     "centroid_err": 0.1196993812918663,
+     "spread_bits": 6.221722602844238
+    },
+    "underparts_color": {
+     "accuracy": 0.32526832818984985,
+     "n": 5497,
+     "centroid_err": 0.13215579092502594,
+     "spread_bits": 6.066971778869629
+    },
+    "breast_pattern": {
+     "accuracy": 0.2688172161579132,
+     "n": 5394,
+     "centroid_err": 0.14441803097724915,
+     "spread_bits": 6.425691604614258
+    },
+    "back_color": {
+     "accuracy": 0.1090702936053276,
+     "n": 4410,
+     "centroid_err": 0.10871420055627823,
+     "spread_bits": 5.621261119842529
+    },
+    "tail_shape": {
+     "accuracy": 0.5994070768356323,
+     "n": 5397,
+     "centroid_err": 0.4039365351200104,
+     "spread_bits": 7.1001057624816895
+    },
+    "upper_tail_color": {
+     "accuracy": 0.008523253723978996,
+     "n": 5397,
+     "centroid_err": 0.41263991594314575,
+     "spread_bits": 5.863548755645752
+    },
+    "head_pattern": {
+     "accuracy": 0.3720608651638031,
+     "n": 5784,
+     "centroid_err": 0.1530798077583313,
+     "spread_bits": 5.374229431152344
+    },
+    "breast_color": {
+     "accuracy": 0.3105302155017853,
+     "n": 5394,
+     "centroid_err": 0.14885903894901276,
+     "spread_bits": 5.897481441497803
+    },
+    "throat_color": {
+     "accuracy": 0.13496503233909607,
+     "n": 5720,
+     "centroid_err": 0.19300250709056854,
+     "spread_bits": 6.260551452636719
+    },
+    "eye_color": {
+     "accuracy": 0.07380402088165283,
+     "n": 5623,
+     "centroid_err": 0.2031964659690857,
+     "spread_bits": 3.6961612701416016
+    },
+    "bill_length": {
+     "accuracy": 0.0699445977807045,
+     "n": 5776,
+     "centroid_err": 0.2856200039386749,
+     "spread_bits": 6.529642105102539
+    },
+    "forehead_color": {
+     "accuracy": 0.0666082352399826,
+     "n": 5705,
+     "centroid_err": 0.26880666613578796,
+     "spread_bits": 6.083215713500977
+    },
+    "under_tail_color": {
+     "accuracy": 0.0022234574425965548,
+     "n": 5397,
+     "centroid_err": 0.4209522306919098,
+     "spread_bits": 5.830666542053223
+    },
+    "nape_color": {
+     "accuracy": 0.3257070779800415,
+     "n": 5551,
+     "centroid_err": 0.14011992514133453,
+     "spread_bits": 5.775508403778076
+    },
+    "belly_color": {
+     "accuracy": 0.06776664406061172,
+     "n": 5091,
+     "centroid_err": 0.15242603421211243,
+     "spread_bits": 5.614250183105469
+    },
+    "wing_shape": {
+     "accuracy": 0.474170058965683,
+     "n": 5633,
+     "centroid_err": 0.11129014939069748,
+     "spread_bits": 5.869149208068848
+    },
+    "size": {
+     "accuracy": null,
+     "n": 0,
+     "centroid_err": null,
+     "spread_bits": 7.110999584197998
+    },
+    "shape": {
+     "accuracy": null,
+     "n": 0,
+     "centroid_err": null,
+     "spread_bits": 6.778371334075928
+    },
+    "back_pattern": {
+     "accuracy": 0.06167800351977348,
+     "n": 4410,
+     "centroid_err": 0.12180814146995544,
+     "spread_bits": 6.336944580078125
+    },
+    "tail_pattern": {
+     "accuracy": 0.5136186480522156,
+     "n": 5397,
+     "centroid_err": 0.4079807996749878,
+     "spread_bits": 6.813817501068115
+    },
+    "belly_pattern": {
+     "accuracy": 0.010214103385806084,
+     "n": 5091,
+     "centroid_err": 0.1482018381357193,
+     "spread_bits": 7.1852288246154785
+    },
+    "primary_color": {
+     "accuracy": null,
+     "n": 0,
+     "centroid_err": null,
+     "spread_bits": 5.662906169891357
+    },
+    "leg_color": {
+     "accuracy": 0.04477611929178238,
+     "n": 4824,
+     "centroid_err": 0.23312823474407196,
+     "spread_bits": 5.993990421295166
+    },
+    "bill_color": {
+     "accuracy": 0.010041551664471626,
+     "n": 5776,
+     "centroid_err": 0.27252909541130066,
+     "spread_bits": 5.2873711585998535
+    },
+    "crown_color": {
+     "accuracy": 0.11068166047334671,
+     "n": 5692,
+     "centroid_err": 0.23597894608974457,
+     "spread_bits": 5.570171356201172
+    },
+    "wing_pattern": {
+     "accuracy": 0.03994319215416908,
+     "n": 5633,
+     "centroid_err": 0.12102880328893661,
+     "spread_bits": 7.004891872406006
+    }
+   },
+   "centroid_err": 0.21532867848873138,
+   "spread_local_bits": 5.980466842651367,
+   "spread_global_bits": 6.517426013946533,
+   "plain": {
+    "accuracy": 0.11968514481701646,
+    "permuted": 0.10437802970409393,
+    "permuted_sd": 0.007844553329050541,
+    "rank": 0.5215447512666374,
+    "rank_permuted": 0.5098861455917358,
+    "rank_permuted_sd": 0.007876434363424778,
+    "n": 134411,
+    "accuracy_ci": [
+     0.11795436063438293,
+     0.12143235420249737
+    ],
+    "lift": 0.015307115112922529,
+    "z_vs_permuted": 1.9513048698688893,
+    "per_category": {
+     "bill_shape": {
+      "accuracy": 0.007617728319019079,
+      "n": 5776,
+      "centroid_err": 0.2795441150665283,
+      "spread_bits": 5.963278293609619
+     },
+     "wing_color": {
+      "accuracy": 0.4029824137687683,
+      "n": 5633,
+      "centroid_err": 0.11007925868034363,
+      "spread_bits": 5.125807762145996
+     },
+     "upperparts_color": {
+      "accuracy": 0.1428571492433548,
+      "n": 4410,
+      "centroid_err": 0.1196993812918663,
+      "spread_bits": 6.221722602844238
+     },
+     "underparts_color": {
+      "accuracy": 0.16008731722831726,
+      "n": 5497,
+      "centroid_err": 0.13215579092502594,
+      "spread_bits": 6.066971778869629
+     },
+     "breast_pattern": {
+      "accuracy": 0.1887282133102417,
+      "n": 5394,
+      "centroid_err": 0.14441803097724915,
+      "spread_bits": 6.425691604614258
+     },
+     "back_color": {
+      "accuracy": 0.1428571492433548,
+      "n": 4410,
+      "centroid_err": 0.10871420055627823,
+      "spread_bits": 5.621261119842529
+     },
+     "tail_shape": {
+      "accuracy": 0.010190846398472786,
+      "n": 5397,
+      "centroid_err": 0.4039365351200104,
+      "spread_bits": 7.1001057624816895
+     },
+     "upper_tail_color": {
+      "accuracy": 0.0029646100010722876,
+      "n": 5397,
+      "centroid_err": 0.41263991594314575,
+      "spread_bits": 5.863548755645752
+     },
+     "head_pattern": {
+      "accuracy": 0.23979943990707397,
+      "n": 5784,
+      "centroid_err": 0.1530798077583313,
+      "spread_bits": 5.374229431152344
+     },
+     "breast_color": {
+      "accuracy": 0.1611049324274063,
+      "n": 5394,
+      "centroid_err": 0.14885903894901276,
+      "spread_bits": 5.897481441497803
+     },
+     "throat_color": {
+      "accuracy": 0.130594402551651,
+      "n": 5720,
+      "centroid_err": 0.19300250709056854,
+      "spread_bits": 6.260551452636719
+     },
+     "eye_color": {
+      "accuracy": 0.08056198060512543,
+      "n": 5623,
+      "centroid_err": 0.2031964659690857,
+      "spread_bits": 3.6961612701416016
+     },
+     "bill_length": {
+      "accuracy": 0.0038088641595095396,
+      "n": 5776,
+      "centroid_err": 0.2856200039386749,
+      "spread_bits": 6.529642105102539
+     },
+     "forehead_color": {
+      "accuracy": 0.00929009635001421,
+      "n": 5705,
+      "centroid_err": 0.26880666613578796,
+      "spread_bits": 6.083215713500977
+     },
+     "under_tail_color": {
+      "accuracy": 0.0014823050005361438,
+      "n": 5397,
+      "centroid_err": 0.4209522306919098,
+      "spread_bits": 5.830666542053223
+     },
+     "nape_color": {
+      "accuracy": 0.24554134905338287,
+      "n": 5551,
+      "centroid_err": 0.14011992514133453,
+      "spread_bits": 5.775508403778076
+     },
+     "belly_color": {
+      "accuracy": 0.02416028268635273,
+      "n": 5091,
+      "centroid_err": 0.15242603421211243,
+      "spread_bits": 5.614250183105469
+     },
+     "wing_shape": {
+      "accuracy": 0.39179831743240356,
+      "n": 5633,
+      "centroid_err": 0.11129014939069748,
+      "spread_bits": 5.869149208068848
+     },
+     "size": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 7.110999584197998
+     },
+     "shape": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 6.778371334075928
+     },
+     "back_pattern": {
+      "accuracy": 0.15238095819950104,
+      "n": 4410,
+      "centroid_err": 0.12180814146995544,
+      "spread_bits": 6.336944580078125
+     },
+     "tail_pattern": {
+      "accuracy": 0.00240874569863081,
+      "n": 5397,
+      "centroid_err": 0.4079807996749878,
+      "spread_bits": 6.813817501068115
+     },
+     "belly_pattern": {
+      "accuracy": 0.005107051692903042,
+      "n": 5091,
+      "centroid_err": 0.1482018381357193,
+      "spread_bits": 7.1852288246154785
+     },
+     "primary_color": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 5.662906169891357
+     },
+     "leg_color": {
+      "accuracy": 0.007877280004322529,
+      "n": 4824,
+      "centroid_err": 0.23312823474407196,
+      "spread_bits": 5.993990421295166
+     },
+     "bill_color": {
+      "accuracy": 0.005540166050195694,
+      "n": 5776,
+      "centroid_err": 0.27252909541130066,
+      "spread_bits": 5.2873711585998535
+     },
+     "crown_color": {
+      "accuracy": 0.033731553703546524,
+      "n": 5692,
+      "centroid_err": 0.23597894608974457,
+      "spread_bits": 5.570171356201172
+     },
+     "wing_pattern": {
+      "accuracy": 0.4152316749095917,
+      "n": 5633,
+      "centroid_err": 0.12102880328893661,
+      "spread_bits": 7.004891872406006
+     }
+    },
+    "centroid_err": 0.21532867848873138,
+    "spread_local_bits": 5.980466842651367,
+    "spread_global_bits": 6.517426013946533
+   },
+   "cross_image": {
+    "accuracy": 0.13392505077709413,
+    "permuted": 0.11639764904975891,
+    "permuted_sd": 0.008720848709344864,
+    "rank": 0.5403559906741263,
+    "rank_permuted": 0.5228352546691895,
+    "rank_permuted_sd": 0.015291916206479073,
+    "n": 134411,
+    "accuracy_ci": [
+     0.13210853726776758,
+     0.13575737239037255
+    ],
+    "lift": 0.017527401727335218,
+    "z_vs_permuted": 2.0098275192589514,
+    "per_category": {
+     "bill_shape": {
+      "accuracy": 0.07219529151916504,
+      "n": 5776,
+      "centroid_err": 0.2795441150665283,
+      "spread_bits": 5.963278293609619
+     },
+     "wing_color": {
+      "accuracy": 0.2439197599887848,
+      "n": 5633,
+      "centroid_err": 0.11007925868034363,
+      "spread_bits": 5.125807762145996
+     },
+     "upperparts_color": {
+      "accuracy": 0.08027210831642151,
+      "n": 4410,
+      "centroid_err": 0.1196993812918663,
+      "spread_bits": 6.221722602844238
+     },
+     "underparts_color": {
+      "accuracy": 0.24467891454696655,
+      "n": 5497,
+      "centroid_err": 0.13215579092502594,
+      "spread_bits": 6.066971778869629
+     },
+     "breast_pattern": {
+      "accuracy": 0.09251019358634949,
+      "n": 5394,
+      "centroid_err": 0.14441803097724915,
+      "spread_bits": 6.425691604614258
+     },
+     "back_color": {
+      "accuracy": 0.18684807419776917,
+      "n": 4410,
+      "centroid_err": 0.10871420055627823,
+      "spread_bits": 5.621261119842529
+     },
+     "tail_shape": {
+      "accuracy": 0.4148600995540619,
+      "n": 5397,
+      "centroid_err": 0.4039365351200104,
+      "spread_bits": 7.1001057624816895
+     },
+     "upper_tail_color": {
+      "accuracy": 0.04298684373497963,
+      "n": 5397,
+      "centroid_err": 0.41263991594314575,
+      "spread_bits": 5.863548755645752
+     },
+     "head_pattern": {
+      "accuracy": 0.22493083775043488,
+      "n": 5784,
+      "centroid_err": 0.1530798077583313,
+      "spread_bits": 5.374229431152344
+     },
+     "breast_color": {
+      "accuracy": 0.13329625129699707,
+      "n": 5394,
+      "centroid_err": 0.14885903894901276,
+      "spread_bits": 5.897481441497803
+     },
+     "throat_color": {
+      "accuracy": 0.0839160829782486,
+      "n": 5720,
+      "centroid_err": 0.19300250709056854,
+      "spread_bits": 6.260551452636719
+     },
+     "eye_color": {
+      "accuracy": 0.029521606862545013,
+      "n": 5623,
+      "centroid_err": 0.2031964659690857,
+      "spread_bits": 3.6961612701416016
+     },
+     "bill_length": {
+      "accuracy": 0.06682825833559036,
+      "n": 5776,
+      "centroid_err": 0.2856200039386749,
+      "spread_bits": 6.529642105102539
+     },
+     "forehead_color": {
+      "accuracy": 0.02839614450931549,
+      "n": 5705,
+      "centroid_err": 0.26880666613578796,
+      "spread_bits": 6.083215713500977
+     },
+     "under_tail_color": {
+      "accuracy": 0.05243653804063797,
+      "n": 5397,
+      "centroid_err": 0.4209522306919098,
+      "spread_bits": 5.830666542053223
+     },
+     "nape_color": {
+      "accuracy": 0.12772473692893982,
+      "n": 5551,
+      "centroid_err": 0.14011992514133453,
+      "spread_bits": 5.775508403778076
+     },
+     "belly_color": {
+      "accuracy": 0.1508544534444809,
+      "n": 5091,
+      "centroid_err": 0.15242603421211243,
+      "spread_bits": 5.614250183105469
+     },
+     "wing_shape": {
+      "accuracy": 0.21942126750946045,
+      "n": 5633,
+      "centroid_err": 0.11129014939069748,
+      "spread_bits": 5.869149208068848
+     },
+     "size": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 7.110999584197998
+     },
+     "shape": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 6.778371334075928
+     },
+     "back_pattern": {
+      "accuracy": 0.09931972622871399,
+      "n": 4410,
+      "centroid_err": 0.12180814146995544,
+      "spread_bits": 6.336944580078125
+     },
+     "tail_pattern": {
+      "accuracy": 0.37650546431541443,
+      "n": 5397,
+      "centroid_err": 0.4079807996749878,
+      "spread_bits": 6.813817501068115
+     },
+     "belly_pattern": {
+      "accuracy": 0.04910626634955406,
+      "n": 5091,
+      "centroid_err": 0.1482018381357193,
+      "spread_bits": 7.1852288246154785
+     },
+     "primary_color": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 5.662906169891357
+     },
+     "leg_color": {
+      "accuracy": 0.10551409423351288,
+      "n": 4824,
+      "centroid_err": 0.23312823474407196,
+      "spread_bits": 5.993990421295166
+     },
+     "bill_color": {
+      "accuracy": 0.06388504058122635,
+      "n": 5776,
+      "centroid_err": 0.27252909541130066,
+      "spread_bits": 5.2873711585998535
+     },
+     "crown_color": {
+      "accuracy": 0.0894237533211708,
+      "n": 5692,
+      "centroid_err": 0.23597894608974457,
+      "spread_bits": 5.570171356201172
+     },
+     "wing_pattern": {
+      "accuracy": 0.07101012021303177,
+      "n": 5633,
+      "centroid_err": 0.12102880328893661,
+      "spread_bits": 7.004891872406006
+     }
+    },
+    "centroid_err": 0.21532867848873138,
+    "spread_local_bits": 5.980466842651367,
+    "spread_global_bits": 6.517426013946533
+   },
+   "species_accuracy": 0.6934760212898254,
+   "checkpoint": "cub15_tool_exact_L18_e2b",
+   "rule": "tool"
+  },
+  "straight": {
+   "accuracy": 0.22115749455029723,
+   "permuted": 0.10623505711555481,
+   "permuted_sd": 0.027844296768307686,
+   "rank": 0.6803716190453162,
+   "rank_permuted": 0.5197826027870178,
+   "rank_permuted_sd": 0.0440451018512249,
+   "n": 134411,
+   "accuracy_ci": [
+    0.21894106789342252,
+    0.22338595654892154
+   ],
+   "lift": 0.11492243743474242,
+   "z_vs_permuted": 4.127324112043903,
+   "per_category": {
+    "bill_shape": {
+     "accuracy": 0.06838642805814743,
+     "n": 5776,
+     "centroid_err": 0.280051052570343,
+     "spread_bits": 6.310814380645752
+    },
+    "wing_color": {
+     "accuracy": 0.6515178680419922,
+     "n": 5633,
+     "centroid_err": 0.10867616534233093,
+     "spread_bits": 5.98438024520874
+    },
+    "upperparts_color": {
+     "accuracy": 0.09659864008426666,
+     "n": 4410,
+     "centroid_err": 0.11924910545349121,
+     "spread_bits": 5.704824447631836
+    },
+    "underparts_color": {
+     "accuracy": 0.4644351601600647,
+     "n": 5497,
+     "centroid_err": 0.13203583657741547,
+     "spread_bits": 5.841753005981445
+    },
+    "breast_pattern": {
+     "accuracy": 0.2723396420478821,
+     "n": 5394,
+     "centroid_err": 0.14797496795654297,
+     "spread_bits": 5.946495056152344
+    },
+    "back_color": {
+     "accuracy": 0.19795918464660645,
+     "n": 4410,
+     "centroid_err": 0.12125411629676819,
+     "spread_bits": 5.843543529510498
+    },
+    "tail_shape": {
+     "accuracy": 0.47081711888313293,
+     "n": 5397,
+     "centroid_err": 0.4150889217853546,
+     "spread_bits": 7.51653528213501
+    },
+    "upper_tail_color": {
+     "accuracy": 0.018158236518502235,
+     "n": 5397,
+     "centroid_err": 0.4062961935997009,
+     "spread_bits": 5.6312665939331055
+    },
+    "head_pattern": {
+     "accuracy": 0.5148686170578003,
+     "n": 5784,
+     "centroid_err": 0.1544976830482483,
+     "spread_bits": 5.83215856552124
+    },
+    "breast_color": {
+     "accuracy": 0.23692992329597473,
+     "n": 5394,
+     "centroid_err": 0.13780151307582855,
+     "spread_bits": 5.972946643829346
+    },
+    "throat_color": {
+     "accuracy": 0.07080419361591339,
+     "n": 5720,
+     "centroid_err": 0.20045550167560577,
+     "spread_bits": 5.559932231903076
+    },
+    "eye_color": {
+     "accuracy": 0.1440512239933014,
+     "n": 5623,
+     "centroid_err": 0.20824533700942993,
+     "spread_bits": 3.881338119506836
+    },
+    "bill_length": {
+     "accuracy": 0.058344874531030655,
+     "n": 5776,
+     "centroid_err": 0.27872735261917114,
+     "spread_bits": 6.348590850830078
+    },
+    "forehead_color": {
+     "accuracy": 0.10394390672445297,
+     "n": 5705,
+     "centroid_err": 0.25133436918258667,
+     "spread_bits": 5.704791069030762
+    },
+    "under_tail_color": {
+     "accuracy": 0.021678710356354713,
+     "n": 5397,
+     "centroid_err": 0.41174057126045227,
+     "spread_bits": 5.3272175788879395
+    },
+    "nape_color": {
+     "accuracy": 0.23437218368053436,
+     "n": 5551,
+     "centroid_err": 0.1517360657453537,
+     "spread_bits": 5.9677252769470215
+    },
+    "belly_color": {
+     "accuracy": 0.3861716687679291,
+     "n": 5091,
+     "centroid_err": 0.14356586337089539,
+     "spread_bits": 5.94361686706543
+    },
+    "wing_shape": {
+     "accuracy": 0.1895970106124878,
+     "n": 5633,
+     "centroid_err": 0.11374390870332718,
+     "spread_bits": 5.9145355224609375
+    },
+    "size": {
+     "accuracy": null,
+     "n": 0,
+     "centroid_err": null,
+     "spread_bits": 7.224583625793457
+    },
+    "shape": {
+     "accuracy": null,
+     "n": 0,
+     "centroid_err": null,
+     "spread_bits": 6.276622295379639
+    },
+    "back_pattern": {
+     "accuracy": 0.13718821108341217,
+     "n": 4410,
+     "centroid_err": 0.1280028373003006,
+     "spread_bits": 6.333101749420166
+    },
+    "tail_pattern": {
+     "accuracy": 0.6388734579086304,
+     "n": 5397,
+     "centroid_err": 0.3837524354457855,
+     "spread_bits": 6.741230010986328
+    },
+    "belly_pattern": {
+     "accuracy": 0.029070910066366196,
+     "n": 5091,
+     "centroid_err": 0.14161379635334015,
+     "spread_bits": 6.893680572509766
+    },
+    "primary_color": {
+     "accuracy": null,
+     "n": 0,
+     "centroid_err": null,
+     "spread_bits": 5.468161106109619
+    },
+    "leg_color": {
+     "accuracy": 0.05223880708217621,
+     "n": 4824,
+     "centroid_err": 0.2265004813671112,
+     "spread_bits": 6.216947078704834
+    },
+    "bill_color": {
+     "accuracy": 0.022506924346089363,
+     "n": 5776,
+     "centroid_err": 0.27086856961250305,
+     "spread_bits": 5.451578617095947
+    },
+    "crown_color": {
+     "accuracy": 0.19378075003623962,
+     "n": 5692,
+     "centroid_err": 0.24134300649166107,
+     "spread_bits": 5.617429733276367
+    },
+    "wing_pattern": {
+     "accuracy": 0.20628438889980316,
+     "n": 5633,
+     "centroid_err": 0.11354704946279526,
+     "spread_bits": 6.6150898933410645
+    }
+   },
+   "centroid_err": 0.21358944475650787,
+   "spread_local_bits": 5.964061260223389,
+   "spread_global_bits": 6.323122501373291,
+   "plain": {
+    "accuracy": 0.13810625618438968,
+    "permuted": 0.10413473844528198,
+    "permuted_sd": 0.010507102124392986,
+    "rank": 0.5486142433468987,
+    "rank_permuted": 0.5085482001304626,
+    "rank_permuted_sd": 0.010597343556582928,
+    "n": 134411,
+    "accuracy_ci": [
+     0.13626591794628048,
+     0.1399622214280858
+    ],
+    "lift": 0.0339715177391077,
+    "z_vs_permuted": 3.2331957315081574,
+    "per_category": {
+     "bill_shape": {
+      "accuracy": 0.006752077490091324,
+      "n": 5776,
+      "centroid_err": 0.280051052570343,
+      "spread_bits": 6.310814380645752
+     },
+     "wing_color": {
+      "accuracy": 0.5157110095024109,
+      "n": 5633,
+      "centroid_err": 0.10867616534233093,
+      "spread_bits": 5.98438024520874
+     },
+     "upperparts_color": {
+      "accuracy": 0.13038548827171326,
+      "n": 4410,
+      "centroid_err": 0.11924910545349121,
+      "spread_bits": 5.704824447631836
+     },
+     "underparts_color": {
+      "accuracy": 0.2555939555168152,
+      "n": 5497,
+      "centroid_err": 0.13203583657741547,
+      "spread_bits": 5.841753005981445
+     },
+     "breast_pattern": {
+      "accuracy": 0.20837968587875366,
+      "n": 5394,
+      "centroid_err": 0.14797496795654297,
+      "spread_bits": 5.946495056152344
+     },
+     "back_color": {
+      "accuracy": 0.14058956503868103,
+      "n": 4410,
+      "centroid_err": 0.12125411629676819,
+      "spread_bits": 5.843543529510498
+     },
+     "tail_shape": {
+      "accuracy": 0.007967389188706875,
+      "n": 5397,
+      "centroid_err": 0.4150889217853546,
+      "spread_bits": 7.51653528213501
+     },
+     "upper_tail_color": {
+      "accuracy": 0.005188067443668842,
+      "n": 5397,
+      "centroid_err": 0.4062961935997009,
+      "spread_bits": 5.6312665939331055
+     },
+     "head_pattern": {
+      "accuracy": 0.28440526127815247,
+      "n": 5784,
+      "centroid_err": 0.1544976830482483,
+      "spread_bits": 5.83215856552124
+     },
+     "breast_color": {
+      "accuracy": 0.18001483380794525,
+      "n": 5394,
+      "centroid_err": 0.13780151307582855,
+      "spread_bits": 5.972946643829346
+     },
+     "throat_color": {
+      "accuracy": 0.10769230872392654,
+      "n": 5720,
+      "centroid_err": 0.20045550167560577,
+      "spread_bits": 5.559932231903076
+     },
+     "eye_color": {
+      "accuracy": 0.13515916466712952,
+      "n": 5623,
+      "centroid_err": 0.20824533700942993,
+      "spread_bits": 3.881338119506836
+     },
+     "bill_length": {
+      "accuracy": 0.0053670359775424,
+      "n": 5776,
+      "centroid_err": 0.27872735261917114,
+      "spread_bits": 6.348590850830078
+     },
+     "forehead_color": {
+      "accuracy": 0.024189308285713196,
+      "n": 5705,
+      "centroid_err": 0.25133436918258667,
+      "spread_bits": 5.704791069030762
+     },
+     "under_tail_color": {
+      "accuracy": 0.00481749139726162,
+      "n": 5397,
+      "centroid_err": 0.41174057126045227,
+      "spread_bits": 5.3272175788879395
+     },
+     "nape_color": {
+      "accuracy": 0.2363538146018982,
+      "n": 5551,
+      "centroid_err": 0.1517360657453537,
+      "spread_bits": 5.9677252769470215
+     },
+     "belly_color": {
+      "accuracy": 0.04478491470217705,
+      "n": 5091,
+      "centroid_err": 0.14356586337089539,
+      "spread_bits": 5.94361686706543
+     },
+     "wing_shape": {
+      "accuracy": 0.33303746581077576,
+      "n": 5633,
+      "centroid_err": 0.11374390870332718,
+      "spread_bits": 5.9145355224609375
+     },
+     "size": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 7.224583625793457
+     },
+     "shape": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 6.276622295379639
+     },
+     "back_pattern": {
+      "accuracy": 0.14013604819774628,
+      "n": 4410,
+      "centroid_err": 0.1280028373003006,
+      "spread_bits": 6.333101749420166
+     },
+     "tail_pattern": {
+      "accuracy": 0.019640540704131126,
+      "n": 5397,
+      "centroid_err": 0.3837524354457855,
+      "spread_bits": 6.741230010986328
+     },
+     "belly_pattern": {
+      "accuracy": 0.022588882595300674,
+      "n": 5091,
+      "centroid_err": 0.14161379635334015,
+      "spread_bits": 6.893680572509766
+     },
+     "primary_color": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 5.468161106109619
+     },
+     "leg_color": {
+      "accuracy": 0.004975124262273312,
+      "n": 4824,
+      "centroid_err": 0.2265004813671112,
+      "spread_bits": 6.216947078704834
+     },
+     "bill_color": {
+      "accuracy": 0.008310249075293541,
+      "n": 5776,
+      "centroid_err": 0.27086856961250305,
+      "spread_bits": 5.451578617095947
+     },
+     "crown_color": {
+      "accuracy": 0.046732254326343536,
+      "n": 5692,
+      "centroid_err": 0.24134300649166107,
+      "spread_bits": 5.617429733276367
+     },
+     "wing_pattern": {
+      "accuracy": 0.5403870344161987,
+      "n": 5633,
+      "centroid_err": 0.11354704946279526,
+      "spread_bits": 6.6150898933410645
+     }
+    },
+    "centroid_err": 0.21358944475650787,
+    "spread_local_bits": 5.964061260223389,
+    "spread_global_bits": 6.323122501373291
+   },
+   "cross_image": {
+    "accuracy": 0.14440782376442404,
+    "permuted": 0.11450977623462677,
+    "permuted_sd": 0.011403670534491539,
+    "rank": 0.5632657250894644,
+    "rank_permuted": 0.5271742939949036,
+    "rank_permuted_sd": 0.013866257853806019,
+    "n": 134411,
+    "accuracy_ci": [
+     0.14253264726820136,
+     0.14629835440163635
+    ],
+    "lift": 0.029898047529797273,
+    "z_vs_permuted": 2.6217915923971713,
+    "per_category": {
+     "bill_shape": {
+      "accuracy": 0.0792936310172081,
+      "n": 5776,
+      "centroid_err": 0.280051052570343,
+      "spread_bits": 6.310814380645752
+     },
+     "wing_color": {
+      "accuracy": 0.23380081355571747,
+      "n": 5633,
+      "centroid_err": 0.10867616534233093,
+      "spread_bits": 5.98438024520874
+     },
+     "upperparts_color": {
+      "accuracy": 0.11746031790971756,
+      "n": 4410,
+      "centroid_err": 0.11924910545349121,
+      "spread_bits": 5.704824447631836
+     },
+     "underparts_color": {
+      "accuracy": 0.3201746344566345,
+      "n": 5497,
+      "centroid_err": 0.13203583657741547,
+      "spread_bits": 5.841753005981445
+     },
+     "breast_pattern": {
+      "accuracy": 0.13959956169128418,
+      "n": 5394,
+      "centroid_err": 0.14797496795654297,
+      "spread_bits": 5.946495056152344
+     },
+     "back_color": {
+      "accuracy": 0.13945578038692474,
+      "n": 4410,
+      "centroid_err": 0.12125411629676819,
+      "spread_bits": 5.843543529510498
+     },
+     "tail_shape": {
+      "accuracy": 0.4083750247955322,
+      "n": 5397,
+      "centroid_err": 0.4150889217853546,
+      "spread_bits": 7.51653528213501
+     },
+     "upper_tail_color": {
+      "accuracy": 0.05910691246390343,
+      "n": 5397,
+      "centroid_err": 0.4062961935997009,
+      "spread_bits": 5.6312665939331055
+     },
+     "head_pattern": {
+      "accuracy": 0.29823651909828186,
+      "n": 5784,
+      "centroid_err": 0.1544976830482483,
+      "spread_bits": 5.83215856552124
+     },
+     "breast_color": {
+      "accuracy": 0.11086392402648926,
+      "n": 5394,
+      "centroid_err": 0.13780151307582855,
+      "spread_bits": 5.972946643829346
+     },
+     "throat_color": {
+      "accuracy": 0.06013986095786095,
+      "n": 5720,
+      "centroid_err": 0.20045550167560577,
+      "spread_bits": 5.559932231903076
+     },
+     "eye_color": {
+      "accuracy": 0.03485683724284172,
+      "n": 5623,
+      "centroid_err": 0.20824533700942993,
+      "spread_bits": 3.881338119506836
+     },
+     "bill_length": {
+      "accuracy": 0.08362188190221786,
+      "n": 5776,
+      "centroid_err": 0.27872735261917114,
+      "spread_bits": 6.348590850830078
+     },
+     "forehead_color": {
+      "accuracy": 0.04750218987464905,
+      "n": 5705,
+      "centroid_err": 0.25133436918258667,
+      "spread_bits": 5.704791069030762
+     },
+     "under_tail_color": {
+      "accuracy": 0.051510099321603775,
+      "n": 5397,
+      "centroid_err": 0.41174057126045227,
+      "spread_bits": 5.3272175788879395
+     },
+     "nape_color": {
+      "accuracy": 0.11799675971269608,
+      "n": 5551,
+      "centroid_err": 0.1517360657453537,
+      "spread_bits": 5.9677252769470215
+     },
+     "belly_color": {
+      "accuracy": 0.20271067321300507,
+      "n": 5091,
+      "centroid_err": 0.14356586337089539,
+      "spread_bits": 5.94361686706543
+     },
+     "wing_shape": {
+      "accuracy": 0.1672288328409195,
+      "n": 5633,
+      "centroid_err": 0.11374390870332718,
+      "spread_bits": 5.9145355224609375
+     },
+     "size": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 7.224583625793457
+     },
+     "shape": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 6.276622295379639
+     },
+     "back_pattern": {
+      "accuracy": 0.10204081982374191,
+      "n": 4410,
+      "centroid_err": 0.1280028373003006,
+      "spread_bits": 6.333101749420166
+     },
+     "tail_pattern": {
+      "accuracy": 0.2901611924171448,
+      "n": 5397,
+      "centroid_err": 0.3837524354457855,
+      "spread_bits": 6.741230010986328
+     },
+     "belly_pattern": {
+      "accuracy": 0.062070321291685104,
+      "n": 5091,
+      "centroid_err": 0.14161379635334015,
+      "spread_bits": 6.893680572509766
+     },
+     "primary_color": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 5.468161106109619
+     },
+     "leg_color": {
+      "accuracy": 0.13764511048793793,
+      "n": 4824,
+      "centroid_err": 0.2265004813671112,
+      "spread_bits": 6.216947078704834
+     },
+     "bill_color": {
+      "accuracy": 0.08569944649934769,
+      "n": 5776,
+      "centroid_err": 0.27086856961250305,
+      "spread_bits": 5.451578617095947
+     },
+     "crown_color": {
+      "accuracy": 0.10242445766925812,
+      "n": 5692,
+      "centroid_err": 0.24134300649166107,
+      "spread_bits": 5.617429733276367
+     },
+     "wing_pattern": {
+      "accuracy": 0.1540919542312622,
+      "n": 5633,
+      "centroid_err": 0.11354704946279526,
+      "spread_bits": 6.6150898933410645
+     }
+    },
+    "centroid_err": 0.21358944475650787,
+    "spread_local_bits": 5.964061260223389,
+    "spread_global_bits": 6.323122501373291
+   },
+   "species_accuracy": 0.6874352693557739,
+   "checkpoint": "cub15_tool_straight_L18_e2b",
+   "rule": "tool"
+  },
+  "exact_loglik": {
+   "accuracy": 0.2035770881847468,
+   "permuted": 0.10610467195510864,
+   "permuted_sd": 0.025932807475328445,
+   "rank": 0.6779466873060984,
+   "rank_permuted": 0.5190476775169373,
+   "rank_permuted_sd": 0.046497076749801636,
+   "n": 134411,
+   "accuracy_ci": [
+    0.20142716139458475,
+    0.205739809989406
+   ],
+   "lift": 0.09747241622963815,
+   "z_vs_permuted": 3.758652676628628,
+   "per_category": {
+    "bill_shape": {
+     "accuracy": 0.1035318523645401,
+     "n": 5776,
+     "centroid_err": 0.2764873206615448,
+     "spread_bits": 6.274837017059326
+    },
+    "wing_color": {
+     "accuracy": 0.43262913823127747,
+     "n": 5633,
+     "centroid_err": 0.10848499089479446,
+     "spread_bits": 5.638642311096191
+    },
+    "upperparts_color": {
+     "accuracy": 0.13650794327259064,
+     "n": 4410,
+     "centroid_err": 0.1045299619436264,
+     "spread_bits": 5.359220027923584
+    },
+    "underparts_color": {
+     "accuracy": 0.29470619559288025,
+     "n": 5497,
+     "centroid_err": 0.13119755685329437,
+     "spread_bits": 5.763266086578369
+    },
+    "breast_pattern": {
+     "accuracy": 0.08361142128705978,
+     "n": 5394,
+     "centroid_err": 0.1522899717092514,
+     "spread_bits": 6.973186016082764
+    },
+    "back_color": {
+     "accuracy": 0.09002267569303513,
+     "n": 4410,
+     "centroid_err": 0.11315116286277771,
+     "spread_bits": 6.1427083015441895
+    },
+    "tail_shape": {
+     "accuracy": 0.35945895314216614,
+     "n": 5397,
+     "centroid_err": 0.43571823835372925,
+     "spread_bits": 7.550135135650635
+    },
+    "upper_tail_color": {
+     "accuracy": 0.020381692796945572,
+     "n": 5397,
+     "centroid_err": 0.4144502282142639,
+     "spread_bits": 5.40562105178833
+    },
+    "head_pattern": {
+     "accuracy": 0.4406984746456146,
+     "n": 5784,
+     "centroid_err": 0.14861604571342468,
+     "spread_bits": 5.511921405792236
+    },
+    "breast_color": {
+     "accuracy": 0.10882461816072464,
+     "n": 5394,
+     "centroid_err": 0.14073827862739563,
+     "spread_bits": 5.486716270446777
+    },
+    "throat_color": {
+     "accuracy": 0.10017482191324234,
+     "n": 5720,
+     "centroid_err": 0.18993951380252838,
+     "spread_bits": 5.7644572257995605
+    },
+    "eye_color": {
+     "accuracy": 0.07789435982704163,
+     "n": 5623,
+     "centroid_err": 0.21156154572963715,
+     "spread_bits": 6.612407684326172
+    },
+    "bill_length": {
+     "accuracy": 0.01436980627477169,
+     "n": 5776,
+     "centroid_err": 0.28163856267929077,
+     "spread_bits": 6.69135046005249
+    },
+    "forehead_color": {
+     "accuracy": 0.0853637158870697,
+     "n": 5705,
+     "centroid_err": 0.24350278079509735,
+     "spread_bits": 5.6384124755859375
+    },
+    "under_tail_color": {
+     "accuracy": 0.05577172338962555,
+     "n": 5397,
+     "centroid_err": 0.40561917424201965,
+     "spread_bits": 5.277795791625977
+    },
+    "nape_color": {
+     "accuracy": 0.16771753132343292,
+     "n": 5551,
+     "centroid_err": 0.1352291852235794,
+     "spread_bits": 3.726499080657959
+    },
+    "belly_color": {
+     "accuracy": 0.23315654695034027,
+     "n": 5091,
+     "centroid_err": 0.15438130497932434,
+     "spread_bits": 5.739684104919434
+    },
+    "wing_shape": {
+     "accuracy": 0.5739392638206482,
+     "n": 5633,
+     "centroid_err": 0.11050073057413101,
+     "spread_bits": 6.110141277313232
+    },
+    "size": {
+     "accuracy": null,
+     "n": 0,
+     "centroid_err": null,
+     "spread_bits": 6.602603435516357
+    },
+    "shape": {
+     "accuracy": null,
+     "n": 0,
+     "centroid_err": null,
+     "spread_bits": 6.6459856033325195
+    },
+    "back_pattern": {
+     "accuracy": 0.3024943172931671,
+     "n": 4410,
+     "centroid_err": 0.11542191356420517,
+     "spread_bits": 6.101325988769531
+    },
+    "tail_pattern": {
+     "accuracy": 0.364091157913208,
+     "n": 5397,
+     "centroid_err": 0.39864248037338257,
+     "spread_bits": 6.341498374938965
+    },
+    "belly_pattern": {
+     "accuracy": 0.3981536030769348,
+     "n": 5091,
+     "centroid_err": 0.15458637475967407,
+     "spread_bits": 6.518726348876953
+    },
+    "primary_color": {
+     "accuracy": null,
+     "n": 0,
+     "centroid_err": null,
+     "spread_bits": 5.58782434463501
+    },
+    "leg_color": {
+     "accuracy": 0.31716418266296387,
+     "n": 4824,
+     "centroid_err": 0.23448988795280457,
+     "spread_bits": 6.525964260101318
+    },
+    "bill_color": {
+     "accuracy": 0.02406509779393673,
+     "n": 5776,
+     "centroid_err": 0.26893356442451477,
+     "spread_bits": 5.525449752807617
+    },
+    "crown_color": {
+     "accuracy": 0.1586437076330185,
+     "n": 5692,
+     "centroid_err": 0.22233766317367554,
+     "spread_bits": 5.445321083068848
+    },
+    "wing_pattern": {
+     "accuracy": 0.167051300406456,
+     "n": 5633,
+     "centroid_err": 0.11286196857690811,
+     "spread_bits": 6.330945014953613
+    }
+   },
+   "centroid_err": 0.2127155065536499,
+   "spread_local_bits": 5.938249111175537,
+   "spread_global_bits": 6.278804779052734,
+   "plain": {
+    "accuracy": 0.12638102536250753,
+    "permuted": 0.10173185169696808,
+    "permuted_sd": 0.01003708504140377,
+    "rank": 0.5322976263103466,
+    "rank_permuted": 0.5050218105316162,
+    "rank_permuted_sd": 0.00962146557867527,
+    "n": 134411,
+    "accuracy_ci": [
+     0.12460901132639719,
+     0.128169174360494
+    ],
+    "lift": 0.024649173665539453,
+    "z_vs_permuted": 2.4558099850563844,
+    "per_category": {
+     "bill_shape": {
+      "accuracy": 0.005713296588510275,
+      "n": 5776,
+      "centroid_err": 0.2764873206615448,
+      "spread_bits": 6.274837017059326
+     },
+     "wing_color": {
+      "accuracy": 0.40955087542533875,
+      "n": 5633,
+      "centroid_err": 0.10848499089479446,
+      "spread_bits": 5.638642311096191
+     },
+     "upperparts_color": {
+      "accuracy": 0.14648525416851044,
+      "n": 4410,
+      "centroid_err": 0.1045299619436264,
+      "spread_bits": 5.359220027923584
+     },
+     "underparts_color": {
+      "accuracy": 0.14280515909194946,
+      "n": 5497,
+      "centroid_err": 0.13119755685329437,
+      "spread_bits": 5.763266086578369
+     },
+     "breast_pattern": {
+      "accuracy": 0.2183908075094223,
+      "n": 5394,
+      "centroid_err": 0.1522899717092514,
+      "spread_bits": 6.973186016082764
+     },
+     "back_color": {
+      "accuracy": 0.1319727897644043,
+      "n": 4410,
+      "centroid_err": 0.11315116286277771,
+      "spread_bits": 6.1427083015441895
+     },
+     "tail_shape": {
+      "accuracy": 0.0018528812797740102,
+      "n": 5397,
+      "centroid_err": 0.43571823835372925,
+      "spread_bits": 7.550135135650635
+     },
+     "upper_tail_color": {
+      "accuracy": 0.003149898024275899,
+      "n": 5397,
+      "centroid_err": 0.4144502282142639,
+      "spread_bits": 5.40562105178833
+     },
+     "head_pattern": {
+      "accuracy": 0.2928768992424011,
+      "n": 5784,
+      "centroid_err": 0.14861604571342468,
+      "spread_bits": 5.511921405792236
+     },
+     "breast_color": {
+      "accuracy": 0.1030774936079979,
+      "n": 5394,
+      "centroid_err": 0.14073827862739563,
+      "spread_bits": 5.486716270446777
+     },
+     "throat_color": {
+      "accuracy": 0.12552447617053986,
+      "n": 5720,
+      "centroid_err": 0.18993951380252838,
+      "spread_bits": 5.7644572257995605
+     },
+     "eye_color": {
+      "accuracy": 0.17588475346565247,
+      "n": 5623,
+      "centroid_err": 0.21156154572963715,
+      "spread_bits": 6.612407684326172
+     },
+     "bill_length": {
+      "accuracy": 0.002423822646960616,
+      "n": 5776,
+      "centroid_err": 0.28163856267929077,
+      "spread_bits": 6.69135046005249
+     },
+     "forehead_color": {
+      "accuracy": 0.027695003896951675,
+      "n": 5705,
+      "centroid_err": 0.24350278079509735,
+      "spread_bits": 5.6384124755859375
+     },
+     "under_tail_color": {
+      "accuracy": 0.007967389188706875,
+      "n": 5397,
+      "centroid_err": 0.40561917424201965,
+      "spread_bits": 5.277795791625977
+     },
+     "nape_color": {
+      "accuracy": 0.18086831271648407,
+      "n": 5551,
+      "centroid_err": 0.1352291852235794,
+      "spread_bits": 3.726499080657959
+     },
+     "belly_color": {
+      "accuracy": 0.023571006953716278,
+      "n": 5091,
+      "centroid_err": 0.15438130497932434,
+      "spread_bits": 5.739684104919434
+     },
+     "wing_shape": {
+      "accuracy": 0.4036925137042999,
+      "n": 5633,
+      "centroid_err": 0.11050073057413101,
+      "spread_bits": 6.110141277313232
+     },
+     "size": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 6.602603435516357
+     },
+     "shape": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 6.6459856033325195
+     },
+     "back_pattern": {
+      "accuracy": 0.18185940384864807,
+      "n": 4410,
+      "centroid_err": 0.11542191356420517,
+      "spread_bits": 6.101325988769531
+     },
+     "tail_pattern": {
+      "accuracy": 0.004632202908396721,
+      "n": 5397,
+      "centroid_err": 0.39864248037338257,
+      "spread_bits": 6.341498374938965
+     },
+     "belly_pattern": {
+      "accuracy": 0.03967786207795143,
+      "n": 5091,
+      "centroid_err": 0.15458637475967407,
+      "spread_bits": 6.518726348876953
+     },
+     "primary_color": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 5.58782434463501
+     },
+     "leg_color": {
+      "accuracy": 0.00456053065136075,
+      "n": 4824,
+      "centroid_err": 0.23448988795280457,
+      "spread_bits": 6.525964260101318
+     },
+     "bill_color": {
+      "accuracy": 0.008829640224575996,
+      "n": 5776,
+      "centroid_err": 0.26893356442451477,
+      "spread_bits": 5.525449752807617
+     },
+     "crown_color": {
+      "accuracy": 0.05903021618723869,
+      "n": 5692,
+      "centroid_err": 0.22233766317367554,
+      "spread_bits": 5.445321083068848
+     },
+     "wing_pattern": {
+      "accuracy": 0.429788738489151,
+      "n": 5633,
+      "centroid_err": 0.11286196857690811,
+      "spread_bits": 6.330945014953613
+     }
+    },
+    "centroid_err": 0.2127155065536499,
+    "spread_local_bits": 5.938249111175537,
+    "spread_global_bits": 6.278804779052734
+   },
+   "cross_image": {
+    "accuracy": 0.13759290534256868,
+    "permuted": 0.11898580193519592,
+    "permuted_sd": 0.016914919018745422,
+    "rank": 0.5557784286628327,
+    "rank_permuted": 0.5320628881454468,
+    "rank_permuted_sd": 0.024357110261917114,
+    "n": 134411,
+    "accuracy_ci": [
+     0.13575546112040776,
+     0.13944599880267985
+    ],
+    "lift": 0.01860710340737276,
+    "z_vs_permuted": 1.1000409394069242,
+    "per_category": {
+     "bill_shape": {
+      "accuracy": 0.06734764575958252,
+      "n": 5776,
+      "centroid_err": 0.2764873206615448,
+      "spread_bits": 6.274837017059326
+     },
+     "wing_color": {
+      "accuracy": 0.203976571559906,
+      "n": 5633,
+      "centroid_err": 0.10848499089479446,
+      "spread_bits": 5.638642311096191
+     },
+     "upperparts_color": {
+      "accuracy": 0.14172334969043732,
+      "n": 4410,
+      "centroid_err": 0.1045299619436264,
+      "spread_bits": 5.359220027923584
+     },
+     "underparts_color": {
+      "accuracy": 0.21138803660869598,
+      "n": 5497,
+      "centroid_err": 0.13119755685329437,
+      "spread_bits": 5.763266086578369
+     },
+     "breast_pattern": {
+      "accuracy": 0.07322951406240463,
+      "n": 5394,
+      "centroid_err": 0.1522899717092514,
+      "spread_bits": 6.973186016082764
+     },
+     "back_color": {
+      "accuracy": 0.13968254625797272,
+      "n": 4410,
+      "centroid_err": 0.11315116286277771,
+      "spread_bits": 6.1427083015441895
+     },
+     "tail_shape": {
+      "accuracy": 0.41949230432510376,
+      "n": 5397,
+      "centroid_err": 0.43571823835372925,
+      "spread_bits": 7.550135135650635
+     },
+     "upper_tail_color": {
+      "accuracy": 0.04891606420278549,
+      "n": 5397,
+      "centroid_err": 0.4144502282142639,
+      "spread_bits": 5.40562105178833
+     },
+     "head_pattern": {
+      "accuracy": 0.2570885121822357,
+      "n": 5784,
+      "centroid_err": 0.14861604571342468,
+      "spread_bits": 5.511921405792236
+     },
+     "breast_color": {
+      "accuracy": 0.10381905734539032,
+      "n": 5394,
+      "centroid_err": 0.14073827862739563,
+      "spread_bits": 5.486716270446777
+     },
+     "throat_color": {
+      "accuracy": 0.06241258606314659,
+      "n": 5720,
+      "centroid_err": 0.18993951380252838,
+      "spread_bits": 5.7644572257995605
+     },
+     "eye_color": {
+      "accuracy": 0.03378979116678238,
+      "n": 5623,
+      "centroid_err": 0.21156154572963715,
+      "spread_bits": 6.612407684326172
+     },
+     "bill_length": {
+      "accuracy": 0.08795014023780823,
+      "n": 5776,
+      "centroid_err": 0.28163856267929077,
+      "spread_bits": 6.69135046005249
+     },
+     "forehead_color": {
+      "accuracy": 0.04732690751552582,
+      "n": 5705,
+      "centroid_err": 0.24350278079509735,
+      "spread_bits": 5.6384124755859375
+     },
+     "under_tail_color": {
+      "accuracy": 0.07133592665195465,
+      "n": 5397,
+      "centroid_err": 0.40561917424201965,
+      "spread_bits": 5.277795791625977
+     },
+     "nape_color": {
+      "accuracy": 0.10322464257478714,
+      "n": 5551,
+      "centroid_err": 0.1352291852235794,
+      "spread_bits": 3.726499080657959
+     },
+     "belly_color": {
+      "accuracy": 0.14614024758338928,
+      "n": 5091,
+      "centroid_err": 0.15438130497932434,
+      "spread_bits": 5.739684104919434
+     },
+     "wing_shape": {
+      "accuracy": 0.24267707765102386,
+      "n": 5633,
+      "centroid_err": 0.11050073057413101,
+      "spread_bits": 6.110141277313232
+     },
+     "size": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 6.602603435516357
+     },
+     "shape": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 6.6459856033325195
+     },
+     "back_pattern": {
+      "accuracy": 0.16122448444366455,
+      "n": 4410,
+      "centroid_err": 0.11542191356420517,
+      "spread_bits": 6.101325988769531
+     },
+     "tail_pattern": {
+      "accuracy": 0.16472114622592926,
+      "n": 5397,
+      "centroid_err": 0.39864248037338257,
+      "spread_bits": 6.341498374938965
+     },
+     "belly_pattern": {
+      "accuracy": 0.1253191977739334,
+      "n": 5091,
+      "centroid_err": 0.15458637475967407,
+      "spread_bits": 6.518726348876953
+     },
+     "primary_color": {
+      "accuracy": null,
+      "n": 0,
+      "centroid_err": null,
+      "spread_bits": 5.58782434463501
+     },
+     "leg_color": {
+      "accuracy": 0.2012852430343628,
+      "n": 4824,
+      "centroid_err": 0.23448988795280457,
+      "spread_bits": 6.525964260101318
+     },
+     "bill_color": {
+      "accuracy": 0.07894736528396606,
+      "n": 5776,
+      "centroid_err": 0.26893356442451477,
+      "spread_bits": 5.525449752807617
+     },
+     "crown_color": {
+      "accuracy": 0.10628952831029892,
+      "n": 5692,
+      "centroid_err": 0.22233766317367554,
+      "spread_bits": 5.445321083068848
+     },
+     "wing_pattern": {
+      "accuracy": 0.1631457507610321,
+      "n": 5633,
+      "centroid_err": 0.11286196857690811,
+      "spread_bits": 6.330945014953613
+     }
+    },
+    "centroid_err": 0.2127155065536499,
+    "spread_local_bits": 5.938249111175537,
+    "spread_global_bits": 6.278804779052734
+   },
+   "species_accuracy": 0.7262685298919678,
+   "checkpoint": "cub15_loglik_exact_L18_e2b",
+   "rule": "loglik"
+  }
+ }
+}

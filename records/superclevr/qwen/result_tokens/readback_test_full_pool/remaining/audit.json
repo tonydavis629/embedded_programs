@@ -1,0 +1,70 @@
+{
+ "metric_version": "emitted_result_v2",
+ "n": 8355,
+ "n_with_token": 7974,
+ "no_token_count": 381,
+ "groups": 1086,
+ "bootstrap_replicates": 2000,
+ "adherence_bootstrap_valid_replicates": 2000,
+ "adherence": {
+  "estimate": 0.9928517682468021,
+  "ci95": [
+   0.9909250422126055,
+   0.9947519772079583
+  ]
+ },
+ "direct_accuracy": {
+  "estimate": 0.6611609814482345,
+  "ci95": [
+   0.64909849925216,
+   0.672562247982403
+  ]
+ },
+ "audit": {
+  "published_task_accuracy": 0.6656687590535973,
+  "strict_adherence": {
+   "estimate": 0.947576301615799,
+   "ci95": [
+    0.9393256484651696,
+    0.9553348476365892
+   ]
+  },
+  "accuracy_product": {
+   "estimate": 0.6307719408051862,
+   "ci95": [
+    0.6252797387610252,
+    0.6359365625069059
+   ]
+  },
+  "product_minus_direct": {
+   "estimate": -0.03038904064304837,
+   "ci95": [
+    -0.03986257776014544,
+    -0.02079706520682219
+   ]
+  },
+  "product_definition": "published task accuracy times historical strict adherence",
+  "product_direct_disagreement": true,
+  "legacy_argmax_adherence": 0.947576301615799
+ },
+ "frozen_generations": {
+  "path": "records/superclevr/qwen/result_tokens/readback_test_full_pool/remaining/generations.jsonl",
+  "sha256": "92023c88cc4282b0ce1ea57c1892d6528cd0f4219af185ebb6454dd0184a216e"
+ },
+ "reference_artifact": {
+  "path": "data/shared/splits/superclevr/test_big.answers.jsonl",
+  "sha256": "5363a0f4803398c83580fc24e288e6a7efd59909e4e0708a9bce82223e2f2a5b"
+ },
+ "reference_diagnostics": {
+  "subset_program_accuracy": 0.6598444045481747,
+  "speaker_corrects_program_error": 28,
+  "speaker_harms_correct_program": 17,
+  "adherence_when_program_correct": 0.9969163794667151,
+  "adherence_when_program_wrong": 0.8518648838845884
+ },
+ "program_agreement_with_published": 0.9997606223818073,
+ "program_disagreement_ids": [
+  "superclevr:9006433",
+  "superclevr:9006177"
+ ]
+}

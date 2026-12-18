@@ -1,0 +1,91 @@
+{
+ "key": "superclevr_gemma_SFT_n512",
+ "task": "superclevr",
+ "backbone": "gemma",
+ "method": "SFT",
+ "source": {
+  "key": "superclevr_gemma_SFT_n512",
+  "task": "superclevr",
+  "backbone": "gemma",
+  "method": "SFT",
+  "calls": "records/calibration/corp/superclevr_gemma_SFT/calls.jsonl",
+  "inputs": {
+   "path": "records/calibration/corp/superclevr_gemma_SFT/inputs.jsonl",
+   "sha256": "86f43eb76371cdb3a6ce1ca6fdf40e60adc35d727e6da6c97f471fb0975bdabc"
+  },
+  "answers": "data/shared/splits/superclevr/test_big.answers.jsonl",
+  "base": "models/gemma4_e4b_it",
+  "space_scored": "records/calibration/brier/superclevr_gemma_SPACE/full.scored.jsonl",
+  "source_matrix_config": "configs/calibration/brier_512.json",
+  "checkpoint": {
+   "step": 1024,
+   "examples": 8192,
+   "path": "runs/superclevr/gemma/sft/checkpoints/step_0001024"
+  },
+  "public_grammar": "data/superclevr/public_grammar/manifest.json"
+ },
+ "calls_sha256": "d4d0c172a878e76f1e14e914e44114ec9162bd7f61a6a353c67be995a9e512a6",
+ "predictions": {
+  "path": "records/controls/vote/superclevr_gemma_SFT_n512/predictions.jsonl",
+  "sha256": "d597a01823728b6fbc1158450ca157c96ae3b65ba77c81949c0c90cfa87c950b"
+ },
+ "scored": {
+  "path": "records/controls/vote/superclevr_gemma_SFT_n512/scored.jsonl",
+  "sha256": "34bb8b06df94330a9b89651e05cfc46c2aa1292140091ec043a6578d45f4c27c"
+ },
+ "legal_draw_fraction": 0.986083984375,
+ "all_draws_illegal": 1,
+ "readouts": {
+  "vote8": {
+   "n": 512,
+   "accuracy": 0.630859375,
+   "reference_accuracy": 0.65234375,
+   "accuracy_ci": {
+    "mean": 0.630859375,
+    "low": 0.5869565217391305,
+    "high": 0.6740442655935613,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 420
+   },
+   "delta_vs_space_soft": {
+    "mean": -0.021484375,
+    "low": -0.06286836935166994,
+    "high": 0.02066115702479339,
+    "excludes_zero": false,
+    "n": 512,
+    "n_groups": 420
+   }
+  },
+  "legal_vote8": {
+   "n": 512,
+   "accuracy": 0.630859375,
+   "reference_accuracy": 0.65234375,
+   "accuracy_ci": {
+    "mean": 0.630859375,
+    "low": 0.5869565217391305,
+    "high": 0.6740442655935613,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 420
+   },
+   "delta_vs_space_soft": {
+    "mean": -0.021484375,
+    "low": -0.06286836935166994,
+    "high": 0.02066115702479339,
+    "excludes_zero": false,
+    "n": 512,
+    "n_groups": 420
+   }
+  }
+ },
+ "legal_minus_unfiltered": {
+  "mean": 0.0,
+  "low": 0.0,
+  "high": 0.0,
+  "excludes_zero": false,
+  "n": 512,
+  "n_groups": 420
+ },
+ "status": "complete"
+}

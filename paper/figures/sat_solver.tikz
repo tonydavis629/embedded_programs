@@ -1,0 +1,20 @@
+\begin{tikzpicture}[node distance=10mm and 12mm]
+  \node[data, text width=27mm] (belief)
+    {$q_{c,j}(a,s,\mathbf z)$\\literal-slot distributions};
+  \node[solver, right=of belief, text width=26mm] (beam)
+    {$\{(F_k,w_k)\}_{k=1}^{32}$\\formula beam};
+  \node[data, right=of beam, text width=29mm] (tensor)
+    {$L_k\in\mathbb Z^{130\times9}$\\signed literal IDs};
+  \node[solver, right=of tensor, text width=32mm] (dpll)
+    {$S_{t+1}=D(L_k,S_t)$\\propagate, branch, backtrack\\$t=0,\ldots,30$};
+  \node[data, right=of dpll, text width=23mm] (verdict)
+    {$d_k\in\{0,1,\bot\}$\\verdicts};
+  \node[solver, below=of dpll, text width=47mm] (sum)
+    {$P(y)=\dfrac{\sum_k w_k\mathbf1\{d_k=y\}}{\sum_k w_k}$\\retained-mixture readout};
+  \draw[arr] (belief) -- (beam);
+  \draw[arr] (beam) -- (tensor);
+  \draw[arr] (tensor) -- (dpll);
+  \draw[arr] (dpll) -- (verdict);
+  \draw[arr] (verdict.south) |- (sum.east);
+  \draw[arr] (beam.south) |- node[lbl, near start, left] {$w_k$} (sum.west);
+\end{tikzpicture}

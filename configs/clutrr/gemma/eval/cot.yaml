@@ -1,0 +1,9 @@
+task: clutrr
+backbone: gemma
+mode: cot
+reward: rlcr
+seed: 0
+device: cuda:1
+gen_batch: 8
+max_new: 3072
+output_dir: runs/clutrr/gemma/eval/cot

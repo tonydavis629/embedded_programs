@@ -1,0 +1,134 @@
+{
+ "metric_version": "emitted_result_v2",
+ "n": 1319,
+ "n_with_token": 1319,
+ "no_token_count": 0,
+ "groups": 1319,
+ "bootstrap_replicates": 2000,
+ "adherence_bootstrap_valid_replicates": 2000,
+ "adherence": {
+  "estimate": 0.9984836997725549,
+  "ci95": [
+   0.9962092494313874,
+   1.0
+  ]
+ },
+ "direct_accuracy": {
+  "estimate": 0.025018953752843062,
+  "ci95": [
+   0.017418498862774832,
+   0.03411675511751327
+  ]
+ },
+ "audit": {
+  "published_task_accuracy": 0.025018953752843062,
+  "strict_adherence": {
+   "estimate": 0.9984836997725549,
+   "ci95": [
+    0.9962092494313874,
+    1.0
+   ]
+  },
+  "accuracy_product": {
+   "estimate": 0.02498101750757719,
+   "ci95": [
+    0.02492411313967838,
+    0.025018953752843062
+   ]
+  },
+  "product_minus_direct": {
+   "estimate": -3.7936245265872415e-05,
+   "ci95": [
+    -0.009117243690368966,
+    0.007598083874739025
+   ]
+  },
+  "product_definition": "published task accuracy times historical strict adherence",
+  "product_direct_disagreement": false
+ },
+ "program_accuracy": {
+  "estimate": 0.025018953752843062,
+  "ci95": [
+   0.017418498862774832,
+   0.03411675511751327
+  ]
+ },
+ "frozen_generations": {
+  "path": "records/gsm8k/gemma/result_tokens/readback_test/generations.jsonl",
+  "sha256": "87e5e58044c433ec60f1baedda6045c0ff18dcb51ea283ad2062744b47a67608"
+ },
+ "reference_artifact": {
+  "path": "data/shared/splits/gsm8k/test.answers.jsonl",
+  "sha256": "37333363ea67c3d765361b84587bba196df85e1c7084eb9b732aa3d96f92dc79"
+ },
+ "reference_diagnostics": {
+  "subset_program_accuracy": 0.025018953752843062,
+  "speaker_corrects_program_error": 0,
+  "speaker_harms_correct_program": 0,
+  "adherence_when_program_correct": 1.0,
+  "adherence_when_program_wrong": 0.9984447900466563
+ },
+ "program_agreement_with_published": 0.954510993176649,
+ "program_disagreement_ids": [
+  "gsm8k:739b2475d67cda775f618aa3",
+  "gsm8k:6f2c94540ae5cba242123873",
+  "gsm8k:9e987eab92689634579e6edf",
+  "gsm8k:a14dc71bad18f5d939641495",
+  "gsm8k:3efa87e2d9b1cbf45246ca24",
+  "gsm8k:cdf60f8ea87dccbb32fda3cb",
+  "gsm8k:fd2e169a06238e2017366412",
+  "gsm8k:1f008d21b2901e013f792920",
+  "gsm8k:6d56419de0cde84cc50e3033",
+  "gsm8k:7f9b1292456d4b5b505495e6",
+  "gsm8k:448fe17b1018495523d3eaa9",
+  "gsm8k:419ebea69a4f3fae7c1dcff3",
+  "gsm8k:c1016b42cfee3255474fc322",
+  "gsm8k:a9e2a5d102193416bccba26d",
+  "gsm8k:fe5a7771b9c5b4f862a9c7aa",
+  "gsm8k:09592adb13933a73405123d3",
+  "gsm8k:0f9c2a08be88d177442d7f50",
+  "gsm8k:a771f4169f94d6eba6a8cc4a",
+  "gsm8k:4470fcdc159c1a1a12986d81",
+  "gsm8k:397a3c2b4d00f1ceeb3742f1",
+  "gsm8k:162c903970b15ee18cf6de58",
+  "gsm8k:ce6bf2b9998ef6d5e98b4e02",
+  "gsm8k:ccb2304aa3174d514056478f",
+  "gsm8k:35d69774faedb8b7ff0474b8",
+  "gsm8k:510deff4a1f6d0c8aac9db13",
+  "gsm8k:394d60f027d5416b4f87fde0",
+  "gsm8k:d1478ed73301c5bbce82ed0d",
+  "gsm8k:14b1791a3989555b3c4ae222",
+  "gsm8k:d2cac3523a5cd0c9f276340d",
+  "gsm8k:0dd94050afb4b480dfa450b5",
+  "gsm8k:7251863af1f79c611a8d3a20",
+  "gsm8k:419a8c75908864ad82c1ab11",
+  "gsm8k:fce71bc8ff0cbbf4016721ce",
+  "gsm8k:357964ca29254fc3c6ac83db",
+  "gsm8k:0fb880ff945c363dcdd13f0c",
+  "gsm8k:42fbf3cd734c5ccf2edd6f53",
+  "gsm8k:d20167d9a217401236f9540b",
+  "gsm8k:d090c5920a2d9376122c91ef",
+  "gsm8k:d8998d316dd29d0b8697b4e4",
+  "gsm8k:ace970d7f175ec8991285c6a",
+  "gsm8k:9f0f3efbd00207e3b1271341",
+  "gsm8k:4ed0e03780e09ab09f41fe67",
+  "gsm8k:b8e0e80070a88768a650777c",
+  "gsm8k:32cad4253433791d4cf19a05",
+  "gsm8k:b7ca6521bb267f79e58dfbae",
+  "gsm8k:2469e3a9093ed152c84418ac",
+  "gsm8k:a6350c4587976ac1cc19ab3d",
+  "gsm8k:7b7d6f8d16f23f0bf07945f3",
+  "gsm8k:00a08f94630162e62f3e5ffa",
+  "gsm8k:06ed32d91479adc641c62667",
+  "gsm8k:8d6d1324d5a5b80ce7ccdcaf",
+  "gsm8k:0ae886b360ab97cf48ed99d2",
+  "gsm8k:76b7eb92edca2fa5399b5d32",
+  "gsm8k:2b2458722657d5316f8ce3b3",
+  "gsm8k:2c78d36de3d118bca8c8bda0",
+  "gsm8k:2a04e04ceacc401f3e97c2f8",
+  "gsm8k:c522c74dec2b211a1e6dbb41",
+  "gsm8k:1aeb59f9c9492ded0ebf6f89",
+  "gsm8k:8125a809ab55156a0d8a08ee",
+  "gsm8k:8e8bb59848459a0707262978"
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "cohorts": [
+  {
+   "task": "cub",
+   "backbone": "gemma",
+   "backbones": [
+    "gemma"
+   ],
+   "seed": 0,
+   "presentations": 215800,
+   "evaluations": [
+    "data/shared/epoch_orders/evaluations/20260917_194730_cub_sft_data215800_evaluation/summary.json"
+   ],
+   "space_summary": "runs/cub/gemma/controls/frozen_reader_eval/summary.json",
+   "order": {
+    "path": "data/shared/epoch_orders/cub_40_epoch_order.json",
+    "sha256": "45a78b46cf76e00e440c1405a5692bcff09a3da8e428855d0dbf370155a83ed4"
+   },
+   "splits": {
+    "ID": "development",
+    "": "test"
+   }
+  },
+  {
+   "task": "cub",
+   "backbone": "qwen",
+   "backbones": [
+    "qwen"
+   ],
+   "seed": 0,
+   "presentations": 215800,
+   "evaluations": [
+    "runs/cub/qwen/eval/sft/summary.json"
+   ],
+   "space_summary": "runs/cub/qwen/controls/frozen_reader_eval/summary.json",
+   "order": {
+    "path": "data/shared/epoch_orders/cub_40_epoch_order.json",
+    "sha256": "45a78b46cf76e00e440c1405a5692bcff09a3da8e428855d0dbf370155a83ed4"
+   },
+   "splits": {
+    "ID": "development",
+    "": "test"
+   }
+  },
+  {
+   "task": "sat",
+   "backbone": "qwen",
+   "backbones": [
+    "qwen"
+   ],
+   "seed": 20260602,
+   "presentations": 3200,
+   "evaluations": [
+    "runs/sat/qwen/eval/space/summary.json",
+    "runs/20260916_193952_paper_sat3200_sft_qwen_evaluation/summary.json",
+    "runs/20260916_193952_paper_sat3200_grpo_qwen_evaluation/summary.json"
+   ],
+   "splits": {
+    "ID": "development",
+    "": "test"
+   }
+  },
+  {
+   "task": "sat",
+   "backbone": "gemma",
+   "backbones": [
+    "gemma"
+   ],
+   "seed": 20260601,
+   "presentations": 3200,
+   "evaluations": [
+    "runs/sat/gemma/eval/space/summary.json",
+    "runs/20260916_193952_paper_sat3200_sft_gemma_evaluation/summary.json",
+    "data/20260918_084613_sat_grpo_iso_data/evaluation/summary.json"
+   ],
+   "splits": {
+    "ID": "development",
+    "": "test"
+   }
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "backbones": [
+    "qwen"
+   ],
+   "seed": 0,
+   "presentations": 8192,
+   "evaluations": [
+    "runs/20260915_140759_paper_gsm8k_sft_qwen_data8192_evaluation/summary.json",
+    "runs/gsm8k/qwen/eval/space/summary.json",
+    "runs/20260915_134726_paper_gsm8k_grpo_qwen_data8192_evaluation/summary.json"
+   ],
+   "paired_analysis": false,
+   "splits": {
+    "ID": "development",
+    "": "test"
+   }
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "backbones": [
+    "gemma"
+   ],
+   "seed": 0,
+   "presentations": 8192,
+   "evaluations": [
+    "runs/20260915_140759_paper_gsm8k_grpo_gemma_data8192_evaluation/summary.json",
+    "runs/20260915_140759_paper_gsm8k_sft_gemma_data8192_evaluation/summary.json",
+    "runs/gsm8k/gemma/eval/space/summary.json"
+   ],
+   "paired_analysis": false,
+   "splits": {
+    "ID": "development",
+    "": "test"
+   }
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "backbones": [
+    "qwen"
+   ],
+   "seed": 0,
+   "presentations": 8192,
+   "evaluations": [
+    "runs/superclevr/qwen/eval/space/summary.json",
+    "runs/20260915_140759_paper_superclevr_sft_qwen_data8192_evaluation/summary.json",
+    "runs/20260917_074045_paper_superclevr_grpo_qwen_data8192_evaluation/summary.json"
+   ],
+   "splits": {
+    "ID": "test_small",
+    "OOD": "test_big"
+   },
+   "paired_analysis": false
+  },
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "backbones": [
+    "gemma"
+   ],
+   "seed": 0,
+   "presentations": 8192,
+   "evaluations": [
+    "runs/superclevr/gemma/eval/space/summary.json"
+   ],
+   "splits": {
+    "ID": "test_small",
+    "OOD": "test_big"
+   },
+   "paired_analysis": false,
+   "note": "Reads bundle 20260921_215000 so verification.json sits at parent.parent and RemoteArtifacts verifies the producer-side weight receipt; the weights stay on the machine that trained them."
+  }
+ ],
+ "tex_output": "runs/paper/one_pass_results.tex",
+ "output_dir": "runs/tables/one_pass",
+ "poll_seconds": 3600,
+ "n_boot": 10000,
+ "bootstrap_seed": 0
+}

@@ -1,0 +1,12 @@
+# Object-count shift, held-out side: test scenes with 8-10 objects, count answers weighted to 4+
+# (never seen as answers by anything trained on the small set).
+output_dir: data/superclevr/big_questions
+tag: big
+seed: 12
+objects: [8, 10]
+splits:
+  test: [27000, 30000]
+id_base: {test: 9000000}
+per_image: {part_query: 2, part_count: 3, part_exist: 1, part_equal: 1, part_compare: 1, deep_query: 1, deep_count: 3}
+tries: 6
+count_targets: {"0": 0.06, "1": 0.06, "2": 0.06, "3": 0.07, "4": 0.15, "5": 0.15, "6": 0.15, "7": 0.10, rest: 0.20}

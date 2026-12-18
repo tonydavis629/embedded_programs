@@ -1,0 +1,101 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 3000,
+   "acc": 0.12466666666666666,
+   "ece": 0.23900000000000002,
+   "binary_log_loss": Infinity,
+   "brier": 0.239,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 300,
+     "acc": 0.36333333333333334,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.25,
+     "n": 750,
+     "acc": 0.344,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.5,
+     "n": 1500,
+     "acc": 0.24933333333333332,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 2250,
+     "acc": 0.16622222222222222,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 3000,
+     "acc": 0.12466666666666666,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.3636666666666667
+  },
+  "soft": {
+   "n": 3000,
+   "acc": 0.10833333333333334,
+   "ece": 0.09699825469652812,
+   "binary_log_loss": 0.33831872433018007,
+   "brier": 0.09531234917856167,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 300,
+     "acc": 0.48333333333333334,
+     "min_conf": 0.6826501488685608
+    },
+    {
+     "coverage": 0.25,
+     "n": 750,
+     "acc": 0.388,
+     "min_conf": 0.40043583512306213
+    },
+    {
+     "coverage": 0.5,
+     "n": 1500,
+     "acc": 0.21666666666666667,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 2250,
+     "acc": 0.14444444444444443,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 3000,
+     "acc": 0.10833333333333334,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.3636666666666667
+  }
+ },
+ "seconds": 767.3286287002265,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (answer-only; no program supervision)",
+  "answer_supervised": true,
+  "program_supervised": false,
+  "direct_program_supervision": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "runs/superclevr/gemma/controls/no_lexical_prior_8192_eval/step_0001024/test_big.predictions.jsonl",
+  "sha256": "a0837e4303ce50ddaef5a3a28ec9986223e7d771ea7a95a3bc4669a1da6ca156"
+ },
+ "split": "test_big"
+}

@@ -1,0 +1,74 @@
+{
+ "config": {
+  "item": "R5 gemma",
+  "entry": {
+   "name": "gemma",
+   "base": "models/gemma4_e4b_it",
+   "task": "base",
+   "family": "gemma",
+   "checkpoint": null
+  },
+  "device": "cuda:1",
+  "cpu_threads": 4,
+  "seed": 0,
+  "batch_size": 2,
+  "n_boot": 10000,
+  "bootstrap_seed": 0,
+  "data_config": "configs/shared/language_retention.json",
+  "output_dir": "records/shared/language_baseline_gemma",
+  "result_log": "runs/controls/results.md",
+  "config_path": "configs/shared/language_baseline_gemma.json"
+ },
+ "status": "complete",
+ "checkpoint": {
+  "base": "models/gemma4_e4b_it",
+  "checkpoint": null
+ },
+ "data_config": {
+  "dataset": "WikiText-103 raw v1",
+  "arrow_root": "data/hf/datasets/wikitext/wikitext-103-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3",
+  "selection": "first nonempty paragraphs with at least 200 stripped characters, in source order",
+  "min_characters": 200,
+  "validation_paragraphs": 128,
+  "test_paragraphs": 128,
+  "train_paragraphs": 4096,
+  "max_length": 512,
+  "sequence_format": "Native special tokens plus explicit BOS when bos_token_id is defined but absent; fresh paragraph context; right padding excluded",
+  "threshold_split": "validation",
+  "final_split": "test"
+ },
+ "splits": {
+  "validation": {
+   "perplexity": 83.5483198842161,
+   "ci95": [
+    74.25050953821983,
+    94.50139302544828
+   ],
+   "total_nll": 91942.63282775879,
+   "scored_tokens": 20776,
+   "paragraphs": {
+    "path": "records/shared/language_baseline_gemma/validation.paragraph_nll.jsonl",
+    "sha256": "06fd097a873a0c9e0e0f3b079273d4a3d3da37a3428b9e330aaf8ac18d341fff"
+   },
+   "n_paragraphs": 128,
+   "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+  },
+  "test": {
+   "perplexity": 102.11661492355026,
+   "ci95": [
+    88.07409706275831,
+    119.2059816200359
+   ],
+   "total_nll": 110508.64572143555,
+   "scored_tokens": 23888,
+   "paragraphs": {
+    "path": "records/shared/language_baseline_gemma/test.paragraph_nll.jsonl",
+    "sha256": "d24de44bcdbbb7fd54395bc55b026b2eac6d565f95ad73cf74f06e1972293d2a"
+   },
+   "n_paragraphs": 128,
+   "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+  }
+ },
+ "seconds": 31.230046126060188,
+ "source_sha256": "97a8470783e637b07cce273486f613a2571eaf6aa01b50585f4eeed2117fe641"
+}

@@ -1,0 +1,71 @@
+\FloatBarrier
+\subsection{Adapter ablation}
+\label{app:ablation_seeds}
+This ablation tests whether SPACE's results come from the exact gradient or from the adapter, program and priors around it. We train the same SPACE adapter, with the same program, legality rules, lexical priors, readout and data, from sampled rewards (GRPO on the adapter's argument beliefs) in place of the exact gradient. Neither version can produce an invalid call, so only the training signal differs. We run it on CLUTRR and Super-CLEVR with both backbones. Table~\ref{tab:interface} gives the means of three seeds, and Table~\ref{tab:rb_ablation_seeds} gives their spread and the paired differences.
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Adapter ablation. Both rows train the same SPACE adapter, with the same program, legality rules, lexical priors and data; only the training signal differs. SPACE uses the exact gradient of the answer loss, and adapter GRPO uses GRPO on sampled rewards. Accuracy is the mean of three seeds on test questions outside the training range (OOD: CLUTRR stories of lengths 5 to 10, large Super-CLEVR scenes) and inside it (ID). Training time is the mean time to the equal-data checkpoint. The adapter GRPO recipe was chosen by development accuracy over \rbAblationClutrrQwenTuningRuns{} Qwen and \rbAblationClutrrGemmaTuningRuns{} Gemma CLUTRR runs and 4 Super-CLEVR Qwen runs; SPACE uses one fixed recipe.}
+\label{tab:interface}
+\begin{tabular}{llcccc}
+\toprule
+& & \multicolumn{2}{c}{CLUTRR} & \multicolumn{2}{c}{Super-CLEVR} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+& Training & Qwen & Gemma & Qwen & Gemma \\
+\midrule
+OOD accuracy & SPACE (exact gradient) & \rbAblationClutrrQwenExactSoftMean & \rbAblationClutrrGemmaExactSoftMean & \rbAblationSuperclevrQwenExactSoftMean & \rbAblationSuperclevrGemmaExactSoftMean \\
+& Adapter GRPO & \rbAblationClutrrQwenSampledSoftMean & \rbAblationClutrrGemmaSampledSoftMean & \rbAblationSuperclevrQwenSampledSoftMean & \rbAblationSuperclevrGemmaSampledSoftMean \\
+\midrule
+ID accuracy & SPACE (exact gradient) & \rbAblationClutrrQwenIDExactSoftMean & \rbAblationClutrrGemmaIDExactSoftMean & \rbAblationSuperclevrQwenIDExactSoftMean & \rbAblationSuperclevrGemmaIDExactSoftMean \\
+& Adapter GRPO & \rbAblationClutrrQwenIDSampledSoftMean & \rbAblationClutrrGemmaIDSampledSoftMean & \rbAblationSuperclevrQwenIDSampledSoftMean & \rbAblationSuperclevrGemmaIDSampledSoftMean \\
+\midrule
+Training time (s) & SPACE (exact gradient) & \rbAblationClutrrQwenExactSecondsMean & \rbAblationClutrrGemmaExactSecondsMean & \rbAblationSuperclevrQwenExactSecondsMean & \rbAblationSuperclevrGemmaExactSecondsMean \\
+& Adapter GRPO & \rbAblationClutrrQwenSampledSecondsMean & \rbAblationClutrrGemmaSampledSecondsMean & \rbAblationSuperclevrQwenSampledSecondsMean & \rbAblationSuperclevrGemmaSampledSecondsMean \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+ The paired differences compare the mean correctness over the three seeds, with a bootstrap over stories (CLUTRR) or scenes (Super-CLEVR). Adapter GRPO recipes were chosen per backbone by development accuracy over \rbAblationClutrrQwenTuningRuns{} Qwen and \rbAblationClutrrGemmaTuningRuns{} Gemma CLUTRR runs (and 4 Super-CLEVR Qwen runs); exact training uses one fixed recipe.
+
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Adapter ablation spread: OOD accuracy (CLUTRR lengths 5--10, large Super-CLEVR scenes), mean$\pm$SD over three seeds. Sampled is adapter GRPO, and exact is SPACE. $\Delta$ is sampled minus exact in points with a 95\% interval, OOD and in distribution (ID).}
+\label{tab:rb_ablation_seeds}
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llcccc}
+\toprule
+Dataset & Backbone & Sampled reward & Exact gradient & $\Delta$ OOD & $\Delta$ ID \\
+\midrule
+CLUTRR & Qwen & \rbAblationClutrrQwenSampledSoftMean{}$\pm$\rbAblationClutrrQwenSampledSoftSd & \rbAblationClutrrQwenExactSoftMean{}$\pm$\rbAblationClutrrQwenExactSoftSd & \rbAblationClutrrQwenSoftDiff{} \rbAblationClutrrQwenSoftDiffCi & \rbAblationClutrrQwenIDSoftDiff{} \rbAblationClutrrQwenIDSoftDiffCi \\
+CLUTRR & Gemma & \rbAblationClutrrGemmaSampledSoftMean{}$\pm$\rbAblationClutrrGemmaSampledSoftSd & \rbAblationClutrrGemmaExactSoftMean{}$\pm$\rbAblationClutrrGemmaExactSoftSd & \rbAblationClutrrGemmaSoftDiff{} \rbAblationClutrrGemmaSoftDiffCi & \rbAblationClutrrGemmaIDSoftDiff{} \rbAblationClutrrGemmaIDSoftDiffCi \\
+Super-CLEVR & Qwen & \rbAblationSuperclevrQwenSampledSoftMean{}$\pm$\rbAblationSuperclevrQwenSampledSoftSd & \rbAblationSuperclevrQwenExactSoftMean{}$\pm$\rbAblationSuperclevrQwenExactSoftSd & \rbAblationSuperclevrQwenSoftDiff{} \rbAblationSuperclevrQwenSoftDiffCi & \rbAblationSuperclevrQwenIDSoftDiff{} \rbAblationSuperclevrQwenIDSoftDiffCi \\
+Super-CLEVR & Gemma & \rbAblationSuperclevrGemmaSampledSoftMean{}$\pm$\rbAblationSuperclevrGemmaSampledSoftSd & \rbAblationSuperclevrGemmaExactSoftMean{}$\pm$\rbAblationSuperclevrGemmaExactSoftSd & \rbAblationSuperclevrGemmaSoftDiff{} \rbAblationSuperclevrGemmaSoftDiffCi & \rbAblationSuperclevrGemmaIDSoftDiff{} \rbAblationSuperclevrGemmaIDSoftDiffCi \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Matched seeds for the text baselines}
+\label{app:baseline_seeds}
+On CLUTRR, CUB-200 and Super-CLEVR, we trained three seeds of each argument SFT and text GRPO baseline from the published configurations, changing only the seed, and evaluated each run at its iso-data checkpoint with the published evaluator, test pools and Brier protocol. CUB-200 GRPO has no iso-data run (Appendix~\ref{app:budget}). Table~\ref{tab:rb_baseline_seeds} compares the three seeds of each baseline with the three SPACE seeds of Table~\ref{tab:additional_controls} (panel D); the interval resamples seeds within each method and the stories, images or scenes shared by both methods. On Super-CLEVR Qwen, SFT leads SPACE by \rbSeedSuperclevrQwenSftDiffAbs{} points, and its three runs lie within about one point of each other, so this gap is not seed noise. Two of SPACE's leads are at most 1.4 seed SDs of the baseline: over SFT on CLUTRR Gemma and over GRPO on Super-CLEVR Qwen. CLUTRR Qwen SFT varies most across seeds (SD \rbSeedClutrrQwenSftSd{} OOD), and its best run still trails the SPACE mean by 9 points. The Brier scores keep their order: SPACE is lower on CLUTRR and CUB-200, and SFT is lower on Super-CLEVR.
+
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Text baselines over three seeds: OOD accuracy (CLUTRR lengths 5--10, large Super-CLEVR scenes, CUB-200 test), mean$\pm$SD for the baseline and for SPACE. $\Delta$ is SPACE minus the baseline in points, three-seed means, with a 95\% interval, OOD and in distribution (ID). Brier is the three-seed mean on the 128 shared questions for the baseline and for SPACE.}
+\label{tab:rb_baseline_seeds}
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lllccccc}
+\toprule
+Dataset & Backbone & Baseline & Baseline OOD & SPACE OOD & $\Delta$ OOD & $\Delta$ ID & Brier \\
+\midrule
+CLUTRR & Qwen & SFT & \rbSeedClutrrQwenSftMean{}$\pm$\rbSeedClutrrQwenSftSd & \rbSeedClutrrQwenSpaceMean{}$\pm$\rbSeedClutrrQwenSpaceSd & \rbSeedClutrrQwenSftDiff{} \rbSeedClutrrQwenSftDiffCi & \rbSeedClutrrQwenSftIDDiff{} \rbSeedClutrrQwenSftIDDiffCi & \rbSeedClutrrQwenSftBrierMean / \rbSeedClutrrQwenSpaceBrierMean \\
+CLUTRR & Qwen & GRPO & \rbSeedClutrrQwenGrpoMean{}$\pm$\rbSeedClutrrQwenGrpoSd & \rbSeedClutrrQwenSpaceMean{}$\pm$\rbSeedClutrrQwenSpaceSd & \rbSeedClutrrQwenGrpoDiff{} \rbSeedClutrrQwenGrpoDiffCi & \rbSeedClutrrQwenGrpoIDDiff{} \rbSeedClutrrQwenGrpoIDDiffCi & \rbSeedClutrrQwenGrpoBrierMean / \rbSeedClutrrQwenSpaceBrierMean \\
+CLUTRR & Gemma & SFT & \rbSeedClutrrGemmaSftMean{}$\pm$\rbSeedClutrrGemmaSftSd & \rbSeedClutrrGemmaSpaceMean{}$\pm$\rbSeedClutrrGemmaSpaceSd & \rbSeedClutrrGemmaSftDiff{} \rbSeedClutrrGemmaSftDiffCi & \rbSeedClutrrGemmaSftIDDiff{} \rbSeedClutrrGemmaSftIDDiffCi & \rbSeedClutrrGemmaSftBrierMean / \rbSeedClutrrGemmaSpaceBrierMean \\
+CLUTRR & Gemma & GRPO & \rbSeedClutrrGemmaGrpoMean{}$\pm$\rbSeedClutrrGemmaGrpoSd & \rbSeedClutrrGemmaSpaceMean{}$\pm$\rbSeedClutrrGemmaSpaceSd & \rbSeedClutrrGemmaGrpoDiff{} \rbSeedClutrrGemmaGrpoDiffCi & \rbSeedClutrrGemmaGrpoIDDiff{} \rbSeedClutrrGemmaGrpoIDDiffCi & \rbSeedClutrrGemmaGrpoBrierMean / \rbSeedClutrrGemmaSpaceBrierMean \\
+CUB-200 & Qwen & SFT & \rbSeedCubQwenSftMean{}$\pm$\rbSeedCubQwenSftSd & \rbSeedCubQwenSpaceMean{}$\pm$\rbSeedCubQwenSpaceSd & \rbSeedCubQwenSftDiff{} \rbSeedCubQwenSftDiffCi & \rbSeedCubQwenSftIDDiff{} \rbSeedCubQwenSftIDDiffCi & \rbSeedCubQwenSftBrierMean / \rbSeedCubQwenSpaceBrierMean \\
+CUB-200 & Gemma & SFT & \rbSeedCubGemmaSftMean{}$\pm$\rbSeedCubGemmaSftSd & \rbSeedCubGemmaSpaceMean{}$\pm$\rbSeedCubGemmaSpaceSd & \rbSeedCubGemmaSftDiff{} \rbSeedCubGemmaSftDiffCi & \rbSeedCubGemmaSftIDDiff{} \rbSeedCubGemmaSftIDDiffCi & \rbSeedCubGemmaSftBrierMean / \rbSeedCubGemmaSpaceBrierMean \\
+Super-CLEVR & Qwen & SFT & \rbSeedSuperclevrQwenSftMean{}$\pm$\rbSeedSuperclevrQwenSftSd & \rbSeedSuperclevrQwenSpaceMean{}$\pm$\rbSeedSuperclevrQwenSpaceSd & \rbSeedSuperclevrQwenSftDiff{} \rbSeedSuperclevrQwenSftDiffCi & \rbSeedSuperclevrQwenSftIDDiff{} \rbSeedSuperclevrQwenSftIDDiffCi & \rbSeedSuperclevrQwenSftBrierMean / \rbSeedSuperclevrQwenSpaceBrierMean \\
+Super-CLEVR & Qwen & GRPO & \rbSeedSuperclevrQwenGrpoMean{}$\pm$\rbSeedSuperclevrQwenGrpoSd & \rbSeedSuperclevrQwenSpaceMean{}$\pm$\rbSeedSuperclevrQwenSpaceSd & \rbSeedSuperclevrQwenGrpoDiff{} \rbSeedSuperclevrQwenGrpoDiffCi & \rbSeedSuperclevrQwenGrpoIDDiff{} \rbSeedSuperclevrQwenGrpoIDDiffCi & \rbSeedSuperclevrQwenGrpoBrierMean / \rbSeedSuperclevrQwenSpaceBrierMean \\
+Super-CLEVR & Gemma & SFT & \rbSeedSuperclevrGemmaSftMean{}$\pm$\rbSeedSuperclevrGemmaSftSd & \rbSeedSuperclevrGemmaSpaceMean{}$\pm$\rbSeedSuperclevrGemmaSpaceSd & \rbSeedSuperclevrGemmaSftDiff{} \rbSeedSuperclevrGemmaSftDiffCi & \rbSeedSuperclevrGemmaSftIDDiff{} \rbSeedSuperclevrGemmaSftIDDiffCi & \rbSeedSuperclevrGemmaSftBrierMean / \rbSeedSuperclevrGemmaSpaceBrierMean \\
+Super-CLEVR & Gemma & GRPO & \rbSeedSuperclevrGemmaGrpoMean{}$\pm$\rbSeedSuperclevrGemmaGrpoSd & \rbSeedSuperclevrGemmaSpaceMean{}$\pm$\rbSeedSuperclevrGemmaSpaceSd & \rbSeedSuperclevrGemmaGrpoDiff{} \rbSeedSuperclevrGemmaGrpoDiffCi & \rbSeedSuperclevrGemmaGrpoIDDiff{} \rbSeedSuperclevrGemmaGrpoIDDiffCi & \rbSeedSuperclevrGemmaGrpoBrierMean / \rbSeedSuperclevrGemmaSpaceBrierMean \\
+\bottomrule
+\end{tabular}}
+\end{table}

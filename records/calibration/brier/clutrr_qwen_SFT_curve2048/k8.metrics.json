@@ -1,0 +1,810 @@
+{
+ "key": "clutrr_qwen_SFT_curve2048",
+ "task": "clutrr",
+ "backbone": "qwen",
+ "arm": "SFT",
+ "status": "complete",
+ "estimator": "unbiased fair multicategory Brier",
+ "samples_per_question": 8,
+ "provenance": {
+  "sampling_summary": "records/calibration/brier/clutrr_qwen_SFT_curve2048/summary.json",
+  "calls": {
+   "path": "records/calibration/brier/clutrr_qwen_SFT_curve2048/calls.jsonl",
+   "sha256": "5a2dc4aa1b6966a076d28168e3ee5d8cbcccb3c16692c7701b1dc122586236d6"
+  },
+  "scored": {
+   "path": "records/calibration/brier/clutrr_qwen_SFT_curve2048/k8.scored.jsonl",
+   "sha256": "394ac027bcfc7833cae2187114467d3c794c6ace77d946b075d705650e3e2abd"
+  },
+  "checkpoint": {
+   "step": 128,
+   "path": "runs/clutrr/qwen/sft/checkpoints/step_0000128",
+   "seconds": 129.81260602921247,
+   "examples": 2048,
+   "marks": [
+    "data_2048"
+   ]
+  },
+  "weights_sha256": "db5e48dad1aa852454831683954789a9c1b657826ee2fae301da0d604fe6ff07"
+ },
+ "n": 128,
+ "brier": {
+  "mean": 0.5711495535714286,
+  "low": 0.45200892857142855,
+  "high": 0.695033482142857,
+  "excludes_zero": true,
+  "n": 128,
+  "n_groups": 128
+ },
+ "failure_probability": 0.275390625,
+ "question_scores": [
+  {
+   "id": "5b4f6fdc-d94f-4344-9b38-853c899568b7",
+   "group": "clutrr:ea7cb8c5186d7ba454b7db0a",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "e2acd402-bd47-4c0d-bf2e-62a983d91e79",
+   "group": "clutrr:25a20a119f9b1a8ae63027bc",
+   "brier": 0.2142857142857143,
+   "failure": 0.0
+  },
+  {
+   "id": "9783106b-2f72-4319-86fb-d6b712a3fa53",
+   "group": "clutrr:58b372e5a053cb38759da0b0",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "2c3c1ae3-cb2e-49c7-813c-13dc9e3a5baf",
+   "group": "clutrr:a64a53bb8f8038b14765e610",
+   "brier": 0.32142857142857145,
+   "failure": 0.375
+  },
+  {
+   "id": "a6d8733a-9da7-4c8b-9f85-93e4b24707fd",
+   "group": "clutrr:3e5fe44b87fe201fba71116d",
+   "brier": 1.5714285714285714,
+   "failure": 0.25
+  },
+  {
+   "id": "083de612-d95f-4fc5-ab8b-fce02d784d79",
+   "group": "clutrr:56b71a48b53e588589f86c75",
+   "brier": 1.2857142857142856,
+   "failure": 0.125
+  },
+  {
+   "id": "e9315427-f170-46ba-99cc-950c459cf383",
+   "group": "clutrr:fbef8ed0c9ca40e429b2fbdf",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "11eec92e-a118-483b-b977-3ebd7d17d8fc",
+   "group": "clutrr:7a2e3ddf85937ddcd0399c04",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "c6a51e4b-403d-498f-b0e7-faaea81dd22a",
+   "group": "clutrr:a9a7b78a96ec12ca52d4055a",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "edbddb8f-1b8d-4a55-b5dc-34a04b202561",
+   "group": "clutrr:c40254229f82e9e84c9edf95",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "0dff806f-aea4-4896-b67a-7826c7b03266",
+   "group": "clutrr:051297fcc06d79bd568f6f1d",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "350301be-6927-4c34-b344-3d4f317314e4",
+   "group": "clutrr:6fcd0a818f3f82b2e74b50d3",
+   "brier": 0.0,
+   "failure": 0.125
+  },
+  {
+   "id": "63799ecd-eb0b-45c1-bd3a-e540b1048534",
+   "group": "clutrr:55e4ef77d9ad60ebf451c8d9",
+   "brier": 0.5714285714285714,
+   "failure": 0.125
+  },
+  {
+   "id": "cbc8697f-7073-404c-a76f-cb0fbc25b226",
+   "group": "clutrr:db6212656c040702f7f16a8c",
+   "brier": 0.0357142857142857,
+   "failure": 0.125
+  },
+  {
+   "id": "1ab7f507-76ab-4be6-910d-82ed59c8dfc4",
+   "group": "clutrr:55aece692eb3c58caac60fcf",
+   "brier": 0.0357142857142857,
+   "failure": 0.125
+  },
+  {
+   "id": "270d72cf-b05e-44b7-9f0c-528871c0ecec",
+   "group": "clutrr:2e781c15a19701758c899fe7",
+   "brier": 0.0,
+   "failure": 0.125
+  },
+  {
+   "id": "adf18503-e7a5-49ef-9cdb-f80ef4167ab4",
+   "group": "clutrr:e8f7d2f4f37e338378518205",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "248dabcf-c643-452a-b5df-d4d49b57c84c",
+   "group": "clutrr:64af4d409042051be2573f36",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "b38a7667-c4a7-4d3b-be7b-abf22e686f52",
+   "group": "clutrr:84e7479eea59fef0c4b910d2",
+   "brier": 1.5357142857142856,
+   "failure": 0.75
+  },
+  {
+   "id": "892d10b4-1dba-41b4-834d-e4e12eb6181a",
+   "group": "clutrr:26ab1a1eb9be9f5bcca021ab",
+   "brier": 0.7142857142857143,
+   "failure": 0.625
+  },
+  {
+   "id": "073aafa1-ff50-404e-8cc4-a7c82f4ecb74",
+   "group": "clutrr:6f4eb1c03d499255aa7f9894",
+   "brier": 0.7857142857142857,
+   "failure": 0.25
+  },
+  {
+   "id": "74cf7fac-e457-4421-924b-fe91395fb4c5",
+   "group": "clutrr:8fd4e348c7397955c9351ae7",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "ea6ce4ad-97a3-4c6c-958c-932704b7ebfc",
+   "group": "clutrr:2fbc80b0d9e2389c60f92cc3",
+   "brier": 1.2857142857142856,
+   "failure": 0.75
+  },
+  {
+   "id": "33c513b4-d438-4fb9-a07d-6e8f8fa553dc",
+   "group": "clutrr:f7128729a04a011db0203f16",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "9e88ca04-d66c-43a8-b05a-a2bdea59e51b",
+   "group": "clutrr:b096afd3ac2fdce501f96aba",
+   "brier": 1.0714285714285714,
+   "failure": 0.5
+  },
+  {
+   "id": "5a70ccd0-4c69-44d8-8a3c-34e1637b69c1",
+   "group": "clutrr:af79179a45a3f787a65a33b7",
+   "brier": 0.42857142857142855,
+   "failure": 0.5
+  },
+  {
+   "id": "b13c4689-9b2f-427f-a536-3e9ad53da5cb",
+   "group": "clutrr:100bb1c2f36ac63c9eb6654e",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "b2c2a136-70d1-4290-aab3-bbbd4ef89f6f",
+   "group": "clutrr:125bfe19fa62c9d25b64f1dc",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "d36b2be0-dff9-44a6-bdd7-916b546227d0",
+   "group": "clutrr:0d427150a87492fe4cd467f9",
+   "brier": 0.0,
+   "failure": 0.125
+  },
+  {
+   "id": "ec0f1c10-0db3-4a42-9ced-2e97af02436e",
+   "group": "clutrr:c7efecfed1a31cf655ba0d0b",
+   "brier": 1.25,
+   "failure": 0.375
+  },
+  {
+   "id": "2bb13b03-8802-41f2-a407-9910897b6619",
+   "group": "clutrr:bb6837f8e58653c81b0b54a1",
+   "brier": 0.5,
+   "failure": 0.375
+  },
+  {
+   "id": "7797ae9c-fa6c-4f6b-b0dc-9b59f5618179",
+   "group": "clutrr:a1313f3afd1b1a22bacaa7d8",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "8c7ba30b-593e-4a15-b676-e31424a70bcd",
+   "group": "clutrr:79b5db783af3170cb407abb8",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "c19e1de7-9598-4a60-8aca-acadbfd84de4",
+   "group": "clutrr:2b773a80bb0b60ffcca66d67",
+   "brier": 0.0357142857142857,
+   "failure": 0.125
+  },
+  {
+   "id": "fde8f8de-ece4-4fe2-a492-b152ac522d44",
+   "group": "clutrr:3a87360c89c706327e70ef89",
+   "brier": 0.0357142857142857,
+   "failure": 0.125
+  },
+  {
+   "id": "37689dcc-a2e4-493f-afa7-d425aff40e54",
+   "group": "clutrr:315494b0e08145a1c6bd124a",
+   "brier": 0.14285714285714285,
+   "failure": 0.25
+  },
+  {
+   "id": "7319093c-d909-4b70-8ba6-0fdf70d3a7a9",
+   "group": "clutrr:65a87504be3fd740491cb184",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "bf1f68f4-cc27-4412-8ab7-a49e25fd777a",
+   "group": "clutrr:b32745d32f4ec5e091b3154e",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "d095bd53-7f1b-4353-91f0-d6092068ccff",
+   "group": "clutrr:09522014aac09edd66f4b7cd",
+   "brier": 0.2142857142857143,
+   "failure": 0.375
+  },
+  {
+   "id": "5aac5e45-76e9-4aac-94eb-b5ccdb856c68",
+   "group": "clutrr:bb8230eacded8e7669606f85",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "dc0b42ee-b6fe-4746-86e6-b0fd8a10535a",
+   "group": "clutrr:c2b30f1f158fd558ac329ba9",
+   "brier": 0.0,
+   "failure": 0.125
+  },
+  {
+   "id": "415d9a37-71b5-42c3-9111-4b79ea3cd81c",
+   "group": "clutrr:2ea51e92b6de49c81e829b32",
+   "brier": 0.0,
+   "failure": 0.125
+  },
+  {
+   "id": "1fe4333a-ebac-4aa3-93be-4ae54f7f273d",
+   "group": "clutrr:c590cea3a118248979c2c430",
+   "brier": 1.0,
+   "failure": 0.5
+  },
+  {
+   "id": "47feee6c-683d-4ed4-9b21-74579d8e79d1",
+   "group": "clutrr:c86dbf065713718e9a7807dc",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "538074ca-b36c-4623-8aea-0580210211e6",
+   "group": "clutrr:f7caad847ebf66d1f2e51ca1",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "f7c42ca9-f0f1-4978-bbec-2d91c66160b5",
+   "group": "clutrr:ea611650ba072291742f1552",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "6c652ce8-b478-4c6f-90d4-d34eb3707b34",
+   "group": "clutrr:773cc2ae7b15931e69514675",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "fd36412c-6798-4624-9adc-d8b23c1503db",
+   "group": "clutrr:9e65537ecd60e610f4fd1374",
+   "brier": 1.5,
+   "failure": 0.875
+  },
+  {
+   "id": "ba46e143-12f2-403e-836c-def6bbf7a5d3",
+   "group": "clutrr:12eed78f462c4ba38328799e",
+   "brier": 1.0714285714285714,
+   "failure": 0.75
+  },
+  {
+   "id": "7e85f421-a94f-42e3-bb60-1031ac1cf348",
+   "group": "clutrr:c0ee99a10a9502706bfb8d9f",
+   "brier": 1.1428571428571428,
+   "failure": 0.25
+  },
+  {
+   "id": "963b178c-41bf-46bc-bd7c-215f1c47c106",
+   "group": "clutrr:5a74ea24fadeccc93e5053a8",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "ca368886-22e3-44aa-b53d-1a8576db0281",
+   "group": "clutrr:deae67ba442f8a92aa6bfd3d",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "43b81302-e3c9-4669-bee3-1446c6162f0a",
+   "group": "clutrr:9f89d8eb066266eb31c37abe",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "28b7fe21-ea89-4368-8d09-010bf54ce03b",
+   "group": "clutrr:a1ee372415d9d385ed100cc6",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "38d920e7-ee4b-46e6-8568-f2c1c60b8574",
+   "group": "clutrr:1acd95fbc91a2d2bc4221c77",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "bb41e37a-23c1-4b80-b3d3-b9b70d2a56e4",
+   "group": "clutrr:51a5dbaa55fdefaa1aac5e7b",
+   "brier": 0.10714285714285715,
+   "failure": 0.125
+  },
+  {
+   "id": "51f19c5e-638f-46d2-bf35-33ca81fb7f82",
+   "group": "clutrr:f782e6231f7bf337bbbcea24",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "fb1e17e2-9980-45d8-b8fc-504aa633d9da",
+   "group": "clutrr:3dbae9f529c4575832e09e7d",
+   "brier": 0.0,
+   "failure": 0.125
+  },
+  {
+   "id": "d01f9f0d-c960-4b89-9be8-c1aaa673a963",
+   "group": "clutrr:3593dace353d4298cd04f288",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "b1f923a0-9f68-41c9-926a-1ea7462bff08",
+   "group": "clutrr:a8812d14540b7d1ba60f3391",
+   "brier": 1.0714285714285714,
+   "failure": 0.75
+  },
+  {
+   "id": "3837112f-69b7-4fee-9231-826648c13a1d",
+   "group": "clutrr:77b4d39bb28240056841de82",
+   "brier": 0.2142857142857143,
+   "failure": 0.375
+  },
+  {
+   "id": "3bb53807-6c9e-4e28-a8a1-75a3457ed961",
+   "group": "clutrr:a7871cb26d0dc3474ce04427",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "08fdfd53-9846-4b27-848a-57d7511baaec",
+   "group": "clutrr:f0c46300d884b5536b2abdf8",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "50287a6a-b21a-489b-b1ca-b3d74fb100a9",
+   "group": "clutrr:83b87b9a02ed8f4a4ebb5290",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "a9786369-18d6-408b-a7f7-1cf20a6735d6",
+   "group": "clutrr:6bd76c5e734ef9283a1cdeae",
+   "brier": 1.2857142857142856,
+   "failure": 0.75
+  },
+  {
+   "id": "e3b216ab-f33d-445e-b692-2b0d45dd9195",
+   "group": "clutrr:ecce2e057e7165ed9c8cd4c7",
+   "brier": 0.0714285714285714,
+   "failure": 0.0
+  },
+  {
+   "id": "8675d10e-ec55-4c7d-9fe9-082daa9d74f5",
+   "group": "clutrr:55cf4b14ed94cf379288361d",
+   "brier": 0.0714285714285714,
+   "failure": 0.25
+  },
+  {
+   "id": "ac99bf23-4b61-4789-8404-dde3932965d3",
+   "group": "clutrr:da3319a0cf4061e9ba620c3f",
+   "brier": 0.8928571428571428,
+   "failure": 0.625
+  },
+  {
+   "id": "866c87f9-35d7-441f-b36f-1ed47bda460c",
+   "group": "clutrr:53c0da6d12c5e667c47af8cd",
+   "brier": 0.2142857142857143,
+   "failure": 0.375
+  },
+  {
+   "id": "d8580cf6-8654-4688-81bb-7df64a4cfad1",
+   "group": "clutrr:4e78eb76e5562ba7a4884927",
+   "brier": 0.0,
+   "failure": 0.125
+  },
+  {
+   "id": "92e244c3-040b-4df1-900a-24000f16e145",
+   "group": "clutrr:366db0565c2f7926cfb23962",
+   "brier": 0.5714285714285714,
+   "failure": 0.5
+  },
+  {
+   "id": "45ac38d2-cdda-4a6c-9785-a4b4c8f3e779",
+   "group": "clutrr:59f49bb37a3fcc8e4522d786",
+   "brier": 0.2142857142857143,
+   "failure": 0.0
+  },
+  {
+   "id": "ab5e5dba-4296-4664-a919-ed473b92566f",
+   "group": "clutrr:27136f4699636491948fdc19",
+   "brier": 1.3928571428571428,
+   "failure": 0.0
+  },
+  {
+   "id": "48d9d791-94e7-4a38-a2f1-1bdd60582b1b",
+   "group": "clutrr:a518739844ef381773cf0723",
+   "brier": 0.0714285714285714,
+   "failure": 0.25
+  },
+  {
+   "id": "3d7f23c6-5b37-497e-bb57-5de5c8aa907d",
+   "group": "clutrr:fdcd1e12bd30dad9fcee53b7",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "d2323979-ad9f-4357-8120-c67a34e860bc",
+   "group": "clutrr:b10d47a88506ee798daf9907",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "f0e5d467-3a49-4f14-9b34-edd7abcc7d7f",
+   "group": "clutrr:4de1759b8e43ecd96962f852",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "f8a2073f-f4c2-40b4-a670-ddd695c182e1",
+   "group": "clutrr:803fe7c194c27571dad1284d",
+   "brier": 0.0357142857142857,
+   "failure": 0.0
+  },
+  {
+   "id": "4e2d4133-68c0-42e2-a967-d96664177856",
+   "group": "clutrr:2c7cac4bf56593b3a351fc0f",
+   "brier": 1.0714285714285714,
+   "failure": 0.75
+  },
+  {
+   "id": "f1b6cb09-b55c-47d5-a8c5-32e542d62346",
+   "group": "clutrr:c58c33d95a5667ca406c10f3",
+   "brier": 0.0,
+   "failure": 0.125
+  },
+  {
+   "id": "bba81cfb-5c2b-4149-b1c5-5844a182282a",
+   "group": "clutrr:2103a8080251ea684974b6d4",
+   "brier": 0.14285714285714285,
+   "failure": 0.25
+  },
+  {
+   "id": "6077ad3c-210d-4a26-b598-89eb3f7723a8",
+   "group": "clutrr:23c9cd8fbdc5f1c0fa6479ad",
+   "brier": 0.0,
+   "failure": 0.125
+  },
+  {
+   "id": "53ecb27c-6926-4a35-9f3d-3800866adc52",
+   "group": "clutrr:06b758eb63be91b811220684",
+   "brier": 1.5,
+   "failure": 0.0
+  },
+  {
+   "id": "7b165392-f414-4590-b325-61a2ab539c85",
+   "group": "clutrr:da8cfb74fac5ab71301b11e2",
+   "brier": 0.0,
+   "failure": 0.125
+  },
+  {
+   "id": "03e7aded-f98a-4d33-a3e9-1b3e8a8a3059",
+   "group": "clutrr:913a0e60fc728fb842f5e05f",
+   "brier": 1.5714285714285714,
+   "failure": 0.25
+  },
+  {
+   "id": "4f28a723-d16c-4e36-a9da-75a145c69a9b",
+   "group": "clutrr:4558ebbcc54ca198c16007cf",
+   "brier": 0.7142857142857143,
+   "failure": 0.625
+  },
+  {
+   "id": "8ebe29db-2e8e-45e4-876a-451966ab7488",
+   "group": "clutrr:8b1a1b9c7e2a69b6b4c00380",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "751515bf-833d-4096-ae14-0ac93bac224a",
+   "group": "clutrr:47dc19f139e42b6c4f910b2d",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "611cae16-650e-4925-af2e-9ce448311bdf",
+   "group": "clutrr:3d62ff7dde94b59b197fc65c",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "ec522a81-ecc5-411f-b2b4-a09b1b047d57",
+   "group": "clutrr:406244548083be6db1747936",
+   "brier": 1.5,
+   "failure": 0.0
+  },
+  {
+   "id": "c944041e-4580-4629-b3d0-27ee6c7926ec",
+   "group": "clutrr:e4a3f68a063fba0c51a6a52d",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "cdaad9fd-05fa-4801-ba11-7cf87fb06637",
+   "group": "clutrr:d26a72804b9a140822d163a6",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "43c0c9c9-675d-4a52-8509-323e416787bf",
+   "group": "clutrr:9619a3ce105dc2867ba80bac",
+   "brier": 1.5714285714285714,
+   "failure": 0.75
+  },
+  {
+   "id": "07a5d401-c1ab-4571-b60f-dfb16048514d",
+   "group": "clutrr:9f81e5fcb380b97468bc2f0c",
+   "brier": 1.2857142857142856,
+   "failure": 0.125
+  },
+  {
+   "id": "52c16dd1-4608-4e05-a1ae-db5084a5f1d1",
+   "group": "clutrr:88d0d55aa4888c428b3c10b3",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "4f3fa697-ebf9-4c3d-aba1-17c8672b2da1",
+   "group": "clutrr:dc29e95b9a551c5818ebbd40",
+   "brier": 1.5714285714285714,
+   "failure": 0.75
+  },
+  {
+   "id": "54e27e5c-f418-4ed6-a359-8b4af6ba0771",
+   "group": "clutrr:115e09c1d4fbb7c23f414071",
+   "brier": 0.9285714285714286,
+   "failure": 0.375
+  },
+  {
+   "id": "04eec0e9-1d7b-4aed-8ca8-b79084e209ea",
+   "group": "clutrr:6454bba4aa43ddc7f4069399",
+   "brier": 0.0,
+   "failure": 0.125
+  },
+  {
+   "id": "f15304ca-8564-4c61-b0b0-6520457ac6ce",
+   "group": "clutrr:bda408212077c0e3bae8136a",
+   "brier": 0.5714285714285714,
+   "failure": 0.0
+  },
+  {
+   "id": "a5f12992-6006-4d04-8fc5-e0ee7b2d192d",
+   "group": "clutrr:028ed5b03894bad6e9d9f4d0",
+   "brier": 0.7142857142857143,
+   "failure": 0.625
+  },
+  {
+   "id": "453ce3aa-c46c-4eac-a32b-d708c67a4f07",
+   "group": "clutrr:ecc02eaf4f2b5aac763a0c27",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "dc799fed-44c6-4ed4-b9a0-05feee9e388e",
+   "group": "clutrr:7c158c2cbf1eb830e0630f9c",
+   "brier": 0.0714285714285714,
+   "failure": 0.25
+  },
+  {
+   "id": "419df3e6-dabc-4aea-a0b6-7020af4803d4",
+   "group": "clutrr:b68d0d51c779ff9545d2b3f2",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "f0b472eb-37c0-4f26-ae1c-5e6ac0c5fbdc",
+   "group": "clutrr:0f27db0e720463edd71436d1",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "d4c811f6-f1bd-4962-80eb-050163ea17de",
+   "group": "clutrr:0bd6f91e3e0e13a8d9e14379",
+   "brier": 1.2857142857142856,
+   "failure": 0.0
+  },
+  {
+   "id": "415fdf22-0a35-4ba7-b03a-fbd2412a383d",
+   "group": "clutrr:2168118146d1cd19bd81461b",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "9b7f1f44-6f83-4041-b9e5-6be89f38a203",
+   "group": "clutrr:6701fe8a390b89175907a4bf",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "26c33fc9-3bae-476a-83e0-bc5a6831f8cf",
+   "group": "clutrr:06fdf1c7f78df5f727b25899",
+   "brier": 0.8928571428571428,
+   "failure": 0.625
+  },
+  {
+   "id": "5ea4294f-64d0-42d8-b503-c0768c9ae505",
+   "group": "clutrr:54694c38907b2684b0e8304e",
+   "brier": 0.2142857142857143,
+   "failure": 0.375
+  },
+  {
+   "id": "73726472-5797-4c5b-a144-48846734ec02",
+   "group": "clutrr:2f24a2949a3c9cd52906597e",
+   "brier": 0.2142857142857143,
+   "failure": 0.0
+  },
+  {
+   "id": "701272a1-c430-4f75-8d0c-2047bd4c8f7d",
+   "group": "clutrr:292ec81352893de4a7f2f67b",
+   "brier": 0.10714285714285715,
+   "failure": 0.125
+  },
+  {
+   "id": "987b81da-9fa9-4352-8c28-bc31460f3389",
+   "group": "clutrr:45a1986e0aaafed3066fba42",
+   "brier": 0.5714285714285714,
+   "failure": 0.5
+  },
+  {
+   "id": "7a919a37-b5a9-49a3-a141-43170d0f7443",
+   "group": "clutrr:9d85dfcbf49d06eeb8cdf58d",
+   "brier": 0.2142857142857143,
+   "failure": 0.0
+  },
+  {
+   "id": "9ab1d31a-5b6e-4641-a214-af89fe2089e7",
+   "group": "clutrr:c270e34aa0abc6354436688e",
+   "brier": 0.32142857142857145,
+   "failure": 0.0
+  },
+  {
+   "id": "2a0986a8-69fe-492a-829e-66350af0f5d3",
+   "group": "clutrr:7e7cfd149ce1181e0014244e",
+   "brier": 1.75,
+   "failure": 0.875
+  },
+  {
+   "id": "8446beb5-d599-46af-be64-582744e42b63",
+   "group": "clutrr:e81c0e8f3e737571bb8dfeb0",
+   "brier": 1.1071428571428572,
+   "failure": 0.125
+  },
+  {
+   "id": "e12aa34c-4f2a-4a39-8908-b3b496f3b9be",
+   "group": "clutrr:3ac029776e3d3d2406d154a5",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "ea17c2b5-bd80-4c12-b0c5-2f3a7229cc3b",
+   "group": "clutrr:a0694a2d1caee96fcec12772",
+   "brier": 0.14285714285714285,
+   "failure": 0.25
+  },
+  {
+   "id": "6a65d51b-a477-450c-bbe8-168ae1c1746a",
+   "group": "clutrr:feeb6fd3423aab660cba504f",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "0cd0a0c3-9cf1-4b5a-aeb4-ec26e2f09a5a",
+   "group": "clutrr:a18e9421bf450028a773c7e4",
+   "brier": 0.0,
+   "failure": 0.125
+  },
+  {
+   "id": "82ea64d8-90ad-46a5-8db5-20c2e3053027",
+   "group": "clutrr:6115d5b58cc601e325968550",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "c9183a68-37d3-4e26-b935-52823c388d50",
+   "group": "clutrr:c6b5bd82faff0beea4b3f633",
+   "brier": 0.0,
+   "failure": 0.125
+  },
+  {
+   "id": "010a2195-2693-4e39-a6a5-007e8b626a50",
+   "group": "clutrr:2a62d95429fa0db441d3a176",
+   "brier": 1.2857142857142856,
+   "failure": 0.75
+  },
+  {
+   "id": "6f28484d-51a0-4a36-b222-7ed95467f6e4",
+   "group": "clutrr:ce42288bdcc7b25372e63e36",
+   "brier": 1.4285714285714286,
+   "failure": 0.5
+  },
+  {
+   "id": "f91cd2f6-f515-49c1-b1f3-c2c536561d68",
+   "group": "clutrr:2b7324b22c7dae824ff0da94",
+   "brier": 1.5714285714285714,
+   "failure": 0.75
+  },
+  {
+   "id": "d8ac086c-6d6c-485a-bd4e-03f7325bb273",
+   "group": "clutrr:f73b6ac4e22e24d4511e35b4",
+   "brier": 0.0,
+   "failure": 0.125
+  },
+  {
+   "id": "7772ff98-a5fb-4bee-aebd-25d55ec8d2df",
+   "group": "clutrr:3ae44f1b2ed1e64560d5f16c",
+   "brier": 1.75,
+   "failure": 0.125
+  },
+  {
+   "id": "f1051df9-826e-415f-9bae-91e32e2ed7c3",
+   "group": "clutrr:baaa119e4a79f6366afe4673",
+   "brier": 0.5714285714285714,
+   "failure": 0.5
+  }
+ ]
+}

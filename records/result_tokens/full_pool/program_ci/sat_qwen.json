@@ -1,0 +1,73 @@
+{
+ "metric_version": "emitted_result_v2",
+ "n": 2100,
+ "n_with_token": 2092,
+ "no_token_count": 8,
+ "groups": 2100,
+ "bootstrap_replicates": 2000,
+ "adherence_bootstrap_valid_replicates": 2000,
+ "adherence": {
+  "estimate": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "direct_accuracy": {
+  "estimate": 0.4980952380952381,
+  "ci95": [
+   0.4766547619047619,
+   0.5185714285714286
+  ]
+ },
+ "audit": {
+  "published_task_accuracy": 0.4980952380952381,
+  "strict_adherence": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "accuracy_product": {
+   "estimate": 0.4980952380952381,
+   "ci95": [
+    0.4980952380952381,
+    0.4980952380952381
+   ]
+  },
+  "product_minus_direct": {
+   "estimate": 0.0,
+   "ci95": [
+    -0.02047619047619048,
+    0.021440476190476107
+   ]
+  },
+  "product_definition": "published task accuracy times historical strict adherence",
+  "product_direct_disagreement": false
+ },
+ "program_accuracy": {
+  "estimate": 0.4980952380952381,
+  "ci95": [
+   0.4766547619047619,
+   0.5185714285714286
+  ]
+ },
+ "frozen_generations": {
+  "path": "records/sat/qwen/result_tokens/readback_test/generations.jsonl",
+  "sha256": "2c5315d98d352d57383674b86ca161b10015fc61ec5e7d1c616c0de199ec7abe"
+ },
+ "reference_artifact": {
+  "path": "data/sat/training_pool/qwen/sat/test.answers.jsonl",
+  "sha256": "f0e86577c27c0e8bbd2a6e76401a5af0c6008ae24d537f3e7721552cc7659a1b"
+ },
+ "reference_diagnostics": {
+  "subset_program_accuracy": 0.4980952380952381,
+  "speaker_corrects_program_error": 0,
+  "speaker_harms_correct_program": 0,
+  "adherence_when_program_correct": 1.0,
+  "adherence_when_program_wrong": 1.0
+ },
+ "program_agreement_with_published": 1.0,
+ "program_disagreement_ids": []
+}

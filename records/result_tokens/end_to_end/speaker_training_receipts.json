@@ -1,0 +1,2858 @@
+{
+ "config": {
+  "output_dir": "runs/result_tokens/training_receipts",
+  "master_config": "configs/result_tokens/end_to_end.json",
+  "proposal_dir": "data/20260924_174750_paper_recommendations_round2",
+  "seed_config": "configs/seeds/aggregation.json",
+  "training_receipts_dir": "records/result_tokens/end_to_end",
+  "config_path": "configs/result_tokens/training_receipts.json"
+ },
+ "cells": [
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "reader": {
+    "path": "runs/superclevr/gemma/space/checkpoints/step_0001024/trainable.pt",
+    "sha256": "43f8b891c1608ec9e1b4c356f59b6229abc38bcf2bf14b9483794960f5746c14"
+   },
+   "selection_artifact": {
+    "path": "records/result_tokens/end_to_end/superclevr_gemma/revision_20260924_180025/selection.json",
+    "sha256": "2fdc974b4d58105133630bde45d76912c38674c5e044cdef078986236f3eebb4"
+   },
+   "selection": {
+    "run": "runs/superclevr/gemma/result_tokens/readback_r4",
+    "validation_adherence": 0.9959677419354839,
+    "validation_n": 512,
+    "validation_result_n": 496,
+    "validation_no_token_count": 16,
+    "metric_version": "emitted_result_v2",
+    "validation_artifact": "records/superclevr/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "3d6f8c47d2da72800aae6c568837ba228e2fb3759931ba24e00a331a4480215e",
+    "speaker_sha256": "fdbdff71626eee993de8155d6b1423bb93369a8c3ce007feaa05d3b2dbccbbfd",
+    "frozen_at_utc": "2026-09-24T18:00:25.757470+00:00"
+   },
+   "selection_rule": "maximum emitted-result validation adherence; stable first-candidate tie; no test selection",
+   "validation": {
+    "n": 512,
+    "n_with_token": 496,
+    "no_token_count": 16,
+    "agreement": 0.9959677419354839,
+    "metric_version": "emitted_result_v2"
+   },
+   "totals": {
+    "readback_updates": 8192,
+    "mixed_updates": 200,
+    "pretraining_updates": 100,
+    "cumulative_updates": 8392
+   },
+   "lineage": [
+    {
+     "run": "runs/superclevr/gemma/result_tokens/readback_r1",
+     "summary": {
+      "path": "runs/superclevr/gemma/result_tokens/readback_r1/summary.json",
+      "sha256": "d1e6be47c32c73372eed71d9e4b2a7f252a552b1b33c4e9e6296e6e8f3f90895"
+     },
+     "speaker": {
+      "path": "runs/superclevr/gemma/result_tokens/readback_r1/readback.pt",
+      "sha256": "0f445135811651dca1a5fa247c2ccaf17c36eab2516dcc55981f9ff2fc418782"
+     },
+     "config": {
+      "entry": {
+       "name": "superclevr_gemma_table1",
+       "task": "superclevr",
+       "family": "gemma",
+       "base": "models/gemma4_e4b_it",
+       "checkpoint": "runs/superclevr/gemma/space/checkpoints/step_0001024/trainable.pt",
+       "reader_artifact": {
+        "path": "runs/superclevr/gemma/space/checkpoints/step_0001024/trainable.pt",
+        "sha256": "43f8b891c1608ec9e1b4c356f59b6229abc38bcf2bf14b9483794960f5746c14"
+       },
+       "task_config": "configs/superclevr/gemma/train/space.json",
+       "lora_rank": 16,
+       "lora_alpha": 32
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:0",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 8192,
+      "task_eval_examples": 128,
+      "task_batch": 8,
+      "task_micro_batch": 1,
+      "language_batch": 1,
+      "bridge_steps": 4096,
+      "bridge_lr": 0.0005,
+      "speaker_lr": 5e-05,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 8,
+      "minimum_recovery_rounds": 0,
+      "log_every": 50,
+      "output_dir": "runs/superclevr/gemma/result_tokens/readback_r1",
+      "balance_answers": true,
+      "result_replay_fraction": 1.0,
+      "result_replay_smoothing": 0.3,
+      "normalize_result": true,
+      "ambiguous_replay": true,
+      "config_path": "configs/superclevr/gemma/result_tokens/readback_r1.json"
+     },
+     "reader": {
+      "path": "runs/superclevr/gemma/space/checkpoints/step_0001024/trainable.pt",
+      "sha256": "43f8b891c1608ec9e1b4c356f59b6229abc38bcf2bf14b9483794960f5746c14"
+     },
+     "starting_point": "fresh bridge and speaker LoRA on the fixed reader",
+     "parent_run": null,
+     "device": "cuda:0",
+     "new_updates": 4296,
+     "cumulative_updates": 4296,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 4096,
+       "observed_kinds": {
+        "result_replay": 4096
+       }
+      },
+      {
+       "stage": "mixed_recovery_1",
+       "updates": 200,
+       "observed_kinds": {
+        "pretraining": 100,
+        "result_replay": 100
+       }
+      }
+     ],
+     "task_batch": 8,
+     "task_micro_batch": 1,
+     "language_batch": 1,
+     "sampling": {
+      "answer_balanced_prompt_sampling": true,
+      "independent_result_probability": 1.0,
+      "ambiguous_replay_probability": 0.5,
+      "categorical_smoothing": 0.3,
+      "competitor_groups": null,
+      "normalize_result": true,
+      "numeric_features": null,
+      "numeric_replay": null
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 81.37352186773093,
+      "after_readback_ppl": 114.77277869744765,
+      "threshold_fired": true,
+      "minimum_rounds": 0,
+      "mixed_updates": 200,
+      "pretraining_updates": 100,
+      "round_ppl": [
+       13.107687169129333
+      ]
+     }
+    },
+    {
+     "run": "runs/superclevr/gemma/result_tokens/readback_r4",
+     "summary": {
+      "path": "runs/superclevr/gemma/result_tokens/readback_r4/summary.json",
+      "sha256": "ebbb9de81669d98f38db19c539395c05d7025c9bb191cfe86b381268b98b7f74"
+     },
+     "speaker": {
+      "path": "runs/superclevr/gemma/result_tokens/readback_r4/readback.pt",
+      "sha256": "fdbdff71626eee993de8155d6b1423bb93369a8c3ce007feaa05d3b2dbccbbfd"
+     },
+     "config": {
+      "entry": {
+       "name": "superclevr_gemma_table1",
+       "task": "superclevr",
+       "family": "gemma",
+       "base": "models/gemma4_e4b_it",
+       "checkpoint": "runs/superclevr/gemma/space/checkpoints/step_0001024/trainable.pt",
+       "reader_artifact": {
+        "path": "runs/superclevr/gemma/space/checkpoints/step_0001024/trainable.pt",
+        "sha256": "43f8b891c1608ec9e1b4c356f59b6229abc38bcf2bf14b9483794960f5746c14"
+       },
+       "task_config": "configs/superclevr/gemma/train/space.json",
+       "lora_rank": 16,
+       "lora_alpha": 32
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:1",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 8192,
+      "task_eval_examples": 128,
+      "task_batch": 8,
+      "task_micro_batch": 4,
+      "language_batch": 2,
+      "bridge_steps": 4096,
+      "bridge_lr": 0.0002,
+      "speaker_lr": 2e-05,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 4,
+      "minimum_recovery_rounds": 0,
+      "log_every": 50,
+      "output_dir": "runs/superclevr/gemma/result_tokens/readback_r4",
+      "balance_answers": true,
+      "result_replay_fraction": 1.0,
+      "result_replay_smoothing": 0.3,
+      "normalize_result": true,
+      "ambiguous_replay": true,
+      "resume_from": "runs/superclevr/gemma/result_tokens/readback_r1",
+      "ambiguous_replay_fraction": 0.8,
+      "config_path": "configs/superclevr/gemma/result_tokens/readback_r4.json"
+     },
+     "reader": {
+      "path": "runs/superclevr/gemma/space/checkpoints/step_0001024/trainable.pt",
+      "sha256": "43f8b891c1608ec9e1b4c356f59b6229abc38bcf2bf14b9483794960f5746c14"
+     },
+     "starting_point": {
+      "path": "runs/superclevr/gemma/result_tokens/readback_r1/readback.pt",
+      "sha256": "0f445135811651dca1a5fa247c2ccaf17c36eab2516dcc55981f9ff2fc418782"
+     },
+     "parent_run": "runs/superclevr/gemma/result_tokens/readback_r1",
+     "device": "cuda:1",
+     "new_updates": 4096,
+     "cumulative_updates": 8392,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 4096,
+       "observed_kinds": {
+        "result_replay": 4096
+       }
+      }
+     ],
+     "task_batch": 8,
+     "task_micro_batch": 4,
+     "language_batch": 2,
+     "sampling": {
+      "answer_balanced_prompt_sampling": true,
+      "independent_result_probability": 1.0,
+      "ambiguous_replay_probability": 0.8,
+      "categorical_smoothing": 0.3,
+      "competitor_groups": null,
+      "normalize_result": true,
+      "numeric_features": null,
+      "numeric_replay": null
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 13.112946919783761,
+      "after_readback_ppl": 13.1352447965109,
+      "threshold_fired": false,
+      "minimum_rounds": 0,
+      "mixed_updates": 0,
+      "pretraining_updates": 0,
+      "round_ppl": []
+     }
+    }
+   ]
+  },
+  {
+   "task": "cub",
+   "backbone": "qwen",
+   "reader": {
+    "path": "runs/cub/qwen/controls/frozen_reader/checkpoints/epoch_040.pt",
+    "sha256": "14905cbee2b628e920b76db61aa53fb3d62e77cd9f3d1aef21ebfb83a3f45b46"
+   },
+   "selection_artifact": {
+    "path": "records/result_tokens/end_to_end/cub_qwen/selection.json",
+    "sha256": "f2618c9cd0b856cbe3ca39533d7b47e08844048cee95e603abd75af861eff99e"
+   },
+   "selection": {
+    "run": "runs/cub/qwen/result_tokens/readback_r2",
+    "validation_adherence": 0.994991652754591,
+    "validation_n": 599,
+    "validation_artifact": "records/cub/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "a7348e2f5fd6940a10236e4723a051981073654ee94ef89f3ddf6a5cb000050e",
+    "speaker_sha256": "bf0f29001c28f90d774402b4f399c638cbc87acec8eae2b7c83417b164d26f73",
+    "frozen_at_utc": "2026-09-24T16:35:23.073438+00:00"
+   },
+   "selection_rule": "maximum emitted-result validation adherence; stable first-candidate tie; no test selection",
+   "validation": {
+    "n": 599,
+    "n_with_token": 599,
+    "no_token_count": 0,
+    "agreement": 0.994991652754591,
+    "metric_version": "emitted_result_v2"
+   },
+   "totals": {
+    "readback_updates": 6144,
+    "mixed_updates": 0,
+    "pretraining_updates": 0,
+    "cumulative_updates": 6144
+   },
+   "lineage": [
+    {
+     "run": "runs/cub/qwen/result_tokens/readback_r1",
+     "summary": {
+      "path": "runs/cub/qwen/result_tokens/readback_r1/summary.json",
+      "sha256": "ee130cc0e88cd2b96c178c97e60dc1225fd970e9597c884f6b03f41fbba28d3e"
+     },
+     "speaker": {
+      "path": "runs/cub/qwen/result_tokens/readback_r1/readback.pt",
+      "sha256": "0c18a6dd7584e64eed52a1b944f512fb31b3775801f4e8e5762988c24451da6f"
+     },
+     "config": {
+      "entry": {
+       "name": "cub_qwen_table1",
+       "task": "cub",
+       "family": "qwen",
+       "base": "models/qwen35_4b",
+       "checkpoint": null,
+       "reader_artifact": {
+        "path": "runs/cub/qwen/controls/frozen_reader/checkpoints/epoch_040.pt",
+        "sha256": "14905cbee2b628e920b76db61aa53fb3d62e77cd9f3d1aef21ebfb83a3f45b46"
+       },
+       "task_config": "configs/cub/qwen/controls/frozen_reader.json",
+       "feature_checkpoint": "runs/cub/qwen/controls/frozen_reader/checkpoints/epoch_040.pt"
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:1",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 8192,
+      "task_eval_examples": 128,
+      "task_batch": 8,
+      "task_micro_batch": 1,
+      "language_batch": 1,
+      "bridge_steps": 4096,
+      "bridge_lr": 0.0005,
+      "speaker_lr": 5e-05,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 8,
+      "minimum_recovery_rounds": 0,
+      "log_every": 50,
+      "output_dir": "runs/cub/qwen/result_tokens/readback_r1",
+      "balance_answers": true,
+      "result_replay_fraction": 1.0,
+      "result_replay_smoothing": 0.3,
+      "normalize_result": true,
+      "ambiguous_replay": true,
+      "config_path": "configs/cub/qwen/result_tokens/readback_r1.json"
+     },
+     "reader": {
+      "path": "runs/cub/qwen/controls/frozen_reader/checkpoints/epoch_040.pt",
+      "sha256": "14905cbee2b628e920b76db61aa53fb3d62e77cd9f3d1aef21ebfb83a3f45b46"
+     },
+     "starting_point": "fresh bridge and speaker LoRA on the fixed reader",
+     "parent_run": null,
+     "device": "cuda:1",
+     "new_updates": 4096,
+     "cumulative_updates": 4096,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 4096,
+       "observed_kinds": {
+        "result_replay": 4096
+       }
+      }
+     ],
+     "task_batch": 8,
+     "task_micro_batch": 1,
+     "language_batch": 1,
+     "sampling": {
+      "answer_balanced_prompt_sampling": true,
+      "independent_result_probability": 1.0,
+      "ambiguous_replay_probability": 0.5,
+      "categorical_smoothing": 0.3,
+      "competitor_groups": null,
+      "normalize_result": true,
+      "numeric_features": null,
+      "numeric_replay": null
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 10.965147481590321,
+      "after_readback_ppl": 11.080550070306618,
+      "threshold_fired": false,
+      "minimum_rounds": 0,
+      "mixed_updates": 0,
+      "pretraining_updates": 0,
+      "round_ppl": []
+     }
+    },
+    {
+     "run": "runs/cub/qwen/result_tokens/readback_r2",
+     "summary": {
+      "path": "runs/cub/qwen/result_tokens/readback_r2/summary.json",
+      "sha256": "8f3523132cca7dfdc479907b7150eb0683c2cfc6427e1e4c3f06f7e5ea4f2a58"
+     },
+     "speaker": {
+      "path": "runs/cub/qwen/result_tokens/readback_r2/readback.pt",
+      "sha256": "bf0f29001c28f90d774402b4f399c638cbc87acec8eae2b7c83417b164d26f73"
+     },
+     "config": {
+      "entry": {
+       "name": "cub_qwen_table1",
+       "task": "cub",
+       "family": "qwen",
+       "base": "models/qwen35_4b",
+       "checkpoint": null,
+       "reader_artifact": {
+        "path": "runs/cub/qwen/controls/frozen_reader/checkpoints/epoch_040.pt",
+        "sha256": "14905cbee2b628e920b76db61aa53fb3d62e77cd9f3d1aef21ebfb83a3f45b46"
+       },
+       "task_config": "configs/cub/qwen/controls/frozen_reader.json",
+       "feature_checkpoint": "runs/cub/qwen/controls/frozen_reader/checkpoints/epoch_040.pt"
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:1",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 8192,
+      "task_eval_examples": 128,
+      "task_batch": 8,
+      "task_micro_batch": 4,
+      "language_batch": 2,
+      "bridge_steps": 2048,
+      "bridge_lr": 0.0002,
+      "speaker_lr": 2e-05,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 4,
+      "minimum_recovery_rounds": 0,
+      "log_every": 50,
+      "output_dir": "runs/cub/qwen/result_tokens/readback_r2",
+      "balance_answers": true,
+      "result_replay_fraction": 1.0,
+      "result_replay_smoothing": 0.0,
+      "normalize_result": true,
+      "ambiguous_replay": true,
+      "resume_from": "runs/cub/qwen/result_tokens/readback_r1",
+      "config_path": "configs/cub/qwen/result_tokens/readback_r2.json"
+     },
+     "reader": {
+      "path": "runs/cub/qwen/controls/frozen_reader/checkpoints/epoch_040.pt",
+      "sha256": "14905cbee2b628e920b76db61aa53fb3d62e77cd9f3d1aef21ebfb83a3f45b46"
+     },
+     "starting_point": {
+      "path": "runs/cub/qwen/result_tokens/readback_r1/readback.pt",
+      "sha256": "0c18a6dd7584e64eed52a1b944f512fb31b3775801f4e8e5762988c24451da6f"
+     },
+     "parent_run": "runs/cub/qwen/result_tokens/readback_r1",
+     "device": "cuda:1",
+     "new_updates": 2048,
+     "cumulative_updates": 6144,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 2048,
+       "observed_kinds": {
+        "result_replay": 2048
+       }
+      }
+     ],
+     "task_batch": 8,
+     "task_micro_batch": 4,
+     "language_batch": 2,
+     "sampling": {
+      "answer_balanced_prompt_sampling": true,
+      "independent_result_probability": 1.0,
+      "ambiguous_replay_probability": 0.5,
+      "categorical_smoothing": 0.0,
+      "competitor_groups": null,
+      "normalize_result": true,
+      "numeric_features": null,
+      "numeric_replay": null
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 11.082620432451721,
+      "after_readback_ppl": 11.135246702453342,
+      "threshold_fired": false,
+      "minimum_rounds": 0,
+      "mixed_updates": 0,
+      "pretraining_updates": 0,
+      "round_ppl": []
+     }
+    }
+   ]
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "reader": {
+    "path": "runs/superclevr/qwen/space/checkpoints/step_0001024/trainable.pt",
+    "sha256": "b9beee424e93285cea6db1aaf993525c9a07d432049881f8b8cd65176ee78112"
+   },
+   "selection_artifact": {
+    "path": "records/result_tokens/end_to_end/superclevr_qwen/selection.json",
+    "sha256": "87be16671c2647abc7b5dfda81d59fca223ff0fb4f3a56788b2a9a4a2ecd939c"
+   },
+   "selection": {
+    "run": "runs/superclevr/qwen/result_tokens/readback_r3",
+    "validation_adherence": 0.955078125,
+    "validation_n": 512,
+    "validation_artifact": "records/superclevr/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "1f295ae1cd63672ec522dbdea6375b3970f2ce5ee99b3d27d4d75b67bf2190cc",
+    "speaker_sha256": "70d98163d87ba2b74c67383b614cb4cc3a9d1d1f1a116226992b743f9b63d10a",
+    "frozen_at_utc": "2026-09-24T16:59:44.095657+00:00"
+   },
+   "selection_rule": "maximum emitted-result validation adherence; stable first-candidate tie; no test selection",
+   "validation": {
+    "n": 512,
+    "n_with_token": 493,
+    "no_token_count": 19,
+    "agreement": 0.9918864097363083,
+    "metric_version": "emitted_result_v2"
+   },
+   "totals": {
+    "readback_updates": 10240,
+    "mixed_updates": 0,
+    "pretraining_updates": 0,
+    "cumulative_updates": 10240
+   },
+   "lineage": [
+    {
+     "run": "runs/superclevr/qwen/result_tokens/readback_r1",
+     "summary": {
+      "path": "runs/superclevr/qwen/result_tokens/readback_r1/summary.json",
+      "sha256": "ab9128282973dd4d503542460f0a3390f29908d08c07058957a1f5c5b4d8cf80"
+     },
+     "speaker": {
+      "path": "runs/superclevr/qwen/result_tokens/readback_r1/readback.pt",
+      "sha256": "d934d9f66c2d1afdd5b2cf9c0d59ab994ddc7618c4ea9b757b6378169237d213"
+     },
+     "config": {
+      "entry": {
+       "name": "superclevr_qwen_table1",
+       "task": "superclevr",
+       "family": "qwen",
+       "base": "models/qwen35_4b",
+       "checkpoint": "runs/superclevr/qwen/space/checkpoints/step_0001024/trainable.pt",
+       "reader_artifact": {
+        "path": "runs/superclevr/qwen/space/checkpoints/step_0001024/trainable.pt",
+        "sha256": "b9beee424e93285cea6db1aaf993525c9a07d432049881f8b8cd65176ee78112"
+       },
+       "task_config": "configs/superclevr/qwen/train/space.json",
+       "lora_rank": 16,
+       "lora_alpha": 32
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:2",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 8192,
+      "task_eval_examples": 128,
+      "task_batch": 8,
+      "task_micro_batch": 1,
+      "language_batch": 1,
+      "bridge_steps": 4096,
+      "bridge_lr": 0.0005,
+      "speaker_lr": 5e-05,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 8,
+      "minimum_recovery_rounds": 0,
+      "log_every": 50,
+      "output_dir": "runs/superclevr/qwen/result_tokens/readback_r1",
+      "balance_answers": true,
+      "result_replay_fraction": 1.0,
+      "result_replay_smoothing": 0.3,
+      "normalize_result": true,
+      "ambiguous_replay": true,
+      "config_path": "configs/superclevr/qwen/result_tokens/readback_r1.json"
+     },
+     "reader": {
+      "path": "runs/superclevr/qwen/space/checkpoints/step_0001024/trainable.pt",
+      "sha256": "b9beee424e93285cea6db1aaf993525c9a07d432049881f8b8cd65176ee78112"
+     },
+     "starting_point": "fresh bridge and speaker LoRA on the fixed reader",
+     "parent_run": null,
+     "device": "cuda:2",
+     "new_updates": 4096,
+     "cumulative_updates": 4096,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 4096,
+       "observed_kinds": {
+        "result_replay": 4096
+       }
+      }
+     ],
+     "task_batch": 8,
+     "task_micro_batch": 1,
+     "language_batch": 1,
+     "sampling": {
+      "answer_balanced_prompt_sampling": true,
+      "independent_result_probability": 1.0,
+      "ambiguous_replay_probability": 0.5,
+      "categorical_smoothing": 0.3,
+      "competitor_groups": null,
+      "normalize_result": true,
+      "numeric_features": null,
+      "numeric_replay": null
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 10.957531295259338,
+      "after_readback_ppl": 11.930129499674727,
+      "threshold_fired": false,
+      "minimum_rounds": 0,
+      "mixed_updates": 0,
+      "pretraining_updates": 0,
+      "round_ppl": []
+     }
+    },
+    {
+     "run": "runs/superclevr/qwen/result_tokens/readback_r2",
+     "summary": {
+      "path": "runs/superclevr/qwen/result_tokens/readback_r2/summary.json",
+      "sha256": "b5200b114030bb01e2b231a88e570bbac3075660ac230b317a5c9d52eac40dc2"
+     },
+     "speaker": {
+      "path": "runs/superclevr/qwen/result_tokens/readback_r2/readback.pt",
+      "sha256": "7077166d03939222d181c305fd24487c276507664cd502bef246843184bb77ef"
+     },
+     "config": {
+      "entry": {
+       "name": "superclevr_qwen_table1",
+       "task": "superclevr",
+       "family": "qwen",
+       "base": "models/qwen35_4b",
+       "checkpoint": "runs/superclevr/qwen/space/checkpoints/step_0001024/trainable.pt",
+       "reader_artifact": {
+        "path": "runs/superclevr/qwen/space/checkpoints/step_0001024/trainable.pt",
+        "sha256": "b9beee424e93285cea6db1aaf993525c9a07d432049881f8b8cd65176ee78112"
+       },
+       "task_config": "configs/superclevr/qwen/train/space.json",
+       "lora_rank": 16,
+       "lora_alpha": 32
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:2",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 8192,
+      "task_eval_examples": 128,
+      "task_batch": 8,
+      "task_micro_batch": 4,
+      "language_batch": 2,
+      "bridge_steps": 2048,
+      "bridge_lr": 0.0002,
+      "speaker_lr": 2e-05,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 4,
+      "minimum_recovery_rounds": 0,
+      "log_every": 50,
+      "output_dir": "runs/superclevr/qwen/result_tokens/readback_r2",
+      "balance_answers": true,
+      "result_replay_fraction": 1.0,
+      "result_replay_smoothing": 0.3,
+      "normalize_result": true,
+      "ambiguous_replay": true,
+      "resume_from": "runs/superclevr/qwen/result_tokens/readback_r1",
+      "config_path": "configs/superclevr/qwen/result_tokens/readback_r2.json"
+     },
+     "reader": {
+      "path": "runs/superclevr/qwen/space/checkpoints/step_0001024/trainable.pt",
+      "sha256": "b9beee424e93285cea6db1aaf993525c9a07d432049881f8b8cd65176ee78112"
+     },
+     "starting_point": {
+      "path": "runs/superclevr/qwen/result_tokens/readback_r1/readback.pt",
+      "sha256": "d934d9f66c2d1afdd5b2cf9c0d59ab994ddc7618c4ea9b757b6378169237d213"
+     },
+     "parent_run": "runs/superclevr/qwen/result_tokens/readback_r1",
+     "device": "cuda:2",
+     "new_updates": 2048,
+     "cumulative_updates": 6144,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 2048,
+       "observed_kinds": {
+        "result_replay": 2048
+       }
+      }
+     ],
+     "task_batch": 8,
+     "task_micro_batch": 4,
+     "language_batch": 2,
+     "sampling": {
+      "answer_balanced_prompt_sampling": true,
+      "independent_result_probability": 1.0,
+      "ambiguous_replay_probability": 0.5,
+      "categorical_smoothing": 0.3,
+      "competitor_groups": null,
+      "normalize_result": true,
+      "numeric_features": null,
+      "numeric_replay": null
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 11.935118970094127,
+      "after_readback_ppl": 12.596866797797912,
+      "threshold_fired": false,
+      "minimum_rounds": 0,
+      "mixed_updates": 0,
+      "pretraining_updates": 0,
+      "round_ppl": []
+     }
+    },
+    {
+     "run": "runs/superclevr/qwen/result_tokens/readback_r3",
+     "summary": {
+      "path": "runs/superclevr/qwen/result_tokens/readback_r3/summary.json",
+      "sha256": "af7101db3af77438f2f71d4014c4bc456ff25da005ff0f70023a3aaaa761df7b"
+     },
+     "speaker": {
+      "path": "runs/superclevr/qwen/result_tokens/readback_r3/readback.pt",
+      "sha256": "70d98163d87ba2b74c67383b614cb4cc3a9d1d1f1a116226992b743f9b63d10a"
+     },
+     "config": {
+      "entry": {
+       "name": "superclevr_qwen_table1",
+       "task": "superclevr",
+       "family": "qwen",
+       "base": "models/qwen35_4b",
+       "checkpoint": "runs/superclevr/qwen/space/checkpoints/step_0001024/trainable.pt",
+       "reader_artifact": {
+        "path": "runs/superclevr/qwen/space/checkpoints/step_0001024/trainable.pt",
+        "sha256": "b9beee424e93285cea6db1aaf993525c9a07d432049881f8b8cd65176ee78112"
+       },
+       "task_config": "configs/superclevr/qwen/train/space.json",
+       "lora_rank": 16,
+       "lora_alpha": 32
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:2",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 8192,
+      "task_eval_examples": 128,
+      "task_batch": 8,
+      "task_micro_batch": 4,
+      "language_batch": 2,
+      "bridge_steps": 4096,
+      "bridge_lr": 0.0002,
+      "speaker_lr": 2e-05,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 4,
+      "minimum_recovery_rounds": 0,
+      "log_every": 50,
+      "output_dir": "runs/superclevr/qwen/result_tokens/readback_r3",
+      "balance_answers": true,
+      "result_replay_fraction": 1.0,
+      "result_replay_smoothing": 0.3,
+      "normalize_result": true,
+      "ambiguous_replay": true,
+      "resume_from": "runs/superclevr/qwen/result_tokens/readback_r2",
+      "ambiguous_replay_fraction": 0.8,
+      "result_replay_groups": [
+       [
+        "no",
+        "yes"
+       ],
+       [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       [
+        "blue",
+        "brown",
+        "cyan",
+        "gray",
+        "green",
+        "purple",
+        "red",
+        "yellow"
+       ],
+       [
+        "metal",
+        "rubber"
+       ],
+       [
+        "large",
+        "small"
+       ],
+       [
+        "airliner",
+        "articulated bus",
+        "biplane",
+        "chopper",
+        "cruiser",
+        "dirtbike",
+        "double bus",
+        "fighter",
+        "jet",
+        "minivan",
+        "mountain bike",
+        "regular bus",
+        "road bike",
+        "school bus",
+        "scooter",
+        "sedan",
+        "suv",
+        "tandem bike",
+        "truck",
+        "utility bike",
+        "wagon"
+       ]
+      ],
+      "config_path": "configs/superclevr/qwen/result_tokens/readback_r3.json"
+     },
+     "reader": {
+      "path": "runs/superclevr/qwen/space/checkpoints/step_0001024/trainable.pt",
+      "sha256": "b9beee424e93285cea6db1aaf993525c9a07d432049881f8b8cd65176ee78112"
+     },
+     "starting_point": {
+      "path": "runs/superclevr/qwen/result_tokens/readback_r2/readback.pt",
+      "sha256": "7077166d03939222d181c305fd24487c276507664cd502bef246843184bb77ef"
+     },
+     "parent_run": "runs/superclevr/qwen/result_tokens/readback_r2",
+     "device": "cuda:2",
+     "new_updates": 4096,
+     "cumulative_updates": 10240,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 4096,
+       "observed_kinds": {
+        "result_replay": 4096
+       }
+      }
+     ],
+     "task_batch": 8,
+     "task_micro_batch": 4,
+     "language_batch": 2,
+     "sampling": {
+      "answer_balanced_prompt_sampling": true,
+      "independent_result_probability": 1.0,
+      "ambiguous_replay_probability": 0.8,
+      "categorical_smoothing": 0.3,
+      "competitor_groups": [
+       [
+        "no",
+        "yes"
+       ],
+       [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       [
+        "blue",
+        "brown",
+        "cyan",
+        "gray",
+        "green",
+        "purple",
+        "red",
+        "yellow"
+       ],
+       [
+        "metal",
+        "rubber"
+       ],
+       [
+        "large",
+        "small"
+       ],
+       [
+        "airliner",
+        "articulated bus",
+        "biplane",
+        "chopper",
+        "cruiser",
+        "dirtbike",
+        "double bus",
+        "fighter",
+        "jet",
+        "minivan",
+        "mountain bike",
+        "regular bus",
+        "road bike",
+        "school bus",
+        "scooter",
+        "sedan",
+        "suv",
+        "tandem bike",
+        "truck",
+        "utility bike",
+        "wagon"
+       ]
+      ],
+      "normalize_result": true,
+      "numeric_features": null,
+      "numeric_replay": null
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 12.596866797797912,
+      "after_readback_ppl": 12.701508284791396,
+      "threshold_fired": false,
+      "minimum_rounds": 0,
+      "mixed_updates": 0,
+      "pretraining_updates": 0,
+      "round_ppl": []
+     }
+    }
+   ]
+  },
+  {
+   "task": "cub",
+   "backbone": "gemma",
+   "reader": {
+    "path": "runs/cub/gemma/controls/frozen_reader/checkpoints/epoch_040.pt",
+    "sha256": "aa3de2f92c87d7e7071c855d0d2683af637694dd82cc4217557753ef955870e5"
+   },
+   "selection_artifact": {
+    "path": "records/result_tokens/end_to_end/cub_gemma/selection.json",
+    "sha256": "7f34fc3b4b08828e63771a4bf8c51a216f9ef9a41c8c7eafa43aa96c683db877"
+   },
+   "selection": {
+    "run": "runs/cub/gemma/result_tokens/readback_r3",
+    "validation_adherence": 0.991652754590985,
+    "validation_n": 599,
+    "validation_result_n": 599,
+    "validation_no_token_count": 0,
+    "metric_version": "emitted_result_v2",
+    "validation_artifact": "records/cub/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "74dc77efe69c9a8f38822cdbfa0af1cf64a03954e95759cbd44a84bb62c3dae7",
+    "speaker_sha256": "91d42811816421f45b9bb71cb2dada244072b87ac1a7667744366e18ac890059",
+    "frozen_at_utc": "2026-09-24T17:56:58.067561+00:00"
+   },
+   "selection_rule": "maximum emitted-result validation adherence; stable first-candidate tie; no test selection",
+   "validation": {
+    "n": 599,
+    "n_with_token": 599,
+    "no_token_count": 0,
+    "agreement": 0.991652754590985,
+    "metric_version": "emitted_result_v2"
+   },
+   "totals": {
+    "readback_updates": 10240,
+    "mixed_updates": 200,
+    "pretraining_updates": 100,
+    "cumulative_updates": 10440
+   },
+   "lineage": [
+    {
+     "run": "runs/cub/gemma/result_tokens/readback_r1",
+     "summary": {
+      "path": "runs/cub/gemma/result_tokens/readback_r1/summary.json",
+      "sha256": "8f940d1e985cc7a9af8852b8c0daf6f127aec7653a9fd02b9f932f1ec8adb591"
+     },
+     "speaker": {
+      "path": "runs/cub/gemma/result_tokens/readback_r1/readback.pt",
+      "sha256": "cf34288f57ba700ba03b469b9d41fb76bd3f325c460e0253c53ad535f063b4df"
+     },
+     "config": {
+      "entry": {
+       "name": "cub_gemma_table1",
+       "task": "cub",
+       "family": "gemma",
+       "base": "models/gemma4_e4b_it",
+       "checkpoint": null,
+       "reader_artifact": {
+        "path": "runs/cub/gemma/controls/frozen_reader/checkpoints/epoch_040.pt",
+        "sha256": "aa3de2f92c87d7e7071c855d0d2683af637694dd82cc4217557753ef955870e5"
+       },
+       "task_config": "configs/cub/gemma/controls/frozen_reader.json",
+       "feature_checkpoint": "runs/cub/gemma/controls/frozen_reader/checkpoints/epoch_040.pt"
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:3",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 8192,
+      "task_eval_examples": 128,
+      "task_batch": 8,
+      "task_micro_batch": 1,
+      "language_batch": 1,
+      "bridge_steps": 4096,
+      "bridge_lr": 0.0005,
+      "speaker_lr": 5e-05,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 8,
+      "minimum_recovery_rounds": 0,
+      "log_every": 50,
+      "output_dir": "runs/cub/gemma/result_tokens/readback_r1",
+      "balance_answers": true,
+      "result_replay_fraction": 1.0,
+      "result_replay_smoothing": 0.3,
+      "normalize_result": true,
+      "ambiguous_replay": true,
+      "config_path": "configs/cub/gemma/result_tokens/readback_r1.json"
+     },
+     "reader": {
+      "path": "runs/cub/gemma/controls/frozen_reader/checkpoints/epoch_040.pt",
+      "sha256": "aa3de2f92c87d7e7071c855d0d2683af637694dd82cc4217557753ef955870e5"
+     },
+     "starting_point": "fresh bridge and speaker LoRA on the fixed reader",
+     "parent_run": null,
+     "device": "cuda:3",
+     "new_updates": 4296,
+     "cumulative_updates": 4296,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 4096,
+       "observed_kinds": {
+        "result_replay": 4096
+       }
+      },
+      {
+       "stage": "mixed_recovery_1",
+       "updates": 200,
+       "observed_kinds": {
+        "pretraining": 100,
+        "result_replay": 100
+       }
+      }
+     ],
+     "task_batch": 8,
+     "task_micro_batch": 1,
+     "language_batch": 1,
+     "sampling": {
+      "answer_balanced_prompt_sampling": true,
+      "independent_result_probability": 1.0,
+      "ambiguous_replay_probability": 0.5,
+      "categorical_smoothing": 0.3,
+      "competitor_groups": null,
+      "normalize_result": true,
+      "numeric_features": null,
+      "numeric_replay": null
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 83.42206471778563,
+      "after_readback_ppl": 91.76418113034796,
+      "threshold_fired": true,
+      "minimum_rounds": 0,
+      "mixed_updates": 200,
+      "pretraining_updates": 100,
+      "round_ppl": [
+       11.362173641843661
+      ]
+     }
+    },
+    {
+     "run": "runs/cub/gemma/result_tokens/readback_r2",
+     "summary": {
+      "path": "runs/cub/gemma/result_tokens/readback_r2/summary.json",
+      "sha256": "d51dea62d59cdd7f9fbde3511afdcf9bf478ed023081d1a7ddd4b09ea95aa2f3"
+     },
+     "speaker": {
+      "path": "runs/cub/gemma/result_tokens/readback_r2/readback.pt",
+      "sha256": "eadd9fbe3ec323cbd2b2e43501067d65284d31d93fab6089cf8c247a351c9146"
+     },
+     "config": {
+      "entry": {
+       "name": "cub_gemma_table1",
+       "task": "cub",
+       "family": "gemma",
+       "base": "models/gemma4_e4b_it",
+       "checkpoint": null,
+       "reader_artifact": {
+        "path": "runs/cub/gemma/controls/frozen_reader/checkpoints/epoch_040.pt",
+        "sha256": "aa3de2f92c87d7e7071c855d0d2683af637694dd82cc4217557753ef955870e5"
+       },
+       "task_config": "configs/cub/gemma/controls/frozen_reader.json",
+       "feature_checkpoint": "runs/cub/gemma/controls/frozen_reader/checkpoints/epoch_040.pt"
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:3",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 8192,
+      "task_eval_examples": 128,
+      "task_batch": 8,
+      "task_micro_batch": 2,
+      "language_batch": 2,
+      "bridge_steps": 2048,
+      "bridge_lr": 0.0002,
+      "speaker_lr": 2e-05,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 4,
+      "minimum_recovery_rounds": 0,
+      "log_every": 50,
+      "output_dir": "runs/cub/gemma/result_tokens/readback_r2",
+      "balance_answers": true,
+      "result_replay_fraction": 1.0,
+      "result_replay_smoothing": 0.0,
+      "normalize_result": true,
+      "ambiguous_replay": true,
+      "resume_from": "runs/cub/gemma/result_tokens/readback_r1",
+      "config_path": "configs/cub/gemma/result_tokens/readback_r2.json"
+     },
+     "reader": {
+      "path": "runs/cub/gemma/controls/frozen_reader/checkpoints/epoch_040.pt",
+      "sha256": "aa3de2f92c87d7e7071c855d0d2683af637694dd82cc4217557753ef955870e5"
+     },
+     "starting_point": {
+      "path": "runs/cub/gemma/result_tokens/readback_r1/readback.pt",
+      "sha256": "cf34288f57ba700ba03b469b9d41fb76bd3f325c460e0253c53ad535f063b4df"
+     },
+     "parent_run": "runs/cub/gemma/result_tokens/readback_r1",
+     "device": "cuda:3",
+     "new_updates": 2048,
+     "cumulative_updates": 6344,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 2048,
+       "observed_kinds": {
+        "result_replay": 2048
+       }
+      }
+     ],
+     "task_batch": 8,
+     "task_micro_batch": 2,
+     "language_batch": 2,
+     "sampling": {
+      "answer_balanced_prompt_sampling": true,
+      "independent_result_probability": 1.0,
+      "ambiguous_replay_probability": 0.5,
+      "categorical_smoothing": 0.0,
+      "competitor_groups": null,
+      "normalize_result": true,
+      "numeric_features": null,
+      "numeric_replay": null
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 11.363746232855066,
+      "after_readback_ppl": 11.395314453531567,
+      "threshold_fired": false,
+      "minimum_rounds": 0,
+      "mixed_updates": 0,
+      "pretraining_updates": 0,
+      "round_ppl": []
+     }
+    },
+    {
+     "run": "runs/cub/gemma/result_tokens/readback_r3",
+     "summary": {
+      "path": "runs/cub/gemma/result_tokens/readback_r3/summary.json",
+      "sha256": "dd6a2f2ef397f6f22c278cb517434250a7c2d285dcbdf8b045b4f8ae30129403"
+     },
+     "speaker": {
+      "path": "runs/cub/gemma/result_tokens/readback_r3/readback.pt",
+      "sha256": "91d42811816421f45b9bb71cb2dada244072b87ac1a7667744366e18ac890059"
+     },
+     "config": {
+      "entry": {
+       "name": "cub_gemma_table1",
+       "task": "cub",
+       "family": "gemma",
+       "base": "models/gemma4_e4b_it",
+       "checkpoint": null,
+       "reader_artifact": {
+        "path": "runs/cub/gemma/controls/frozen_reader/checkpoints/epoch_040.pt",
+        "sha256": "aa3de2f92c87d7e7071c855d0d2683af637694dd82cc4217557753ef955870e5"
+       },
+       "task_config": "configs/cub/gemma/controls/frozen_reader.json",
+       "feature_checkpoint": "runs/cub/gemma/controls/frozen_reader/checkpoints/epoch_040.pt"
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:3",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 8192,
+      "task_eval_examples": 128,
+      "task_batch": 8,
+      "task_micro_batch": 4,
+      "language_batch": 2,
+      "bridge_steps": 4096,
+      "bridge_lr": 0.0002,
+      "speaker_lr": 2e-05,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 4,
+      "minimum_recovery_rounds": 0,
+      "log_every": 50,
+      "output_dir": "runs/cub/gemma/result_tokens/readback_r3",
+      "balance_answers": true,
+      "result_replay_fraction": 1.0,
+      "result_replay_smoothing": 0.0,
+      "normalize_result": true,
+      "ambiguous_replay": true,
+      "resume_from": "runs/cub/gemma/result_tokens/readback_r2",
+      "ambiguous_replay_fraction": 0.8,
+      "config_path": "configs/cub/gemma/result_tokens/readback_r3.json"
+     },
+     "reader": {
+      "path": "runs/cub/gemma/controls/frozen_reader/checkpoints/epoch_040.pt",
+      "sha256": "aa3de2f92c87d7e7071c855d0d2683af637694dd82cc4217557753ef955870e5"
+     },
+     "starting_point": {
+      "path": "runs/cub/gemma/result_tokens/readback_r2/readback.pt",
+      "sha256": "eadd9fbe3ec323cbd2b2e43501067d65284d31d93fab6089cf8c247a351c9146"
+     },
+     "parent_run": "runs/cub/gemma/result_tokens/readback_r2",
+     "device": "cuda:3",
+     "new_updates": 4096,
+     "cumulative_updates": 10440,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 4096,
+       "observed_kinds": {
+        "result_replay": 4096
+       }
+      }
+     ],
+     "task_batch": 8,
+     "task_micro_batch": 4,
+     "language_batch": 2,
+     "sampling": {
+      "answer_balanced_prompt_sampling": true,
+      "independent_result_probability": 1.0,
+      "ambiguous_replay_probability": 0.8,
+      "categorical_smoothing": 0.0,
+      "competitor_groups": null,
+      "normalize_result": true,
+      "numeric_features": null,
+      "numeric_replay": null
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 11.395314453531567,
+      "after_readback_ppl": 11.553875262165773,
+      "threshold_fired": false,
+      "minimum_rounds": 0,
+      "mixed_updates": 0,
+      "pretraining_updates": 0,
+      "round_ppl": []
+     }
+    }
+   ]
+  },
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "reader": {
+    "path": "runs/clutrr/qwen/space/checkpoints/step_0002048/trainable.pt",
+    "sha256": "b0889fe75684552ed8f85f0fd9d8c11c128f5014ea8499dc457d8642218985f5"
+   },
+   "selection_artifact": {
+    "path": "records/result_tokens/end_to_end/clutrr_qwen/selection.json",
+    "sha256": "ee7690b0afaa7205e189b776f3a9f0d1d9d9010fcf6f5f18f6b5a136ad1eb922"
+   },
+   "selection": {
+    "run": "runs/clutrr/qwen/result_tokens/readback_r2",
+    "validation_adherence": 1.0,
+    "validation_n": 512,
+    "validation_artifact": "records/clutrr/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "50c25148c879237acdad1e758d63324894764936a898e294d54756b1ee6b7ec1",
+    "speaker_sha256": "50cdecaff0d1fa876765497303033aa8af0e4dcce670330c018f5ea6f71711ab",
+    "frozen_at_utc": "2026-09-24T15:45:08.189542+00:00"
+   },
+   "selection_rule": "maximum emitted-result validation adherence; stable first-candidate tie; no test selection",
+   "validation": {
+    "n": 512,
+    "n_with_token": 512,
+    "no_token_count": 0,
+    "agreement": 1.0,
+    "metric_version": "emitted_result_v2"
+   },
+   "totals": {
+    "readback_updates": 2688,
+    "mixed_updates": 0,
+    "pretraining_updates": 0,
+    "cumulative_updates": 2688
+   },
+   "lineage": [
+    {
+     "run": "runs/clutrr/qwen/result_tokens/data32768",
+     "summary": {
+      "path": "runs/clutrr/qwen/result_tokens/data32768/summary.json",
+      "sha256": "4a60062efa2b3da2afbe3bd774554112361615a1a276a41d61cc8ce375dbf69f"
+     },
+     "speaker": {
+      "path": "runs/clutrr/qwen/result_tokens/data32768/readback.pt",
+      "sha256": "34196e429174ddbabe9c89b8828e7b94fe24fd6296f369868ed472db84d61a09"
+     },
+     "config": {
+      "entry": {
+       "name": "clutrr_qwen_data32768",
+       "task": "clutrr",
+       "family": "qwen",
+       "base": "models/qwen35_4b",
+       "source_run": "runs/clutrr/qwen/space",
+       "checkpoint": "runs/clutrr/qwen/space/checkpoints/step_0002048/trainable.pt",
+       "read_layer": 18,
+       "lora_rank": 16,
+       "lora_alpha": 32
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:0",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 2048,
+      "task_eval_examples": 128,
+      "task_batch": 2,
+      "language_batch": 4,
+      "bridge_steps": 128,
+      "bridge_lr": 0.001,
+      "speaker_lr": 0.0001,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 2,
+      "log_every": 25,
+      "output_dir": "runs/clutrr/qwen/result_tokens/data32768",
+      "config_path": "configs/clutrr/qwen/result_tokens/data32768.json"
+     },
+     "reader": {
+      "path": "runs/clutrr/qwen/space/checkpoints/step_0002048/trainable.pt",
+      "sha256": "b0889fe75684552ed8f85f0fd9d8c11c128f5014ea8499dc457d8642218985f5"
+     },
+     "starting_point": "fresh bridge and speaker LoRA on the fixed reader",
+     "parent_run": null,
+     "device": "cuda:0",
+     "new_updates": 128,
+     "cumulative_updates": 128,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 128,
+       "observed_kinds": {
+        "task_response": 128
+       }
+      }
+     ],
+     "task_batch": 2,
+     "task_micro_batch": 2,
+     "language_batch": 4,
+     "sampling": {
+      "answer_balanced_prompt_sampling": false,
+      "independent_result_probability": 0.0,
+      "ambiguous_replay_probability": 0.0,
+      "categorical_smoothing": null,
+      "competitor_groups": null,
+      "normalize_result": false,
+      "numeric_features": null,
+      "numeric_replay": null
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 10.935942309245279,
+      "after_readback_ppl": 11.071819817478037,
+      "threshold_fired": false,
+      "minimum_rounds": 0,
+      "mixed_updates": 0,
+      "pretraining_updates": 0,
+      "round_ppl": []
+     }
+    },
+    {
+     "run": "runs/clutrr/qwen/result_tokens/balanced",
+     "summary": {
+      "path": "runs/clutrr/qwen/result_tokens/balanced/summary.json",
+      "sha256": "d2967cb773619171db8307e20c3b827c5736231b3eefe4fdb48f594410a65e5e"
+     },
+     "speaker": {
+      "path": "runs/clutrr/qwen/result_tokens/balanced/readback.pt",
+      "sha256": "27cd56e2a40a172ff694368f3ac4156b677267587c6225011f77313b0650e25f"
+     },
+     "config": {
+      "entry": {
+       "name": "clutrr_qwen_data32768",
+       "task": "clutrr",
+       "family": "qwen",
+       "base": "models/qwen35_4b",
+       "source_run": "runs/clutrr/qwen/space",
+       "checkpoint": "runs/clutrr/qwen/space/checkpoints/step_0002048/trainable.pt",
+       "read_layer": 18,
+       "lora_rank": 16,
+       "lora_alpha": 32
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:0",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 32768,
+      "task_eval_examples": 128,
+      "task_batch": 4,
+      "language_batch": 4,
+      "bridge_steps": 512,
+      "bridge_lr": 0.0005,
+      "speaker_lr": 5e-05,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 0,
+      "log_every": 100,
+      "output_dir": "runs/clutrr/qwen/result_tokens/balanced",
+      "resume_from": "runs/clutrr/qwen/result_tokens/data32768",
+      "minimum_recovery_rounds": 0,
+      "balance_answers": true,
+      "result_replay_fraction": 0.5,
+      "result_replay_smoothing": 0.3,
+      "normalize_result": false,
+      "config_path": "configs/clutrr/qwen/result_tokens/balanced.json"
+     },
+     "reader": {
+      "path": "runs/clutrr/qwen/space/checkpoints/step_0002048/trainable.pt",
+      "sha256": "b0889fe75684552ed8f85f0fd9d8c11c128f5014ea8499dc457d8642218985f5"
+     },
+     "starting_point": {
+      "path": "runs/clutrr/qwen/result_tokens/data32768/readback.pt",
+      "sha256": "34196e429174ddbabe9c89b8828e7b94fe24fd6296f369868ed472db84d61a09"
+     },
+     "parent_run": "runs/clutrr/qwen/result_tokens/data32768",
+     "device": "cuda:0",
+     "new_updates": 512,
+     "cumulative_updates": 640,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 512,
+       "observed_kinds": {
+        "task_response": 243,
+        "result_replay": 269
+       }
+      }
+     ],
+     "task_batch": 4,
+     "task_micro_batch": 4,
+     "language_batch": 4,
+     "sampling": {
+      "answer_balanced_prompt_sampling": true,
+      "independent_result_probability": 0.5,
+      "ambiguous_replay_probability": 0.0,
+      "categorical_smoothing": 0.3,
+      "competitor_groups": null,
+      "normalize_result": false,
+      "numeric_features": null,
+      "numeric_replay": null
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 11.070437656631443,
+      "after_readback_ppl": 11.083096554471197,
+      "threshold_fired": false,
+      "minimum_rounds": 0,
+      "mixed_updates": 0,
+      "pretraining_updates": 0,
+      "round_ppl": []
+     }
+    },
+    {
+     "run": "runs/clutrr/qwen/result_tokens/readback_r2",
+     "summary": {
+      "path": "runs/clutrr/qwen/result_tokens/readback_r2/summary.json",
+      "sha256": "3807b57ebb021cef370de62e71c00e29c26eaaa3fc680f69bf2058328260afdb"
+     },
+     "speaker": {
+      "path": "runs/clutrr/qwen/result_tokens/readback_r2/readback.pt",
+      "sha256": "50cdecaff0d1fa876765497303033aa8af0e4dcce670330c018f5ea6f71711ab"
+     },
+     "config": {
+      "entry": {
+       "name": "clutrr_qwen_data32768",
+       "task": "clutrr",
+       "family": "qwen",
+       "base": "models/qwen35_4b",
+       "source_run": "runs/clutrr/qwen/space",
+       "checkpoint": "runs/clutrr/qwen/space/checkpoints/step_0002048/trainable.pt",
+       "read_layer": 18,
+       "lora_rank": 16,
+       "lora_alpha": 32
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:1",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 32768,
+      "task_eval_examples": 128,
+      "task_batch": 8,
+      "language_batch": 2,
+      "bridge_steps": 2048,
+      "bridge_lr": 0.0003,
+      "speaker_lr": 3e-05,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 4,
+      "log_every": 50,
+      "output_dir": "runs/clutrr/qwen/result_tokens/readback_r2",
+      "resume_from": "runs/clutrr/qwen/result_tokens/balanced",
+      "minimum_recovery_rounds": 0,
+      "balance_answers": true,
+      "result_replay_fraction": 1.0,
+      "result_replay_smoothing": 0.3,
+      "normalize_result": true,
+      "task_micro_batch": 4,
+      "ambiguous_replay": true,
+      "config_path": "configs/clutrr/qwen/result_tokens/readback_r2.json"
+     },
+     "reader": {
+      "path": "runs/clutrr/qwen/space/checkpoints/step_0002048/trainable.pt",
+      "sha256": "b0889fe75684552ed8f85f0fd9d8c11c128f5014ea8499dc457d8642218985f5"
+     },
+     "starting_point": {
+      "path": "runs/clutrr/qwen/result_tokens/balanced/readback.pt",
+      "sha256": "27cd56e2a40a172ff694368f3ac4156b677267587c6225011f77313b0650e25f"
+     },
+     "parent_run": "runs/clutrr/qwen/result_tokens/balanced",
+     "device": "cuda:1",
+     "new_updates": 2048,
+     "cumulative_updates": 2688,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 2048,
+       "observed_kinds": {
+        "result_replay": 2048
+       }
+      }
+     ],
+     "task_batch": 8,
+     "task_micro_batch": 4,
+     "language_batch": 2,
+     "sampling": {
+      "answer_balanced_prompt_sampling": true,
+      "independent_result_probability": 1.0,
+      "ambiguous_replay_probability": 0.5,
+      "categorical_smoothing": 0.3,
+      "competitor_groups": null,
+      "normalize_result": true,
+      "numeric_features": null,
+      "numeric_replay": null
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 11.083416785655686,
+      "after_readback_ppl": 11.164975900000702,
+      "threshold_fired": false,
+      "minimum_rounds": 0,
+      "mixed_updates": 0,
+      "pretraining_updates": 0,
+      "round_ppl": []
+     }
+    }
+   ]
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "reader": {
+    "path": "runs/clutrr/gemma/space/checkpoints/step_0002048/trainable.pt",
+    "sha256": "dc8c17185ffb8ab4d237cbf2c551ac0fa9009ada83df5eb3fd268c12799c54b3"
+   },
+   "selection_artifact": {
+    "path": "records/result_tokens/end_to_end/clutrr_gemma/selection.json",
+    "sha256": "d3dadb0bbf9ec022680644f08e18f177a9f428250ae8cb63e46ebcd93442accc"
+   },
+   "selection": {
+    "run": "runs/clutrr/gemma/result_tokens/readback_r2",
+    "validation_adherence": 0.998046875,
+    "validation_n": 512,
+    "validation_artifact": "records/clutrr/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "5ea500f88e891c56438b4b1c6e3553a720cc7dc98ba8be19e3ffd5737f7c9503",
+    "speaker_sha256": "94dd3ff9798ea2dd4636e16b8fe0352420eef88aac05f5af9569a13565543bed",
+    "frozen_at_utc": "2026-09-24T16:38:49.684739+00:00"
+   },
+   "selection_rule": "maximum emitted-result validation adherence; stable first-candidate tie; no test selection",
+   "validation": {
+    "n": 512,
+    "n_with_token": 512,
+    "no_token_count": 0,
+    "agreement": 0.998046875,
+    "metric_version": "emitted_result_v2"
+   },
+   "totals": {
+    "readback_updates": 2176,
+    "mixed_updates": 200,
+    "pretraining_updates": 100,
+    "cumulative_updates": 2376
+   },
+   "lineage": [
+    {
+     "run": "runs/clutrr/gemma/result_tokens/data32768",
+     "summary": {
+      "path": "runs/clutrr/gemma/result_tokens/data32768/summary.json",
+      "sha256": "96fba2f2d2143ffb73db519bef896e8a20d0c0170241c3d0757e6ae41faa64ba"
+     },
+     "speaker": {
+      "path": "runs/clutrr/gemma/result_tokens/data32768/readback.pt",
+      "sha256": "fc743b238e05156e3cf8655bdd95069b7cccefaa4f9f02c818b634738cb796f0"
+     },
+     "config": {
+      "entry": {
+       "name": "clutrr_gemma_data32768",
+       "task": "clutrr",
+       "family": "gemma",
+       "base": "models/gemma4_e4b_it",
+       "source_run": "runs/clutrr/gemma/space",
+       "checkpoint": "runs/clutrr/gemma/space/checkpoints/step_0002048/trainable.pt",
+       "read_layer": 18,
+       "lora_rank": 16,
+       "lora_alpha": 32
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:0",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 2048,
+      "task_eval_examples": 128,
+      "task_batch": 2,
+      "language_batch": 4,
+      "bridge_steps": 128,
+      "bridge_lr": 0.001,
+      "speaker_lr": 0.0001,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 2,
+      "log_every": 25,
+      "output_dir": "runs/clutrr/gemma/result_tokens/data32768",
+      "config_path": "configs/clutrr/gemma/result_tokens/data32768.json"
+     },
+     "reader": {
+      "path": "runs/clutrr/gemma/space/checkpoints/step_0002048/trainable.pt",
+      "sha256": "dc8c17185ffb8ab4d237cbf2c551ac0fa9009ada83df5eb3fd268c12799c54b3"
+     },
+     "starting_point": "fresh bridge and speaker LoRA on the fixed reader",
+     "parent_run": null,
+     "device": "cuda:0",
+     "new_updates": 328,
+     "cumulative_updates": 328,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 128,
+       "observed_kinds": {
+        "task_response": 128
+       }
+      },
+      {
+       "stage": "mixed_recovery_1",
+       "updates": 200,
+       "observed_kinds": {
+        "pretraining": 100,
+        "task_response": 100
+       }
+      }
+     ],
+     "task_batch": 2,
+     "task_micro_batch": 2,
+     "language_batch": 4,
+     "sampling": {
+      "answer_balanced_prompt_sampling": false,
+      "independent_result_probability": 0.0,
+      "ambiguous_replay_probability": 0.0,
+      "categorical_smoothing": null,
+      "competitor_groups": null,
+      "normalize_result": false,
+      "numeric_features": null,
+      "numeric_replay": null
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 85.71745590687908,
+      "after_readback_ppl": 89.96257650056835,
+      "threshold_fired": true,
+      "minimum_rounds": 0,
+      "mixed_updates": 200,
+      "pretraining_updates": 100,
+      "round_ppl": [
+       10.79735498444986
+      ]
+     }
+    },
+    {
+     "run": "runs/clutrr/gemma/result_tokens/readback_r2",
+     "summary": {
+      "path": "runs/clutrr/gemma/result_tokens/readback_r2/summary.json",
+      "sha256": "da74665e317fd0de4c09bf24ba96e2aee538c6e404e87304618f3a072e1527e9"
+     },
+     "speaker": {
+      "path": "runs/clutrr/gemma/result_tokens/readback_r2/readback.pt",
+      "sha256": "94dd3ff9798ea2dd4636e16b8fe0352420eef88aac05f5af9569a13565543bed"
+     },
+     "config": {
+      "entry": {
+       "name": "clutrr_gemma_data32768",
+       "task": "clutrr",
+       "family": "gemma",
+       "base": "models/gemma4_e4b_it",
+       "source_run": "runs/clutrr/gemma/space",
+       "checkpoint": "runs/clutrr/gemma/space/checkpoints/step_0002048/trainable.pt",
+       "read_layer": 18,
+       "lora_rank": 16,
+       "lora_alpha": 32
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:1",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 32768,
+      "task_eval_examples": 128,
+      "task_batch": 8,
+      "language_batch": 2,
+      "bridge_steps": 2048,
+      "bridge_lr": 0.0003,
+      "speaker_lr": 3e-05,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 4,
+      "log_every": 50,
+      "output_dir": "runs/clutrr/gemma/result_tokens/readback_r2",
+      "resume_from": "runs/clutrr/gemma/result_tokens/data32768",
+      "task_micro_batch": 4,
+      "result_replay_fraction": 1.0,
+      "ambiguous_replay": true,
+      "balance_answers": true,
+      "normalize_result": true,
+      "config_path": "configs/clutrr/gemma/result_tokens/readback_r2.json"
+     },
+     "reader": {
+      "path": "runs/clutrr/gemma/space/checkpoints/step_0002048/trainable.pt",
+      "sha256": "dc8c17185ffb8ab4d237cbf2c551ac0fa9009ada83df5eb3fd268c12799c54b3"
+     },
+     "starting_point": {
+      "path": "runs/clutrr/gemma/result_tokens/data32768/readback.pt",
+      "sha256": "fc743b238e05156e3cf8655bdd95069b7cccefaa4f9f02c818b634738cb796f0"
+     },
+     "parent_run": "runs/clutrr/gemma/result_tokens/data32768",
+     "device": "cuda:1",
+     "new_updates": 2048,
+     "cumulative_updates": 2376,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 2048,
+       "observed_kinds": {
+        "result_replay": 2048
+       }
+      }
+     ],
+     "task_batch": 8,
+     "task_micro_batch": 4,
+     "language_batch": 2,
+     "sampling": {
+      "answer_balanced_prompt_sampling": true,
+      "independent_result_probability": 1.0,
+      "ambiguous_replay_probability": 0.5,
+      "categorical_smoothing": 0.3,
+      "competitor_groups": null,
+      "normalize_result": true,
+      "numeric_features": null,
+      "numeric_replay": null
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 10.802780670704193,
+      "after_readback_ppl": 11.06095771314498,
+      "threshold_fired": false,
+      "minimum_rounds": 0,
+      "mixed_updates": 0,
+      "pretraining_updates": 0,
+      "round_ppl": []
+     }
+    }
+   ]
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "reader": {
+    "path": "runs/gsm8k/qwen/space/checkpoints/step_0000512/trainable.pt",
+    "sha256": "a7b1f7ebd3357e3e5f0e9a88c0357a430074bd4fa1c4c1792feb7dc8ba6c2fba"
+   },
+   "selection_artifact": {
+    "path": "records/result_tokens/end_to_end/gsm8k_qwen/selection.json",
+    "sha256": "d61696234fde94b324755a8711a0975bea709cf961c78dc7719bd9fc594711d0"
+   },
+   "selection": {
+    "run": "runs/gsm8k/qwen/result_tokens/readback_r2",
+    "validation_adherence": 0.9977578475336323,
+    "validation_n": 446,
+    "validation_artifact": "records/gsm8k/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "678f746e83954a39d53940ec86c0c20db70a37b7cb988fbb8b6c99987a66c0f1",
+    "speaker_sha256": "0aa398ff5fbf6ac0ece9380e8d0e81c2bf086c92180a178856003c0d451d8837",
+    "frozen_at_utc": "2026-09-24T15:57:09.213309+00:00"
+   },
+   "selection_rule": "maximum emitted-result validation adherence; stable first-candidate tie; no test selection",
+   "validation": {
+    "n": 446,
+    "n_with_token": 446,
+    "no_token_count": 0,
+    "agreement": 0.9977578475336323,
+    "metric_version": "emitted_result_v2"
+   },
+   "totals": {
+    "readback_updates": 3712,
+    "mixed_updates": 0,
+    "pretraining_updates": 0,
+    "cumulative_updates": 3712
+   },
+   "lineage": [
+    {
+     "run": "runs/gsm8k/qwen/result_tokens/data8192",
+     "summary": {
+      "path": "runs/gsm8k/qwen/result_tokens/data8192/summary.json",
+      "sha256": "8e5aa10980bf64b52f8bac15c6705b9be2e0bf0411fc32732f3cc9a93e61d95c"
+     },
+     "speaker": {
+      "path": "runs/gsm8k/qwen/result_tokens/data8192/readback.pt",
+      "sha256": "264d5b37ef787c5d0a3224279c13d30fd2715fa965e821b8c877fd391e75fb44"
+     },
+     "config": {
+      "entry": {
+       "name": "gsm8k_qwen_data8192",
+       "task": "gsm8k",
+       "family": "qwen",
+       "base": "models/qwen35_4b",
+       "checkpoint": "runs/gsm8k/qwen/space/checkpoints/step_0000512/trainable.pt",
+       "read_layer": 18,
+       "lora_rank": 16,
+       "lora_alpha": 32
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:0",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 2048,
+      "task_eval_examples": 128,
+      "task_batch": 2,
+      "language_batch": 4,
+      "bridge_steps": 128,
+      "bridge_lr": 0.001,
+      "speaker_lr": 0.0001,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 2,
+      "log_every": 25,
+      "output_dir": "runs/gsm8k/qwen/result_tokens/data8192",
+      "config_path": "configs/gsm8k/qwen/result_tokens/data8192.json"
+     },
+     "reader": {
+      "path": "runs/gsm8k/qwen/space/checkpoints/step_0000512/trainable.pt",
+      "sha256": "a7b1f7ebd3357e3e5f0e9a88c0357a430074bd4fa1c4c1792feb7dc8ba6c2fba"
+     },
+     "starting_point": "fresh bridge and speaker LoRA on the fixed reader",
+     "parent_run": null,
+     "device": "cuda:0",
+     "new_updates": 128,
+     "cumulative_updates": 128,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 128,
+       "observed_kinds": {
+        "task_response": 128
+       }
+      }
+     ],
+     "task_batch": 2,
+     "task_micro_batch": 2,
+     "language_batch": 4,
+     "sampling": {
+      "answer_balanced_prompt_sampling": false,
+      "independent_result_probability": 0.0,
+      "ambiguous_replay_probability": 0.0,
+      "categorical_smoothing": null,
+      "competitor_groups": null,
+      "normalize_result": false,
+      "numeric_features": "signed exact mantissa/exponent digit features plus validity bit",
+      "numeric_replay": null
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 10.962651130940923,
+      "after_readback_ppl": 11.394688258026825,
+      "threshold_fired": false,
+      "minimum_rounds": 0,
+      "mixed_updates": 0,
+      "pretraining_updates": 0,
+      "round_ppl": []
+     }
+    },
+    {
+     "run": "runs/gsm8k/qwen/result_tokens/numeric",
+     "summary": {
+      "path": "runs/gsm8k/qwen/result_tokens/numeric/summary.json",
+      "sha256": "25247022dfce4e21a34ad8764dc21efb0fc32b2330d39c32511cd8b2d7025469"
+     },
+     "speaker": {
+      "path": "runs/gsm8k/qwen/result_tokens/numeric/readback.pt",
+      "sha256": "c98742532599a38cbe172d2f9750212e3244f784fa92719597ded01fd5694c21"
+     },
+     "config": {
+      "entry": {
+       "name": "gsm8k_qwen_data8192",
+       "task": "gsm8k",
+       "family": "qwen",
+       "base": "models/qwen35_4b",
+       "checkpoint": "runs/gsm8k/qwen/space/checkpoints/step_0000512/trainable.pt",
+       "read_layer": 18,
+       "lora_rank": 16,
+       "lora_alpha": 32
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:0",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 2048,
+      "task_eval_examples": 128,
+      "task_batch": 8,
+      "language_batch": 4,
+      "bridge_steps": 1536,
+      "bridge_lr": 0.001,
+      "speaker_lr": 0.0001,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 0,
+      "log_every": 64,
+      "output_dir": "runs/gsm8k/qwen/result_tokens/numeric",
+      "resume_from": "runs/gsm8k/qwen/result_tokens/data8192",
+      "result_replay_fraction": 1.0,
+      "normalize_result": false,
+      "config_path": "configs/gsm8k/qwen/result_tokens/numeric.json"
+     },
+     "reader": {
+      "path": "runs/gsm8k/qwen/space/checkpoints/step_0000512/trainable.pt",
+      "sha256": "a7b1f7ebd3357e3e5f0e9a88c0357a430074bd4fa1c4c1792feb7dc8ba6c2fba"
+     },
+     "starting_point": {
+      "path": "runs/gsm8k/qwen/result_tokens/data8192/readback.pt",
+      "sha256": "264d5b37ef787c5d0a3224279c13d30fd2715fa965e821b8c877fd391e75fb44"
+     },
+     "parent_run": "runs/gsm8k/qwen/result_tokens/data8192",
+     "device": "cuda:0",
+     "new_updates": 1536,
+     "cumulative_updates": 1664,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 1536,
+       "observed_kinds": {
+        "result_replay": 1536
+       }
+      }
+     ],
+     "task_batch": 8,
+     "task_micro_batch": 8,
+     "language_batch": 4,
+     "sampling": {
+      "answer_balanced_prompt_sampling": false,
+      "independent_result_probability": 1.0,
+      "ambiguous_replay_probability": 0.0,
+      "categorical_smoothing": null,
+      "competitor_groups": null,
+      "normalize_result": false,
+      "numeric_features": "signed exact mantissa/exponent digit features plus validity bit",
+      "numeric_replay": {
+       "exponent_values": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+       ],
+       "exponent_weights": [
+        4,
+        4,
+        60,
+        20,
+        10,
+        2
+       ]
+      }
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 11.397231566903326,
+      "after_readback_ppl": 12.136384910794723,
+      "threshold_fired": false,
+      "minimum_rounds": 0,
+      "mixed_updates": 0,
+      "pretraining_updates": 0,
+      "round_ppl": []
+     }
+    },
+    {
+     "run": "runs/gsm8k/qwen/result_tokens/readback_r2",
+     "summary": {
+      "path": "runs/gsm8k/qwen/result_tokens/readback_r2/summary.json",
+      "sha256": "78ca382e39b48a7d684bcce04318c083bb8c0aac34983c4d83fad9cbb5f14730"
+     },
+     "speaker": {
+      "path": "runs/gsm8k/qwen/result_tokens/readback_r2/readback.pt",
+      "sha256": "0aa398ff5fbf6ac0ece9380e8d0e81c2bf086c92180a178856003c0d451d8837"
+     },
+     "config": {
+      "entry": {
+       "name": "gsm8k_qwen_data8192",
+       "task": "gsm8k",
+       "family": "qwen",
+       "base": "models/qwen35_4b",
+       "checkpoint": "runs/gsm8k/qwen/space/checkpoints/step_0000512/trainable.pt",
+       "read_layer": 18,
+       "lora_rank": 16,
+       "lora_alpha": 32
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:1",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 2048,
+      "task_eval_examples": 128,
+      "task_batch": 8,
+      "language_batch": 2,
+      "bridge_steps": 2048,
+      "bridge_lr": 0.0005,
+      "speaker_lr": 5e-05,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 4,
+      "log_every": 50,
+      "output_dir": "runs/gsm8k/qwen/result_tokens/readback_r2",
+      "resume_from": "runs/gsm8k/qwen/result_tokens/numeric",
+      "result_replay_fraction": 1.0,
+      "normalize_result": false,
+      "task_micro_batch": 4,
+      "ambiguous_replay": true,
+      "numeric_replay": {
+       "exponent_values": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "exponent_weights": [
+        1,
+        1,
+        3,
+        3,
+        45,
+        18,
+        10,
+        5,
+        4,
+        3,
+        3,
+        2,
+        2
+       ]
+      },
+      "config_path": "configs/gsm8k/qwen/result_tokens/readback_r2.json"
+     },
+     "reader": {
+      "path": "runs/gsm8k/qwen/space/checkpoints/step_0000512/trainable.pt",
+      "sha256": "a7b1f7ebd3357e3e5f0e9a88c0357a430074bd4fa1c4c1792feb7dc8ba6c2fba"
+     },
+     "starting_point": {
+      "path": "runs/gsm8k/qwen/result_tokens/numeric/readback.pt",
+      "sha256": "c98742532599a38cbe172d2f9750212e3244f784fa92719597ded01fd5694c21"
+     },
+     "parent_run": "runs/gsm8k/qwen/result_tokens/numeric",
+     "device": "cuda:1",
+     "new_updates": 2048,
+     "cumulative_updates": 3712,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 2048,
+       "observed_kinds": {
+        "result_replay": 2048
+       }
+      }
+     ],
+     "task_batch": 8,
+     "task_micro_batch": 4,
+     "language_batch": 2,
+     "sampling": {
+      "answer_balanced_prompt_sampling": false,
+      "independent_result_probability": 1.0,
+      "ambiguous_replay_probability": 0.0,
+      "categorical_smoothing": null,
+      "competitor_groups": null,
+      "normalize_result": false,
+      "numeric_features": "signed exact mantissa/exponent digit features plus validity bit",
+      "numeric_replay": {
+       "exponent_values": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "exponent_weights": [
+        1,
+        1,
+        3,
+        3,
+        45,
+        18,
+        10,
+        5,
+        4,
+        3,
+        3,
+        2,
+        2
+       ]
+      }
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 12.142509068270403,
+      "after_readback_ppl": 12.53369357782092,
+      "threshold_fired": false,
+      "minimum_rounds": 0,
+      "mixed_updates": 0,
+      "pretraining_updates": 0,
+      "round_ppl": []
+     }
+    }
+   ]
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "reader": {
+    "path": "runs/gsm8k/gemma/space/checkpoints/step_0000512/trainable.pt",
+    "sha256": "523f94869fae477570283a49e8a880688eb986ed18d1890428641b0f0782fdc5"
+   },
+   "selection_artifact": {
+    "path": "records/result_tokens/end_to_end/gsm8k_gemma/selection.json",
+    "sha256": "5290c56bd2724e88aa838975c72e0ac3a1f91b0870ac2ce483271acff837bb00"
+   },
+   "selection": {
+    "run": "runs/gsm8k/gemma/result_tokens/readback_r2",
+    "validation_adherence": 0.9977578475336323,
+    "validation_n": 446,
+    "validation_artifact": "records/gsm8k/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "b8ba646cbf3f4aea6d53b21ca4d5725174daa3d5e6cc55a62732e6dfac50a2ce",
+    "speaker_sha256": "351deb8eb16a13d45bdabba2f6e3d08b92238b1c0a30be55b76d02e16fadfca9",
+    "frozen_at_utc": "2026-09-24T16:47:49.213936+00:00"
+   },
+   "selection_rule": "maximum emitted-result validation adherence; stable first-candidate tie; no test selection",
+   "validation": {
+    "n": 446,
+    "n_with_token": 446,
+    "no_token_count": 0,
+    "agreement": 0.9977578475336323,
+    "metric_version": "emitted_result_v2"
+   },
+   "totals": {
+    "readback_updates": 6144,
+    "mixed_updates": 200,
+    "pretraining_updates": 100,
+    "cumulative_updates": 6344
+   },
+   "lineage": [
+    {
+     "run": "runs/gsm8k/gemma/result_tokens/readback_r1",
+     "summary": {
+      "path": "runs/gsm8k/gemma/result_tokens/readback_r1/summary.json",
+      "sha256": "a2705b415720a643d41b1ad9577f4a2c24ff73fd5be28402ab27a287a771cb11"
+     },
+     "speaker": {
+      "path": "runs/gsm8k/gemma/result_tokens/readback_r1/readback.pt",
+      "sha256": "c9c59af6cc6c84e54f43ef2ad13c5359b0df26777a36bc0e12cdf6b1ec797a24"
+     },
+     "config": {
+      "entry": {
+       "name": "gsm8k_gemma_table1",
+       "task": "gsm8k",
+       "family": "gemma",
+       "base": "models/gemma4_e4b_it",
+       "checkpoint": "runs/gsm8k/gemma/space/checkpoints/step_0000512/trainable.pt",
+       "reader_artifact": {
+        "path": "runs/gsm8k/gemma/space/checkpoints/step_0000512/trainable.pt",
+        "sha256": "523f94869fae477570283a49e8a880688eb986ed18d1890428641b0f0782fdc5"
+       },
+       "task_config": "configs/gsm8k/gemma/train/space.json",
+       "read_layer": 18,
+       "lora_rank": 16,
+       "lora_alpha": 32
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:0",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 8192,
+      "task_eval_examples": 128,
+      "task_batch": 8,
+      "task_micro_batch": 1,
+      "language_batch": 1,
+      "bridge_steps": 4096,
+      "bridge_lr": 0.001,
+      "speaker_lr": 0.0001,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 8,
+      "minimum_recovery_rounds": 0,
+      "log_every": 50,
+      "output_dir": "runs/gsm8k/gemma/result_tokens/readback_r1",
+      "balance_answers": false,
+      "result_replay_fraction": 1.0,
+      "result_replay_smoothing": 0.3,
+      "normalize_result": false,
+      "ambiguous_replay": true,
+      "config_path": "configs/gsm8k/gemma/result_tokens/readback_r1.json"
+     },
+     "reader": {
+      "path": "runs/gsm8k/gemma/space/checkpoints/step_0000512/trainable.pt",
+      "sha256": "523f94869fae477570283a49e8a880688eb986ed18d1890428641b0f0782fdc5"
+     },
+     "starting_point": "fresh bridge and speaker LoRA on the fixed reader",
+     "parent_run": null,
+     "device": "cuda:0",
+     "new_updates": 4296,
+     "cumulative_updates": 4296,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 4096,
+       "observed_kinds": {
+        "result_replay": 4096
+       }
+      },
+      {
+       "stage": "mixed_recovery_1",
+       "updates": 200,
+       "observed_kinds": {
+        "pretraining": 100,
+        "result_replay": 100
+       }
+      }
+     ],
+     "task_batch": 8,
+     "task_micro_batch": 1,
+     "language_batch": 1,
+     "sampling": {
+      "answer_balanced_prompt_sampling": false,
+      "independent_result_probability": 1.0,
+      "ambiguous_replay_probability": 0.0,
+      "categorical_smoothing": null,
+      "competitor_groups": null,
+      "normalize_result": false,
+      "numeric_features": "signed exact mantissa/exponent digit features plus validity bit",
+      "numeric_replay": {
+       "exponent_values": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+       ],
+       "exponent_weights": [
+        4,
+        4,
+        60,
+        20,
+        10,
+        2
+       ]
+      }
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 83.48490600571263,
+      "after_readback_ppl": 88.44752763129085,
+      "threshold_fired": true,
+      "minimum_rounds": 0,
+      "mixed_updates": 200,
+      "pretraining_updates": 100,
+      "round_ppl": [
+       11.799272214036451
+      ]
+     }
+    },
+    {
+     "run": "runs/gsm8k/gemma/result_tokens/readback_r2",
+     "summary": {
+      "path": "runs/gsm8k/gemma/result_tokens/readback_r2/summary.json",
+      "sha256": "0a0fafe80b9e410a0af311f29372f3d0d1295cf4efc97f3a1680cab43abab911"
+     },
+     "speaker": {
+      "path": "runs/gsm8k/gemma/result_tokens/readback_r2/readback.pt",
+      "sha256": "351deb8eb16a13d45bdabba2f6e3d08b92238b1c0a30be55b76d02e16fadfca9"
+     },
+     "config": {
+      "entry": {
+       "name": "gsm8k_gemma_table1",
+       "task": "gsm8k",
+       "family": "gemma",
+       "base": "models/gemma4_e4b_it",
+       "checkpoint": "runs/gsm8k/gemma/space/checkpoints/step_0000512/trainable.pt",
+       "reader_artifact": {
+        "path": "runs/gsm8k/gemma/space/checkpoints/step_0000512/trainable.pt",
+        "sha256": "523f94869fae477570283a49e8a880688eb986ed18d1890428641b0f0782fdc5"
+       },
+       "task_config": "configs/gsm8k/gemma/train/space.json",
+       "read_layer": 18,
+       "lora_rank": 16,
+       "lora_alpha": 32
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:0",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 8192,
+      "task_eval_examples": 128,
+      "task_batch": 8,
+      "task_micro_batch": 4,
+      "language_batch": 2,
+      "bridge_steps": 2048,
+      "bridge_lr": 0.0005,
+      "speaker_lr": 5e-05,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 4,
+      "minimum_recovery_rounds": 0,
+      "log_every": 50,
+      "output_dir": "runs/gsm8k/gemma/result_tokens/readback_r2",
+      "balance_answers": false,
+      "result_replay_fraction": 1.0,
+      "result_replay_smoothing": 0.3,
+      "normalize_result": false,
+      "ambiguous_replay": true,
+      "resume_from": "runs/gsm8k/gemma/result_tokens/readback_r1",
+      "numeric_replay": {
+       "exponent_values": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "exponent_weights": [
+        1,
+        1,
+        3,
+        3,
+        45,
+        18,
+        10,
+        5,
+        4,
+        3,
+        3,
+        2,
+        2
+       ]
+      },
+      "config_path": "configs/gsm8k/gemma/result_tokens/readback_r2.json"
+     },
+     "reader": {
+      "path": "runs/gsm8k/gemma/space/checkpoints/step_0000512/trainable.pt",
+      "sha256": "523f94869fae477570283a49e8a880688eb986ed18d1890428641b0f0782fdc5"
+     },
+     "starting_point": {
+      "path": "runs/gsm8k/gemma/result_tokens/readback_r1/readback.pt",
+      "sha256": "c9c59af6cc6c84e54f43ef2ad13c5359b0df26777a36bc0e12cdf6b1ec797a24"
+     },
+     "parent_run": "runs/gsm8k/gemma/result_tokens/readback_r1",
+     "device": "cuda:0",
+     "new_updates": 2048,
+     "cumulative_updates": 6344,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 2048,
+       "observed_kinds": {
+        "result_replay": 2048
+       }
+      }
+     ],
+     "task_batch": 8,
+     "task_micro_batch": 4,
+     "language_batch": 2,
+     "sampling": {
+      "answer_balanced_prompt_sampling": false,
+      "independent_result_probability": 1.0,
+      "ambiguous_replay_probability": 0.0,
+      "categorical_smoothing": null,
+      "competitor_groups": null,
+      "normalize_result": false,
+      "numeric_features": "signed exact mantissa/exponent digit features plus validity bit",
+      "numeric_replay": {
+       "exponent_values": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "exponent_weights": [
+        1,
+        1,
+        3,
+        3,
+        45,
+        18,
+        10,
+        5,
+        4,
+        3,
+        3,
+        2,
+        2
+       ]
+      }
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 11.806270910368747,
+      "after_readback_ppl": 11.808760800098844,
+      "threshold_fired": false,
+      "minimum_rounds": 0,
+      "mixed_updates": 0,
+      "pretraining_updates": 0,
+      "round_ppl": []
+     }
+    }
+   ]
+  },
+  {
+   "task": "sat",
+   "backbone": "qwen",
+   "reader": {
+    "path": "runs/sat/qwen/space/checkpoints/step_0000400/trainable.pt",
+    "sha256": "023fba2f40446a4ab315ab58731795ce0bd8409769f6c540806925017f262ae4"
+   },
+   "selection_artifact": {
+    "path": "records/result_tokens/end_to_end/sat_qwen/selection.json",
+    "sha256": "ebfd1dc4d49e91f8e32051526b47025d7e05279798c623295f002d55c15712a5"
+   },
+   "selection": {
+    "run": "runs/sat/qwen/result_tokens/readback_r1",
+    "validation_adherence": 1.0,
+    "validation_n": 128,
+    "validation_artifact": "records/sat/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "baf0f7eb2367b98f62fb30fc96cdc2b74c6d9ea5d5a36fd97e87741ecaab097b",
+    "speaker_sha256": "59567efc0f0a5ac57069d46c2854cf890b9625c93e0af3f108a8e75b261d327b",
+    "frozen_at_utc": "2026-09-24T15:34:54.988156+00:00"
+   },
+   "selection_rule": "maximum emitted-result validation adherence; stable first-candidate tie; no test selection",
+   "validation": {
+    "n": 128,
+    "n_with_token": 127,
+    "no_token_count": 1,
+    "agreement": 1.0,
+    "metric_version": "emitted_result_v2"
+   },
+   "totals": {
+    "readback_updates": 1024,
+    "mixed_updates": 0,
+    "pretraining_updates": 0,
+    "cumulative_updates": 1024
+   },
+   "lineage": [
+    {
+     "run": "runs/sat/qwen/result_tokens/readback_r1",
+     "summary": {
+      "path": "runs/sat/qwen/result_tokens/readback_r1/summary.json",
+      "sha256": "d5eb51cdfc51dfd52221aa7c1bb7468618a077dbbf0a2b3ddb0393cd9f622d09"
+     },
+     "speaker": {
+      "path": "runs/sat/qwen/result_tokens/readback_r1/readback.pt",
+      "sha256": "59567efc0f0a5ac57069d46c2854cf890b9625c93e0af3f108a8e75b261d327b"
+     },
+     "config": {
+      "entry": {
+       "name": "sat_qwen_table1",
+       "task": "sat",
+       "family": "qwen",
+       "base": "models/qwen35_4b",
+       "checkpoint": "runs/sat/qwen/space/checkpoints/step_0000400/trainable.pt",
+       "reader_artifact": {
+        "path": "runs/sat/qwen/space/checkpoints/step_0000400/trainable.pt",
+        "sha256": "023fba2f40446a4ab315ab58731795ce0bd8409769f6c540806925017f262ae4"
+       },
+       "task_config": "configs/sat/qwen/train/space.json",
+       "read_layer": 16,
+       "lora_rank": 16,
+       "lora_alpha": 32
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:1",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 3200,
+      "task_eval_examples": 128,
+      "task_batch": 4,
+      "task_micro_batch": 1,
+      "language_batch": 1,
+      "bridge_steps": 1024,
+      "bridge_lr": 0.0005,
+      "speaker_lr": 5e-05,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 8,
+      "minimum_recovery_rounds": 0,
+      "log_every": 50,
+      "output_dir": "runs/sat/qwen/result_tokens/readback_r1",
+      "balance_answers": true,
+      "result_replay_fraction": 1.0,
+      "result_replay_smoothing": 0.3,
+      "normalize_result": true,
+      "ambiguous_replay": true,
+      "config_path": "configs/sat/qwen/result_tokens/readback_r1.json"
+     },
+     "reader": {
+      "path": "runs/sat/qwen/space/checkpoints/step_0000400/trainable.pt",
+      "sha256": "023fba2f40446a4ab315ab58731795ce0bd8409769f6c540806925017f262ae4"
+     },
+     "starting_point": "fresh bridge and speaker LoRA on the fixed reader",
+     "parent_run": null,
+     "device": "cuda:1",
+     "new_updates": 1024,
+     "cumulative_updates": 1024,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 1024,
+       "observed_kinds": {
+        "result_replay": 1024
+       }
+      }
+     ],
+     "task_batch": 4,
+     "task_micro_batch": 1,
+     "language_batch": 1,
+     "sampling": {
+      "answer_balanced_prompt_sampling": true,
+      "independent_result_probability": 1.0,
+      "ambiguous_replay_probability": 0.5,
+      "categorical_smoothing": 0.3,
+      "competitor_groups": null,
+      "normalize_result": true,
+      "numeric_features": null,
+      "numeric_replay": null
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 10.965147481590321,
+      "after_readback_ppl": 11.00208974737551,
+      "threshold_fired": false,
+      "minimum_rounds": 0,
+      "mixed_updates": 0,
+      "pretraining_updates": 0,
+      "round_ppl": []
+     }
+    }
+   ]
+  },
+  {
+   "task": "sat",
+   "backbone": "gemma",
+   "reader": {
+    "path": "runs/sat/gemma/space/checkpoints/step_0000400/trainable.pt",
+    "sha256": "493a5294a9ebbf7708cf308560529a49ebb0de3d406328124b8345c814cbe123"
+   },
+   "selection_artifact": {
+    "path": "records/result_tokens/end_to_end/sat_gemma/selection.json",
+    "sha256": "b173da989cd6241eccefbd772ae722940e19cc4bc73587409bc34b75882c2727"
+   },
+   "selection": {
+    "run": "runs/sat/gemma/result_tokens/readback_r1",
+    "validation_adherence": 1.0,
+    "validation_n": 128,
+    "validation_artifact": "records/sat/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "366ba8ba5ae518582feb76c20e23fcf978c93e7cc8c5fcdd7cfbced27d559d7a",
+    "speaker_sha256": "093cab71a694012221e1e9b0febb5c9dd626580681a5ad1554562a3d6b011f7b",
+    "frozen_at_utc": "2026-09-24T16:38:49.754436+00:00"
+   },
+   "selection_rule": "maximum emitted-result validation adherence; stable first-candidate tie; no test selection",
+   "validation": {
+    "n": 128,
+    "n_with_token": 127,
+    "no_token_count": 1,
+    "agreement": 1.0,
+    "metric_version": "emitted_result_v2"
+   },
+   "totals": {
+    "readback_updates": 1024,
+    "mixed_updates": 200,
+    "pretraining_updates": 100,
+    "cumulative_updates": 1224
+   },
+   "lineage": [
+    {
+     "run": "runs/sat/gemma/result_tokens/readback_r1",
+     "summary": {
+      "path": "runs/sat/gemma/result_tokens/readback_r1/summary.json",
+      "sha256": "8b73e8438f7714a13207d7730342b0d4857f235cf77237dfe488f824d2213d48"
+     },
+     "speaker": {
+      "path": "runs/sat/gemma/result_tokens/readback_r1/readback.pt",
+      "sha256": "093cab71a694012221e1e9b0febb5c9dd626580681a5ad1554562a3d6b011f7b"
+     },
+     "config": {
+      "entry": {
+       "name": "sat_gemma_table1",
+       "task": "sat",
+       "family": "gemma",
+       "base": "models/gemma4_e4b_it",
+       "checkpoint": "runs/sat/gemma/space/checkpoints/step_0000400/trainable.pt",
+       "reader_artifact": {
+        "path": "runs/sat/gemma/space/checkpoints/step_0000400/trainable.pt",
+        "sha256": "493a5294a9ebbf7708cf308560529a49ebb0de3d406328124b8345c814cbe123"
+       },
+       "task_config": "configs/sat/gemma/train/space.json",
+       "read_layer": 17,
+       "lora_rank": 16,
+       "lora_alpha": 32
+      },
+      "data_config": "configs/shared/language_retention.json",
+      "device": "cuda:0",
+      "cpu_threads": 4,
+      "seed": 0,
+      "task_train_examples": 3200,
+      "task_eval_examples": 128,
+      "task_batch": 4,
+      "task_micro_batch": 1,
+      "language_batch": 1,
+      "bridge_steps": 1024,
+      "bridge_lr": 0.0005,
+      "speaker_lr": 5e-05,
+      "speaker_rank": 16,
+      "speaker_alpha": 32,
+      "threshold": 30.0,
+      "recovery_steps": 200,
+      "max_recovery_rounds": 8,
+      "minimum_recovery_rounds": 0,
+      "log_every": 50,
+      "output_dir": "runs/sat/gemma/result_tokens/readback_r1",
+      "balance_answers": true,
+      "result_replay_fraction": 1.0,
+      "result_replay_smoothing": 0.3,
+      "normalize_result": true,
+      "ambiguous_replay": true,
+      "config_path": "configs/sat/gemma/result_tokens/readback_r1.json"
+     },
+     "reader": {
+      "path": "runs/sat/gemma/space/checkpoints/step_0000400/trainable.pt",
+      "sha256": "493a5294a9ebbf7708cf308560529a49ebb0de3d406328124b8345c814cbe123"
+     },
+     "starting_point": "fresh bridge and speaker LoRA on the fixed reader",
+     "parent_run": null,
+     "device": "cuda:0",
+     "new_updates": 1224,
+     "cumulative_updates": 1224,
+     "stages": [
+      {
+       "stage": "readback_training",
+       "updates": 1024,
+       "observed_kinds": {
+        "result_replay": 1024
+       }
+      },
+      {
+       "stage": "mixed_recovery_1",
+       "updates": 200,
+       "observed_kinds": {
+        "pretraining": 100,
+        "result_replay": 100
+       }
+      }
+     ],
+     "task_batch": 4,
+     "task_micro_batch": 1,
+     "language_batch": 1,
+     "sampling": {
+      "answer_balanced_prompt_sampling": true,
+      "independent_result_probability": 1.0,
+      "ambiguous_replay_probability": 0.5,
+      "categorical_smoothing": 0.3,
+      "competitor_groups": null,
+      "normalize_result": true,
+      "numeric_features": null,
+      "numeric_replay": null
+     },
+     "recovery": {
+      "threshold": 30.0,
+      "before_ppl": 83.4710711974594,
+      "after_readback_ppl": 83.88282267158814,
+      "threshold_fired": true,
+      "minimum_rounds": 0,
+      "mixed_updates": 200,
+      "pretraining_updates": 100,
+      "round_ppl": [
+       11.329270689102158
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "counting": "Each continuation history contains its ancestors; only the new suffix is counted at each node. Mixed counts include both language and task/result updates.",
+ "current_paragraph_sentence_audit": [
+  {
+   "lines": "5\u20137",
+   "sentence_anchor": "We preserve the existing task adapter ... response text from the corresponding training split.",
+   "verdict": "QUALIFY",
+   "reason": "Frozen-reader/upper-LoRA claim holds, but most selected stages supervise independently chosen results on training prompts, not their reference response."
+  },
+  {
+   "lines": "7\u20138",
+   "sentence_anchor": "No pretrained backbone weight is updated.",
+   "verdict": "RETAIN",
+   "reason": "All selected lineages freeze pretrained weights."
+  },
+  {
+   "lines": "8\u201310",
+   "sentence_anchor": "If general-text development perplexity exceeds 30 ... task's training responses.",
+   "verdict": "QUALIFY",
+   "reason": "The trigger holds; alternating task steps follow the stage recipe, usually synthetic result supervision. Each selected Gemma lineage fires once for 200 updates."
+  },
+  {
+   "lines": "10\u201311",
+   "sentence_anchor": "The original program readout and generated text are distinct outputs ...",
+   "verdict": "RETAIN",
+   "reason": "Table 1 still scores the fixed program; U adds a separate generated-text panel."
+  },
+  {
+   "lines": "12\u201314",
+   "sentence_anchor": "The first CUB recovery block ... eight blocks (1,600 mixed-recovery updates) ...",
+   "verdict": "REMOVE",
+   "reason": "This describes an obsolete speaker branch; selected E4B has only 200 mixed updates."
+  },
+  {
+   "lines": "15\u201317",
+   "sentence_anchor": "We continue speaker fitting ... 512 ... 4,096 ... 4,096 ... 2,048 ... batches of four.",
+   "verdict": "REPLACE",
+   "reason": "These are not the selected cumulative recipes; E2B is outside the ten cells. The historical CLUTRR-Qwen 512 stage survives only as an ancestor."
+  },
+  {
+   "lines": "18\u201320",
+   "sentence_anchor": "Except for CUB E4B, these continuations include ... independently ...",
+   "verdict": "REPLACE",
+   "reason": "Selected CUB E4B uses independent results throughout, including recovery task steps."
+  },
+  {
+   "lines": "20\u201322",
+   "sentence_anchor": "Super-CLEVR receives a further 1,024 updates ...",
+   "verdict": "REPLACE",
+   "reason": "Selected Qwen: 4096+2048+4096; selected Gemma: 4096+4096 readback plus 200 mixed; the old 1024 branch is absent."
+  },
+  {
+   "lines": "23\u201325",
+   "sentence_anchor": "GSM8K receives 1,536 further updates ... on both backbones ...",
+   "verdict": "REPLACE",
+   "reason": "Only Qwen inherits that 1536 stage, then adds 2048. Gemma starts fresh with 4096, 200 mixed, then 2048."
+  },
+  {
+   "lines": "25\u201327",
+   "sentence_anchor": "SATBench Gemma receives 1,024 further updates ...",
+   "verdict": "QUALIFY",
+   "reason": "1024 and batch four are correct, but this is a fresh fit on the Table 1 reader, followed by 200 mixed updates, not the old continuation."
+  },
+  {
+   "lines": "28\u201329",
+   "sentence_anchor": "At inference, the virtual token always contains ...",
+   "verdict": "QUALIFY",
+   "reason": "Only the own same-forward result is available; do not imply an emitted result on unresolved/zero-mass rows."
+  },
+  {
+   "lines": "30\u201331",
+   "sentence_anchor": "The extra readback updates ... not part of the equal-data comparison ...",
+   "verdict": "RETAIN",
+   "reason": "Speaker fitting remains outside the fixed Table 1 reader budget."
+  },
+  {
+   "lines": "32",
+   "sentence_anchor": "Appendix ... describes the result token itself.",
+   "verdict": "RETAIN",
+   "reason": "Reference remains valid."
+  }
+ ],
+ "replacement_tex": "records/result_tokens/end_to_end/speaker_training_paragraph.tex"
+}

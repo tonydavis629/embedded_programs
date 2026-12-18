@@ -1,0 +1,95 @@
+{
+ "key": "clutrr_gemma_SFT_n128",
+ "task": "clutrr",
+ "backbone": "gemma",
+ "method": "SFT",
+ "source": {
+  "key": "clutrr_gemma_SFT_n128",
+  "task": "clutrr",
+  "backbone": "gemma",
+  "method": "SFT",
+  "calls": "records/calibration/brier/clutrr_gemma_SFT/calls.jsonl",
+  "inputs": {
+   "path": "records/calibration/brier/inputs/clutrr_gemma_SFT.jsonl",
+   "sha256": "41ec7dea7bbedcb05d581a07fb6ad221ce8a22b594f097b9d8f27023570e5b27"
+  },
+  "answers": "data/shared/splits/clutrr/test.answers.jsonl",
+  "base": "models/gemma4_e4b_it",
+  "space_scored": "records/calibration/brier/clutrr_gemma_SPACE/full.scored.jsonl",
+  "source_matrix_config": "configs/calibration/brier.json",
+  "checkpoint": {
+   "step": 2048,
+   "path": "runs/clutrr/gemma/sft/checkpoints/step_0002048",
+   "seconds": 1759.0682114325464,
+   "examples": 32768,
+   "marks": [
+    "data_32768",
+    "pilot_final"
+   ]
+  }
+ },
+ "calls_sha256": "834a09733d2b39f7dae85bf7195bd77a5099e3047933dfaeb951bcac78561e64",
+ "predictions": {
+  "path": "records/controls/vote/clutrr_gemma_SFT_n128/predictions.jsonl",
+  "sha256": "45d75363a332a285541293f2ddf3de49cbdcea173586d66e38d3b14db5bcf9e6"
+ },
+ "scored": {
+  "path": "records/controls/vote/clutrr_gemma_SFT_n128/scored.jsonl",
+  "sha256": "4668a9f16f1e600ebac558df17efa7f92697c25093863f1defa12376d6408f71"
+ },
+ "legal_draw_fraction": 0.81640625,
+ "all_draws_illegal": 16,
+ "readouts": {
+  "vote8": {
+   "n": 128,
+   "accuracy": 0.7265625,
+   "reference_accuracy": 0.7578125,
+   "accuracy_ci": {
+    "mean": 0.7265625,
+    "low": 0.6484375,
+    "high": 0.8046875,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "delta_vs_space_soft": {
+    "mean": -0.03125,
+    "low": -0.109375,
+    "high": 0.046875,
+    "excludes_zero": false,
+    "n": 128,
+    "n_groups": 128
+   }
+  },
+  "legal_vote8": {
+   "n": 128,
+   "accuracy": 0.7734375,
+   "reference_accuracy": 0.7578125,
+   "accuracy_ci": {
+    "mean": 0.7734375,
+    "low": 0.703125,
+    "high": 0.84375,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "delta_vs_space_soft": {
+    "mean": 0.015625,
+    "low": -0.0546875,
+    "high": 0.09375,
+    "excludes_zero": false,
+    "n": 128,
+    "n_groups": 128
+   }
+  }
+ },
+ "legal_minus_unfiltered": {
+  "mean": 0.046875,
+  "low": 0.015625,
+  "high": 0.0859375,
+  "excludes_zero": true,
+  "n": 128,
+  "n_groups": 128
+ },
+ "status": "complete"
+}

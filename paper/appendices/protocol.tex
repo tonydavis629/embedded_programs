@@ -1,0 +1,187 @@
+\section{Experimental protocol}
+\label{app:protocol}
+
+\subsection{Text baselines}
+\label{app:baselines}
+
+Argument SFT and text GRPO call the same compiled program as SPACE. The tool schema is passed
+through the backbone's own chat template and the reply is the model's own tool-call block. Every
+tool takes values, never indices (Table~\ref{tab:tools}). Thinking is off in training and
+evaluation. The model writes exactly one call and the compiled result of that call is the answer;
+a missing, second, malformed or truncated call and a failed execution count as errors, and nothing
+is repaired. SFT trains on the reference arguments written as that call. GRPO samples eight calls
+per question and rewards the calls whose compiled answer is correct; an invalid call receives no
+reward.
+Each dataset keeps the base model, LoRA, optimizer recipe, seed, question order and pool of its
+SPACE comparison. On CLUTRR, argument SFT uses AdamW \citep{loshchilov_adamw_2019} with learning rate $10^{-4}$ and batch 16,
+and GRPO uses learning rate $10^{-5}$ with eight questions per update. The CLUTRR GRPO recipe sets
+its learning rate from elapsed time over a schedule cap; because native-format updates take about
+twice as long, the cap is 12 hours instead of 6, and warm-up stays 432 seconds.
+
+\begin{table}[h]
+\centering\small
+\caption{Tool calls of the text baselines and of the zero-shot floor.}
+\label{tab:tools}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.62\linewidth}r}
+\toprule
+Dataset & Tool and argument & Generation cap \\
+\midrule
+CLUTRR & \texttt{compose\_relations}: one relation name per edge of the public chain & 128 \\
+CUB-200 & \texttt{bird\_attributes}: a named value for each of the 28 attribute categories & 384 \\
+Super-CLEVR & \texttt{scene\_program}: a scene program and optional part queries & 1,024 \\
+GSM8K & \texttt{calculate}: one arithmetic expression over the literal numbers & 256 \\
+SATBench & \texttt{cnf}: one clause per condition, with named literals & 4,096 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Budgets}
+\label{app:budget}
+
+\paragraph{Equal data}
+A training sample is one question shown to the model once, so repeated questions count each time;
+GRPO's eight generated rollouts are additional computation. Within a dataset and
+backbone, the comparison holds the public input, base model, eligible training IDs
+and sample count fixed, and every method uses the same seeded question order. SFT's argument
+labels are extra supervision. The iso-data counts are 32,768 samples on CLUTRR, 8,192 on
+GSM8K and Super-CLEVR, 3,200 on SATBench, and 40 epochs (215,800 samples) on CUB-200.
+Every method reports the checkpoint at exactly that count; no checkpoint is chosen by a score.
+Paired Soft/Commit readouts share every training update by construction.
+
+\paragraph{Equal clock}
+Each iso-clock mark is the full SPACE training clock of that cohort at its iso-data count, so every
+method is given the budget SPACE actually used: CLUTRR 556.12 seconds on Qwen and 625.02 on Gemma;
+GSM8K 200.22 and 225.85; Super-CLEVR 1,789.83 and 1,417.62.
+The clock is initialization plus all training work, CUDA-synchronized, including GRPO rollout
+generation; evaluation and checkpoint writing are recorded separately. Each method
+saves the first completed update crossing its mark and records the actual time, then continues to
+the iso-data count. CUB-200 has two kinds of mark. CUB-200 SFT uses the clock of the live-reader SPACE
+run, 5,951.89 seconds on Qwen and 9,961.74 on Gemma; SFT saves no checkpoint at the live-reader marks, so its iso-clock
+cell is the first saved checkpoint after the mark (step 3,375 at 7,365.38 seconds and step 2,700 at
+12,639.28 seconds, 24\% and 27\% later). CUB-200 GRPO uses the marks of the earlier frozen-backbone
+reader, 272.50 and 385.46 seconds, which include training-split feature extraction that this reader
+must pay before its head sees an image. No run replays a prefix. SATBench is compared at equal data only.
+Table~\ref{tab:training_time} gives the full training clock of each method at the iso-data count.
+Each clock is measured on one H100. Equal clocks do not establish equal FLOPs, and the clocks do not isolate an executor speedup: prompt lengths, batches, backpropagation paths and
+rollouts all differ.
+
+\begin{table}[h]
+\centering\small
+\caption{Full training clock in minutes at the iso-data count, excluding evaluation and
+checkpoint writing, on one H100. CUB-200 GRPO stops at the
+iso-clock mark of the frozen-backbone reader and has no iso-data run.}
+\label{tab:training_time}
+\begin{tabular}{llrrr}
+\toprule
+Dataset & Backbone & SPACE & Argument SFT & Text GRPO \\
+\midrule
+CLUTRR & Qwen & 9.27 & 31.84 & 596.67 \\
+CLUTRR & Gemma & 10.42 & 29.32 & 521.40 \\
+GSM8K & Qwen & 3.34 & 6.80 & 451.48 \\
+GSM8K & Gemma & 3.76 & 5.96 & 349.95 \\
+Super-CLEVR & Qwen & 29.83 & 134.15 & 1,719.32 \\
+Super-CLEVR & Gemma & 23.63 & 231.01 & 2,176.04 \\
+CUB-200 & Qwen & 99.20 & 981.04 & --- \\
+CUB-200 & Gemma & 166.03 & 1,980.11 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluation}
+\label{app:evaluation}
+
+\paragraph{Pools}
+Accuracy retains every declared test example, with invalid calls, failed executions and
+unsupported inputs counted as errors. On CLUTRR, ID is relation chains of length 2 to 4 and Test is
+chains of length 5 to 10; on Super-CLEVR, ID is scenes with 3 to 6 objects and count answers at most
+three, and Test is scenes with 8 to 10 objects and count answers up to ten. On these two datasets
+the Test pool is out of distribution (OOD). CUB-200, GSM8K and SATBench have no established
+distribution shift, so their ID pool is the held-out development pool (599 images for CUB-200, 128
+questions for GSM8K and SATBench). Its accuracy is therefore an
+in-distribution reading rather than a clean held-out score.
+
+\paragraph{Intervals}
+Table~\ref{tab:results} reports the mean of three training seeds for each method and backbone, except the cells it marks as one run; Appendices~\ref{app:ablation_seeds} and~\ref{app:baseline_seeds} give the spread across seeds for the adapter ablation and the text baselines. Paired bootstrap intervals resample stories for
+CLUTRR, images for CUB, scenes for Super-CLEVR and questions for GSM8K and SATBench. They condition
+on the fitted models and do not measure training-seed variation.
+
+\paragraph{Inference batch}
+Greedy decoding and confidence move with padding and grouping, so each cohort fixes one evaluation
+batch for all of its evaluations. An evaluation that replays the training run's development
+predictions must reproduce them exactly.
+
+\subsection{Configurations}
+\label{app:config}
+
+Table~\ref{tab:config} records the SPACE argument adapters and their read locations.
+Reader LoRAs use rank 16 and alpha 32 below the read layer on every dataset.
+On CUB-200, these LoRAs train together with the argument adapter and score scale. Result-token readback
+trains a separate bridge and upper-layer speaker LoRAs with the argument adapter fixed
+(Appendix~\ref{app:virtual_token}).
+
+\begin{table}[t]
+\centering\small
+\caption{SPACE argument adapters, read layers and training recipes.}
+\label{tab:config}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.66\linewidth}}
+\toprule
+Task & Read layer & Adapter and training \\
+\midrule
+CLUTRR & 18, both & Last prompt token; LayerNorm, Linear $2560\to256$, GELU,
+LayerNorm, and direction/relation/gender softmaxes of sizes 2/16/2. No additional
+cross-attention. LoRA lr $10^{-4}$, adapter lr $10^{-3}$, effective batch 16, answer
+loss through the chart. Contrast weight 1. \\
+\midrule
+CUB-200 & Qwen 14; Gemma 18 & Live image states with reader LoRA (rank 16, alpha 32),
+28 category queries, width 512, eight attention heads, cross-attention and two query
+self-attention layers. AdamW lr $3\times10^{-4}$ for the adapter and reader LoRA and
+$10^{-2}$ for the score scale, OneCycle \citep{smith_superconvergence_2019},
+effective batch 48, forty epochs. Gemma E4B for the main result; E2B for the frozen-backbone controls. \\
+\midrule
+Super-CLEVR & Qwen 18; Gemma 24 & Lexical program adapter: width 256, two layers.
+Part adapter: one query per named part over crop tokens, width 256, eight attention
+heads, two layers. Answer-only training, lr $10^{-5}$ for LoRA and $10^{-4}$ for
+the program adapter; part lr $5\times10^{-4}$. Batch eight, top-eight program
+mixture, coverage-loss weight 0.3. \\
+\midrule
+GSM8K & 18, both & Four latent queries per instruction in the prompt; the backbone's
+own attention provides their states. Typed operation and operand-pointer outputs,
+ten steps, top-$K$ 32 and input support 32. LoRA lr $10^{-5}$,
+adapter lr $10^{-4}$, batch 16. \\
+\midrule
+SATBench & Qwen 16; Gemma 17 & Nine literal queries per condition, attending only
+over its token span; eight attention heads at backbone width, MLP width 512, one
+cross-attention step. Activity, sign and coordinate outputs. LoRA lr
+$2\times10^{-4}$, head lr $10^{-3}$, effective batch eight, microbatch one;
+400 updates and 3,200 presentations. Answer-only verdict loss through the
+top-32 mixture, no formula supervision; 3,600 input tokens. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Choice of read layer}
+A frozen SAT extraction probe selected Gemma layer 17 of 42 by in-distribution
+held-out accuracy, without using the longer-condition results for selection.
+Arithmetic schema probes at layers 14, 16, 18 and 20 differed by at most 0.04,
+supporting the layer-18 choice. These probes used structural labels to inform layer
+selection only; the reported SPACE adapters and reader LoRAs are trained from answers only.
+On CUB-200 and Super-CLEVR, the read layer keeps the same depth fraction across backbones
+(Qwen 14 of 32 matches Gemma 18 of 42 on CUB-200; Gemma 24 of 42 matches Qwen 18 of 32 on
+Super-CLEVR) and is not chosen by any score. CLUTRR and GSM8K use layer 18 on both backbones.
+
+\paragraph{Code, configurations and records}
+The released code repository has one configuration file for each data build, training run and
+evaluation, and its path names the run. \path{configs/<dataset>/data/} holds the data builds.
+\path{configs/<dataset>/<backbone>/train/} holds \path{space.json}, \path{sft.json} and
+\path{grpo.json}, and \path{configs/<dataset>/<backbone>/eval/} holds the iso-data evaluations
+(\path{space.json}, \path{sft.json}, \path{grpo.json}), the iso-clock evaluations
+(\path{sft_clock.json}, \path{grpo_clock.json}), the zero-shot evaluations and the training-curve
+checkpoints (\path{curve/}). \path{configs/calibration/} holds the Brier-score
+evaluations. \path{records/runs.md} lists the training configuration, evaluation configuration and
+records of every reported run, \path{records/<dataset>/<backbone>/<run>/} holds the per-example
+scored predictions of each evaluation, and \path{scripts/results/reproduce.sh} recomputes
+Table~\ref{tab:results} and the appendix controls from these records alone.
+Checkpoint weights and built datasets are not in the repository; its README gives the steps that
+rebuild them.

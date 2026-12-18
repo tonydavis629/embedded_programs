@@ -1,0 +1,74 @@
+{
+ "config": {
+  "item": "R5 qwen",
+  "entry": {
+   "name": "qwen",
+   "base": "models/qwen35_4b",
+   "task": "base",
+   "family": "qwen",
+   "checkpoint": null
+  },
+  "device": "cuda:0",
+  "cpu_threads": 4,
+  "seed": 0,
+  "batch_size": 2,
+  "n_boot": 10000,
+  "bootstrap_seed": 0,
+  "data_config": "configs/shared/language_retention.json",
+  "output_dir": "records/shared/language_baseline_qwen",
+  "result_log": "runs/controls/results.md",
+  "config_path": "configs/shared/language_baseline_qwen.json"
+ },
+ "status": "complete",
+ "checkpoint": {
+  "base": "models/qwen35_4b",
+  "checkpoint": null
+ },
+ "data_config": {
+  "dataset": "WikiText-103 raw v1",
+  "arrow_root": "data/hf/datasets/wikitext/wikitext-103-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3",
+  "selection": "first nonempty paragraphs with at least 200 stripped characters, in source order",
+  "min_characters": 200,
+  "validation_paragraphs": 128,
+  "test_paragraphs": 128,
+  "train_paragraphs": 4096,
+  "max_length": 512,
+  "sequence_format": "Native special tokens plus explicit BOS when bos_token_id is defined but absent; fresh paragraph context; right padding excluded",
+  "threshold_split": "validation",
+  "final_split": "test"
+ },
+ "splits": {
+  "validation": {
+   "perplexity": 10.963348340908759,
+   "ci95": [
+    10.130917415537402,
+    11.900545345549677
+   ],
+   "total_nll": 50431.78057098389,
+   "scored_tokens": 21061,
+   "paragraphs": {
+    "path": "records/shared/language_baseline_qwen/validation.paragraph_nll.jsonl",
+    "sha256": "bf6c094625da6caa3ca32fe07a246618650b3e06fb8970b58bea8a945832245b"
+   },
+   "n_paragraphs": 128,
+   "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+  },
+  "test": {
+   "perplexity": 12.750250460837337,
+   "ci95": [
+    11.533260561430593,
+    14.11122097880824
+   ],
+   "total_nll": 61370.687019348145,
+   "scored_tokens": 24109,
+   "paragraphs": {
+    "path": "records/shared/language_baseline_qwen/test.paragraph_nll.jsonl",
+    "sha256": "836ee3fc4cedb440e688ddbe2d04a7cc637e5cb5fa1690db22a00304c1556a6f"
+   },
+   "n_paragraphs": 128,
+   "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+  }
+ },
+ "seconds": 33.196087528951466,
+ "source_sha256": "97a8470783e637b07cce273486f613a2571eaf6aa01b50585f4eeed2117fe641"
+}

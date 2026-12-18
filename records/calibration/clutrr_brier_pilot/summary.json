@@ -1,0 +1,592 @@
+{
+ "config": {
+  "sampled_summary": "data/20260922_163720_sampled_log_loss/summary.json",
+  "brier_samples": 128,
+  "bootstrap_replicates": 10000,
+  "seed": 0,
+  "extension_seed": 1,
+  "generation_batch": 128,
+  "cpu_threads": 4,
+  "device": "cuda:0",
+  "output_dir": "records/calibration/clutrr_brier_pilot",
+  "report": "reports/20260922_174759_clutrr_brier128.md",
+  "config_path": "configs/calibration/clutrr_brier_pilot.json"
+ },
+ "n_questions": 128,
+ "selected_inputs": {
+  "path": "data/20260922_163720_sampled_log_loss/inputs.jsonl",
+  "sha256": "41ec7dea7bbedcb05d581a07fb6ad221ce8a22b594f097b9d8f27023570e5b27"
+ },
+ "results": [
+  {
+   "source": {
+    "method": "SFT",
+    "summary": "runs/clutrr/qwen/eval/sft/summary.json"
+   },
+   "checkpoint": {
+    "step": 2048,
+    "path": "runs/clutrr/qwen/sft/checkpoints/step_0002048",
+    "seconds": 1910.3488136371598,
+    "examples": 32768,
+    "marks": [
+     "data_32768",
+     "pilot_final"
+    ]
+   },
+   "weights_sha256": "f651160c7dc1fb825c3fe4e160da517618d5c000e243b6e00685e95a2a561008",
+   "training_config": {
+    "task": "clutrr",
+    "method": "SFT",
+    "phase": "final",
+    "backbone": "qwen",
+    "device": "cuda:0",
+    "seed": 0,
+    "supervision": {
+     "answers": false,
+     "program": "direct",
+     "program_sources": [
+      "CLUTRR train edge_types; train.arguments_relations.jsonl"
+     ],
+     "inherited": []
+    },
+    "manifest": "data/shared/splits/clutrr/manifest_relations.json",
+    "output_dir": "runs/clutrr/qwen/sft",
+    "cap_seconds": 21600,
+    "batch_size": 16,
+    "micro_batch": 16,
+    "gen_batch": 16,
+    "max_new": 128,
+    "eval_batch": 16,
+    "validation_limit": 128,
+    "data_marks": [
+     512,
+     1024,
+     2048,
+     4096,
+     8192,
+     16384,
+     32768
+    ],
+    "evaluate_final": true,
+    "learning_rate": 0.0001,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "cpu_threads": 4,
+    "protocol_version": "clutrr_shared_pool_v3",
+    "time_schedule": true,
+    "warmup_fraction": 0.02,
+    "step_reserve_seconds": 5,
+    "max_gradient_tokens": 4096,
+    "upstream_seconds": 0,
+    "base_identity": {
+     "path": "data/shared/base_identity/qwen.json",
+     "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+    },
+    "native_tool": {
+     "mode": "call",
+     "max_new": 128
+    },
+    "clock_marks": [
+     556.1219025999308
+    ],
+    "native_rerun": {
+     "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count"
+    },
+    "stop_after_presentations": 32768,
+    "config_path": "configs/clutrr/qwen/train/sft.json",
+    "resume": false
+   },
+   "prompt_sha256": "6c7845b19ba887a0300a9e4594750ff3475c14533ab4f180be19301fa392381a",
+   "reused_calls": {
+    "path": "data/20260922_163720_sampled_log_loss/SFT/calls.jsonl",
+    "sha256": "a46018e0e8ac2bd8c8c0518cee366f6c6cc2540375447c1f728e52ae74630653"
+   },
+   "reused_draw_count": 2048,
+   "new_draw_count": 14336,
+   "seconds": 1154.4088841378689,
+   "extension_seed": 1,
+   "generation_config": {
+    "max_length": null,
+    "max_new_tokens": null,
+    "min_length": null,
+    "min_new_tokens": null,
+    "early_stopping": null,
+    "max_time": null,
+    "stop_strings": null,
+    "do_sample": null,
+    "num_beams": null,
+    "use_cache": true,
+    "cache_implementation": null,
+    "cache_config": null,
+    "max_cache_len": null,
+    "temperature": null,
+    "top_k": null,
+    "top_p": null,
+    "min_p": null,
+    "top_h": null,
+    "typical_p": null,
+    "epsilon_cutoff": null,
+    "eta_cutoff": null,
+    "repetition_penalty": null,
+    "encoder_repetition_penalty": null,
+    "length_penalty": null,
+    "no_repeat_ngram_size": null,
+    "bad_words_ids": null,
+    "renormalize_logits": null,
+    "forced_bos_token_id": null,
+    "forced_eos_token_id": null,
+    "remove_invalid_values": null,
+    "exponential_decay_length_penalty": null,
+    "suppress_tokens": null,
+    "begin_suppress_tokens": null,
+    "sequence_bias": null,
+    "token_healing": null,
+    "guidance_scale": null,
+    "watermarking_config": null,
+    "num_return_sequences": null,
+    "output_attentions": null,
+    "output_hidden_states": null,
+    "output_scores": null,
+    "output_logits": null,
+    "return_dict_in_generate": null,
+    "pad_token_id": null,
+    "bos_token_id": null,
+    "eos_token_id": 248044,
+    "encoder_no_repeat_ngram_size": null,
+    "decoder_start_token_id": null,
+    "is_assistant": null,
+    "num_assistant_tokens": null,
+    "num_assistant_tokens_schedule": null,
+    "assistant_confidence_threshold": null,
+    "prompt_lookup_num_tokens": null,
+    "max_matching_ngram_size": null,
+    "assistant_early_exit": null,
+    "assistant_lookbehind": null,
+    "target_lookbehind": null,
+    "compile_config": null,
+    "disable_compile": null,
+    "continuous_batching_config": null,
+    "low_memory": null,
+    "penalty_alpha": null,
+    "dola_layers": null,
+    "diversity_penalty": null,
+    "num_beam_groups": null,
+    "constraints": null,
+    "force_words_ids": null,
+    "prefill_chunk_size": null,
+    "_from_model_config": true,
+    "transformers_version": "5.13.1"
+   },
+   "environment": {
+    "torch": "2.8.0a0+5228986c39.nv25.05",
+    "device": "NVIDIA H100 80GB HBM3"
+   },
+   "calls": {
+    "path": "records/calibration/clutrr_brier_pilot/SFT/calls.jsonl",
+    "sha256": "aa83af966a4e46b7e2d51e8f088f93a0106d07f2b57ef444688ac86923a54fe2"
+   }
+  },
+  {
+   "source": {
+    "method": "GRPO",
+    "summary": "runs/clutrr/qwen/eval/grpo/summary.json"
+   },
+   "checkpoint": {
+    "step": 4096,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0004096",
+    "seconds": 35800.436948959716,
+    "examples": 32768,
+    "marks": [
+     "data_32768",
+     "pilot_final"
+    ]
+   },
+   "weights_sha256": "895435a67d8358402701d1a8505dfeb3415260c396609ccb71547b2bf1c51a68",
+   "training_config": {
+    "task": "clutrr",
+    "method": "GRPO",
+    "phase": "final",
+    "backbone": "qwen",
+    "device": "cuda:0",
+    "seed": 0,
+    "supervision": {
+     "answers": true,
+     "program": "none",
+     "program_sources": [],
+     "inherited": []
+    },
+    "manifest": "data/shared/splits/clutrr/manifest_relations.json",
+    "output_dir": "runs/clutrr/qwen/grpo",
+    "cap_seconds": 43200,
+    "learning_rate": 1e-05,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "protocol_version": "clutrr_shared_pool_v3",
+    "batch_size": 8,
+    "micro_batch": 16,
+    "G": 8,
+    "temperature": 1.0,
+    "w_kl": 0.01,
+    "eval_batch": 16,
+    "validation_limit": 128,
+    "data_marks": [
+     512,
+     1024,
+     2048,
+     4096,
+     8192,
+     16384,
+     32768
+    ],
+    "evaluate_final": true,
+    "max_new": 128,
+    "gen_batch": 64,
+    "time_schedule": true,
+    "warmup_fraction": 0.01,
+    "step_reserve_seconds": 20,
+    "upstream_seconds": 77.89473109785467,
+    "cpu_threads": 4,
+    "max_gradient_tokens": 4096,
+    "native_tool": {
+     "mode": "call",
+     "max_new": 128
+    },
+    "clock_marks": [
+     556.1219025999308
+    ],
+    "base_identity": null,
+    "native_rerun": {
+     "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count",
+     "overrides": {
+      "cap_seconds": 43200,
+      "warmup_fraction": 0.01
+     }
+    },
+    "stop_after_presentations": 32768,
+    "config_path": "configs/clutrr/qwen/train/grpo.json",
+    "resume": false
+   },
+   "prompt_sha256": "6c7845b19ba887a0300a9e4594750ff3475c14533ab4f180be19301fa392381a",
+   "reused_calls": {
+    "path": "data/20260922_163720_sampled_log_loss/GRPO/calls.jsonl",
+    "sha256": "48c36601472715dff51b2381d54dd5bb406b970daad22e09aa4df7f099268869"
+   },
+   "reused_draw_count": 8192,
+   "new_draw_count": 8192,
+   "seconds": 624.2993328478187,
+   "extension_seed": 1,
+   "generation_config": {
+    "max_length": null,
+    "max_new_tokens": null,
+    "min_length": null,
+    "min_new_tokens": null,
+    "early_stopping": null,
+    "max_time": null,
+    "stop_strings": null,
+    "do_sample": null,
+    "num_beams": null,
+    "use_cache": true,
+    "cache_implementation": null,
+    "cache_config": null,
+    "max_cache_len": null,
+    "temperature": null,
+    "top_k": null,
+    "top_p": null,
+    "min_p": null,
+    "top_h": null,
+    "typical_p": null,
+    "epsilon_cutoff": null,
+    "eta_cutoff": null,
+    "repetition_penalty": null,
+    "encoder_repetition_penalty": null,
+    "length_penalty": null,
+    "no_repeat_ngram_size": null,
+    "bad_words_ids": null,
+    "renormalize_logits": null,
+    "forced_bos_token_id": null,
+    "forced_eos_token_id": null,
+    "remove_invalid_values": null,
+    "exponential_decay_length_penalty": null,
+    "suppress_tokens": null,
+    "begin_suppress_tokens": null,
+    "sequence_bias": null,
+    "token_healing": null,
+    "guidance_scale": null,
+    "watermarking_config": null,
+    "num_return_sequences": null,
+    "output_attentions": null,
+    "output_hidden_states": null,
+    "output_scores": null,
+    "output_logits": null,
+    "return_dict_in_generate": null,
+    "pad_token_id": null,
+    "bos_token_id": null,
+    "eos_token_id": 248044,
+    "encoder_no_repeat_ngram_size": null,
+    "decoder_start_token_id": null,
+    "is_assistant": null,
+    "num_assistant_tokens": null,
+    "num_assistant_tokens_schedule": null,
+    "assistant_confidence_threshold": null,
+    "prompt_lookup_num_tokens": null,
+    "max_matching_ngram_size": null,
+    "assistant_early_exit": null,
+    "assistant_lookbehind": null,
+    "target_lookbehind": null,
+    "compile_config": null,
+    "disable_compile": null,
+    "continuous_batching_config": null,
+    "low_memory": null,
+    "penalty_alpha": null,
+    "dola_layers": null,
+    "diversity_penalty": null,
+    "num_beam_groups": null,
+    "constraints": null,
+    "force_words_ids": null,
+    "prefill_chunk_size": null,
+    "_from_model_config": true,
+    "transformers_version": "5.13.1"
+   },
+   "environment": {
+    "torch": "2.8.0a0+5228986c39.nv25.05",
+    "device": "NVIDIA H100 80GB HBM3"
+   },
+   "calls": {
+    "path": "records/calibration/clutrr_brier_pilot/GRPO/calls.jsonl",
+    "sha256": "1c9307dce5af9374d06999f1108bb472324573834d4022d9b99eb8aa4eaa0f28"
+   }
+  }
+ ],
+ "brier": {
+  "methods": {
+   "SPACE": {
+    "predictions": {
+     "path": "records/calibration/clutrr_brier_pilot/space.predictions.jsonl",
+     "sha256": "bd23a5880cefc28316237446f7e11442fb60d56688382b3ee35335e7265a4236"
+    },
+    "scored": {
+     "path": "records/calibration/clutrr_brier_pilot/space.scored.jsonl",
+     "sha256": "db7d344c665f005dbd363e12d09a97e6dd2a767577ac7d17f957689812d37fc3"
+    },
+    "brier": {
+     "mean": 0.3679207994290382,
+     "low": 0.24839104384729002,
+     "high": 0.49562307456491395,
+     "excludes_zero": true,
+     "n": 128
+    },
+    "failure_rate": 1.5203066405615473e-08
+   },
+   "SFT": {
+    "predictions": {
+     "path": "records/calibration/clutrr_brier_pilot/SFT/counts.predictions.jsonl",
+     "sha256": "bda2f98974952153c387f76786481ccb6761ad11580e75ab8883e5b808f8bc92"
+    },
+    "scored": {
+     "path": "records/calibration/clutrr_brier_pilot/SFT/counts.scored.jsonl",
+     "sha256": "c4b8056b188326b7836fd7a7c5b3fb9ee006af5fe2e9d2a8faa528c2d9d86977"
+    },
+    "brier": {
+     "mean": 0.8818734236589567,
+     "low": 0.7321604330708661,
+     "high": 1.0326389102485236,
+     "excludes_zero": true,
+     "n": 128
+    },
+    "failure_rate": 0.33892822265625,
+    "questions_without_two_valid_draws": 25
+   },
+   "GRPO": {
+    "predictions": {
+     "path": "records/calibration/clutrr_brier_pilot/GRPO/counts.predictions.jsonl",
+     "sha256": "f3c2fa45a9a07727bb31360e17b26384694f6c00303b03de143a8deb99b1da9b"
+    },
+    "scored": {
+     "path": "records/calibration/clutrr_brier_pilot/GRPO/counts.scored.jsonl",
+     "sha256": "cee4d9f80449727638da8423f948ceee8e39e6889c881aa74878cadc92323937"
+    },
+    "brier": {
+     "mean": 0.4675908126230315,
+     "low": 0.33442651943897633,
+     "high": 0.6045258289247049,
+     "excludes_zero": true,
+     "n": 128
+    },
+    "failure_rate": 0.16326904296875,
+    "questions_without_two_valid_draws": 10
+   }
+  },
+  "paired_differences": {
+   "SFT - SPACE": {
+    "mean": 0.5139526242299185,
+    "low": 0.3605768447538171,
+    "high": 0.66900661184048,
+    "excludes_zero": true,
+    "n": 128
+   },
+   "GRPO - SPACE": {
+    "mean": 0.09967001319399327,
+    "low": 0.0032474137960932384,
+    "high": 0.20221009345867416,
+    "excludes_zero": true,
+    "n": 128
+   },
+   "GRPO - SFT": {
+    "mean": -0.4142826110359252,
+    "low": -0.5740649606299213,
+    "high": -0.2548732006643702,
+    "excludes_zero": true,
+    "n": 128
+   }
+  },
+  "conditional_common_subset": {
+   "n": 98,
+   "ids": [
+    "5b4f6fdc-d94f-4344-9b38-853c899568b7",
+    "e2acd402-bd47-4c0d-bf2e-62a983d91e79",
+    "9783106b-2f72-4319-86fb-d6b712a3fa53",
+    "a6d8733a-9da7-4c8b-9f85-93e4b24707fd",
+    "083de612-d95f-4fc5-ab8b-fce02d784d79",
+    "e9315427-f170-46ba-99cc-950c459cf383",
+    "11eec92e-a118-483b-b977-3ebd7d17d8fc",
+    "c6a51e4b-403d-498f-b0e7-faaea81dd22a",
+    "0dff806f-aea4-4896-b67a-7826c7b03266",
+    "63799ecd-eb0b-45c1-bd3a-e540b1048534",
+    "cbc8697f-7073-404c-a76f-cb0fbc25b226",
+    "1ab7f507-76ab-4be6-910d-82ed59c8dfc4",
+    "270d72cf-b05e-44b7-9f0c-528871c0ecec",
+    "adf18503-e7a5-49ef-9cdb-f80ef4167ab4",
+    "b38a7667-c4a7-4d3b-be7b-abf22e686f52",
+    "073aafa1-ff50-404e-8cc4-a7c82f4ecb74",
+    "74cf7fac-e457-4421-924b-fe91395fb4c5",
+    "ea6ce4ad-97a3-4c6c-958c-932704b7ebfc",
+    "33c513b4-d438-4fb9-a07d-6e8f8fa553dc",
+    "9e88ca04-d66c-43a8-b05a-a2bdea59e51b",
+    "5a70ccd0-4c69-44d8-8a3c-34e1637b69c1",
+    "b13c4689-9b2f-427f-a536-3e9ad53da5cb",
+    "b2c2a136-70d1-4290-aab3-bbbd4ef89f6f",
+    "d36b2be0-dff9-44a6-bdd7-916b546227d0",
+    "ec0f1c10-0db3-4a42-9ced-2e97af02436e",
+    "8c7ba30b-593e-4a15-b676-e31424a70bcd",
+    "c19e1de7-9598-4a60-8aca-acadbfd84de4",
+    "fde8f8de-ece4-4fe2-a492-b152ac522d44",
+    "37689dcc-a2e4-493f-afa7-d425aff40e54",
+    "7319093c-d909-4b70-8ba6-0fdf70d3a7a9",
+    "d095bd53-7f1b-4353-91f0-d6092068ccff",
+    "5aac5e45-76e9-4aac-94eb-b5ccdb856c68",
+    "dc0b42ee-b6fe-4746-86e6-b0fd8a10535a",
+    "415d9a37-71b5-42c3-9111-4b79ea3cd81c",
+    "538074ca-b36c-4623-8aea-0580210211e6",
+    "f7c42ca9-f0f1-4978-bbec-2d91c66160b5",
+    "6c652ce8-b478-4c6f-90d4-d34eb3707b34",
+    "7e85f421-a94f-42e3-bb60-1031ac1cf348",
+    "963b178c-41bf-46bc-bd7c-215f1c47c106",
+    "ca368886-22e3-44aa-b53d-1a8576db0281",
+    "38d920e7-ee4b-46e6-8568-f2c1c60b8574",
+    "bb41e37a-23c1-4b80-b3d3-b9b70d2a56e4",
+    "51f19c5e-638f-46d2-bf35-33ca81fb7f82",
+    "fb1e17e2-9980-45d8-b8fc-504aa633d9da",
+    "d01f9f0d-c960-4b89-9be8-c1aaa673a963",
+    "3837112f-69b7-4fee-9231-826648c13a1d",
+    "3bb53807-6c9e-4e28-a8a1-75a3457ed961",
+    "50287a6a-b21a-489b-b1ca-b3d74fb100a9",
+    "a9786369-18d6-408b-a7f7-1cf20a6735d6",
+    "e3b216ab-f33d-445e-b692-2b0d45dd9195",
+    "ac99bf23-4b61-4789-8404-dde3932965d3",
+    "866c87f9-35d7-441f-b36f-1ed47bda460c",
+    "d8580cf6-8654-4688-81bb-7df64a4cfad1",
+    "92e244c3-040b-4df1-900a-24000f16e145",
+    "45ac38d2-cdda-4a6c-9785-a4b4c8f3e779",
+    "ab5e5dba-4296-4664-a919-ed473b92566f",
+    "3d7f23c6-5b37-497e-bb57-5de5c8aa907d",
+    "d2323979-ad9f-4357-8120-c67a34e860bc",
+    "f0e5d467-3a49-4f14-9b34-edd7abcc7d7f",
+    "f8a2073f-f4c2-40b4-a670-ddd695c182e1",
+    "4e2d4133-68c0-42e2-a967-d96664177856",
+    "bba81cfb-5c2b-4149-b1c5-5844a182282a",
+    "6077ad3c-210d-4a26-b598-89eb3f7723a8",
+    "53ecb27c-6926-4a35-9f3d-3800866adc52",
+    "7b165392-f414-4590-b325-61a2ab539c85",
+    "03e7aded-f98a-4d33-a3e9-1b3e8a8a3059",
+    "4f28a723-d16c-4e36-a9da-75a145c69a9b",
+    "751515bf-833d-4096-ae14-0ac93bac224a",
+    "611cae16-650e-4925-af2e-9ce448311bdf",
+    "ec522a81-ecc5-411f-b2b4-a09b1b047d57",
+    "c944041e-4580-4629-b3d0-27ee6c7926ec",
+    "07a5d401-c1ab-4571-b60f-dfb16048514d",
+    "52c16dd1-4608-4e05-a1ae-db5084a5f1d1",
+    "4f3fa697-ebf9-4c3d-aba1-17c8672b2da1",
+    "54e27e5c-f418-4ed6-a359-8b4af6ba0771",
+    "04eec0e9-1d7b-4aed-8ca8-b79084e209ea",
+    "f15304ca-8564-4c61-b0b0-6520457ac6ce",
+    "a5f12992-6006-4d04-8fc5-e0ee7b2d192d",
+    "dc799fed-44c6-4ed4-b9a0-05feee9e388e",
+    "f0b472eb-37c0-4f26-ae1c-5e6ac0c5fbdc",
+    "d4c811f6-f1bd-4962-80eb-050163ea17de",
+    "415fdf22-0a35-4ba7-b03a-fbd2412a383d",
+    "26c33fc9-3bae-476a-83e0-bc5a6831f8cf",
+    "73726472-5797-4c5b-a144-48846734ec02",
+    "987b81da-9fa9-4352-8c28-bc31460f3389",
+    "7a919a37-b5a9-49a3-a141-43170d0f7443",
+    "9ab1d31a-5b6e-4641-a214-af89fe2089e7",
+    "8446beb5-d599-46af-be64-582744e42b63",
+    "e12aa34c-4f2a-4a39-8908-b3b496f3b9be",
+    "ea17c2b5-bd80-4c12-b0c5-2f3a7229cc3b",
+    "6a65d51b-a477-450c-bbe8-168ae1c1746a",
+    "82ea64d8-90ad-46a5-8db5-20c2e3053027",
+    "c9183a68-37d3-4e26-b935-52823c388d50",
+    "010a2195-2693-4e39-a6a5-007e8b626a50",
+    "6f28484d-51a0-4a36-b222-7ed95467f6e4",
+    "d8ac086c-6d6c-485a-bd4e-03f7325bb273",
+    "7772ff98-a5fb-4bee-aebd-25d55ec8d2df",
+    "f1051df9-826e-415f-9bae-91e32e2ed7c3"
+   ],
+   "methods": {
+    "SPACE": {
+     "mean": 0.2775836266749605,
+     "low": 0.15910710166058278,
+     "high": 0.4085851899253015,
+     "excludes_zero": true,
+     "n": 98
+    },
+    "SFT": {
+     "mean": 0.4373238810592192,
+     "low": 0.29748368350419596,
+     "high": 0.5857771754490506,
+     "excludes_zero": true,
+     "n": 98
+    },
+    "GRPO": {
+     "mean": 0.2087283004629822,
+     "low": 0.10600315909036725,
+     "high": 0.3259431605908676,
+     "excludes_zero": true,
+     "n": 98
+    }
+   },
+   "paired_differences": {
+    "SFT - SPACE": {
+     "mean": 0.15974025438425873,
+     "low": 0.02707560673809965,
+     "high": 0.29620307753302905,
+     "excludes_zero": true,
+     "n": 98
+    },
+    "GRPO - SPACE": {
+     "mean": -0.06885532621197829,
+     "low": -0.1498683984380962,
+     "high": 0.0010913899363446413,
+     "excludes_zero": false,
+     "n": 98
+    },
+    "GRPO - SFT": {
+     "mean": -0.228595580596237,
+     "low": -0.36103516768849336,
+     "high": -0.10054859154324026,
+     "excludes_zero": true,
+     "n": 98
+    }
+   }
+  }
+ }
+}

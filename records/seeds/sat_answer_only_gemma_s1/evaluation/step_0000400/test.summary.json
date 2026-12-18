@@ -1,0 +1,101 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 2100,
+   "acc": 0.4980952380952381,
+   "ece": 0.49808831958591465,
+   "binary_log_loss": 24.174297647576342,
+   "brier": 0.4980878645628402,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 210,
+     "acc": 0.49523809523809526,
+     "min_conf": 8.554416025766611e-06
+    },
+    {
+     "coverage": 0.25,
+     "n": 525,
+     "acc": 0.5009523809523809,
+     "min_conf": 3.544964735013871e-08
+    },
+    {
+     "coverage": 0.5,
+     "n": 1050,
+     "acc": 0.49047619047619045,
+     "min_conf": 2.1476529659568242e-16
+    },
+    {
+     "coverage": 0.75,
+     "n": 1575,
+     "acc": 0.49714285714285716,
+     "min_conf": 3.0384811836974725e-36
+    },
+    {
+     "coverage": 1.0,
+     "n": 2100,
+     "acc": 0.4980952380952381,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.9961904761904762
+  },
+  "soft": {
+   "n": 2100,
+   "acc": 0.4980952380952381,
+   "ece": 0.4980952380952381,
+   "binary_log_loss": Infinity,
+   "brier": 0.4980952380952381,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 210,
+     "acc": 0.4666666666666667,
+     "min_conf": 1.0000000000000002
+    },
+    {
+     "coverage": 0.25,
+     "n": 525,
+     "acc": 0.4819047619047619,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.5,
+     "n": 1050,
+     "acc": 0.48,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 1575,
+     "acc": 0.4882539682539683,
+     "min_conf": 0.9999999999999999
+    },
+    {
+     "coverage": 1.0,
+     "n": 2100,
+     "acc": 0.4980952380952381,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.9961904761904762
+  }
+ },
+ "seconds": 4344.796993090771,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (answer-only; no program supervision)",
+  "answer_supervised": true,
+  "program_supervised": false,
+  "direct_program_supervision": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "runs/sat/gemma/eval/space_s1/step_0000400/test.predictions.jsonl",
+  "sha256": "e1097d08abb505a1c705c7db983b83a9a074edf6f1e0287764ac0440abcbfa80"
+ },
+ "split": "test"
+}

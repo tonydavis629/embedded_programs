@@ -1,0 +1,38 @@
+{
+ "config": {
+  "device": "cpu",
+  "output_dir": "records/cub/results",
+  "runs": {
+   "qwen": "runs/cub/qwen/space/run.json",
+   "gemma": "runs/cub/gemma/space/run.json"
+  },
+  "calibration_results": "runs/calibration/cub_reader_lora/matrix/results.json",
+  "attention_caption": {
+   "path": "records/result_tokens/full_pool/attention_comparison/recommended_caption.md",
+   "sha256": "b6a3e33fd73f9c8c49af600a08a183eb2bbf41c7dafe610fdccfcce9528696eb"
+  },
+  "attention_figure": {
+   "path": "records/figures/cub_attention_reader_lora/fig_cub_attention.pdf",
+   "sha256": "56f024675e8c68ef61c9fa99fce020432cf1a7afe922c827d174cb34fd2130cb"
+  },
+  "config_path": "configs/cub/results.json"
+ },
+ "models": {
+  "qwen": {
+   "training_seconds": 5944.573804846965,
+   "initialization_seconds_reconstructed": 7.311803340911865,
+   "initialization_plus_training_seconds_approx": 5951.885608187877,
+   "full_run_wall_seconds": 6840.158170435578,
+   "final_run_mtime_unix": 1790352854.299112,
+   "precision_note": "Initialization inferred from final wall timer and JSON mtime; one final JSON-write latency is excluded. Training timer is directly measured and CUDA-synchronized."
+  },
+  "gemma": {
+   "training_seconds": 9953.965971627273,
+   "initialization_seconds_reconstructed": 7.772545099258423,
+   "initialization_plus_training_seconds_approx": 9961.738516726531,
+   "full_run_wall_seconds": 11684.382141685113,
+   "final_run_mtime_unix": 1790357738.0412514,
+   "precision_note": "Initialization inferred from final wall timer and JSON mtime; one final JSON-write latency is excluded. Training timer is directly measured and CUDA-synchronized."
+  }
+ }
+}

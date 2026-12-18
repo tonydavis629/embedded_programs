@@ -1,0 +1,39 @@
+{
+ "run_dir": "runs/cub/gemma/sft_s2",
+ "device": "cuda:3",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "base_identity": {
+  "path": "data/20261109_193000_baseline_seed_base_identity/gemma.json",
+  "sha256": "4525e8781432db9c5e03f444fdc4cc94ce706777bd73131d093aa9b173d27333"
+ },
+ "eval_batch": 64,
+ "inference_gen_batch": 64,
+ "data_presentations": 215800,
+ "output_dir": "runs/cub/gemma/eval/sft_s2",
+ "declared_batching_change": {
+  "training_batching": {
+   "eval_batch": 8,
+   "inference_gen_batch": 1
+  },
+  "reason": "Evaluated at the published seed-0 batching (eval_batch 64, inference_gen_batch 64, 20260920_190000_native_sft_cub_gemma_data215800_evaluation). The training run checked development at 8/1, and Gemma generation is not batch-invariant, so its development pass is recorded as a prior-protocol comparison; the whole development pass must repeat exactly at 64/64.",
+  "evidence": {
+   "seed": 2,
+   "training_batching_vs_64_64": {
+    "n": 599,
+    "changed_answers": 50,
+    "max_absolute_confidence_change": 0.015141318312054675,
+    "source": "runs/20261109_193000_seed_sft_cub_gemma_s2_data215800_evaluation.replay_refused_20261112/step_0027000/development_replay.json"
+   },
+   "replay_at_training_batching_8_1": {
+    "n": 599,
+    "changed_answers": 0,
+    "max_absolute_confidence_change": 0.0,
+    "replay_reproduction": "exact",
+    "run": "2026-11-12 02:15-04:57 UTC, scratch evaluator run on cuda:0"
+   },
+   "seed0_published_eval_has_no_replay_record": true,
+   "qwen_seeds_1_2_replayed_exactly_at_64_64": true
+  }
+ }
+}

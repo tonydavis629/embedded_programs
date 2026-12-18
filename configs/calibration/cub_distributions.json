@@ -1,0 +1,24 @@
+{
+ "cpu_threads": 4,
+ "sources": [
+  {
+   "task": "cub",
+   "backbone": "gemma",
+   "method": "SPACE",
+   "summary": "runs/cub/gemma/controls/frozen_reader_eval/summary.json",
+   "splits": {
+    "test": "test"
+   }
+  },
+  {
+   "task": "cub",
+   "backbone": "qwen",
+   "method": "SPACE",
+   "summary": "runs/cub/qwen/controls/frozen_reader_eval/summary.json",
+   "splits": {
+    "test": "test"
+   }
+  }
+ ],
+ "output_dir": "records/calibration/cub_distributions"
+}

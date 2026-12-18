@@ -1,0 +1,105 @@
+{
+ "config": {
+  "variants": {
+   "clutrr": {
+    "unconstrained": "full replay of the published greedy decode",
+    "grammar": "native call with exactly n relation names (n = public edge count), each from the 14 edge relations",
+    "grammar_legal": "grammar, and the labeling must have at least one legal bracketing (SPACE executor legality), enforced by an exact prefix check"
+   }
+  },
+  "output_dir": "records/calibration/grpo_legal_sampling",
+  "n_boot": 2000,
+  "bootstrap_seed": 0,
+  "public_lexicon": "data/superclevr/public_lexicon/manifest.json",
+  "published_constrained_decoding": "records/controls/constrained_decoding",
+  "cohorts": [
+   {
+    "name": "clutrr_qwen_grpo_legal_trained",
+    "device": "cuda:0",
+    "batch": 16,
+    "evaluation": "runs/20261106_200334_control_grpo_legal_rollouts_clutrr_qwen_data32768_evaluation/summary.json",
+    "space_soft": {
+     "test": "runs/clutrr/qwen/eval/space/step_0002048/test.scored.jsonl"
+    }
+   },
+   {
+    "name": "clutrr_gemma_grpo_legal_trained",
+    "device": "cuda:0",
+    "batch": 16,
+    "evaluation": "runs/20261106_200334_control_grpo_legal_rollouts_clutrr_gemma_data32768_evaluation/summary.json",
+    "space_soft": {
+     "test": "runs/clutrr/gemma/eval/space/step_0002048/test.scored.jsonl"
+    }
+   }
+  ],
+  "sampled_brier": {
+   "draws": 8,
+   "batch": 64,
+   "seed": 0,
+   "note": "all 1,048 test stories (the paper Brier uses 128 shared questions); unbiased 8-draw estimator; invalid call = failure outcome; script scripts/controls/grpo_legal_sampling_brier.py"
+  },
+  "brier_cohorts": [
+   {
+    "name": "clutrr_qwen_grpo_published",
+    "device": "cuda:2",
+    "batch": 16,
+    "evaluation": "runs/clutrr/qwen/eval/grpo/summary.json",
+    "space_soft": {
+     "test": "runs/clutrr/qwen/eval/space/step_0002048/test.scored.jsonl"
+    }
+   },
+   {
+    "name": "clutrr_gemma_grpo_published",
+    "device": "cuda:2",
+    "batch": 16,
+    "evaluation": "runs/clutrr/gemma/eval/grpo/summary.json",
+    "space_soft": {
+     "test": "runs/clutrr/gemma/eval/space/step_0002048/test.scored.jsonl"
+    }
+   },
+   {
+    "name": "clutrr_qwen_grpo_legal_trained",
+    "device": "cuda:0",
+    "batch": 16,
+    "evaluation": "runs/20261106_200334_control_grpo_legal_rollouts_clutrr_qwen_data32768_evaluation/summary.json",
+    "space_soft": {
+     "test": "runs/clutrr/qwen/eval/space/step_0002048/test.scored.jsonl"
+    }
+   },
+   {
+    "name": "clutrr_gemma_grpo_legal_trained",
+    "device": "cuda:0",
+    "batch": 16,
+    "evaluation": "runs/20261106_200334_control_grpo_legal_rollouts_clutrr_gemma_data32768_evaluation/summary.json",
+    "space_soft": {
+     "test": "runs/clutrr/gemma/eval/space/step_0002048/test.scored.jsonl"
+    }
+   }
+  ],
+  "config_path": "configs/calibration/grpo_legal_sampling.json",
+  "draws": 8,
+  "batch": 64,
+  "seed": 0,
+  "note": "all 1,048 test stories (the paper Brier uses 128 shared questions); unbiased 8-draw estimator; invalid call = failure outcome; script scripts/controls/grpo_legal_sampling_brier.py"
+ },
+ "cohort": {
+  "name": "clutrr_gemma_grpo_published",
+  "device": "cuda:3",
+  "batch": 16,
+  "evaluation": "runs/clutrr/gemma/eval/grpo/summary.json",
+  "space_soft": {
+   "test": "runs/clutrr/gemma/eval/space/step_0002048/test.scored.jsonl"
+  }
+ },
+ "checkpoint": {
+  "step": 4096,
+  "path": "runs/clutrr/gemma/grpo/checkpoints/step_0004096",
+  "seconds": 31283.82639851421,
+  "examples": 32768,
+  "marks": [
+   "data_32768",
+   "pilot_final"
+  ]
+ },
+ "weights_sha256": "a232504c6c6b646cb342db77e05375939f2f1723ec6c9cf2c3c2fa6138a2e6f4"
+}

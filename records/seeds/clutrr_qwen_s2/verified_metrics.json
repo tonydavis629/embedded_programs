@@ -1,0 +1,45 @@
+{
+ "config": "configs/seeds/aggregation.json",
+ "status": "complete",
+ "result": {
+  "seed": 2,
+  "metrics": {
+   "ID": {
+    "commit": {
+     "n": 222,
+     "acc": 0.7837837837837838
+    },
+    "soft": {
+     "n": 222,
+     "acc": 0.8918918918918919
+    }
+   },
+   "OOD": {
+    "commit": {
+     "n": 826,
+     "acc": 0.6440677966101694
+    },
+    "soft": {
+     "n": 826,
+     "acc": 0.7736077481840193
+    }
+   }
+  },
+  "source": {
+   "path": "runs/clutrr/qwen/eval/space_s2/summary.json",
+   "sha256": "49a51c9f171d41d9ff742a7d1438a6d6e8e71bcd31cb40aaf42c2dba7166fd10"
+  },
+  "checkpoint": {
+   "step": 2048,
+   "path": "runs/clutrr/qwen/space_s2/checkpoints/step_0002048",
+   "seconds": 514.55184898898,
+   "examples": 32768,
+   "marks": [
+    "data_32768",
+    "pilot_final"
+   ]
+  },
+  "base": "7c242c273b01df106cf3dadb71e1c3529c06446e4b92c63dfe8f4b12cc2a20c8"
+ },
+ "verified_at_utc": "2026-09-24T00:20:35.946057+00:00"
+}

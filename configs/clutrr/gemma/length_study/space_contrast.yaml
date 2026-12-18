@@ -1,0 +1,33 @@
+arms:
+- factored_answer
+backbone: gemma
+batch_size: 16
+contrast_weight: 1.0
+device: cuda:2
+dump_test_beliefs: true
+entropy_bonus: 0.01
+epochs: 2
+eval_batch_size: 8
+eval_every: 100
+gradient_clip: 1.0
+head_lr: 0.001
+holdout_edge_relations: []
+lora_alpha: 32
+lora_rank: 16
+markers: false
+max_edge_length: 512
+max_story_length: 512
+read_layer: 18
+reader: roles
+reinforce_samples: 8
+run_name: space_contrast
+runs_root: runs/clutrr/gemma/length_study
+save_weights: true
+seeds:
+- 0
+- 1
+task: gen_train234_test2to10
+trunk_lr: 0.0001
+warmup_fraction: 0.1
+weight_decay: 0.01
+micro_batches: 8

@@ -1,0 +1,169 @@
+\section{CUB-200}
+\label{app:cub}
+
+\paragraph{Data and program}
+The main comparison uses the original 5,395/599/5,794 training/development/test image split.
+For category $j$, value $v$ and species $c$, a fixed table $A_{cjv}$ supplies the score
+\begin{equation}
+\overline S_c=\frac{1}{28}\sum_{j,v}q_j(v)A_{cjv},\qquad
+P(c\mid x)=\operatorname{softmax}(s\overline S)_c.
+\end{equation}
+The learned scale $s$ is saved with the adapter. Mean-match weights use attribute
+frequencies; log-likelihood weights use their logarithms (Figure~\ref{fig:cub}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_cub200.pdf}
+\caption{CUB identifier and frozen-backbone training controls. Attribute distributions enter
+an additive species-score table; exact gradients, straight-through gradients and sampled
+rewards provide three paths to the same adapter.}
+\label{fig:cub}
+\end{figure}
+
+\paragraph{Adapter}
+Reader LoRAs (rank 16, alpha 32) train below layer 14 of Qwen3.5-4B or layer 18
+of Gemma-4-E4B-it, and the vision encoder stays frozen. Category queries read these adapted image
+states and exchange information through two self-attention layers (Table~\ref{tab:config}). Training minimizes species cross-entropy without image-level attribute
+labels. Qwen images pass at native resolution under a budget of 401,408 pixels, above the largest
+CUB image.
+
+\paragraph{Main comparison}
+Both backbones train for 40 epochs (215,800 presentations) with log-likelihood weights and
+reader LoRAs. Table~\ref{tab:results} uses the fixed final checkpoint, not a development-selected epoch.
+The program readouts score \unbold{\onePassCubQwenSoftAcc}/\unbold{\onePassCubQwenCommitAcc}
+(Soft/Commit) on Qwen and \unbold{\onePassCubGemmaSoftAcc}/\unbold{\onePassCubGemmaCommitAcc}
+on Gemma E4B over all 5,794 test images. Gemma's paired Soft-minus-Commit advantage is
+0.86 percentage points (95\% image-bootstrap interval 0.48--1.26).
+Figure~\ref{fig:domains} reports end-to-end Soft accuracy instead.
+
+\paragraph{Text baselines}
+Argument SFT uses the human image-attribute annotations as targets, with partial labels retained;
+species-derived values do not fill missing attributes. Text GRPO uses binary species-answer rewards
+with eight sampled calls per image. GRPO stops at the iso-clock mark of the frozen-backbone reader and was not run for 40 epochs
+because of training cost. On Gemma, its first update crossing the 385.46-second mark is update 5
+(40 presentations, 404.65 seconds), where 60\% of its calls are still malformed against the
+28-attribute schema.
+
+The Gemma SFT iso-data and iso-clock cells were evaluated at batch 64, while every other CUB Gemma cell used
+batch 8 with generation batch 1. Replayed against the training run's development predictions, the
+larger batch changes 56 of 599 development answers in both directions, and development accuracy
+moves from 0.4407 to 0.4391, a difference of 0.17 points.
+
+\paragraph{Training controls}
+The following controls use frozen Gemma E2B features, with fifteen percent of the training images
+reserved for development. Table~\ref{tab:cub_train} holds the adapter and 40-epoch schedule fixed and
+varies the training signal. Binary-reward GRPO rarely distinguishes sampled profiles; rank-shaped reward supplies
+more signal but requires all species scores, whereas the binary reward needs only
+correctness. Straight-through training uses score cross-entropy and selects the most
+probable attribute values as one-hot inputs in the forward pass.
+
+\begin{table}[h]
+\centering\small
+\caption{E2B training controls, evaluated with each method's deployed readout:
+Soft for exact training and Commit for sampled and straight-through training.}
+\label{tab:cub_train}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccr}
+\toprule
+Rule & Training signal & Dev & Test & Executions \\
+\midrule
+Mean match & Exact gradient & \cubTrainExactDev & \cubTrainExactTest & \cubTrainExactExecutions \\
+Mean match & GRPO, binary reward & \cubTrainBinaryDev & \cubTrainBinaryTest & \cubTrainBinaryExecutions \\
+Mean match & GRPO, rank reward & \cubTrainRankDev & \cubTrainRankTest & \cubTrainRankExecutions \\
+Mean match & Straight-through & \cubTrainStraightDev & \cubTrainStraightTest & \cubTrainStraightExecutions \\
+Log likelihood & Exact gradient & \cubTrainLogExactDev & \cubTrainLogExactTest & \cubTrainLogExactExecutions \\
+Log likelihood & GRPO, binary reward & \cubTrainLogBinaryDev & \cubTrainLogBinaryTest & \cubTrainLogBinaryExecutions \\
+Log likelihood & GRPO, rank reward & \cubTrainLogRankDev & \cubTrainLogRankTest & \cubTrainLogRankExecutions \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Sampled-reward controls}
+Table~\ref{tab:cub_rescue} varies the group size, entropy bonus and learning rate of
+binary-reward GRPO. The fraction of groups with identical rewards (Equation~\ref{eq:silent}) is
+\cubSilentInitial{} initially and \cubSilentFinal{} at the final epoch; rank-shaped
+reward starts at \cubRankSilentInitial{} and ends at \cubRankSilentFinal{} as the
+predictions sharpen. Larger sample groups and entropy bonuses partly recover accuracy,
+at additional execution cost.
+
+\begin{table}[h]
+\centering\small
+\caption{E2B GRPO configurations with the mean-match identifier and Commit
+readout. All rows use binary rewards except the final rank-shaped control.}
+\label{tab:cub_rescue}
+\begin{tabular}{lccr}
+\toprule
+Configuration & Dev & Test & Executions \\
+\midrule
+Default ($G=24$, entropy 0.01, lr $3\times10^{-4}$) & \cubRescueDefaultDev & \cubRescueDefaultTest & \cubRescueDefaultExecutions \\
+Entropy bonus 0.1 & \cubRescueEntropyOneDev & \cubRescueEntropyOneTest & \cubRescueEntropyOneExecutions \\
+Entropy bonus 0.3 & \cubRescueEntropyThreeDev & \cubRescueEntropyThreeTest & \cubRescueEntropyThreeExecutions \\
+$G=64$, entropy bonus 0.1 & \cubRescueLargeGroupDev & \cubRescueLargeGroupTest & \cubRescueLargeGroupExecutions \\
+Learning rate $10^{-3}$ & \cubRescueHighRateDev & \cubRescueHighRateTest & \cubRescueHighRateExecutions \\
+Learning rate $10^{-4}$ & \cubRescueLowRateDev & \cubRescueLowRateTest & \cubRescueLowRateExecutions \\
+Rank-shaped reward & \cubRescueRankDev & \cubRescueRankTest & \cubRescueRankExecutions \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Synthetic attribute distributions}
+Table~\ref{tab:cub_ref} tests the identifier without a vision model by perturbing the
+fixed table's species profiles with Gaussian logit noise. These are constructed inputs
+to the program, separate from predictions on test photographs. Soft retains an advantage
+across the displayed input qualities; as the synthetic reading loses information,
+both accuracy and the gap decline. The mean-match rule itself need not identify every
+species even from a faithful profile.
+
+\begin{table}[h]
+\centering\scriptsize
+\caption{Synthetic inputs to the fixed CUB attribute table at four noise levels.
+Parentheses give attribute accuracy; $\Delta$ is Soft minus Commit.}
+\label{tab:cub_ref}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{Mean match} & \multicolumn{3}{c}{Log likelihood} \\
+Input quality & Soft & Commit & $\Delta$ & Soft & Commit & $\Delta$ \\
+\midrule
+Perfect (\cubSyntheticPerfectAttribute) & \cubSyntheticPerfectMeanSoft & \cubSyntheticPerfectMeanCommit & \cubSyntheticPerfectMeanDelta & \cubSyntheticPerfectLogSoft & \cubSyntheticPerfectLogCommit & \cubSyntheticPerfectLogDelta \\
+Good (\cubSyntheticGoodAttribute) & \cubSyntheticGoodMeanSoft & \cubSyntheticGoodMeanCommit & \cubSyntheticGoodMeanDelta & \cubSyntheticGoodLogSoft & \cubSyntheticGoodLogCommit & \cubSyntheticGoodLogDelta \\
+Poor (\cubSyntheticPoorAttribute) & \cubSyntheticPoorMeanSoft & \cubSyntheticPoorMeanCommit & \cubSyntheticPoorMeanDelta & \cubSyntheticPoorLogSoft & \cubSyntheticPoorLogCommit & \cubSyntheticPoorLogDelta \\
+Weak (\cubSyntheticWeakAttribute) & \cubSyntheticWeakMeanSoft & \cubSyntheticWeakMeanCommit & \cubSyntheticWeakMeanDelta & \cubSyntheticWeakLogSoft & \cubSyntheticWeakLogCommit & \cubSyntheticWeakLogDelta \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Attention and grounding}
+Figure~\ref{fig:attention} shows category-query attention of the Qwen3.5-4B reader before and after
+species-label training. In the frozen-backbone Gemma-4-E2B controls, head-averaged attention is integrated in a Gaussian window one token cell
+wide around each visible annotated part, after subtracting the mean over category
+queries. A hit occurs when the query's own part receives the largest value. Hit rates
+are \cubGroundStraight{} for straight-through training, \cubGroundLog{} for exact
+log-likelihood training, \cubGroundMean{} for exact mean-match training,
+\cubGroundRank{} for rank-reward GRPO, \cubGroundBinary{} for binary-reward GRPO and
+\cubGroundUntrained{} without training. Shuffling category-to-part assignments and
+using the next image's parts give floors of \cubGroundShuffle{} and \cubGroundNext{}.
+Part annotations score frozen attention maps; they do not supervise the adapter.
+
+In the frozen-backbone controls, answer-only training does not ensure literal attributes: the mean-match adapter reaches
+\cubTrainExactTest{}, above the \cubMeanFaithful{} reached by faithful profiles
+under that rule. Against the image annotations, the log-likelihood adapter's attribute accuracy is
+\rdCubQwenSoftAttrAcc{} on Qwen and \rdCubGemmaSoftAttrAcc{} on Gemma, no higher than the
+\rdCubQwenMajorityAttrAcc{} of predicting each category's most frequent value, against
+\rdCubQwenSftAttrAcc{} and \rdCubGemmaSftAttrAcc{} for argument SFT (Table~\ref{tab:argument_labels}).
+The live-reader checkpoints behind Figure~\ref{fig:domains} agree with the annotations slightly less often,
+0.355 on Qwen and 0.359 on Gemma, although they are more accurate on species; the most common value for an image's
+own species (taken over training annotations) matches its annotation on 57.3\% of test pairs.
+Attributes can therefore act as a code for species, and the attention
+measurement alone does not establish the semantics of every predicted category.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\linewidth]{fig_cub_attention.png}
+\caption{CUB-200 category-query attention of the Qwen3.5-4B reader before training (untrained) and
+after species-label training of its reader LoRA and adapter (answer gradient), at the fixed epoch-40
+checkpoint. Maps show attention above the mean over 28 queries, scaled separately for each map, so
+brightness is not comparable across maps. After training, the maps focus more on the relevant spatial locations,
+without any supervised spatial or attribute labels.}
+\label{fig:attention}
+\end{figure}

@@ -1,0 +1,1129 @@
+{
+ "config": {
+  "device": "cpu",
+  "output_dir": "runs/calibration/cub_reader_lora",
+  "matrix_config": "configs/calibration/brier.json",
+  "extension_results": "records/calibration/corp/k8_512_brier.json",
+  "seed": 0,
+  "bootstrap_replicates": 1000,
+  "curve_bootstrap_replicates": 500,
+  "close_accuracy_gap": 0.03,
+  "runs": {
+   "qwen": "runs/cub/qwen/space/run.json",
+   "gemma": "runs/cub/gemma/space/run.json"
+  },
+  "exports": {
+   "qwen": "runs/cub/qwen/eval/space_answer_laws/summary.json",
+   "gemma": "runs/cub/gemma/eval/space_answer_laws/summary.json"
+  },
+  "matching_text": {
+   "qwen": [
+    {
+     "summary": "runs/cub/qwen/eval/sft_clock/summary.json",
+     "arm": "SFT",
+     "examples": 960
+    },
+    {
+     "summary": "runs/cub/qwen/eval/sft/summary.json",
+     "arm": "SFT",
+     "examples": 215800
+    },
+    {
+     "summary": "runs/cub/qwen/eval/grpo_clock/summary.json",
+     "arm": "GRPO",
+     "examples": 40
+    }
+   ],
+   "gemma": [
+    {
+     "summary": "runs/cub/gemma/eval/sft_clock/summary.json",
+     "arm": "SFT",
+     "examples": 640
+    },
+    {
+     "summary": "runs/cub/gemma/eval/sft/summary.json",
+     "arm": "SFT",
+     "examples": 215800
+    },
+    {
+     "summary": "runs/cub/gemma/eval/grpo_clock/summary.json",
+     "arm": "GRPO",
+     "examples": 40
+    }
+   ]
+  },
+  "config_path": "configs/calibration/cub_reader_lora.json"
+ },
+ "points": [
+  {
+   "id": "cub_qwen_live_epoch1",
+   "task": "cub",
+   "backbone": "qwen",
+   "epoch": 1,
+   "examples": 5395,
+   "brier": 0.23610605920393288,
+   "mcb": 0.043525000163390004,
+   "dsc": 0.011394844042753427,
+   "unc": 0.2039759030832963,
+   "accuracy": 0.2854677252329997,
+   "pav_brier": 0.19258105904054287
+  },
+  {
+   "id": "cub_qwen_live_epoch5",
+   "task": "cub",
+   "backbone": "qwen",
+   "epoch": 5,
+   "examples": 26975,
+   "brier": 0.1378321248520766,
+   "mcb": 0.01528899781972487,
+   "dsc": 0.05736079199926286,
+   "unc": 0.1799039190316146,
+   "accuracy": 0.7647566448049706,
+   "pav_brier": 0.12254312703235173
+  },
+  {
+   "id": "cub_qwen_live_epoch10",
+   "task": "cub",
+   "backbone": "qwen",
+   "epoch": 10,
+   "examples": 53950,
+   "brier": 0.09906625142201146,
+   "mcb": 0.0018199099130423307,
+   "dsc": 0.04317140582085405,
+   "unc": 0.14041774732982318,
+   "accuracy": 0.8310321021746634,
+   "pav_brier": 0.09724634150896913
+  },
+  {
+   "id": "cub_qwen_live_epoch20",
+   "task": "cub",
+   "backbone": "qwen",
+   "epoch": 20,
+   "examples": 107900,
+   "brier": 0.09631110265199536,
+   "mcb": 0.009208593213982694,
+   "dsc": 0.03115630614603275,
+   "unc": 0.11825881558404541,
+   "accuracy": 0.8629616845012081,
+   "pav_brier": 0.08710250943801266
+  },
+  {
+   "id": "cub_qwen_live_epoch40",
+   "task": "cub",
+   "backbone": "qwen",
+   "epoch": 40,
+   "examples": 215800,
+   "brier": 0.09876627979492769,
+   "mcb": 0.012412737225913906,
+   "dsc": 0.029893026286987964,
+   "unc": 0.11624656885600175,
+   "accuracy": 0.865723161891612,
+   "pav_brier": 0.08635354256901379
+  },
+  {
+   "id": "cub_qwen_live_epoch25",
+   "task": "cub",
+   "backbone": "qwen",
+   "epoch": 25,
+   "examples": 134875,
+   "brier": 0.096722957042874,
+   "mcb": 0.011259520920596455,
+   "dsc": 0.03179116253709048,
+   "unc": 0.11725459865936802,
+   "accuracy": 0.8643424231964101,
+   "pav_brier": 0.08546343612227754
+  },
+  {
+   "id": "cub_gemma_live_epoch1",
+   "task": "cub",
+   "backbone": "gemma",
+   "epoch": 1,
+   "examples": 5395,
+   "brier": 0.049599712231024246,
+   "mcb": 0.0008648249531406985,
+   "dsc": 0.0005165731440186228,
+   "unc": 0.04925146042190217,
+   "accuracy": 0.05195029340697273,
+   "pav_brier": 0.04873488727788355
+  },
+  {
+   "id": "cub_gemma_live_epoch5",
+   "task": "cub",
+   "backbone": "gemma",
+   "epoch": 5,
+   "examples": 26975,
+   "brier": 0.197053800622863,
+   "mcb": 0.039129816735672396,
+   "dsc": 0.075140996263797,
+   "unc": 0.23306498015098762,
+   "accuracy": 0.6301346220227821,
+   "pav_brier": 0.15792398388719062
+  },
+  {
+   "id": "cub_gemma_live_epoch10",
+   "task": "cub",
+   "backbone": "gemma",
+   "epoch": 10,
+   "examples": 53950,
+   "brier": 0.13274870890644194,
+   "mcb": 0.0021479621040320918,
+   "dsc": 0.06159693570609254,
+   "unc": 0.1921976825085024,
+   "accuracy": 0.7404211253020366,
+   "pav_brier": 0.13060074680240985
+  },
+  {
+   "id": "cub_gemma_live_epoch20",
+   "task": "cub",
+   "backbone": "gemma",
+   "epoch": 20,
+   "examples": 107900,
+   "brier": 0.11703271872742636,
+   "mcb": 0.00983586968629624,
+   "dsc": 0.049268947232710344,
+   "unc": 0.15646579627384047,
+   "accuracy": 0.8058336209872282,
+   "pav_brier": 0.10719684904113012
+  },
+  {
+   "id": "cub_gemma_live_epoch40",
+   "task": "cub",
+   "backbone": "gemma",
+   "epoch": 40,
+   "examples": 215800,
+   "brier": 0.11732419428789786,
+   "mcb": 0.012898453159682993,
+   "dsc": 0.04494273892369746,
+   "unc": 0.14936848005191233,
+   "accuracy": 0.8172247152226441,
+   "pav_brier": 0.10442574112821487
+  },
+  {
+   "id": "cub_gemma_live_epoch18",
+   "task": "cub",
+   "backbone": "gemma",
+   "epoch": 18,
+   "examples": 97110,
+   "brier": 0.11735963584600033,
+   "mcb": 0.008220705325628144,
+   "dsc": 0.049112931326164455,
+   "unc": 0.15825186184653664,
+   "accuracy": 0.8028995512599241,
+   "pav_brier": 0.10913893052037218
+  }
+ ],
+ "matches": [
+  {
+   "space_id": "cub_qwen_live_epoch1",
+   "other_id": "runs/cub/qwen/eval/sft_clock/summary.json",
+   "task": "cub",
+   "backbone": "qwen",
+   "other_arm": "SFT",
+   "space_accuracy": 0.2854677252329997,
+   "other_accuracy": 0.3603727994477045,
+   "accuracy_gap_abs": 0.07490507421470483,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.3311632320318153,
+    "low": -0.3472136534204212,
+    "high": -0.3160599679013804,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.32873306775183486,
+    "low": -0.3448339569335954,
+    "high": -0.31392479700537407,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": 0.004673582026438666,
+    "low": 0.0035403676262011625,
+    "high": 0.006528327745591461,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_qwen_live_epoch1",
+   "other_id": "runs/cub/qwen/eval/grpo_clock/summary.json",
+   "task": "cub",
+   "backbone": "qwen",
+   "other_arm": "GRPO",
+   "space_accuracy": 0.2854677252329997,
+   "other_accuracy": 0.27183293061788055,
+   "accuracy_gap_abs": 0.013634794615119128,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.45949529006567,
+    "low": -0.4772487512842404,
+    "high": -0.4451806877951596,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.4558022445887848,
+    "low": -0.4735348870935169,
+    "high": -0.44170276279856974,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": -0.0009172612035474315,
+    "low": -0.0031515625664970846,
+    "high": 0.001127689899220257,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_qwen_live_epoch5",
+   "other_id": "runs/cub/qwen/eval/sft/summary.json",
+   "task": "cub",
+   "backbone": "qwen",
+   "other_arm": "SFT",
+   "space_accuracy": 0.7647566448049706,
+   "other_accuracy": 0.4397652744218157,
+   "accuracy_gap_abs": 0.32499137038315495,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.29262749399368754,
+    "low": -0.3068350235096005,
+    "high": -0.2788785533204277,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.2593392092544259,
+    "low": -0.27360757631617155,
+    "high": -0.24687380052475938,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": 0.0008592873738504647,
+    "low": -9.125753102075976e-05,
+    "high": 0.0023930176089233092,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_qwen_live_epoch5",
+   "other_id": "runs/cub/qwen/eval/grpo_clock/summary.json",
+   "task": "cub",
+   "backbone": "qwen",
+   "other_arm": "GRPO",
+   "space_accuracy": 0.7647566448049706,
+   "other_accuracy": 0.27183293061788055,
+   "accuracy_gap_abs": 0.4929237141870901,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.48773129240933516,
+    "low": -0.5045508209098639,
+    "high": -0.47232686289906833,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.48403824693244996,
+    "low": -0.5010411828353999,
+    "high": -0.46847118130774273,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": -0.003711152183932004,
+    "low": -0.005234026162252237,
+    "high": -0.0015793385204726598,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_qwen_live_epoch10",
+   "other_id": "runs/cub/qwen/eval/sft/summary.json",
+   "task": "cub",
+   "backbone": "qwen",
+   "other_arm": "SFT",
+   "space_accuracy": 0.8310321021746634,
+   "other_accuracy": 0.4397652744218157,
+   "accuracy_gap_abs": 0.3912668277528477,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.3060965819003701,
+    "low": -0.32069124250921704,
+    "high": -0.29316170071756575,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.27280829716110844,
+    "low": -0.28666165748990824,
+    "high": -0.2600408462879526,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": 0.0004893734427092594,
+    "low": -0.0004634553555729729,
+    "high": 0.0018105804813946848,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_qwen_live_epoch10",
+   "other_id": "runs/cub/qwen/eval/grpo_clock/summary.json",
+   "task": "cub",
+   "backbone": "qwen",
+   "other_arm": "GRPO",
+   "space_accuracy": 0.8310321021746634,
+   "other_accuracy": 0.27183293061788055,
+   "accuracy_gap_abs": 0.5591991715567828,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.5012003803160177,
+    "low": -0.5177885893654708,
+    "high": -0.48674804177326164,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.4975073348391325,
+    "low": -0.5140897051886242,
+    "high": -0.48269119607161665,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": -0.004081066115073209,
+    "low": -0.005602715335860266,
+    "high": -0.0021011070892503715,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_qwen_live_epoch20",
+   "other_id": "runs/cub/qwen/eval/sft/summary.json",
+   "task": "cub",
+   "backbone": "qwen",
+   "other_arm": "SFT",
+   "space_accuracy": 0.8629616845012081,
+   "other_accuracy": 0.4397652744218157,
+   "accuracy_gap_abs": 0.42319641007939246,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.29870789859942976,
+    "low": -0.3131499354635646,
+    "high": -0.2857496742749707,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.2654196138601681,
+    "low": -0.2798120801780007,
+    "high": -0.2525193339704501,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": -0.00025855249776340905,
+    "low": -0.00132725636207672,
+    "high": 0.0010217587259652807,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_qwen_live_epoch20",
+   "other_id": "runs/cub/qwen/eval/grpo_clock/summary.json",
+   "task": "cub",
+   "backbone": "qwen",
+   "other_arm": "GRPO",
+   "space_accuracy": 0.8629616845012081,
+   "other_accuracy": 0.27183293061788055,
+   "accuracy_gap_abs": 0.5911287538833276,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.4938116970150774,
+    "low": -0.5110681003559907,
+    "high": -0.4788914269428668,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.4901186515381922,
+    "low": -0.5076854739606245,
+    "high": -0.4752649864474655,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": -0.004828992055545878,
+    "low": -0.006355764674242436,
+    "high": -0.0028810395873719277,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_qwen_live_epoch40",
+   "other_id": "runs/cub/qwen/eval/sft/summary.json",
+   "task": "cub",
+   "backbone": "qwen",
+   "other_arm": "SFT",
+   "space_accuracy": 0.865723161891612,
+   "other_accuracy": 0.4397652744218157,
+   "accuracy_gap_abs": 0.42595788746979635,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.2955037545874985,
+    "low": -0.31026988681766315,
+    "high": -0.28233115229289707,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.26221546984823685,
+    "low": -0.276036424271507,
+    "high": -0.24968973914683112,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": -0.00019445714304003325,
+    "low": -0.0012434011994875138,
+    "high": 0.0010721430969777145,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_qwen_live_epoch40",
+   "other_id": "runs/cub/qwen/eval/grpo_clock/summary.json",
+   "task": "cub",
+   "backbone": "qwen",
+   "other_arm": "GRPO",
+   "space_accuracy": 0.865723161891612,
+   "other_accuracy": 0.27183293061788055,
+   "accuracy_gap_abs": 0.5938902312737315,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.4906075530031461,
+    "low": -0.5077855294830612,
+    "high": -0.4761373853219329,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.4869145075262609,
+    "low": -0.5037368149098749,
+    "high": -0.47251367622520873,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": -0.004764896700822502,
+    "low": -0.006555930902243001,
+    "high": -0.002858498531543235,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_qwen_live_epoch25",
+   "other_id": "runs/cub/qwen/eval/sft/summary.json",
+   "task": "cub",
+   "backbone": "qwen",
+   "other_arm": "SFT",
+   "space_accuracy": 0.8643424231964101,
+   "other_accuracy": 0.4397652744218157,
+   "accuracy_gap_abs": 0.4245771487745944,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.29665697089281595,
+    "low": -0.31123234753767665,
+    "high": -0.28364727298998654,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.2633686861535543,
+    "low": -0.27715712524121755,
+    "high": -0.2509658918036432,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": -0.000207103599226377,
+    "low": -0.0012479274878209354,
+    "high": 0.001188250561325952,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_qwen_live_epoch25",
+   "other_id": "runs/cub/qwen/eval/grpo_clock/summary.json",
+   "task": "cub",
+   "backbone": "qwen",
+   "other_arm": "GRPO",
+   "space_accuracy": 0.8643424231964101,
+   "other_accuracy": 0.27183293061788055,
+   "accuracy_gap_abs": 0.5925094925785295,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.4917607693084636,
+    "low": -0.5090509557340404,
+    "high": -0.4770720094268645,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.48806772383157837,
+    "low": -0.5046812282599425,
+    "high": -0.4737966921903722,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": -0.004777543157008846,
+    "low": -0.006421988318662074,
+    "high": -0.0029420795781821573,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_gemma_live_epoch1",
+   "other_id": "runs/cub/gemma/eval/sft_clock/summary.json",
+   "task": "cub",
+   "backbone": "gemma",
+   "other_arm": "SFT",
+   "space_accuracy": 0.05195029340697273,
+   "other_accuracy": 0.23852260959613394,
+   "accuracy_gap_abs": 0.1865723161891612,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.5095095135340938,
+    "low": -0.5256775498055951,
+    "high": -0.49516338971254786,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.44850583098297553,
+    "low": -0.46384270106847764,
+    "high": -0.43269548921751166,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": -0.004363296732126085,
+    "low": -0.006140084521939036,
+    "high": -0.0033058662581952132,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_gemma_live_epoch1",
+   "other_id": "runs/cub/gemma/eval/grpo_clock/summary.json",
+   "task": "cub",
+   "backbone": "gemma",
+   "other_arm": "GRPO",
+   "space_accuracy": 0.05195029340697273,
+   "other_accuracy": 0.12219537452537108,
+   "accuracy_gap_abs": 0.07024508111839835,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.7480777587815493,
+    "low": -0.7631790059747592,
+    "high": -0.7349598798268855,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.1831638589548798,
+    "low": -0.19507987225589654,
+    "high": -0.17256473046912746,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": -0.0004825880780099101,
+    "low": -0.0013075971588675298,
+    "high": -0.0005551296357252072,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_gemma_live_epoch5",
+   "other_id": "runs/cub/gemma/eval/sft/summary.json",
+   "task": "cub",
+   "backbone": "gemma",
+   "other_arm": "SFT",
+   "space_accuracy": 0.6301346220227821,
+   "other_accuracy": 0.41801863997238525,
+   "accuracy_gap_abs": 0.2121159820503969,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.289529626451101,
+    "low": -0.30547272845542817,
+    "high": -0.27228088315255294,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.23976085794657775,
+    "low": -0.25471283906853637,
+    "high": -0.22365517733850018,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": -0.00048533736046049714,
+    "low": -0.0010852058587724747,
+    "high": 0.0010312091115537282,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_gemma_live_epoch5",
+   "other_id": "runs/cub/gemma/eval/grpo_clock/summary.json",
+   "task": "cub",
+   "backbone": "gemma",
+   "other_arm": "GRPO",
+   "space_accuracy": 0.6301346220227821,
+   "other_accuracy": 0.12219537452537108,
+   "accuracy_gap_abs": 0.507939247497411,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.7098127669990175,
+    "low": -0.7252051510385118,
+    "high": -0.6950711129190048,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.14489886717234812,
+    "low": -0.15694756965789947,
+    "high": -0.13293684098339542,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": 0.0014529388588626485,
+    "low": 0.0012863437272196405,
+    "high": 0.002867194154482067,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_gemma_live_epoch10",
+   "other_id": "runs/cub/gemma/eval/sft/summary.json",
+   "task": "cub",
+   "backbone": "gemma",
+   "other_arm": "SFT",
+   "space_accuracy": 0.7404211253020366,
+   "other_accuracy": 0.41801863997238525,
+   "accuracy_gap_abs": 0.3224024853296514,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.32651148108274125,
+    "low": -0.3408719742496196,
+    "high": -0.31081218424512375,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.27674271257821803,
+    "low": -0.29073327631623813,
+    "high": -0.2615645430494949,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": -0.0010094769451174102,
+    "low": -0.0017016127877223098,
+    "high": 0.00022429646240058852,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_gemma_live_epoch10",
+   "other_id": "runs/cub/gemma/eval/grpo_clock/summary.json",
+   "task": "cub",
+   "backbone": "gemma",
+   "other_arm": "GRPO",
+   "space_accuracy": 0.7404211253020366,
+   "other_accuracy": 0.12219537452537108,
+   "accuracy_gap_abs": 0.6182257507766655,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.7467946216306578,
+    "low": -0.7615361298078155,
+    "high": -0.7328507654273335,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.1818807218039884,
+    "low": -0.1928897634847164,
+    "high": -0.17007470937560165,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": 0.0009287992742057355,
+    "low": 0.0007360077924490491,
+    "high": 0.0019911710838910854,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_gemma_live_epoch20",
+   "other_id": "runs/cub/gemma/eval/sft/summary.json",
+   "task": "cub",
+   "backbone": "gemma",
+   "other_arm": "SFT",
+   "space_accuracy": 0.8058336209872282,
+   "other_accuracy": 0.41801863997238525,
+   "accuracy_gap_abs": 0.38781498101484296,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.3188235735004771,
+    "low": -0.3325978821867997,
+    "high": -0.30273029128090795,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.2690548049959539,
+    "low": -0.2833109981647328,
+    "high": -0.2542275623429323,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": -0.0006808905822931061,
+    "low": -0.001644571064290561,
+    "high": 0.0006064391145331676,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_gemma_live_epoch20",
+   "other_id": "runs/cub/gemma/eval/grpo_clock/summary.json",
+   "task": "cub",
+   "backbone": "gemma",
+   "other_arm": "GRPO",
+   "space_accuracy": 0.8058336209872282,
+   "other_accuracy": 0.12219537452537108,
+   "accuracy_gap_abs": 0.6836382464618571,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.7391067140483937,
+    "low": -0.7537866152861648,
+    "high": -0.7252703249281469,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.17419281422172425,
+    "low": -0.18545428468467678,
+    "high": -0.16264473290345255,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": 0.0012573856370300396,
+    "low": 0.000893077073394067,
+    "high": 0.0024643713978851492,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_gemma_live_epoch40",
+   "other_id": "runs/cub/gemma/eval/sft/summary.json",
+   "task": "cub",
+   "backbone": "gemma",
+   "other_arm": "SFT",
+   "space_accuracy": 0.8172247152226441,
+   "other_accuracy": 0.41801863997238525,
+   "accuracy_gap_abs": 0.3992060752502588,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.31576099002709035,
+    "low": -0.32948133008909014,
+    "high": -0.29992657581105076,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.26599222152256713,
+    "low": -0.2804575483723083,
+    "high": -0.25066959050414844,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": 0.0013949341112750036,
+    "low": 0.00014071315868595814,
+    "high": 0.0032316923382630478,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_gemma_live_epoch40",
+   "other_id": "runs/cub/gemma/eval/grpo_clock/summary.json",
+   "task": "cub",
+   "backbone": "gemma",
+   "other_arm": "GRPO",
+   "space_accuracy": 0.8172247152226441,
+   "other_accuracy": 0.12219537452537108,
+   "accuracy_gap_abs": 0.695029340697273,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.736044130575007,
+    "low": -0.7506141653632177,
+    "high": -0.7219910744463982,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.1711302307483375,
+    "low": -0.18248817734007408,
+    "high": -0.15950818953603815,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": 0.003333210330598149,
+    "low": 0.0023973918348758967,
+    "high": 0.005063586771135614,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_gemma_live_epoch18",
+   "other_id": "runs/cub/gemma/eval/sft/summary.json",
+   "task": "cub",
+   "backbone": "gemma",
+   "other_arm": "SFT",
+   "space_accuracy": 0.8028995512599241,
+   "other_accuracy": 0.41801863997238525,
+   "accuracy_gap_abs": 0.3848809112875388,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.3204387378611452,
+    "low": -0.3347425489303826,
+    "high": -0.3043959986749808,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.27066996935662196,
+    "low": -0.28433235075817737,
+    "high": -0.2554740970107273,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": -0.0007395336873176339,
+    "low": -0.0014869667999859529,
+    "high": 0.0006082729778678713,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  },
+  {
+   "space_id": "cub_gemma_live_epoch18",
+   "other_id": "runs/cub/gemma/eval/grpo_clock/summary.json",
+   "task": "cub",
+   "backbone": "gemma",
+   "other_arm": "GRPO",
+   "space_accuracy": 0.8028995512599241,
+   "other_accuracy": 0.12219537452537108,
+   "accuracy_gap_abs": 0.680704176734553,
+   "paired_accuracy_n": 5794,
+   "paired_mcb_difference": {
+    "mean": -0.7407218784090618,
+    "low": -0.7554651685198388,
+    "high": -0.7274084898156915,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_failure_gated_mcb_difference": {
+    "mean": -0.17580797858239233,
+    "low": -0.18682911919362577,
+    "high": -0.16424602580399092,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   },
+   "paired_dev_mcb_difference": {
+    "mean": 0.0011987425320055117,
+    "low": 0.0008578935068013566,
+    "high": 0.0024056859648636498,
+    "n": 5794,
+    "n_groups": 5794,
+    "left_pool_n": 5794,
+    "right_pool_n": 5794
+   }
+  }
+ ]
+}

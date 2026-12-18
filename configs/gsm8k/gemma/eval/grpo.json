@@ -1,0 +1,14 @@
+{
+ "run_dir": "runs/gsm8k/gemma/grpo",
+ "device": "cuda:0",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "base_identity": {
+  "path": "data/shared/base_identity/gemma.json",
+  "sha256": "913a151e5487a1c4cb2ca01fbc35a4050fb5d5e43114df8471a21f2a24e1a7dd"
+ },
+ "eval_batch": 64,
+ "inference_gen_batch": 64,
+ "data_presentations": 8192,
+ "output_dir": "runs/gsm8k/gemma/eval/grpo"
+}

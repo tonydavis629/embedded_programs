@@ -1,0 +1,17 @@
+{
+ "run_dir": "runs/superclevr/gemma/grpo",
+ "device": "cuda:1",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "base_identity": {
+  "path": "data/shared/base_identity/gemma.json",
+  "sha256": "913a151e5487a1c4cb2ca01fbc35a4050fb5d5e43114df8471a21f2a24e1a7dd"
+ },
+ "eval_batch": 16,
+ "inference_gen_batch": 16,
+ "clock_mark": 1417.6218865108676,
+ "test_splits": [
+  "test_big"
+ ],
+ "output_dir": "runs/superclevr/gemma/eval/grpo_clock"
+}

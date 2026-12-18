@@ -1,0 +1,188 @@
+{
+ "job": {
+  "key": "clutrr_gemma_SFT_curve1024",
+  "task": "clutrr",
+  "backbone": "gemma",
+  "method": "SFT",
+  "source_summary": "runs/clutrr/gemma/eval/curve/sft_1024/summary.json",
+  "source_summary_sha256": "3885f086a4ca1143ab5fcc6ed80d3a02f16ab0edcf4f554e155c62f6a5106641",
+  "training_config": {
+   "task": "clutrr",
+   "method": "SFT",
+   "phase": "final",
+   "backbone": "gemma",
+   "device": "cuda:0",
+   "seed": 0,
+   "supervision": {
+    "answers": false,
+    "program": "direct",
+    "program_sources": [
+     "CLUTRR train edge_types; train.arguments_relations.jsonl"
+    ],
+    "inherited": []
+   },
+   "manifest": "data/shared/splits/clutrr/manifest_relations.json",
+   "output_dir": "runs/clutrr/gemma/sft",
+   "cap_seconds": 21600,
+   "batch_size": 16,
+   "micro_batch": 16,
+   "gen_batch": 16,
+   "max_new": 128,
+   "eval_batch": 16,
+   "validation_limit": 128,
+   "data_marks": [
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768
+   ],
+   "evaluate_final": true,
+   "learning_rate": 0.0001,
+   "lora_rank": 16,
+   "lora_alpha": 32,
+   "cpu_threads": 4,
+   "protocol_version": "clutrr_shared_pool_v3",
+   "time_schedule": true,
+   "warmup_fraction": 0.02,
+   "step_reserve_seconds": 5,
+   "max_gradient_tokens": 4096,
+   "upstream_seconds": 0,
+   "base_identity": {
+    "path": "data/shared/base_identity/gemma.json",
+    "sha256": "913a151e5487a1c4cb2ca01fbc35a4050fb5d5e43114df8471a21f2a24e1a7dd"
+   },
+   "native_tool": {
+    "mode": "call",
+    "max_new": 128
+   },
+   "clock_marks": [
+    625.0164569858462
+   ],
+   "native_rerun": {
+    "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count"
+   },
+   "stop_after_presentations": 32768,
+   "config_path": "configs/clutrr/gemma/train/sft.json",
+   "resume": false
+  },
+  "checkpoint": {
+   "step": 64,
+   "path": "runs/clutrr/gemma/sft/checkpoints/step_0000064",
+   "seconds": 63.832166377454996,
+   "examples": 1024,
+   "marks": [
+    "data_1024"
+   ]
+  },
+  "weights_sha256": "3fdc354194ccbd27dd0311bb07bb86cce98b0ac6e934d9de2c2fb5000b1aef2c",
+  "inputs": {
+   "path": "records/calibration/brier/inputs/clutrr.jsonl",
+   "sha256": "41ec7dea7bbedcb05d581a07fb6ad221ce8a22b594f097b9d8f27023570e5b27"
+  },
+  "answers": "data/shared/splits/clutrr/test.answers.jsonl",
+  "split": "test",
+  "generation_batch": 128,
+  "output_dir": "records/calibration/brier/clutrr_gemma_SFT_curve1024"
+ },
+ "status": "complete",
+ "samples_per_question": 8,
+ "seed": 1679569391,
+ "seconds": 85.71216869540513,
+ "prompt_sha256": "3da16211722487ddae05251b1fee2f09a85aff657da9921cf0bc95b4748c43be",
+ "attempted_batches": [
+  128
+ ],
+ "environment": {
+  "torch": "2.10.0+cu128",
+  "generation_config": {
+   "max_length": null,
+   "max_new_tokens": null,
+   "min_length": null,
+   "min_new_tokens": null,
+   "early_stopping": null,
+   "max_time": null,
+   "stop_strings": null,
+   "do_sample": true,
+   "num_beams": null,
+   "use_cache": null,
+   "cache_implementation": null,
+   "cache_config": null,
+   "temperature": 1.0,
+   "top_k": 64,
+   "top_p": 0.95,
+   "min_p": null,
+   "top_h": null,
+   "typical_p": null,
+   "epsilon_cutoff": null,
+   "eta_cutoff": null,
+   "repetition_penalty": null,
+   "encoder_repetition_penalty": null,
+   "length_penalty": null,
+   "no_repeat_ngram_size": null,
+   "bad_words_ids": null,
+   "renormalize_logits": null,
+   "forced_bos_token_id": null,
+   "forced_eos_token_id": null,
+   "remove_invalid_values": null,
+   "exponential_decay_length_penalty": null,
+   "suppress_tokens": null,
+   "begin_suppress_tokens": null,
+   "sequence_bias": null,
+   "token_healing": null,
+   "guidance_scale": null,
+   "watermarking_config": null,
+   "num_return_sequences": null,
+   "output_attentions": null,
+   "output_hidden_states": null,
+   "output_scores": null,
+   "output_logits": null,
+   "return_dict_in_generate": null,
+   "pad_token_id": 0,
+   "bos_token_id": 2,
+   "eos_token_id": [
+    1,
+    106,
+    50
+   ],
+   "encoder_no_repeat_ngram_size": null,
+   "decoder_start_token_id": null,
+   "is_assistant": null,
+   "num_assistant_tokens": null,
+   "num_assistant_tokens_schedule": null,
+   "assistant_confidence_threshold": null,
+   "prompt_lookup_num_tokens": null,
+   "max_matching_ngram_size": null,
+   "assistant_early_exit": null,
+   "assistant_lookbehind": null,
+   "target_lookbehind": null,
+   "compile_config": null,
+   "disable_compile": null,
+   "continuous_batching_config": null,
+   "low_memory": null,
+   "penalty_alpha": null,
+   "dola_layers": null,
+   "diversity_penalty": null,
+   "num_beam_groups": null,
+   "constraints": null,
+   "force_words_ids": null,
+   "prefill_chunk_size": null,
+   "_from_model_config": null,
+   "transformers_version": "5.6.2"
+  }
+ },
+ "calls": {
+  "path": "records/calibration/brier/clutrr_gemma_SFT_curve1024/calls.jsonl",
+  "sha256": "e69a81fbb1222a100c5a8d9002a62831742c96cfaac4766460d7f3808f13ff3d"
+ },
+ "predictions": {
+  "path": "records/calibration/brier/clutrr_gemma_SFT_curve1024/counts.predictions.jsonl",
+  "sha256": "51afc70348739c9ae046f61a2a54c98e71d3699c6b06230e18a329f91720b31f"
+ },
+ "scored": {
+  "path": "records/calibration/brier/clutrr_gemma_SFT_curve1024/counts.scored.jsonl",
+  "sha256": "400689e3dce592ba3441bb5012a65e7ef0287abd19e72ff384c82e2e58e8303f"
+ }
+}

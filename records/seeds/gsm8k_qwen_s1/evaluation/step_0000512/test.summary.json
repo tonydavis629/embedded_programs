@@ -1,0 +1,101 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 1319,
+   "acc": 0.03335860500379075,
+   "ece": 0.9666413949962093,
+   "binary_log_loss": Infinity,
+   "brier": 0.9666413949962093,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 132,
+     "acc": 0.03787878787878788,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.25,
+     "n": 330,
+     "acc": 0.03333333333333333,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.5,
+     "n": 660,
+     "acc": 0.031818181818181815,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 989,
+     "acc": 0.028311425682507583,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 1319,
+     "acc": 0.03335860500379075,
+     "min_conf": 1.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 1.0
+  },
+  "soft": {
+   "n": 1319,
+   "acc": 0.03335860500379075,
+   "ece": 0.07294559693832439,
+   "binary_log_loss": 0.17712902504893197,
+   "brier": 0.03782382843085771,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 132,
+     "acc": 0.10606060606060606,
+     "min_conf": 0.16890092194080353
+    },
+    {
+     "coverage": 0.25,
+     "n": 330,
+     "acc": 0.08181818181818182,
+     "min_conf": 0.12144171446561813
+    },
+    {
+     "coverage": 0.5,
+     "n": 660,
+     "acc": 0.05,
+     "min_conf": 0.0949975997209549
+    },
+    {
+     "coverage": 0.75,
+     "n": 989,
+     "acc": 0.041456016177957536,
+     "min_conf": 0.07475676387548447
+    },
+    {
+     "coverage": 1.0,
+     "n": 1319,
+     "acc": 0.03335860500379075,
+     "min_conf": 0.023230453953146935
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 1.0
+  }
+ },
+ "seconds": 26.594140590168536,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (answer-only; no program supervision)",
+  "answer_supervised": true,
+  "program_supervised": false,
+  "direct_program_supervision": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "runs/gsm8k/qwen/eval/space_s1/step_0000512/test.predictions.jsonl",
+  "sha256": "48e633184d2d37aed7cef72f82e49c61f9e2557c3e132fd6f85c046b904b6692"
+ },
+ "split": "test"
+}

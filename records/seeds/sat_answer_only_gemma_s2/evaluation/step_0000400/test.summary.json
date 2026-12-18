@@ -1,0 +1,101 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 2100,
+   "acc": 0.49857142857142855,
+   "ece": 0.4985714285694269,
+   "binary_log_loss": Infinity,
+   "brier": 0.49857142856931314,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 210,
+     "acc": 0.5380952380952381,
+     "min_conf": 1.716249502726164e-39
+    },
+    {
+     "coverage": 0.25,
+     "n": 525,
+     "acc": 0.5333333333333333,
+     "min_conf": 1.1259369810461354e-68
+    },
+    {
+     "coverage": 0.5,
+     "n": 1050,
+     "acc": 0.5076190476190476,
+     "min_conf": 3.748075287444833e-153
+    },
+    {
+     "coverage": 0.75,
+     "n": 1575,
+     "acc": 0.4882539682539683,
+     "min_conf": 1.6323644630305545e-299
+    },
+    {
+     "coverage": 1.0,
+     "n": 2100,
+     "acc": 0.49857142857142855,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.9961904761904762
+  },
+  "soft": {
+   "n": 2100,
+   "acc": 0.4980952380952381,
+   "ece": 0.4980952380952381,
+   "binary_log_loss": Infinity,
+   "brier": 0.4980952380952381,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 210,
+     "acc": 0.49523809523809526,
+     "min_conf": 1.0000000000000002
+    },
+    {
+     "coverage": 0.25,
+     "n": 525,
+     "acc": 0.5085714285714286,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.5,
+     "n": 1050,
+     "acc": 0.5085714285714286,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 1575,
+     "acc": 0.5009523809523809,
+     "min_conf": 0.9999999999999999
+    },
+    {
+     "coverage": 1.0,
+     "n": 2100,
+     "acc": 0.4980952380952381,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.9961904761904762
+  }
+ },
+ "seconds": 4282.49219309818,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (answer-only; no program supervision)",
+  "answer_supervised": true,
+  "program_supervised": false,
+  "direct_program_supervision": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "runs/sat/gemma/eval/space_s2/step_0000400/test.predictions.jsonl",
+  "sha256": "b7e1ae6738756d6163831063af18f9669871e111004a844b1edd7904ae4f276c"
+ },
+ "split": "test"
+}

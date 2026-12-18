@@ -1,0 +1,19 @@
+{
+ "item": "R1_R2_INDEPENDENCE",
+ "device": "cpu",
+ "cpu_threads": 4,
+ "n_boot": 10000,
+ "bootstrap_seed": 0,
+ "output_dir": "records/controls/r1_r2_independence",
+ "result_log": "runs/controls/results.md",
+ "sources": [
+  {
+   "path": "data/20260923_223507_control_r1_qwen_mlp/summary.json",
+   "sha256": "cff08892c6949de3d9c780e664133ac2fa4dac0970bcbaeb49781ad4878acdd7"
+  },
+  {
+   "path": "records/cub/qwen/controls/shuffled_table/summary.json",
+   "sha256": "1103c1e73406cc6631d57f947061fb7dd530de746bb4a8b81d51145bd803addb"
+  }
+ ]
+}

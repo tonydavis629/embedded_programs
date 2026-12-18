@@ -1,0 +1,83 @@
+{
+ "config": {
+  "config_name": "configs/controls/superclevr_legal_map.json",
+  "script": "scripts/controls/superclevr_legal_map.py",
+  "output_dir": "records/controls/superclevr_legal_map",
+  "device": "cuda:3",
+  "split": "test_big",
+  "betas": [
+   4,
+   16,
+   64,
+   256
+  ],
+  "prune_nats": 25,
+  "questions_per_call": 32,
+  "sampled_map": [
+   1,
+   8,
+   32,
+   128
+  ],
+  "n_boot": 2000,
+  "bootstrap_seed": 0,
+  "definitions": {
+   "legal_map": "argmax over answers of the max over Soft's candidate programs (top-8 joint plus the best assignment of each skeleton, the same set Soft sums) of pi(program) * max over legal full-joint scene assignments (every object combo, every part state) with that answer of the assignment probability; arguments a program never reads sit at their argmax. Computed as the beta -> infinity limit of the exact executor on (p / max p)^beta.",
+   "certified": "lower bound of the MAP answer's value > upper bound of every other answer and of every candidate program left out by pruning (its log prior).",
+   "max_law": "each answer scored by its best legal assignment (tightest upper bound over beta), normalized over answers.",
+   "share": "probability of the Soft answer's best legal assignment of the arguments the program reads (program, every object combo, the part states a part predicate's role or a named part can reach) divided by the Soft answer's mass; estimated from a run with each read argument's max multiplied back, at the largest share beta without underflow.",
+   "sampled_map": "from the 2026-09-23 export (128 draws per question): highest joint log-probability legal draw among the first N.",
+   "bootstrap": "paired percentile bootstrap over Super-CLEVR scenes, 2,000 resamples, seed 0."
+  },
+  "sources": [
+   {
+    "name": "superclevr_qwen",
+    "backbone": "qwen",
+    "view": "data_8192",
+    "summary": "runs/superclevr/qwen/eval/space/summary.json",
+    "manifest": "data/superclevr/fresh_arguments/manifest.json",
+    "archived": {
+     "path": "runs/superclevr/qwen/eval/space/step_0001024/test_big.predictions.jsonl",
+     "sha256": "439fc4eb3365567a2326588f602e98219c429c7977bdcbe757610a18c22fa0e1"
+    },
+    "samples": "runs/readout/export/test_big/samples.pt"
+   },
+   {
+    "name": "superclevr_gemma",
+    "backbone": "gemma",
+    "view": "data_8192",
+    "summary": "runs/superclevr/gemma/eval/space/summary.json",
+    "manifest": "data/superclevr/fresh_arguments/manifest.json",
+    "archived": {
+     "path": "runs/superclevr/gemma/eval/space/step_0001024/test_big.predictions.jsonl",
+     "sha256": "dd4225014f1e5b3f49cec35455e9440553c7e206eeba952bbf87c5d3eb04280f"
+    },
+    "samples": "runs/readout/export/test_big/samples.pt",
+    "device": "cuda:1"
+   }
+  ],
+  "share_betas": [
+   16,
+   64
+  ],
+  "path": "configs/controls/superclevr_legal_map.json",
+  "sha256": "d5992700c320e8526ec61d311d6c4cea4e94ac16e55085ccb3734510ce92e01d"
+ },
+ "source": {
+  "name": "superclevr_qwen",
+  "backbone": "qwen",
+  "view": "data_8192",
+  "summary": "runs/superclevr/qwen/eval/space/summary.json",
+  "manifest": "data/superclevr/fresh_arguments/manifest.json",
+  "archived": {
+   "path": "runs/superclevr/qwen/eval/space/step_0001024/test_big.predictions.jsonl",
+   "sha256": "439fc4eb3365567a2326588f602e98219c429c7977bdcbe757610a18c22fa0e1"
+  },
+  "samples": "runs/readout/export/test_big/samples.pt"
+ },
+ "result": {
+  "temper_seconds": 1210.2237217184156,
+  "kept_programs_mean": 10.787059783935547,
+  "kept_programs_max": 13
+ }
+}

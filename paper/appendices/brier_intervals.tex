@@ -1,0 +1,22 @@
+\paragraph{Brier comparison uncertainty}
+Table~\ref{tab:brier_intervals} reports paired differences on the same 128 questions. Negative values favor SPACE. These are descriptive 95\% cluster-bootstrap intervals conditional on one fitted checkpoint, without multiplicity adjustment. Intervals crossing zero do not resolve an ordering; they do not establish equivalence. The 128-question subset supports only effects its uncertainty can resolve, not precise rankings of close methods. Independent native samples estimate the forecast for each question; they are not additional independent test questions.
+\begin{table}[h]\centering\small
+\caption{Multiclass Brier differences and paired 95\% intervals; 128 shared questions per dataset. Negative values favor SPACE, and an interval that contains zero means the difference is not statistically significant. An em dash marks CUB-200 GRPO, which stops at the equal-clock mark of the frozen-backbone reader and has no equal-data checkpoint.}
+\label{tab:brier_intervals}
+\begin{tabular}{llll}\toprule
+Dataset & Backbone & Soft $-$ SFT & Soft $-$ GRPO \\\midrule
+CLUTRR & Qwen & -0.491 [-0.649, -0.338] & -0.094 [-0.193, 0.003] \\
+CLUTRR & Gemma & -0.060 [-0.199, 0.076] & -0.206 [-0.360, -0.060] \\
+CUB-200 & Qwen & -0.330 [-0.461, -0.197] & --- \\
+CUB-200 & Gemma & -0.355 [-0.497, -0.210] & --- \\
+Super-CLEVR & Qwen & 0.061 [-0.022, 0.145] & -0.132 [-0.271, 0.008] \\
+Super-CLEVR & Gemma & 0.053 [-0.046, 0.154] & -0.092 [-0.203, 0.017] \\
+GSM8K & Qwen & 0.597 [0.525, 0.667] & 0.841 [0.762, 0.914] \\
+GSM8K & Gemma & 0.583 [0.513, 0.652] & 0.741 [0.635, 0.838] \\
+SATBench & Qwen & 0.961 [0.793, 1.132] & 0.989 [0.807, 1.170] \\
+SATBench & Gemma & 0.753 [0.560, 0.945] & 0.678 [0.476, 0.884] \\
+\bottomrule\end{tabular}\end{table}
+\paragraph{CUB-200 GRPO clock-budget Brier (frozen-backbone comparison)}
+These results use the GRPO clock checkpoint of the frozen-backbone comparison and are separate from the equal-data comparisons above.
+Qwen: 0.903 [0.838, 0.965].
+Gemma: 1.415 [1.306, 1.517].

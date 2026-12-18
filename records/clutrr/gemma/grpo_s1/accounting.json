@@ -1,0 +1,133 @@
+{
+ "step": 4096,
+ "active_operation": null,
+ "evaluation_seconds": 419.763710135594,
+ "checkpoint_seconds": 7.501418324187398,
+ "checkpoints": [
+  {
+   "step": 0,
+   "path": "runs/clutrr/gemma/grpo_s1/checkpoints/step_0000000",
+   "seconds": 21.34804098121822,
+   "examples": 0,
+   "marks": [
+    "initial"
+   ]
+  },
+  {
+   "step": 64,
+   "path": "runs/clutrr/gemma/grpo_s1/checkpoints/step_0000064",
+   "seconds": 608.3931894656271,
+   "examples": 512,
+   "marks": [
+    "data_512"
+   ]
+  },
+  {
+   "step": 67,
+   "path": "runs/clutrr/gemma/grpo_s1/checkpoints/step_0000067",
+   "seconds": 631.4644422456622,
+   "examples": 536,
+   "marks": [
+    "clock_625.016s"
+   ]
+  },
+  {
+   "step": 128,
+   "path": "runs/clutrr/gemma/grpo_s1/checkpoints/step_0000128",
+   "seconds": 1096.7877355273813,
+   "examples": 1024,
+   "marks": [
+    "data_1024"
+   ]
+  },
+  {
+   "step": 256,
+   "path": "runs/clutrr/gemma/grpo_s1/checkpoints/step_0000256",
+   "seconds": 2084.1886319760233,
+   "examples": 2048,
+   "marks": [
+    "data_2048"
+   ]
+  },
+  {
+   "step": 512,
+   "path": "runs/clutrr/gemma/grpo_s1/checkpoints/step_0000512",
+   "seconds": 4020.83329138346,
+   "examples": 4096,
+   "marks": [
+    "data_4096"
+   ]
+  },
+  {
+   "step": 1024,
+   "path": "runs/clutrr/gemma/grpo_s1/checkpoints/step_0001024",
+   "seconds": 7894.51967953518,
+   "examples": 8192,
+   "marks": [
+    "data_8192"
+   ]
+  },
+  {
+   "step": 1404,
+   "path": "runs/clutrr/gemma/grpo_s1/checkpoints/step_0001404",
+   "seconds": 10776.57795660384,
+   "examples": 11232,
+   "marks": [
+    "compute_25"
+   ]
+  },
+  {
+   "step": 2048,
+   "path": "runs/clutrr/gemma/grpo_s1/checkpoints/step_0002048",
+   "seconds": 15640.355800652876,
+   "examples": 16384,
+   "marks": [
+    "data_16384"
+   ]
+  },
+  {
+   "step": 2843,
+   "path": "runs/clutrr/gemma/grpo_s1/checkpoints/step_0002843",
+   "seconds": 21575.49207325466,
+   "examples": 22744,
+   "marks": [
+    "compute_50"
+   ]
+  },
+  {
+   "step": 4096,
+   "path": "runs/clutrr/gemma/grpo_s1/checkpoints/step_0004096",
+   "seconds": 30919.622931838036,
+   "examples": 32768,
+   "marks": [
+    "data_32768",
+    "pilot_final"
+   ]
+  }
+ ],
+ "selection": [
+  {
+   "mark": "compute_25",
+   "path": "runs/clutrr/gemma/grpo_s1/checkpoints/step_0001404",
+   "step": 1404,
+   "seconds": 10776.57795660384,
+   "validation_acc": 0.921875
+  },
+  {
+   "mark": "compute_50",
+   "path": "runs/clutrr/gemma/grpo_s1/checkpoints/step_0002843",
+   "step": 2843,
+   "seconds": 21575.49207325466,
+   "validation_acc": 0.9375
+  },
+  {
+   "mark": "pilot_final",
+   "path": "runs/clutrr/gemma/grpo_s1/checkpoints/step_0004096",
+   "step": 4096,
+   "seconds": 30919.622931838036,
+   "validation_acc": 0.9453125
+  }
+ ],
+ "max_step_seconds": 20,
+ "operation_started_at": null
+}

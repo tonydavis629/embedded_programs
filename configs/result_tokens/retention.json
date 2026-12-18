@@ -1,0 +1,38 @@
+{
+ "training_configs": [
+  "configs/clutrr/qwen/result_tokens/balanced.json",
+  "configs/clutrr/gemma/result_tokens/data32768.json",
+  "configs/gsm8k/qwen/result_tokens/numeric.json",
+  "configs/gsm8k/gemma/result_tokens/numeric.json",
+  "configs/sat/qwen/result_tokens/speaker.json",
+  "configs/sat/gemma/result_tokens/verdict.json",
+  "configs/cub/gemma/result_tokens/e2b_balanced.json",
+  "configs/superclevr/qwen/result_tokens/faithful.json",
+  "configs/cub/gemma/result_tokens/e4b_balanced.json"
+ ],
+ "output_tex": "paper/vtok_results.tex",
+ "report": "reports/20260922_190000_paper_vtok_perplexity.md",
+ "artifact": "data/20260922_190000_paper_vtok_perplexity.json",
+ "excluded_runs": [
+  {
+   "run": "runs/paper_vtok/20260915_132526",
+   "reason": "superseded: tokenizer protocol omitted explicit BOS"
+  },
+  {
+   "run": "runs/paper_vtok/20260915_133621_clutrr_gemma_smoke",
+   "reason": "two-step smoke test"
+  },
+  {
+   "run": "runs/paper_vtok/20260915_134256_gsm8k_qwen_data8192",
+   "reason": "startup failure before training; clean rerun recorded"
+  },
+  {
+   "run": "runs/paper_vtok/20260915_134256_cub_gemma_e2b_frozen",
+   "reason": "startup failure before training; clean rerun recorded"
+  },
+  {
+   "run": "runs/paper_vtok/20260915_141714_cub_gemma_e2b_frozen_rerun",
+   "reason": "superseded: one recovery block retained perplexity but failed the ordinary text-generation demonstration"
+  }
+ ]
+}

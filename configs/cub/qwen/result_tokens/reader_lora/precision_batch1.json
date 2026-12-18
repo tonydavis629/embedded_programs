@@ -1,0 +1,12 @@
+{
+ "mode": "standalone",
+ "device": "cuda:0",
+ "cpu_threads": 4,
+ "matmul_allow_tf32": false,
+ "reader_config": "configs/cub/qwen/train/space.json",
+ "reader_artifact": {
+  "path": "runs/cub/qwen/space/checkpoints/epoch_040.pt",
+  "sha256": "a5a6b41036409d69e7024ced5be28cd6e0ab62f84d50a0f6a5e7756f32cacdf9"
+ },
+ "output_dir": "records/cub/qwen/result_tokens/reader_lora/precision_batch1"
+}

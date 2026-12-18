@@ -1,0 +1,92 @@
+{
+ "step": 2048,
+ "active_operation": "final_evaluation",
+ "evaluation_seconds": 1.647435648366809,
+ "checkpoint_seconds": 3.047078799456358,
+ "checkpoints": [
+  {
+   "step": 0,
+   "path": "runs/clutrr/qwen/controls/best_reading_s2/checkpoints/step_0000000",
+   "seconds": 19.317195735871792,
+   "examples": 0,
+   "marks": [
+    "initial"
+   ]
+  },
+  {
+   "step": 32,
+   "path": "runs/clutrr/qwen/controls/best_reading_s2/checkpoints/step_0000032",
+   "seconds": 39.623426251113415,
+   "examples": 512,
+   "marks": [
+    "data_512"
+   ]
+  },
+  {
+   "step": 64,
+   "path": "runs/clutrr/qwen/controls/best_reading_s2/checkpoints/step_0000064",
+   "seconds": 52.01571590080857,
+   "examples": 1024,
+   "marks": [
+    "data_1024"
+   ]
+  },
+  {
+   "step": 128,
+   "path": "runs/clutrr/qwen/controls/best_reading_s2/checkpoints/step_0000128",
+   "seconds": 76.29186428897083,
+   "examples": 2048,
+   "marks": [
+    "data_2048"
+   ]
+  },
+  {
+   "step": 256,
+   "path": "runs/clutrr/qwen/controls/best_reading_s2/checkpoints/step_0000256",
+   "seconds": 118.75918759219348,
+   "examples": 4096,
+   "marks": [
+    "data_4096"
+   ]
+  },
+  {
+   "step": 512,
+   "path": "runs/clutrr/qwen/controls/best_reading_s2/checkpoints/step_0000512",
+   "seconds": 209.20184532925487,
+   "examples": 8192,
+   "marks": [
+    "data_8192"
+   ]
+  },
+  {
+   "step": 1024,
+   "path": "runs/clutrr/qwen/controls/best_reading_s2/checkpoints/step_0001024",
+   "seconds": 408.00890085846186,
+   "examples": 16384,
+   "marks": [
+    "data_16384"
+   ]
+  },
+  {
+   "step": 2048,
+   "path": "runs/clutrr/qwen/controls/best_reading_s2/checkpoints/step_0002048",
+   "seconds": 783.5304646454751,
+   "examples": 32768,
+   "marks": [
+    "data_32768",
+    "pilot_final"
+   ]
+  }
+ ],
+ "selection": [
+  {
+   "mark": "pilot_final",
+   "path": "runs/clutrr/qwen/controls/best_reading_s2/checkpoints/step_0002048",
+   "step": 2048,
+   "seconds": 783.5304646454751,
+   "validation_acc": 0.9765625
+  }
+ ],
+ "max_step_seconds": 3,
+ "operation_started_at": 1793985378.1481993
+}

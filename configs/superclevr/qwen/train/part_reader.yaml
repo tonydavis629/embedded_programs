@@ -1,0 +1,29 @@
+# Object-count shift: answer-only part head trained from scratch on the small-scene set (3-6 objects,
+# count answers 0-3) + extra small-scene part queries; evaluated on big (8-10 objects) and small test sets.
+name: superclevr_part_reader_small
+device: cuda:0
+seed: 0
+tag: [small, small_extra]
+test_tag: [big, small]
+dim: 256
+n_layers: 2
+batch_size: 64
+epochs: 6
+lr: 5.0e-4
+weight_decay: 0.01
+warmup_fraction: 0.02
+legal_conditioned: 0.0
+max_train_rows: null
+val_limit: 4000
+eval_every: 2000
+eval_batch: 32
+log_every: 50
+top_k_programs: 8
+cover: 16
+cover_min: 0.001
+program_head: runs/superclevr/qwen/program_head
+test: true
+output_root: runs/superclevr
+nll_floor: 0.001
+family_weights: {part_query: 1.0, part_equal: 1.5}
+factorized: true

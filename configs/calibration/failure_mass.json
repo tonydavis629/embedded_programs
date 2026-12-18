@@ -1,0 +1,20 @@
+{
+ "output_dir": "records/calibration/failure_mass",
+ "selected_512": "records/calibration/corp/clutrr.inputs.jsonl",
+ "selected_128": "records/calibration/brier/inputs/clutrr.jsonl",
+ "gold_csv": "data/clutrr/gen_train234_test2to10/test.csv",
+ "source_matrix": "configs/calibration/brier.json",
+ "belief_exports": {
+  "qwen": "runs/clutrr/qwen/controls/belief_export",
+  "gemma": "runs/clutrr/gemma/controls/belief_export"
+ },
+ "legal_event": "For independent edge labels A~product_i q_i, G(A)=the set of answers reachable by at least one fully legal binary bracketing; legal probability is Pr[G(A) nonempty]. Bracketings are not sampled uniformly.",
+ "probability_tolerance": 1e-07,
+ "max_assignments_per_question": 100000,
+ "bootstrap_replicates": 2000,
+ "seed": 20260924,
+ "question_counts": [
+  128,
+  512
+ ]
+}

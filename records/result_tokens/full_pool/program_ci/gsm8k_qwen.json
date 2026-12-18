@@ -1,0 +1,92 @@
+{
+ "metric_version": "emitted_result_v2",
+ "n": 1319,
+ "n_with_token": 1319,
+ "no_token_count": 0,
+ "groups": 1319,
+ "bootstrap_replicates": 2000,
+ "adherence_bootstrap_valid_replicates": 2000,
+ "adherence": {
+  "estimate": 0.9954510993176648,
+  "ci95": [
+   0.9916603487490523,
+   0.9984836997725549
+  ]
+ },
+ "direct_accuracy": {
+  "estimate": 0.025018953752843062,
+  "ci95": [
+   0.016679302501895376,
+   0.03411675511751327
+  ]
+ },
+ "audit": {
+  "published_task_accuracy": 0.024260803639120546,
+  "strict_adherence": {
+   "estimate": 0.9954510993176648,
+   "ci95": [
+    0.9916603487490523,
+    0.9984836997725549
+   ]
+  },
+  "accuracy_product": {
+   "estimate": 0.02415044365289255,
+   "ci95": [
+    0.024058476997702558,
+    0.024224016977044547
+   ]
+  },
+  "product_minus_direct": {
+   "estimate": -0.0008685100999505126,
+   "ci95": [
+    -0.009911591304782669,
+    0.007489534482035175
+   ]
+  },
+  "product_definition": "published task accuracy times historical strict adherence",
+  "product_direct_disagreement": false
+ },
+ "program_accuracy": {
+  "estimate": 0.025018953752843062,
+  "ci95": [
+   0.016679302501895376,
+   0.03411675511751327
+  ]
+ },
+ "frozen_generations": {
+  "path": "records/gsm8k/qwen/result_tokens/readback_test/generations.jsonl",
+  "sha256": "394b40d705fab5dfe94b22f7c4520500c7e8b201f837bad34c38ba5608087365"
+ },
+ "reference_artifact": {
+  "path": "data/shared/splits/gsm8k/test.answers.jsonl",
+  "sha256": "37333363ea67c3d765361b84587bba196df85e1c7084eb9b732aa3d96f92dc79"
+ },
+ "reference_diagnostics": {
+  "subset_program_accuracy": 0.025018953752843062,
+  "speaker_corrects_program_error": 0,
+  "speaker_harms_correct_program": 0,
+  "adherence_when_program_correct": 1.0,
+  "adherence_when_program_wrong": 0.995334370139969
+ },
+ "program_agreement_with_published": 0.9863532979529946,
+ "program_disagreement_ids": [
+  "gsm8k:dc6bcbbd0c50bbe19c9141b2",
+  "gsm8k:a7b741c3ca3c1f4c2df5f9cf",
+  "gsm8k:af7df9746058dfa147d1ae62",
+  "gsm8k:f0e1b573a1136f31c9703130",
+  "gsm8k:d782e6d5b8892242bb2584a0",
+  "gsm8k:a52730253ba2458cd8526f9f",
+  "gsm8k:498284229313eb76928203de",
+  "gsm8k:05088cfcedc0dbd2e3ecc58a",
+  "gsm8k:a66caa160014bcf95ca1509d",
+  "gsm8k:2437eeb1d7647ae7905cff39",
+  "gsm8k:3fe076f90ea4377535e9883b",
+  "gsm8k:1c18fd8578a4bff7e7626070",
+  "gsm8k:b7f29042a12964203e2e3f1b",
+  "gsm8k:64017e53b57ce211ba6994c0",
+  "gsm8k:7b7d6f8d16f23f0bf07945f3",
+  "gsm8k:1d61bf71cf60375b13233466",
+  "gsm8k:25861a85b219d31b483a83b7",
+  "gsm8k:3d727e449cd09071f49d7fd3"
+ ]
+}

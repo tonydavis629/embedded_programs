@@ -1,0 +1,62 @@
+\section{Full numeric results}
+\label{app:results_table}
+
+Table~\ref{tab:results} reports program accuracy and Brier scores. In Figures~\ref{fig:main_results}
+and~\ref{fig:domains}, the final SPACE accuracy is end-to-end: it scores the generated answer text. Appendix~\ref{app:protocol} defines the baselines, the equal-data and
+equal-clock budgets, the evaluation pools and the confidence conventions.
+
+\begin{table}[h]
+\centering
+\caption{Accuracy and multiclass Brier score (lower is better).
+Accuracy retains its original pools. Brier uses 128 shared Test questions per
+dataset, 8 independent tool-call samples per question for SFT/GRPO/zero-shot with a
+finite-sample correction, and SPACE's complete declared answer distribution. Failures are
+retained. Iso-data checkpoints have matched training presentations; iso-clock
+accuracy uses the matched training clock; for CUB-200 SFT it is the first saved SFT
+checkpoint after the live-reader SPACE training time (24\% / 27\% later, Qwen / Gemma), and CUB-200
+GRPO is at the clock of the earlier frozen-backbone reader (272.50 s / 385.46 s; Appendix~\ref{app:budget}).
+Iso-data cells are means of three seeds per method. $^{\dagger}$One run: the iso-clock columns, the GSM8K and SATBench text baselines, and the GSM8K and SATBench SPACE ID and Brier cells; zero-shot decoding is deterministic. $^{\ddagger}$No iso-data GRPO run on CUB-200.
+CLUTRR and Super-CLEVR Test are OOD.
+GSM8K SPACE Brier uses a disclosed full-distribution replay, not an exact reconstruction
+of the archived accuracy predictions. A dash marks an unevaluated or unavailable
+Brier cell.}
+\label{tab:results}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{llcccccccc}
+\toprule
+& & \multicolumn{4}{c}{Qwen3.5-4B} & \multicolumn{4}{c}{Gemma-4-E4B-it} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+& & \multicolumn{3}{c}{Iso-data} & Iso-clock$^{\dagger}$ & \multicolumn{3}{c}{Iso-data} & Iso-clock$^{\dagger}$ \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-6}\cmidrule(lr){7-9}\cmidrule(lr){10-10}
+Dataset & Method & ID$\uparrow$ & Test$\uparrow$ & Brier$\downarrow$ & Test$\uparrow$ & ID$\uparrow$ & Test$\uparrow$ & Brier$\downarrow$ & Test$\uparrow$ \\
+\midrule
+CLUTRR & SFT & \textbf{\rbSeedClutrrQwenSftIDMean} & \rbSeedClutrrQwenSftMean & \rbSeedClutrrQwenSftBrierMean & \approxClutrrQwenSftAcc & \rbSeedClutrrGemmaSftIDMean & \rbSeedClutrrGemmaSftMean & \rbSeedClutrrGemmaSftBrierMean & \approxClutrrGemmaSftAcc \\
+ & GRPO & \rbSeedClutrrQwenGrpoIDMean & \rbSeedClutrrQwenGrpoMean & \rbSeedClutrrQwenGrpoBrierMean & \approxClutrrQwenGrpoAcc & \rbSeedClutrrGemmaGrpoIDMean & \rbSeedClutrrGemmaGrpoMean & \rbSeedClutrrGemmaGrpoBrierMean & \approxClutrrGemmaGrpoAcc \\
+ & SPACE & \rbSeedClutrrQwenSpaceIDMean & \textbf{\rbSeedClutrrQwenSpaceMean} & \textbf{\rbSeedClutrrQwenSpaceBrierMean} & \textbf{\approxClutrrQwenSoftAcc} & \textbf{\rbSeedClutrrGemmaSpaceIDMean} & \textbf{\rbSeedClutrrGemmaSpaceMean} & \textbf{\rbSeedClutrrGemmaSpaceBrierMean} & \textbf{\approxClutrrGemmaSoftAcc} \\
+ & Zero-shot & \zeroShotNativeClutrrQwenIDAcc & \zeroShotNativeClutrrQwenOODAcc & 1.334 & --- & \zeroShotNativeClutrrGemmaIDAcc & \zeroShotNativeClutrrGemmaOODAcc & 0.781 & --- \\
+\midrule
+CUB-200 & SFT & \rbSeedCubQwenSftIDMean & \rbSeedCubQwenSftMean & \rbSeedCubQwenSftBrierMean & \approxCubQwenSftAcc & \rbSeedCubGemmaSftIDMean & \rbSeedCubGemmaSftMean & \rbSeedCubGemmaSftBrierMean & \approxCubGemmaSftAcc \\
+ & GRPO & --- & --- & ---$^{\ddagger}$ & \approxCubQwenGrpoAcc & --- & --- & ---$^{\ddagger}$ & \approxCubGemmaGrpoAcc \\
+ & SPACE & \textbf{\rbSeedCubQwenSpaceIDMean} & \textbf{\rbSeedCubQwenSpaceMean} & \textbf{\rbSeedCubQwenSpaceBrierMean} & \textbf{\approxCubQwenSoftAcc} & \textbf{\rbSeedCubGemmaSpaceIDMean} & \textbf{\rbSeedCubGemmaSpaceMean} & \textbf{\rbSeedCubGemmaSpaceBrierMean} & \textbf{\approxCubGemmaSoftAcc} \\
+ & Zero-shot & \zeroShotNativeCubQwenIDAcc & \zeroShotNativeCubQwenAcc & 1.036 & --- & \zeroShotNativeCubGemmaIDAcc & \zeroShotNativeCubGemmaAcc & 1.427 & --- \\
+\midrule
+Super-CLEVR & SFT & \textbf{\rbSeedSuperclevrQwenSftIDMean} & \textbf{\rbSeedSuperclevrQwenSftMean} & \textbf{\rbSeedSuperclevrQwenSftBrierMean} & \approxSuperclevrQwenSftAcc & \textbf{\rbSeedSuperclevrGemmaSftIDMean} & \rbSeedSuperclevrGemmaSftMean & \textbf{\rbSeedSuperclevrGemmaSftBrierMean} & \approxSuperclevrGemmaSftAcc \\
+ & GRPO & \rbSeedSuperclevrQwenGrpoIDMean & \rbSeedSuperclevrQwenGrpoMean & \rbSeedSuperclevrQwenGrpoBrierMean & \approxSuperclevrQwenGrpoAcc & \rbSeedSuperclevrGemmaGrpoIDMean & \rbSeedSuperclevrGemmaGrpoMean & \rbSeedSuperclevrGemmaGrpoBrierMean & \approxSuperclevrGemmaGrpoAcc \\
+ & SPACE & \rbSeedSuperclevrQwenSpaceIDMean & \rbSeedSuperclevrQwenSpaceMean & \rbSeedSuperclevrQwenSpaceBrierMean & \textbf{\approxSuperclevrQwenSoftAcc} & \rbSeedSuperclevrGemmaSpaceIDMean & \textbf{\rbSeedSuperclevrGemmaSpaceMean} & \rbSeedSuperclevrGemmaSpaceBrierMean & \textbf{\approxSuperclevrGemmaSoftAcc} \\
+ & Zero-shot & \zeroShotNativeSuperclevrQwenIDAcc & \zeroShotNativeSuperclevrQwenOODAcc & 1.766 & --- & \zeroShotNativeSuperclevrGemmaIDAcc & \zeroShotNativeSuperclevrGemmaOODAcc & 1.739 & --- \\
+\midrule
+GSM8K & SFT$^{\dagger}$ & \onePassGsmQwenSftIDAcc & \onePassGsmQwenSftAcc & 0.461 & \approxGsmQwenSftAcc & \onePassGsmGemmaSftIDAcc & \onePassGsmGemmaSftAcc & 0.484 & \textbf{\approxGsmGemmaSftAcc} \\
+ & GRPO$^{\dagger}$ & \textbf{\onePassGsmQwenGrpoIDAcc} & \textbf{\onePassGsmQwenGrpoAcc} & \textbf{0.218} & \textbf{\approxGsmQwenGrpoAcc} & \textbf{\onePassGsmGemmaGrpoIDAcc} & \textbf{\onePassGsmGemmaGrpoAcc} & \textbf{0.326} & \approxGsmGemmaGrpoAcc \\
+ & SPACE & \onePassGsmQwenSoftIDAcc$^{\dagger}$ & 0.025 & 1.058$^{\dagger}$ & \approxGsmQwenSoftAcc & \onePassGsmGemmaSoftIDAcc$^{\dagger}$ & 0.024 & 1.067$^{\dagger}$ & \approxGsmGemmaSoftAcc \\
+ & Zero-shot & \zeroShotNativeGsmQwenIDAcc & \zeroShotNativeGsmQwenAcc & 0.427 & --- & \zeroShotNativeGsmGemmaIDAcc & \zeroShotNativeGsmGemmaAcc & 1.571 & --- \\
+\midrule
+SATBench & SFT$^{\dagger}$ & \textbf{\onePassSatQwenSftIDAcc} & \textbf{\onePassSatQwenSftAcc} & 0.085 & \textbf{\approxSatQwenSftAcc} & \textbf{\onePassSatGemmaSftIDAcc} & \textbf{\onePassSatGemmaSftAcc} & \textbf{0.294} & \textbf{\approxSatGemmaSftAcc} \\
+ & GRPO$^{\dagger}$ & \textbf{\onePassSatQwenGrpoIDAcc} & \onePassSatQwenGrpoAcc & \textbf{0.058} & \approxSatQwenGrpoAcc & \onePassSatGemmaGrpoIDAcc & \onePassSatGemmaGrpoAcc & 0.369 & \approxSatGemmaGrpoAcc \\
+ & SPACE & \onePassSatQwenSoftIDAcc$^{\dagger}$ & 0.498 & 1.047$^{\dagger}$ & \approxSatQwenSoftAcc & \onePassSatGemmaSoftIDAcc$^{\dagger}$ & 0.498 & 1.047$^{\dagger}$ & \approxSatGemmaSoftAcc \\
+ & Zero-shot & \zeroShotNativeSatQwenIDAcc & \zeroShotNativeSatQwenAcc & 0.357 & --- & \zeroShotNativeSatGemmaIDAcc & \zeroShotNativeSatGemmaAcc & 0.634 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+

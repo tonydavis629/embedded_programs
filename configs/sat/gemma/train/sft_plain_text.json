@@ -1,0 +1,70 @@
+{
+ "task": "sat",
+ "method": "SFT",
+ "phase": "final",
+ "backbone": "gemma",
+ "device": "cuda:1",
+ "seed": 20260601,
+ "supervision": {
+  "answers": false,
+  "program": "direct",
+  "program_sources": [
+   "SAT train raw.readable coordinate clauses; same source as SPACE extractor targets"
+  ],
+  "inherited": []
+ },
+ "manifest": "data/sat/training_pool/gemma/sat/manifest.json",
+ "example_order": {
+  "path": "data/sat/training_pool/gemma/example_order.json",
+  "sha256": "3d0cbe685afe5c1c7cbf1d2e88bd2ccbb2c598d866ee31d79a963dc960cfdc4a"
+ },
+ "output_dir": "runs/sat/gemma/sft_plain_text",
+ "cap_seconds": 172800,
+ "learning_rate": 0.0001,
+ "lora_rank": 16,
+ "lora_alpha": 32,
+ "batch_size": 8,
+ "micro_batch": 1,
+ "gen_batch": 8,
+ "eval_batch": 8,
+ "validation_limit": 128,
+ "max_steps": 4845,
+ "max_new": 4096,
+ "response_prefix": "<SAT_PROGRAM>\n",
+ "stop_strings": [
+  "</SAT_PROGRAM>"
+ ],
+ "sat_tool": {
+  "n_max": 130,
+  "m_max": 130,
+  "k_max": 9,
+  "d_max": 5,
+  "solver_steps": 31,
+  "max_program_bytes": 32768,
+  "max_line_bytes": 256,
+  "execution_batch": 8
+ },
+ "max_gradient_tokens": 4096,
+ "gradient_checkpointing": true,
+ "time_schedule": false,
+ "data_marks": [
+  12917,
+  25834,
+  38751
+ ],
+ "evaluate_final": false,
+ "cpu_threads": 4,
+ "upstream_seconds": 0,
+ "base_identity": {
+  "path": "data/shared/base_identity/gemma.json",
+  "sha256": "913a151e5487a1c4cb2ca01fbc35a4050fb5d5e43114df8471a21f2a24e1a7dd"
+ },
+ "protocol_version": "sat_shared_coordinate_program_v1",
+ "training_allocation_presentations": 38751,
+ "space_selected_checkpoint_presentations": 38751,
+ "selection_note": "All methods receive the same three passes and example order. Existing SPACE checkpoint was selected by development program extraction accuracy; new text baselines report final weights. Qwen SPACE selected step is unrecorded. This matches full training allocation, not selected-weight exposure or selection criteria.",
+ "pilot_presentation_cost": 32,
+ "pilot_wall_seconds": 165.8757724845782,
+ "pilot_training_seconds": 9.385674057528377,
+ "training_time_extrapolation_seconds": 11368.397702181246
+}

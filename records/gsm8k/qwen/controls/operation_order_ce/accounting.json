@@ -1,0 +1,74 @@
+{
+ "step": 512,
+ "active_operation": null,
+ "evaluation_seconds": 27.877639228478074,
+ "checkpoint_seconds": 3.4954337794333696,
+ "checkpoints": [
+  {
+   "step": 0,
+   "path": "runs/gsm8k/qwen/controls/operation_order_ce/checkpoints/step_0000000",
+   "seconds": 18.092540077865124,
+   "examples": 0,
+   "marks": [
+    "initial"
+   ]
+  },
+  {
+   "step": 32,
+   "path": "runs/gsm8k/qwen/controls/operation_order_ce/checkpoints/step_0000032",
+   "seconds": 30.37468519434333,
+   "examples": 512,
+   "marks": [
+    "data_512"
+   ]
+  },
+  {
+   "step": 64,
+   "path": "runs/gsm8k/qwen/controls/operation_order_ce/checkpoints/step_0000064",
+   "seconds": 40.74228097498417,
+   "examples": 1024,
+   "marks": [
+    "data_1024"
+   ]
+  },
+  {
+   "step": 128,
+   "path": "runs/gsm8k/qwen/controls/operation_order_ce/checkpoints/step_0000128",
+   "seconds": 60.92760610207915,
+   "examples": 2048,
+   "marks": [
+    "data_2048"
+   ]
+  },
+  {
+   "step": 256,
+   "path": "runs/gsm8k/qwen/controls/operation_order_ce/checkpoints/step_0000256",
+   "seconds": 101.5209353081882,
+   "examples": 4096,
+   "marks": [
+    "data_4096"
+   ]
+  },
+  {
+   "step": 512,
+   "path": "runs/gsm8k/qwen/controls/operation_order_ce/checkpoints/step_0000512",
+   "seconds": 180.75201905705035,
+   "examples": 8192,
+   "marks": [
+    "data_8192",
+    "pilot_final"
+   ]
+  }
+ ],
+ "selection": [
+  {
+   "mark": "pilot_final",
+   "path": "runs/gsm8k/qwen/controls/operation_order_ce/checkpoints/step_0000512",
+   "step": 512,
+   "seconds": 180.75201905705035,
+   "validation_acc": 0.0078125
+  }
+ ],
+ "max_step_seconds": 3,
+ "operation_started_at": null
+}

@@ -1,0 +1,198 @@
+{
+ "status": "complete",
+ "config": {
+  "task": "cub",
+  "backbone": "gemma",
+  "reader_artifact": {
+   "path": "runs/cub/gemma/controls/frozen_reader/checkpoints/epoch_040.pt",
+   "sha256": "aa3de2f92c87d7e7071c855d0d2683af637694dd82cc4217557753ef955870e5"
+  },
+  "base_identity": {
+   "path": "data/shared/base_identity/gemma.json",
+   "sha256": "913a151e5487a1c4cb2ca01fbc35a4050fb5d5e43114df8471a21f2a24e1a7dd"
+  },
+  "base_content_sha256": "0ff049d84f71ac3fba4c17cadd0ab9b1602a2df7f859848b145b7afbbf9e1448",
+  "manifest": "data/cub/training_pool/cub/manifest.json",
+  "evaluation_split": "test",
+  "minimum_length": 0,
+  "published_accuracy": 0.7573351743182603,
+  "published_predictions": {
+   "path": "runs/cub/gemma/controls/frozen_reader_eval/test.predictions.jsonl",
+   "sha256": "d4037beb3765599f09f3d303a428a55be25ef22a5ce6bad712e15fd2b23a0bc3"
+  },
+  "sample_artifact": {
+   "path": "records/result_tokens/end_to_end/cub_gemma/test_sample.json",
+   "sha256": "cd3186dc5dc246eb85989e194fb15e942b33fb99fffb49bd6cefb51bf04b4efb"
+  },
+  "device": "cuda:2",
+  "cpu_threads": 4,
+  "selection": {
+   "run": "runs/cub/gemma/result_tokens/readback_r3",
+   "validation_adherence": 0.991652754590985,
+   "validation_n": 599,
+   "validation_result_n": 599,
+   "validation_no_token_count": 0,
+   "metric_version": "emitted_result_v2",
+   "validation_artifact": "records/cub/gemma/result_tokens/readback_validation/summary.json",
+   "validation_sha256": "74dc77efe69c9a8f38822cdbfa0af1cf64a03954e95759cbd44a84bb62c3dae7",
+   "speaker_sha256": "91d42811816421f45b9bb71cb2dada244072b87ac1a7667744366e18ac890059",
+   "frozen_at_utc": "2026-09-24T17:56:58.067561+00:00"
+  },
+  "examples": 2000,
+  "pool": 1000000,
+  "hash_sample": true,
+  "seed": "aa3de2f92c87d7e7071c855d0d2683af637694dd82cc4217557753ef955870e5",
+  "bootstrap_seed": 2856182521,
+  "bootstrap_replicates": 2000,
+  "max_new_tokens": 32,
+  "output_dir": "records/cub/gemma/result_tokens/readback_test",
+  "config_path": "configs/cub/gemma/result_tokens/readback_test.json"
+ },
+ "selection": {
+  "run": "runs/cub/gemma/result_tokens/readback_r3",
+  "validation_adherence": 0.991652754590985,
+  "validation_n": 599,
+  "validation_result_n": 599,
+  "validation_no_token_count": 0,
+  "metric_version": "emitted_result_v2",
+  "validation_artifact": "records/cub/gemma/result_tokens/readback_validation/summary.json",
+  "validation_sha256": "74dc77efe69c9a8f38822cdbfa0af1cf64a03954e95759cbd44a84bb62c3dae7",
+  "speaker_sha256": "91d42811816421f45b9bb71cb2dada244072b87ac1a7667744366e18ac890059",
+  "frozen_at_utc": "2026-09-24T17:56:58.067561+00:00"
+ },
+ "metrics": {
+  "metric_version": "emitted_result_v2",
+  "n": 2000,
+  "n_with_token": 2000,
+  "no_token_count": 0,
+  "groups": 2000,
+  "bootstrap_replicates": 2000,
+  "adherence_bootstrap_valid_replicates": 2000,
+  "adherence": {
+   "estimate": 0.9905,
+   "ci95": [
+    0.9855,
+    0.9945
+   ]
+  },
+  "direct_accuracy": {
+   "estimate": 0.756,
+   "ci95": [
+    0.7364875000000001,
+    0.775
+   ]
+  },
+  "audit": {
+   "published_task_accuracy": 0.7573351743182603,
+   "strict_adherence": {
+    "estimate": 0.9905,
+    "ci95": [
+     0.9855,
+     0.9945
+    ]
+   },
+   "accuracy_product": {
+    "estimate": 0.7501404901622368,
+    "ci95": [
+     0.7463538142906455,
+     0.7531698308595098
+    ]
+   },
+   "product_minus_direct": {
+    "estimate": -0.005859509837763177,
+    "ci95": [
+     -0.024772117707973745,
+     0.01403952795995854
+    ]
+   },
+   "product_definition": "published task accuracy times historical strict adherence",
+   "product_direct_disagreement": false
+  },
+  "frozen_generations": {
+   "path": "records/cub/gemma/result_tokens/readback_test/generations.jsonl",
+   "sha256": "6afc12a2e74063cf58f5947df91ef87fa8e4baa09872bb3e97676d38d32ec14e"
+  },
+  "reference_artifact": {
+   "path": "data/cub/training_pool/cub/test.answers.jsonl",
+   "sha256": "b8c815d16081f3c44e2b13b8afa42aacd267cde13c7152fdf806b9ae6f54c3ed"
+  },
+  "reference_diagnostics": {
+   "subset_program_accuracy": 0.754,
+   "speaker_corrects_program_error": 7,
+   "speaker_harms_correct_program": 3,
+   "adherence_when_program_correct": 0.9980106100795756,
+   "adherence_when_program_wrong": 0.967479674796748
+  },
+  "program_agreement_with_published": 0.9895,
+  "program_disagreement_ids": [
+   "3195",
+   "3622",
+   "4345",
+   "2818",
+   "1875",
+   "2780",
+   "5679",
+   "3377",
+   "1649",
+   "4909",
+   "2093",
+   "1354",
+   "4030",
+   "4934",
+   "1845",
+   "5173",
+   "5199",
+   "2434",
+   "635",
+   "1994",
+   "5648"
+  ]
+ },
+ "generation_seconds": 596.1727154189721,
+ "language_development": {
+  "perplexity": 11.553875262165773,
+  "mean_nll": 2.4470209012272086,
+  "total_nll": 50839.306243896484,
+  "scored_tokens": 20776
+ },
+ "language_protocol": {
+  "dataset": "WikiText-103 raw v1",
+  "arrow_root": "data/hf/datasets/wikitext/wikitext-103-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3",
+  "selection": "first nonempty paragraphs with at least 200 stripped characters, in source order",
+  "min_characters": 200,
+  "validation_paragraphs": 128,
+  "test_paragraphs": 128,
+  "train_paragraphs": 4096,
+  "max_length": 512,
+  "sequence_format": "Native special tokens plus explicit BOS when bos_token_id is defined but absent; fresh paragraph context; right padding excluded",
+  "threshold_split": "validation",
+  "final_split": "test"
+ },
+ "reader_artifact": {
+  "path": "runs/cub/gemma/controls/frozen_reader/checkpoints/epoch_040.pt",
+  "sha256": "aa3de2f92c87d7e7071c855d0d2683af637694dd82cc4217557753ef955870e5"
+ },
+ "base_identity": {
+  "status": "verified",
+  "root": "models/gemma4_e4b_it",
+  "content_sha256": "0ff049d84f71ac3fba4c17cadd0ab9b1602a2df7f859848b145b7afbbf9e1448",
+  "manifest": {
+   "path": "data/shared/base_identity/gemma.json",
+   "sha256": "913a151e5487a1c4cb2ca01fbc35a4050fb5d5e43114df8471a21f2a24e1a7dd"
+  },
+  "observed_at": "2026-09-15T00:51:11.430805+00:00",
+  "checked_at": "2026-09-24T17:57:04.908872+00:00",
+  "verification": "snapshot SHA256 plus unchanged file set, resolved targets, sizes, inodes, mtime and ctime"
+ },
+ "generation_source": {
+  "path": "records/cub/gemma/result_tokens/readback_test/generation_source.json",
+  "sha256": "135020c6d6e9db732a6a1246e1ee00ccf2a39dcce8a0695409111b62ced76544"
+ },
+ "source_snapshot_note": "source_sha256 records files at audit time; generation_source, when present, was captured before generation.",
+ "source_sha256": {
+  "scripts/eval/result_tokens/end_to_end.py": "caf3054df0febfeaf3ed3a46699968caef4f48f17c8b422e33c0890b460a30c4",
+  "scripts/eval/result_tokens/adherence.py": "f466bfa5d77d4b3fba4f18d44c074f8849eb798effafaa0f409387b5afac937e",
+  "scripts/eval/result_tokens/end_to_end_audit.py": "cf60f6d87feb2b25c47fc1b94e5894596d8d58f2659ebb6186be89144dcd8d48",
+  "embedded_programs/result_tokens/end_to_end.py": "9ec0b572bf8ae3e37e8bb66c6a9a9bda29e1412bf26475562175250db1c3beec"
+ }
+}

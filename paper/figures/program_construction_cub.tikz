@@ -1,0 +1,94 @@
+\begin{tikzpicture}[x=1cm, y=1cm,
+  tiny/.style={font=\fontsize{6}{7}\selectfont\sffamily, inner sep=1pt},
+  lab/.style={font=\scriptsize\sffamily, inner sep=1pt},
+  chip/.style={blk, font=\scriptsize\sffamily, align=center, text width=25mm, inner sep=2pt, minimum height=5mm},
+  learned/.style={chip, fill=cHead, draw=cHeadb},
+  fixed/.style={chip, fill=cSolver!60, draw=cSolverb},
+  tensor/.style={draw=cDatab, fill=cData, line width=0.4pt},
+  flow/.style={arr, cSolverb},
+  stepl/.style={font=\footnotesize\sffamily\bfseries, align=left, anchor=south west, inner sep=1pt},
+  badge/.style={circle, fill=black, text=white, font=\fontsize{6}{7}\selectfont\sffamily\bfseries, inner sep=1.2pt},
+  every node/.style={inner sep=1pt}]
+
+  \newcommand{\grow}[4]{%
+    \node[tiny, anchor=east, text=black!70] at (-0.06,{-0.3*#1-0.15}) {#2};
+    \foreach [count=\i] \s in {#4} {%
+      \ifnum\s=0 \else \ifnum\s<16 \fill[cDatab!35] ({0.5*\i-0.5},{-0.3*#1-0.3}) rectangle ++(0.5,0.3);
+      \else \fill[#3!\s] ({0.5*\i-0.5},{-0.3*#1-0.3}) rectangle ++(0.5,0.3); \fi\fi
+      \draw[cDatab!60, line width=0.3pt] ({0.5*\i-0.5},{-0.3*#1-0.3}) rectangle ++(0.5,0.3);}
+    \node[tiny] at (4.00+0.2,{-0.3*#1-0.15}) {$\cdots$};}
+  \newcommand{\gdots}{\node[tiny, anchor=west, text=black!70] at (0.05,-1.36) {$\vdots$\ \ more features};}
+
+  \begin{scope}[on background layer]
+    \node[grp, draw=cHeadb, fit={(-0.25,-0.75) (2.65,6.1)}] {};
+    \node[grp, fit={(2.8,-0.75) (12.800,3.82)}] {};
+  \end{scope}
+  \node[grplab, text=cHeadb, anchor=north west] at (-0.2,6.07) {adapter (learned)};
+  \node[grplab, anchor=south east] at (12.750,-0.72) {differentiable bird identifier (fixed)};
+
+  \node[stepl, text width=36mm] at (-4.9,6.35) {1. Adapter reads the\\ LLM hidden state};
+  \node[inner sep=0] (img) at (-3.4,4.7) {\includegraphics[width=27mm]{figures/cub_9412.jpg}};
+  \node[llm, font=\scriptsize\sffamily, text width=25mm, minimum height=11mm] (bb) at (-3.4,2.3) {LLM backbone\\[-1pt]{\tiny lower layers}};
+  \node[learned, anchor=south] (xa) at (1.2,0.0) {cross-attention\\[-1pt]{\tiny one learned query per feature}};
+  \node[learned, anchor=south] (sa) at (1.2,2.35) {self-attention\\[-1pt]{\tiny features share evidence}};
+  \node[learned, anchor=south] (pr) at (1.2,4.7) {linear + softmax\\[-1pt]{\tiny one per feature}};
+  \node[tensor, minimum width=24mm, minimum height=6mm, inner sep=0, anchor=east] (hs) at (xa.west -| -2.2,0) {};
+  \foreach \f in {0.25,0.5,0.75} {\draw[cDatab!60, line width=0.3pt] ($(hs.south west)!\f!(hs.north west)$) -- ($(hs.south east)!\f!(hs.north east)$);}
+  \node[lab, anchor=north] (hsl) at ($(hs.south)+(0,-0.08)$) {hidden state};
+  \node[tiny, anchor=north] at ($(hsl.south)+(0,-0.04)$) {one vector per image token};
+  \draw[arr] (img) -- (bb);
+  \draw[arr, cLLMb] (bb) -- (hs);
+  \draw[arr, cLLMb] (hs.east) -- node[badge, pos=0.45] {1} (xa.west);
+  \draw[arr] (xa) -- (sa);
+  \draw[arr] (sa) -- (pr);
+
+  \node[stepl, text width=60mm] at (3.3,6.85) {2. Adapter generates a belief\\ about the program inputs};
+  \begin{scope}[shift={(4.4,5.6)}]
+    \node[tiny, anchor=south east, text=black!70] at (-0.06,0.03) {feature \textbackslash\ color};
+    \node[tiny, anchor=south west, rotate=40] at (0.12,0.03) {purple}; \node[tiny, anchor=south west, rotate=40] at (0.62,0.03) {grey}; \node[tiny, anchor=south west, rotate=40] at (1.12,0.03) {yellow}; \node[tiny, anchor=south west, rotate=40] at (1.62,0.03) {olive}; \node[tiny, anchor=south west, rotate=40] at (2.12,0.03) {orange}; \node[tiny, anchor=south west, rotate=40] at (2.62,0.03) {black}; \node[tiny, anchor=south west, rotate=40] at (3.12,0.03) {white}; \node[tiny, anchor=south west, rotate=40] at (3.62,0.03) {red};
+    \grow{0}{wing}{cHeadb}{0, 0, 26, 35, 0, 24, 0, 46}
+    \grow{1}{upper tail}{cHeadb}{0, 59, 36, 0, 0, 22, 24, 0}
+    \grow{2}{under tail}{cHeadb}{0, 0, 40, 0, 0, 0, 61, 19}
+    \grow{3}{bill}{cHeadb}{50, 0, 0, 0, 52, 19, 0, 0}
+    \gdots
+  \end{scope}
+  \draw[arr] (pr.east) -- node[badge, pos=0.4] {2} (pr.east -| 3.3,0);
+
+  \begin{scope}[shift={(4.4,3.3)}]
+    \node[tiny, anchor=south west, text=cSolverb] at (0,0.04) {Blue-winged Warbler};
+    \grow{0}{wing}{cSolverb}{15, 70, 67, 49, 15, 63, 62, 35}
+    \grow{1}{upper tail}{cSolverb}{15, 71, 68, 15, 15, 65, 50, 15}
+    \grow{2}{under tail}{cSolverb}{15, 70, 66, 15, 15, 65, 63, 15}
+    \grow{3}{bill}{cSolverb}{42, 62, 51, 15, 15, 76, 42, 15}
+  \end{scope}
+  \begin{scope}[shift={(4.4,1.35)}]
+    \node[tiny, anchor=south west, text=cSolverb] at (0,0.04) {Prothonotary Warbler};
+    \grow{0}{wing}{cSolverb}{38, 69, 68, 51, 15, 67, 50, 15}
+    \grow{1}{upper tail}{cSolverb}{15, 73, 37, 43, 15, 70, 54, 15}
+    \grow{2}{under tail}{cSolverb}{15, 71, 42, 32, 15, 71, 67, 15}
+    \grow{3}{bill}{cSolverb}{15, 65, 15, 15, 41, 76, 15, 15}
+  \end{scope}
+  \draw[decorate, decoration={brace, amplitude=3pt}, cSolverb, line width=0.5pt] (3.15,-0.1) -- (3.15,3.55);
+  \node[tiny, text=cSolverb, rotate=90, anchor=south] at (3.02,1.72) {species--feature table};
+  \node[tiny, text=cSolverb, anchor=west] at (4.4,-0.4) {$\vdots$\ \ more species};
+
+  \node[stepl, text width=70mm] at (9.600,4.0) {3. Differentiable bird identifier tool executes\\ the belief and outputs $P(\text{species})$};
+  \draw[flow, -] (8.80,5.0) -- (9.250,5.0) -- node[badge, pos=0.22] {3} (9.250,0.75);
+  \foreach \y/\s in {2.7/70, 0.75/35} {%
+    \draw[cSolverb, line width=0.7pt] (8.80,\y) -- (9.090,\y);
+    \node[circle, draw=cSolverb, fill=white, line width=0.6pt, inner sep=0.6pt, font=\tiny] (o) at (9.250,\y) {$\times$};
+    \draw[flow] (o.east) -- (10.150,\y);
+    \draw[tensor, fill=cSolverb!\s] (10.150,\y-0.14) rectangle ++(0.85,0.3);
+    \draw[flow] (11.000,\y) -- (11.400,\y);}
+  \node[tiny, anchor=south, text=cSolverb] at (10.575,2.92) {species score};
+  \node[tiny] at (10.575,0.05) {$\vdots$};
+  \node[fixed, text width=10mm, minimum height=25mm, anchor=west] (sm) at (11.400,1.725) {softmax};
+
+  \foreach \y/\v/\n in {2.7/0.60/Blue-winged Warbler, 0.75/0.24/Prothonotary Warbler} {%
+    \draw[flow] (sm.east |- 0,\y) -- (13.100,\y);
+    \draw[cDatab, line width=0.4pt] (13.150,\y-0.2) -- (13.150,\y+0.2);
+    \fill[cSolverb] (13.170,\y-0.1) rectangle ++({2.6*\v},0.2);
+    \node[tiny, anchor=south west] at (13.170,\y+0.12) {\n};}
+  \node[lab, text=cSolverb, anchor=south west] at (13.000,3.25) {$P(\text{species})$};
+  \node[tiny] at (13.450,0.05) {$\vdots$};
+\end{tikzpicture}

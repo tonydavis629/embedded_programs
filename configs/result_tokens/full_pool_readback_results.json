@@ -1,0 +1,62 @@
+{
+ "timestamp": "20260925_170800",
+ "output_dir": "records/result_tokens/full_pool",
+ "original_summary": "records/result_tokens/full_pool/adopted_selection_master.json",
+ "cells": [
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "evaluation_summary": "records/superclevr/gemma/result_tokens/readback_test_full_pool/full/summary.json",
+   "path_map": {
+    "runs/spoken_full_pool/20260925_154556/returned/outputs": "runs/spoken_full_pool/20260925_154556/returned/outputs"
+   }
+  },
+  {
+   "task": "cub",
+   "backbone": "qwen",
+   "evaluation_summary": "records/cub/qwen/result_tokens/reader_lora/readback_test/full/summary.json"
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "evaluation_summary": "records/superclevr/qwen/result_tokens/readback_test_full_pool/full/summary.json"
+  },
+  {
+   "task": "cub",
+   "backbone": "gemma",
+   "evaluation_summary": "records/cub/gemma/result_tokens/reader_lora/readback_test/full/summary.json"
+  },
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "evaluation_summary": "records/clutrr/qwen/result_tokens/readback_test/summary.json"
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "evaluation_summary": "records/clutrr/gemma/result_tokens/readback_test/summary.json"
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "evaluation_summary": "records/gsm8k/qwen/result_tokens/readback_test/summary.json"
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "evaluation_summary": "records/gsm8k/gemma/result_tokens/readback_test/summary.json"
+  },
+  {
+   "task": "sat",
+   "backbone": "qwen",
+   "evaluation_summary": "records/sat/qwen/result_tokens/readback_test/summary.json"
+  },
+  {
+   "task": "sat",
+   "backbone": "gemma",
+   "evaluation_summary": "records/sat/gemma/result_tokens/readback_test/summary.json"
+  }
+ ],
+ "config_path": "configs/result_tokens/spoken_full_pool_results.json",
+ "return_verification": "records/result_tokens/spoken_full_pool/returned_verification.json"
+}

@@ -1,0 +1,205 @@
+{
+ "job": {
+  "key": "superclevr_gemma_SFT",
+  "task": "superclevr",
+  "backbone": "gemma",
+  "method": "SFT",
+  "source_summary": "runs/superclevr/gemma/eval/sft/summary.json",
+  "training_config": {
+   "task": "superclevr",
+   "method": "SFT",
+   "phase": "final",
+   "backbone": "gemma",
+   "seed": 0,
+   "device": "cuda:1",
+   "supervision": {
+    "answers": false,
+    "program": "direct",
+    "program_sources": [
+     "Frozen training reference programs and geometrically matched part labels in data/superclevr/fresh_arguments/manifest.json"
+    ],
+    "inherited": []
+   },
+   "manifest": "data/superclevr/fresh_arguments/manifest.json",
+   "public_grammar": "data/superclevr/public_grammar/manifest.json",
+   "input_audit": "data/superclevr/frozen_inputs/input_audit.json",
+   "output_dir": "runs/superclevr/gemma/sft",
+   "cap_seconds": 345600,
+   "learning_rate": 0.0001,
+   "lora_rank": 16,
+   "lora_alpha": 32,
+   "image_scale": 2,
+   "gradient_checkpointing": true,
+   "protocol_version": "superclevr_multimodal_text_public_grammar_v2",
+   "base_identity": {
+    "path": "data/shared/base_identity/gemma.json",
+    "sha256": "cacf3ceb1cba66cb5929d80dd237441b9809f052f3ab9d1c466797d554fd7419"
+   },
+   "max_steps": 1024,
+   "batch_size": 8,
+   "micro_batch": 1,
+   "eval_batch": 8,
+   "validation_limit": 128,
+   "data_marks": [
+    512,
+    1024,
+    2048,
+    4096,
+    8192
+   ],
+   "evaluate_final": false,
+   "upstream_seconds": 0,
+   "accounting_note": "This pilot records only its own load/train/evaluation work. Shared preprocessing has already run and is reported separately; each final standalone system must charge its full required construction cost.",
+   "standalone_upstream_seconds_for_final": 22378.300459533,
+   "max_new": 1024,
+   "gen_batch": 16,
+   "G": 8,
+   "temperature": 1.0,
+   "w_kl": 0.01,
+   "equal_data_target": 8192,
+   "time_schedule": false,
+   "checkpoint_selection": "Exact 8192 question presentations, seed zero, no test or development checkpoint selection.",
+   "equal_data_design": "All three methods will train for 8192 presentations from the same seeded stream of the 64000-question restricted pool. This is a data-efficiency regime, not a full pass through the pool. Horizon fixed from availability and throughput before final test evaluation; no score-based choice.",
+   "native_tool": {
+    "mode": "call",
+    "max_new": 1024
+   },
+   "clock_marks": [
+    1417.6218865108676
+   ],
+   "native_rerun": {
+    "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count",
+    "overrides": {
+     "backbone": "gemma"
+    }
+   },
+   "stop_after_presentations": 8192,
+   "config_path": "configs/superclevr/gemma/train/sft.json",
+   "resume": false
+  },
+  "checkpoint": {
+   "step": 1024,
+   "examples": 8192,
+   "path": "runs/superclevr/gemma/sft/checkpoints/step_0001024"
+  },
+  "weights_sha256": "4ce61ccf12a903309289bd7fb53f9dae6b2a5905c6a10ca8a8deab0fffafd4e2",
+  "inputs": {
+   "path": "records/calibration/corp/superclevr_gemma_SFT/inputs.jsonl",
+   "sha256": "86f43eb76371cdb3a6ce1ca6fdf40e60adc35d727e6da6c97f471fb0975bdabc"
+  },
+  "answers": "data/shared/splits/superclevr/test_big.answers.jsonl",
+  "split": "test_big",
+  "generation_batch": 8,
+  "output_dir": "records/calibration/corp/superclevr_gemma_SFT"
+ },
+ "status": "complete",
+ "samples_per_question": 8,
+ "seed": 3350712546,
+ "seconds": 10519.219611896202,
+ "prompt_sha256": "bcb128d1506557b6de8701b0b1d9d3158537f8f71bf21ab918bcf9d3fa22e8e6",
+ "attempted_batches": [
+  16
+ ],
+ "environment": {
+  "torch": "2.10.0+cu128",
+  "verified_base_identity": {
+   "status": "verified",
+   "root": "models/gemma4_e4b_it",
+   "content_sha256": "0ff049d84f71ac3fba4c17cadd0ab9b1602a2df7f859848b145b7afbbf9e1448",
+   "manifest": {
+    "path": "data/shared/base_identity/gemma.json",
+    "sha256": "ebd5c4db03e7fe87c41d0a45f6ff329a99bdf4e49459ea075c7402306073cf5f"
+   },
+   "observed_at": "2026-09-23T02:08:15.784810+00:00",
+   "checked_at": "2026-09-23T16:13:30.207764+00:00",
+   "verification": "snapshot SHA256 plus unchanged file set, resolved targets, sizes, inodes, mtime and ctime"
+  },
+  "generation_config": {
+   "max_length": null,
+   "max_new_tokens": null,
+   "min_length": null,
+   "min_new_tokens": null,
+   "early_stopping": null,
+   "max_time": null,
+   "stop_strings": null,
+   "do_sample": true,
+   "num_beams": null,
+   "use_cache": null,
+   "cache_implementation": null,
+   "cache_config": null,
+   "temperature": 1.0,
+   "top_k": 64,
+   "top_p": 0.95,
+   "min_p": null,
+   "top_h": null,
+   "typical_p": null,
+   "epsilon_cutoff": null,
+   "eta_cutoff": null,
+   "repetition_penalty": null,
+   "encoder_repetition_penalty": null,
+   "length_penalty": null,
+   "no_repeat_ngram_size": null,
+   "bad_words_ids": null,
+   "renormalize_logits": null,
+   "forced_bos_token_id": null,
+   "forced_eos_token_id": null,
+   "remove_invalid_values": null,
+   "exponential_decay_length_penalty": null,
+   "suppress_tokens": null,
+   "begin_suppress_tokens": null,
+   "sequence_bias": null,
+   "token_healing": null,
+   "guidance_scale": null,
+   "watermarking_config": null,
+   "num_return_sequences": null,
+   "output_attentions": null,
+   "output_hidden_states": null,
+   "output_scores": null,
+   "output_logits": null,
+   "return_dict_in_generate": null,
+   "pad_token_id": 0,
+   "bos_token_id": 2,
+   "eos_token_id": [
+    1,
+    106,
+    50
+   ],
+   "encoder_no_repeat_ngram_size": null,
+   "decoder_start_token_id": null,
+   "is_assistant": null,
+   "num_assistant_tokens": null,
+   "num_assistant_tokens_schedule": null,
+   "assistant_confidence_threshold": null,
+   "prompt_lookup_num_tokens": null,
+   "max_matching_ngram_size": null,
+   "assistant_early_exit": null,
+   "assistant_lookbehind": null,
+   "target_lookbehind": null,
+   "compile_config": null,
+   "disable_compile": null,
+   "continuous_batching_config": null,
+   "low_memory": null,
+   "penalty_alpha": null,
+   "dola_layers": null,
+   "diversity_penalty": null,
+   "num_beam_groups": null,
+   "constraints": null,
+   "force_words_ids": null,
+   "prefill_chunk_size": null,
+   "_from_model_config": null,
+   "transformers_version": "5.6.2"
+  }
+ },
+ "calls": {
+  "path": "records/calibration/corp/superclevr_gemma_SFT/calls.jsonl",
+  "sha256": "d4d0c172a878e76f1e14e914e44114ec9162bd7f61a6a353c67be995a9e512a6"
+ },
+ "predictions": {
+  "path": "records/calibration/corp/superclevr_gemma_SFT/counts.predictions.jsonl",
+  "sha256": "dfe5bc851c31c7180751c2c440f3c1254d6a033681f77a2d29e16d4e82d1fd56"
+ },
+ "scored": {
+  "path": "records/calibration/corp/superclevr_gemma_SFT/counts.scored.jsonl",
+  "sha256": "4cdee1f39b1615002eb023a7837d80814e79bfd00b9b57b6c3d05c7635991557"
+ }
+}

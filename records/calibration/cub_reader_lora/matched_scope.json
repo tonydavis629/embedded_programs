@@ -1,0 +1,37 @@
+{
+ "config": "configs/calibration/cub_reader_lora.json",
+ "counts": {
+  "raw": [
+   1,
+   0,
+   0
+  ],
+  "gated": [
+   1,
+   0,
+   0
+  ],
+  "dev": [
+   0,
+   0,
+   1
+  ]
+ },
+ "close_pairs": [
+  {
+   "space_id": "cub_qwen_live_epoch1",
+   "other_id": "runs/cub/qwen/eval/grpo_clock/summary.json",
+   "task": "cub",
+   "backbone": "qwen",
+   "other_arm": "GRPO",
+   "space_accuracy": "0.2854677252329997",
+   "other_accuracy": "0.27183293061788055",
+   "accuracy_gap_abs": "0.013634794615119128",
+   "paired_accuracy_n": "5794",
+   "paired_mcb_difference": "{\"high\": -0.4451806877951596, \"left_pool_n\": 5794, \"low\": -0.4772487512842404, \"mean\": -0.45949529006567, \"n\": 5794, \"n_groups\": 5794, \"right_pool_n\": 5794, \"scope\": \"whole shared pool\"}",
+   "paired_failure_gated_mcb_difference": "{\"high\": -0.44170276279856974, \"left_pool_n\": 5794, \"low\": -0.4735348870935169, \"mean\": -0.4558022445887848, \"n\": 5794, \"n_groups\": 5794, \"right_pool_n\": 5794, \"scope\": \"whole shared pool\"}",
+   "paired_dev_mcb_difference": "{\"high\": 0.001127689899220257, \"left_pool_n\": 5794, \"low\": -0.0031515625664970846, \"mean\": -0.0009172612035474315, \"n\": 5794, \"n_groups\": 5794, \"right_pool_n\": 5794, \"scope\": \"whole shared pool\"}"
+  }
+ ],
+ "fixed_epoch40_close_pairs": 0
+}

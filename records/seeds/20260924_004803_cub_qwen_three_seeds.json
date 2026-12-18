@@ -1,0 +1,174 @@
+{
+ "status": "complete",
+ "config": "configs/seeds/aggregation.json",
+ "cell_config": {
+  "task": "cub",
+  "backbone": "qwen",
+  "presentations": 215800,
+  "source_training_config": "configs/cub/qwen/controls/frozen_reader.json",
+  "source_training_sha256": "29fa43f49f77b540402817fa08a14a2e5b4e08ed14346f143f97c0249069711a",
+  "source_evaluation_config": "configs/cub/qwen/controls/frozen_reader_eval.json",
+  "source_evaluation_sha256": "3debf4255a55c9d98fd5b4b5b7517640eb43fc312885208b1520af2cb5ac2abc",
+  "seeds": [
+   {
+    "seed": 0,
+    "evaluation_summary": "runs/cub/qwen/controls/frozen_reader_eval/summary.json",
+    "original": true
+   },
+   {
+    "seed": 1,
+    "training_config": "configs/cub/qwen/controls/frozen_reader_s1.json",
+    "training_config_sha256": "5b7054ba1feace00f2c3cdfaff98a9566f64912928a3d7fbd5871fc975d86a3d",
+    "training_dir": "runs/cub/qwen/controls/frozen_reader_s1",
+    "evaluation_config": "configs/cub/qwen/controls/frozen_reader_s1_eval.json",
+    "evaluation_summary": "runs/cub/qwen/controls/frozen_reader_s1_eval/summary.json",
+    "config_changes": {
+     "seed": {
+      "original": 0,
+      "new": 1
+     },
+     "device": {
+      "original": "cuda:0",
+      "new": "cuda:2"
+     },
+     "output_dir": {
+      "original": "runs/cub/qwen/controls/frozen_reader",
+      "new": "runs/cub/qwen/controls/frozen_reader_s1"
+     }
+    },
+    "pending_evaluation_template": "configs/cub/qwen/controls/frozen_reader_eval.json",
+    "evaluation_output_dir": "runs/cub/qwen/controls/frozen_reader_s1_eval"
+   },
+   {
+    "seed": 2,
+    "training_config": "configs/cub/qwen/controls/frozen_reader_s2.json",
+    "training_config_sha256": "139fef0a0615925df7a473aca3dae93502a79946532f828a2a89beee44194702",
+    "training_dir": "runs/cub/qwen/controls/frozen_reader_s2",
+    "evaluation_config": "configs/cub/qwen/controls/frozen_reader_s2_eval.json",
+    "evaluation_summary": "runs/cub/qwen/controls/frozen_reader_s2_eval/summary.json",
+    "config_changes": {
+     "seed": {
+      "original": 0,
+      "new": 2
+     },
+     "device": {
+      "original": "cuda:0",
+      "new": "cuda:3"
+     },
+     "output_dir": {
+      "original": "runs/cub/qwen/controls/frozen_reader",
+      "new": "runs/cub/qwen/controls/frozen_reader_s2"
+     }
+    },
+    "pending_evaluation_template": "configs/cub/qwen/controls/frozen_reader_eval.json",
+    "evaluation_output_dir": "runs/cub/qwen/controls/frozen_reader_s2_eval"
+   }
+  ],
+  "order": {
+   "path": "data/shared/epoch_orders/cub_40_epoch_order.json",
+   "sha256": "45a78b46cf76e00e440c1405a5692bcff09a3da8e428855d0dbf370155a83ed4"
+  },
+  "published_reference": {
+   "path": "records/seeds/20260923_234600_one_pass_results.tex",
+   "sha256": "c7c99a988fe61cfd39f0bcf6e924678e634ed1079c0c2663782e098173dc3235",
+   "source_path": "runs/paper/one_pass_results.tex",
+   "macros": {
+    "ID": {
+     "soft": "onePassCubQwenSoftIDAcc",
+     "commit": "onePassCubQwenCommitIDAcc"
+    },
+    "Test": {
+     "soft": "onePassCubQwenSoftAcc",
+     "commit": "onePassCubQwenCommitAcc"
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "task": "cub",
+   "backbone": "qwen",
+   "presentations": 215800,
+   "subset": "ID",
+   "readout": "soft",
+   "n": 599,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.8631051752921536,
+    0.8614357262103506,
+    0.8714524207011686
+   ],
+   "mean": 0.8653311074012242,
+   "std": 0.005366527969389492
+  },
+  {
+   "task": "cub",
+   "backbone": "qwen",
+   "presentations": 215800,
+   "subset": "ID",
+   "readout": "commit",
+   "n": 599,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.8564273789649416,
+    0.8580968280467446,
+    0.8731218697829716
+   ],
+   "mean": 0.862548692264886,
+   "std": 0.009194608593132021
+  },
+  {
+   "task": "cub",
+   "backbone": "qwen",
+   "presentations": 215800,
+   "subset": "Test",
+   "readout": "soft",
+   "n": 5794,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.8598550224370038,
+    0.8638246461857093,
+    0.8588194684156023
+   ],
+   "mean": 0.8608330456794385,
+   "std": 0.0026420348643895883
+  },
+  {
+   "task": "cub",
+   "backbone": "qwen",
+   "presentations": 215800,
+   "subset": "Test",
+   "readout": "commit",
+   "n": 5794,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.855712806351398,
+    0.855712806351398,
+    0.8501898515705902
+   ],
+   "mean": 0.853871821424462,
+   "std": 0.0031886794294215
+  }
+ ],
+ "verified_at_utc": "2026-09-24T00:48:03.210718+00:00"
+}

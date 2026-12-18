@@ -1,0 +1,14 @@
+{
+ "run_dir": "runs/sat/qwen/sft",
+ "device": "cuda:0",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "base_identity": {
+  "path": "data/shared/base_identity/qwen.json",
+  "sha256": "04a77a0238ce9f00442c8cb9b3598be7456269d88c5d3b15d0c9578715665721"
+ },
+ "eval_batch": 16,
+ "inference_gen_batch": 16,
+ "clock_mark": 569.8024052428082,
+ "output_dir": "runs/sat/qwen/eval/sft_clock"
+}

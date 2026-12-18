@@ -1,0 +1,69 @@
+\begin{tikzpicture}[x=1cm, y=1cm, font=\small\sffamily,
+  tiny/.style={font=\tiny\sffamily, inner sep=1pt}]
+
+  \newcommand{\bars}[2]{%
+    \begin{scope}[shift={#1}]
+      \draw[cDatab, line width=0.4pt] (0,0.05) -- (0,-0.72);
+      \foreach [count=\i] \n/\v/\c in {#2} {%
+        \fill[\c] (0.02,{-0.24*\i+0.19}) rectangle ({0.02+1.0*\v},{-0.24*\i+0.02});
+        \node[tiny, anchor=east] at (-0.05,{-0.24*\i+0.1}) {\n};
+        \node[tiny, anchor=west] at ({0.06+1.0*\v},{-0.24*\i+0.1}) {\v};}
+    \end{scope}}
+
+  \node[io, text width=40mm, font=\tiny\sffamily, align=left, anchor=east] (x) at (0.1,0)
+    {\textbf{Story.} (1) Frances had some alone time with her husband James.
+     (2) Frances's son Joshua spent the night at a friend's house.
+     (3) Felicia was always arguing with her mother's husband Joshua.\\
+     \textbf{Question.} Felicia is James's \ldots?};
+  \node[llm, text width=24mm, minimum height=9mm] (lower) at (2.4,0) {layers $1$--$\ell$\\{\scriptsize reader LoRA}};
+  \node[llm, text width=24mm, minimum height=7mm] (state) at (2.4,1.2) {hidden state $h_\ell$};
+  \node[llm, text width=24mm, minimum height=9mm] (upper) at (2.4,2.9) {layers $\ell$--$L$\\{\scriptsize speaker LoRA}};
+  \node[io, text width=30mm, font=\scriptsize\sffamily\itshape] (text) at (2.4,4.3) {generated text\\ ``granddaughter''};
+  \begin{scope}[on background layer]
+    \node[draw=cLLMb, rounded corners=3pt, inner sep=2.5mm, fit=(lower)(state)(upper)] (backbone) {};
+  \end{scope}
+  \node[note, text=cLLMb, rotate=90, anchor=south] at (0.65,1.45) {\textbf{pretrained backbone}};
+  \draw[arr] (x) -- (lower);
+  \draw[arr] (lower) -- (state);
+  \draw[arr] (state) -- (upper);
+  \draw[arr] (upper) -- (text);
+
+  \node[head, text width=20mm, minimum height=9mm] (head) at (5.6,1.2) {input adapter};
+  \node[data, text width=30mm, minimum height=16mm] (belief) at (8.8,1.2) {};
+  \node[tiny, text=cHeadb, anchor=north] at (8.8,1.95) {argument belief $q(a\mid x)$};
+  \node[tiny, anchor=north] at (8.8,1.65) {Felicia is Joshua's \ldots};
+  \bars{(8.75,1.35)}{granddaughter/0.72/cHeadb, daughter/0.09/cHeadb!60, wife/0.08/cHeadb!60}
+  \node[solver, text width=26mm, minimum height=16mm] (program) at (12.4,1.2) {};
+  \node[font=\scriptsize\sffamily\bfseries, anchor=north] at (12.4,1.97) {compiled program};
+  \begin{scope}[tv/.style={circle, draw=cHeadb, fill=cHead, font=\tiny\sffamily, inner sep=0.6pt, minimum size=3.6mm},
+                tk/.style={draw=cSolverb, fill=white, font=\tiny\sffamily, inner sep=1pt, minimum size=3.6mm},
+                leg/.style={cSolverb, line width=0.6pt}]
+    \node[tv] (b1) at (11.35,1.4) {$b_1$};
+    \node[tv] (b2) at (11.35,0.8) {$b_2$};
+    \node[tk] (k1) at (12.0,1.1) {$K$};
+    \node[tv] (b3) at (12.35,0.68) {$b_3$};
+    \node[tk] (k2) at (12.9,1.1) {$K$};
+    \draw[leg] (b1) -- (k1); \draw[leg] (b2) -- (k1); \draw[leg] (k1) -- (k2); \draw[leg] (b3) -- (k2);
+    \draw[leg] (k2) -- (13.45,1.1);
+    \node[tiny, text=cSolverb, anchor=south east] at (13.78,0.45) {rules $K$};
+  \end{scope}
+  \node[data, text width=32mm, minimum height=16mm] (answer) at (16.0,1.2) {};
+  \node[tiny, text=cSolverb, anchor=north] at (16.0,1.95) {answer distribution $P(y\mid x)$};
+  \node[tiny, anchor=north] at (16.0,1.65) {Felicia is James's \ldots};
+  \bars{(16.05,1.35)}{granddaughter/0.48/cSolverb, daughter-in-law/0.21/cSolverb!60, sister/0.17/cSolverb!40}
+  \draw[arr] (state.east) -- (head.west);
+  \draw[arr] (head.east) -- (belief.west);
+  \draw[arr] (belief.east) -- (program.west);
+  \draw[arr] (program.east) -- (answer.west);
+  \node[note, text=cDatab, text width=40mm, anchor=north] at (8.8,0.3) {Soft keeps $q$; Commit replaces it by its argmax};
+
+  \node[vtok, text width=22mm, minimum height=9mm] (vtok) at (16.0,2.9) {\textbf{virtual token}};
+  \draw[arr, cVtokb] (answer.north) -- (vtok.south);
+  \draw[arr, cVtokb] (vtok.west) -- node[lbl, text=cVtokb, above] {written into the residual stream at layer $\ell$} (upper.east);
+
+  \node[head, fill=white, text width=28mm, minimum height=8mm] (loss) at (16.0,-1.2) {answer loss\\{\scriptsize cross-entropy at the reference}};
+  \draw[arr] (answer.south) -- (loss.north);
+  \draw[arrd, cHeadb] (loss.west) -- node[lbl, text=cHeadb, above=1pt, pos=0.5] {exact gradient through the program} (5.6,-1.2) -- (head.south);
+  \draw[arrd, cHeadb] (5.6,-1.2) -- (2.4,-1.2) -- (lower.south);
+  \node[note, text=cHeadb, anchor=north] at (3.9,-1.35) {trains the adapter and the reader LoRA};
+\end{tikzpicture}

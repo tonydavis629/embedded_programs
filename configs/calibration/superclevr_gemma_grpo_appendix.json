@@ -1,0 +1,14 @@
+{
+ "config_path": "configs/calibration/superclevr_gemma_grpo_appendix.json",
+ "source": "records/calibration/superclevr_gemma_grpo",
+ "output": "runs/calibration/superclevr_gemma_grpo_appendix.tex",
+ "figure_dir": "records/calibration/superclevr_gemma_grpo/preview_figures",
+ "close_accuracy_gap": 0.05,
+ "recalibration_cells": [
+  "clutrr_gemma_SFT",
+  "clutrr_gemma_Soft",
+  "superclevr_qwen_SFT",
+  "superclevr_qwen_Soft"
+ ],
+ "figures": []
+}

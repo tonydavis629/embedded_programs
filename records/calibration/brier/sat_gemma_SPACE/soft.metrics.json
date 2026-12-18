@@ -1,0 +1,824 @@
+{
+ "key": "sat_gemma_Soft",
+ "task": "sat",
+ "backbone": "gemma",
+ "arm": "Soft",
+ "status": "complete",
+ "estimator": "exact complete answer law",
+ "samples_per_question": null,
+ "provenance": {
+  "source": {
+   "task": "sat",
+   "backbone": "gemma",
+   "method": "SPACE",
+   "summary": "runs/sat/gemma/eval/space/summary.json",
+   "splits": {
+    "test": "test"
+   }
+  },
+  "summary_sha256": "8d619c02c375a400441d7ce491fab39dca73862ca595fbc02fe7e0e345c7c19e",
+  "checkpoint": {
+   "step": 400,
+   "path": "runs/sat/gemma/space/checkpoints/step_0000400",
+   "seconds": 7439.931699707173,
+   "examples": 3200,
+   "marks": [
+    "data_3200",
+    "pilot_final"
+   ]
+  },
+  "predictions": {
+   "path": "runs/sat/gemma/eval/space/step_0000400/test.predictions.jsonl",
+   "sha256": "47954429714211c142db82a1f0ff47a9d3ec433035e7390f98d0af0b9d15a933"
+  },
+  "scored": {
+   "path": "records/calibration/brier/sat_gemma_SPACE/full.scored.jsonl",
+   "sha256": "56d7f4a386ee4e29d5c482af38a5122fe458684a9831fac28f62a14722e74613"
+  }
+ },
+ "n": 128,
+ "brier": {
+  "mean": 1.046875,
+  "low": 0.875,
+  "high": 1.21875,
+  "excludes_zero": true,
+  "n": 128,
+  "n_groups": 128
+ },
+ "failure_probability": 0.0078125,
+ "question_scores": [
+  {
+   "id": "SATBench-problems-558",
+   "group": "sat:991b9efe0273b6aecfed6eece88e0d6e596dd32091c1f053ef00b5de86aa4d1b",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-55",
+   "group": "sat:24be8150954d6b068f324b6ba686ddb9378ea868a42454a1110d7f6838de120a",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1521",
+   "group": "sat:d6e2ccfde31888e0a6993e32eea2c5ddf45f636b33c8b00160c18f6f9f3b9220",
+   "brier": 1.9999999999999996,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1791",
+   "group": "sat:07e429827ecf116a1d007fc5bc2ac853c79d1266915af7cbba62cce6448b7c8b",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1883",
+   "group": "sat:ca1e120fccfa18cd745995ec7b4438616b400de317b0657b396d57c7e0dd436f",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1147",
+   "group": "sat:9843ec2fda551bbcaf214060f352556926c246f6c7782a26fc0315094e809682",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-2021",
+   "group": "sat:fca68fd3b86ab81c377b77b21df806e6a973f56c4e11b301e66f06b7bc326336",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-265",
+   "group": "sat:256a2e0e72b0ac696fab391d29db8910990435d09cd1f332a5db3205351b03d5",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1486",
+   "group": "sat:e122312935b50d5e7b3a342584b1ece5814701c9ad7bd33867bc179ad1fd2c3c",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1195",
+   "group": "sat:1134bd7b86ddd1c0f3dbfec7508007c34fb4e39f622cb6944df9376ab87dc08d",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-586",
+   "group": "sat:5fed35d768b548a0186f54f6183467dd82fee04c44825091f534a4113a2f243d",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1158",
+   "group": "sat:4d93324950515d5cc2b4fdc1a8694472e14f53ba45f363e5b24da13be862488e",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1234",
+   "group": "sat:2b60cac7a41c6a937ed04cd412c4ec07adb1e50c243d71e277ec3973a36d4bb7",
+   "brier": 1.9999999999999996,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-61",
+   "group": "sat:ddaa64e42df7fd9218646cadda6ba4f9ba1536713a3be6a232a7ef1df9a78402",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1251",
+   "group": "sat:28bbffa81afb339ac482ace4dd0c21678aa0ab115c2c565294a51acdb8dd66cc",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-621",
+   "group": "sat:872c4c978335ba5a5ba7a2931dc737ac1b037af2019f8dd9c3ea81c36f113e81",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-513",
+   "group": "sat:ce994ccc9509878d5c7e53a99c297346a3c07ea6962aa04126b18c4a845d4d35",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1552",
+   "group": "sat:f3496cca8cf4eccb324dd5469356cc6382878b476ab5ee6ced4a5bbd1ddfd02e",
+   "brier": 1.9999999999999996,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-195",
+   "group": "sat:e0a53668f53c7882ef0ac449de33dec88e3a2a0b5f4576cda36b2e9889bb9139",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1518",
+   "group": "sat:23076513f1a52e65096b7d442f7f6c599698c0c6afec60460184935aa2778323",
+   "brier": 1.9999999999999996,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1499",
+   "group": "sat:28ae627a990a72a28cd4fc877cb33622c0c89d108fff4ef55dcb3dbb5a1d8814",
+   "brier": 1.9999999999999996,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1659",
+   "group": "sat:1739262dcf0776d7c6b22d69cca5235fc93a2a6cd1b3d038e72d65521c8943ea",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1491",
+   "group": "sat:5b08db95508d02dc8b8c2836122eaa19e2cad59355a3a8f3fa7dd7fa265d4466",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-255",
+   "group": "sat:053f42c74ad74bef07e2d69b9ea3fea77ba1833ab2f45b8636fa1172617ffda7",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-832",
+   "group": "sat:b8aa25c08914a5a58751840e923408204c84625de01f7abce30990614f9feb5a",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-993",
+   "group": "sat:d082ec3fd6f1048b83a5cd217b3e3014468e235ce94ddd406c998430744fd55d",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1282",
+   "group": "sat:a14cef709f90e6343eff3d3833b9f50f0d954f0dbf6558f6ee9a2bf7e12daf1b",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-83",
+   "group": "sat:f9e14d2e17e9e8d420b560697b3dc18efd3cf52b7daa4126f236f0622cbab2a2",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-771",
+   "group": "sat:e7e567307310555212f632299fd5f9e7d139b3c8c379d38207645fb3c521abef",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1896",
+   "group": "sat:124ae57120a284d0021c4361bc927278ee8f46996422520da6b095b0127f55fb",
+   "brier": 1.9999999999999996,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1324",
+   "group": "sat:d48e91d7c9cd3bca847e91c50e4c844ec2fc14ef945f307ce5ca9153c7935f4d",
+   "brier": 1.9999999999999996,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-2029",
+   "group": "sat:80375ec2f353d4378229f95744972348d3c880e001286041087a4ad9f98a407c",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1708",
+   "group": "sat:4020ccaece619383afc017a827b01cf45ae52e8f7666c7f2551d9ede850e403a",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-332",
+   "group": "sat:52692a7a5d05598adc1c9369a80ffc262d96b5b591bf41f2c6bf7067b3e7761f",
+   "brier": 1.9999999999999996,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-463",
+   "group": "sat:f7ed3d669e158aa68e7a45fe4ffea9ded069bc1bd223fc6ed3f586f38cd9aa6a",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-395",
+   "group": "sat:d989f62e0ae5855dea3334f2533865b69e7c1fbe9108b98df60b4920be885312",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1440",
+   "group": "sat:a72123992f34540069dc868db98a2f805a8e2b9a23833925e6eb12b25a6499cc",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1963",
+   "group": "sat:40c050f0c0a622ffb30040c50a6ccff77e251ec136bc4d87532310c151f18761",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1757",
+   "group": "sat:45770d889bd5fbd22e9860931a116a39742e2bf89cfcc3e7d3bcbd17fb8a922a",
+   "brier": 1.9999999999999996,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1731",
+   "group": "sat:5cffc2adaa0efbc9f85d62f05e2f1581dcacf90b6eb7710dc6e66ded7686bd8c",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1661",
+   "group": "sat:5bd65d58d8430def4c28827644de51fcf8d715b1504f50efaf63e25a61fd1a91",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1249",
+   "group": "sat:9d66fb9f74555d3bab36d1c68f3a02c17b4061bf35ab0013dcff1db71a7f2fed",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1387",
+   "group": "sat:7aff5dd8719e16f4324d33e41fc48d7df0fcca5038fb659ded6395e27f423107",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-319",
+   "group": "sat:cce516a810512e2e782801553a37dbde55e3e8f656483b8848dc11c8078dccfa",
+   "brier": 1.9999999999999996,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-655",
+   "group": "sat:e8b3373d5fd301d5aa93d1fb5bf56ad6bbf6a0260f4772883372ca4b5b702d63",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-609",
+   "group": "sat:27aad5eac593b940a87738f11178ff16c92a6a17b51ba9afc538316c0182c11c",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-58",
+   "group": "sat:2d40cc81fea55149fe32ab69f559afd76c7d9dfbf85be16820573babd8a0e6fc",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-216",
+   "group": "sat:ee6b14acaf8a879a6af3ca023874c78e01bed86935e36dd4de3b0184e9d8e0e2",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1198",
+   "group": "sat:0b699efa7dccefdb2254210aa964af686997b9df1836bd3caafa689cbb5a1e6b",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1442",
+   "group": "sat:b260fbf4c38d1e246536d44d608bb51aa2ff3a378bd1478276f1ec030c3fa6a3",
+   "brier": 1.9999999999999996,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-460",
+   "group": "sat:394318b3bbe54a966d9f48f46898f52816f189b6c91549595d5a8ad13ec7a3f5",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-907",
+   "group": "sat:806c1f182429ccbcafad796e7682c335f66ac0eeeb022c5ed2d249eb52954863",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1715",
+   "group": "sat:36dc3b027b065c546e0b26d90765c5a3a146d7273173275c89075f5247b46599",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-2089",
+   "group": "sat:3a898a5230731d46733bc810e5adcf14cd794ecae97018e78ef7d5752db2d785",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1021",
+   "group": "sat:c623b83a1728327dbc5f15471c53904c1e6fbba66ccaa44f75777f1ddd50984f",
+   "brier": 1.9999999999999996,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-2024",
+   "group": "sat:c789bc9891ae82d885a4a32ee754e205ce3ebad713d2c902faa3fa00a86c3dd0",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1272",
+   "group": "sat:519b39ab91784911cb21ab29c4f648a93cfcd9370a994790330473ba90bc919f",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-582",
+   "group": "sat:cfcfec95e5ea49da16a88c5546b0161be2150fb397ec8b2edc3a7fe56e96be72",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1027",
+   "group": "sat:44373cfd61a939c5ba5e1a45a7f05af496a7cfebd2bab825bcb385855acd03fe",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1079",
+   "group": "sat:e0b6c3b2eeea32eb2e812832785015b6e30856d91fa1e10231b1bd165be6b397",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1161",
+   "group": "sat:a0aa5052d4745a9d564e7d7a9ae080a217f15741c560ee1665fb4780b779dfa8",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-603",
+   "group": "sat:7be5670348d4f2e5f329285c542eeb4d57c947054ef656f6979edae80c7de4cc",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-7",
+   "group": "sat:b160dcdc720a1dd44b712a112b42fd3ce46102b5c2cd140a8f5be3498fad407a",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1206",
+   "group": "sat:003ca4493d343a99e7d275280d28345561c224978ce51e01e00bfaed55fe2ad4",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1556",
+   "group": "sat:2e9fb1eae6f356b1fbc02e284bc0d602487f8c2b3c8c6d959651ca16e41a806e",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1056",
+   "group": "sat:a156afc676eb58e706f899c6ff18e997ca5c867fcb4d1c826ffb1fa5a185ebcf",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-555",
+   "group": "sat:27f88529ee17fa81dc700d7da5b3552b29798a15d022bdb91968afae916735ff",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-639",
+   "group": "sat:f1aa493434631940d2d80aaaaacc5b0d43d60539749d3f4c87dc9325f6fbd11b",
+   "brier": 1.9999999999999996,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1299",
+   "group": "sat:37be9d0fe9026ee5cfef26da69edd6b986b1c6e46b5110aa46d32146fc41edb5",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1267",
+   "group": "sat:913e5f38474a731e2786fd8bc875c7c9a839f9e628ccf3b4f23e6afa0694346b",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1059",
+   "group": "sat:4f82b55efc557c8ecbbdcc02048dda9fdbe12eb1b01d17ccecac5904ad4a3714",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1629",
+   "group": "sat:8390371c42ef068da23fa30bf74832c0643b062863933fa5e381391046fdccde",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1627",
+   "group": "sat:3749171fdf87749a3b39946fd62256e605245e068fb3ce81622ba5fbd6f14f69",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-588",
+   "group": "sat:0578866c0d66c42204960af8ee97664c3a8b281df54831d089ccf9b72507c8a3",
+   "brier": 2.0,
+   "failure": 1.0
+  },
+  {
+   "id": "SATBench-problems-180",
+   "group": "sat:d3364e1c5d92ec6867225e13c87c5bb5b063930e668ccfb097e4217c70e9c755",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1766",
+   "group": "sat:7ba6e5231a5d92b4463b9a1335c874422fdfb2395069174e70de21ab406d56b0",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-59",
+   "group": "sat:9c6b124b2bc28d8f15723b37efa1eb38c3d5b6a3327d958b0bcea581b50de141",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1278",
+   "group": "sat:485156630908c3094801eac5cf35a9f2c46257eb97d4728f6cc3950e308550b8",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1545",
+   "group": "sat:ef90bc4eb4c12c6ca1db5faa19ce34f3933b6919adb0f08d7087971a5f4c8a4a",
+   "brier": 1.9999999999999996,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-462",
+   "group": "sat:b7a9fa248b5016b1fe0e24beb02150ba3f497111830f600c82842629812d0078",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1892",
+   "group": "sat:f44b0d42dbed0bfb882544c580a797b7771dfd8b1c1a65706b2dfbcd50b7a2ab",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1739",
+   "group": "sat:96e42a0d573a311756afbf326e4970f67ef342558b2fd6bf979147a8cb529d43",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-692",
+   "group": "sat:5293138a82bd3710841621700157b4366262b9ece54977bf8e57a2a33ef38d0e",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1431",
+   "group": "sat:94902586067ea27a991268671e7dc6eddb7db52a399dd2e05306289476758a83",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-2002",
+   "group": "sat:9439013418a52aa377d25899250b698b8c6c6e513e62599ed21c7f3d7300bd20",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1225",
+   "group": "sat:b23167fe28358a0819c0f88430554f8618ee3de31388ae0f9d7e0879d56f9486",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-172",
+   "group": "sat:e0c058346cfaa1f0901d7867eb0d53266ca3d167d714c189b72e8b26635cfffe",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-399",
+   "group": "sat:0a25431c0e9f94cc00bce30fc9fac5001465419b4aeb04dd1a75eb78477d9645",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1584",
+   "group": "sat:bb96fa903e795163729eda7774bab019cf892b390fa70176cd75fea0d2b53191",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1561",
+   "group": "sat:869192361527a0099139d55c23468465fc228250b2d34f010bd347648934cbbc",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-350",
+   "group": "sat:5dbb1a10c28d39484030634f66ebc1cb23a91a32e391df9ea792eb99de18fdb9",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-629",
+   "group": "sat:2e8fef4dc698af570ed5507bb6057b354819f741a58c87c064136b27f88c8307",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-983",
+   "group": "sat:6fbc88c8db1f5791d31efeb5d7b145239ee5a533011af0adc68ab9b95d9e7be9",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1576",
+   "group": "sat:c72edd1b80ae933ec7022b19b4b9e92b00e00ff58567a2faebe0612e4796757f",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-755",
+   "group": "sat:f398d55e0964ee3811a29a02a08daaa9c5ee3d7b2f21bbf2ebead9631ba4fe8d",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1240",
+   "group": "sat:80a5006e1f85bac83ca3e8d4422ed87ac022deae9259355f4f1ec1c240bae000",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1107",
+   "group": "sat:15528d3cb655fd522f15bb170795ffe45cef0de4713536b113f37210743c53f1",
+   "brier": 1.9999999999999991,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1471",
+   "group": "sat:6e6a3adaef3305970ca21b84489eded6469e72253fbdfde1a44f64999d905aa4",
+   "brier": 1.9999999999999991,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1211",
+   "group": "sat:64d8ad616cd85843aca937cca54e9d2d9fa0775fd05e03a75a0a72f17ae16a66",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1342",
+   "group": "sat:016a22ef629278058ceb96e05922265600346b167dcf9e7b84c9fc463c5bc33a",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1318",
+   "group": "sat:46020aa4c8e2d43cbf5f9212c696b239ffbb499f025a7634359d8628b779a704",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1102",
+   "group": "sat:69f37b058c459e58a9b4a47a05c32e07aadce616515332726dccd1420212c4df",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1157",
+   "group": "sat:c2ff07e415a5de033e0e0d2da05acde3bc5cddb95b4d4754d3f1f1046fc4618b",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1887",
+   "group": "sat:5c34183dd7490085ac2c0efe188b570306fde42f7147cd47aee7e4360aa09c4b",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-2018",
+   "group": "sat:b3af85e756bae231f57179fb8f6857772746482b33fa9739fd4c72c16f8b6eed",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1750",
+   "group": "sat:5ed8eeb7bf0179d736427c48644dfaff6fbf9074e15a221a5b73704cec8d1deb",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1053",
+   "group": "sat:03ce41a745cf4d31b4c4d08814e95676c409d9680de6b2d07ec6f9c5adf25f26",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-275",
+   "group": "sat:6887010ffcf4804266550a55a32595f1320cc31722f631be496996aa9df195c7",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-968",
+   "group": "sat:23f499cfcb07d41a960f754dc480914cb4dac6bc62ecea4163c80393fee5de9e",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-724",
+   "group": "sat:0ac4ed95e2adf595a74babd072814383411586a6233103dd9593b6eed8e2f2d3",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-697",
+   "group": "sat:4a4444dbc7edd90a6d28c28e2f5dee1bd5970d7f1075aa94ccc09be68b026258",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1725",
+   "group": "sat:3368721524493f9f36fb5f1ffda04f374cf38b3a464a36b1ef1d7bf32b80e3e9",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1649",
+   "group": "sat:e6606e357b9c39e8670bed02b5e66d172374c52991b960dff8c1b92c3c5167ea",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-883",
+   "group": "sat:854d2a42808e78b2fd59cd180966514dbbc854f5f3a8409967b11c046ea28ae6",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1034",
+   "group": "sat:d1b1b9ee99e585c9396d8983e61ea271330cd104d5517ad94fe74cce455e7079",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-728",
+   "group": "sat:94612cd7686e97a37e11207fdba40e78614fea10afaba8792919bf28edcfa858",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-2050",
+   "group": "sat:2a2d632de9de8e16c4242567b6ec01ca1b35ffe2c1bd7d968f76dd1bbffc0fae",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-192",
+   "group": "sat:5c496beb75749df509148b52387b600f6e2a752b5a65c89f160ddb6f901c5573",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-126",
+   "group": "sat:9162918f0581f1220fc8d87530fab0debd990f01bf03094d58c80b1e92ba2c92",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1007",
+   "group": "sat:4ab41405675e44de21e8b568583e12fab97c858d3eae4074bde701b23fcde6b3",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-915",
+   "group": "sat:fa00ba6cab460b5450901bcb963680c006d446dc6e0f153b903a403f67466b91",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-769",
+   "group": "sat:22974a25e81cbe5b8280b388d69e4ac44ffc4021a85de4a0d1cf712a347000c1",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1960",
+   "group": "sat:d19b59db2e4887bef05e46b04b500249384ca3de025bc30ae4c312e4ce81dab6",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1625",
+   "group": "sat:7e862320f62836f6215c41c0560738dc655bd674cad43fd4e85bd06bbddc1fc0",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1844",
+   "group": "sat:4718c60f139526a962bac31e24f986cfe323bfed464111a2dfd2e07eb4cff6c7",
+   "brier": 2.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-541",
+   "group": "sat:b8c41f0af90318b2172284f0b9806e5de127bd32fb62cfb8f4b22e8fef4638eb",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-693",
+   "group": "sat:71f7505b86bf51e5191502372a64ec0c76f5ede7427f2adb32120519ee621588",
+   "brier": 0.0,
+   "failure": 0.0
+  },
+  {
+   "id": "SATBench-problems-1624",
+   "group": "sat:301bef1764bd68268511d96d617828baafa8b9751f33d0a7d4b0f6300ae9093e",
+   "brier": 0.0,
+   "failure": 0.0
+  }
+ ],
+ "full_pool": {
+  "n": 2100,
+  "brier": 1.0038095238095237,
+  "failure_probability": 0.0038095238095238095
+ }
+}

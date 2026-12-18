@@ -1,0 +1,2981 @@
+{
+ "config": {
+  "device": "cuda:0",
+  "cpu_threads": 4,
+  "vlm": "models/gemma4_e2b_it",
+  "database_root": "data/raw/cub_200/CUB_200_2011",
+  "table1_checkpoint": {
+   "path": "models/cub_reader/cub15_loglik_exact_L18_e2b.pt",
+   "sha256": "5561ba3a4e796424678b7447019033142eeb9fa8f353c8d7c00ace6ce42e5f48"
+  },
+  "rule": "loglik",
+  "n_birds": 2,
+  "sigma": 1.0,
+  "n_perm": 200,
+  "batch": 192,
+  "arms": [
+   {
+    "name": "untrained",
+    "checkpoint": null
+   },
+   {
+    "name": "exact",
+    "checkpoint": {
+     "path": "models/cub_reader/cub15_loglik_exact_L18_e2b.pt",
+     "sha256": "5561ba3a4e796424678b7447019033142eeb9fa8f353c8d7c00ace6ce42e5f48"
+    }
+   },
+   {
+    "name": "mean_match",
+    "rule": "tool",
+    "checkpoint": {
+     "path": "models/cub_reader/cub15_tool_exact_L18_e2b.pt",
+     "sha256": "1298db25a64f77423d0d70b71da3e240b4972491e847001941065721b123723b"
+    }
+   }
+  ],
+  "maps_png": "records/figures/cub_attention/fig_cub_attention_maps.png",
+  "image_ids": [
+   10131,
+   11729
+  ],
+  "rendering": {
+   "upsampling": "uint8 PIL bilinear",
+   "smoothing": null,
+   "normalization": "positive contrast / per-panel p99.5",
+   "alpha": "up ** 1.35",
+   "colormap": "inferno",
+   "grey": 0.72,
+   "crop": "none; full native aspect",
+   "dpi": 200
+  },
+  "coordinate_convention": "token centers: x/W*grid_width - 0.5",
+  "output_dir": "records/figures/cub_attention",
+  "legacy_cache": {
+   "path": "data/cub/cache_test_L18_e2b.pt",
+   "sha256": "efb7d64d5f7ceae63560b46dbeff7e3ad8341f18b59df1b546e566b67f19b992"
+  },
+  "display_arm": "mean_match",
+  "cross_image_pairing": "whole-grid cyclic shift; singleton grids excluded"
+ },
+ "geometry": {
+  "n_images": 5794,
+  "cache_shape": [
+   5794,
+   320,
+   1536
+  ],
+  "grid_counts": {
+   "10x27": 1,
+   "11x23": 1,
+   "12x21": 1,
+   "12x22": 5,
+   "12x23": 3,
+   "13x20": 323,
+   "13x21": 17,
+   "14x18": 179,
+   "14x19": 311,
+   "14x20": 7,
+   "15x17": 73,
+   "15x18": 123,
+   "16x16": 217,
+   "16x17": 71,
+   "17x15": 140,
+   "17x16": 113,
+   "18x14": 425,
+   "18x15": 268,
+   "19x14": 1437,
+   "20x13": 1828,
+   "20x14": 27,
+   "21x12": 43,
+   "21x13": 108,
+   "22x12": 50,
+   "23x11": 9,
+   "23x12": 5,
+   "24x11": 4,
+   "25x11": 1,
+   "26x10": 4
+  },
+  "token_count_min": 252,
+  "token_count_max": 280,
+  "token_count_mean": 262.0906066894531,
+  "all_grid_counts_and_contiguous_masks_match": true,
+  "synthetic_processor_checks": [
+   {
+    "size": [
+     500,
+     359
+    ],
+    "grid": [
+     19,
+     14
+    ],
+    "injected_col_row": [
+     14,
+     4
+    ],
+    "observed_col_row": [
+     14,
+     4
+    ],
+    "passed": true
+   },
+   {
+    "size": [
+     414,
+     500
+    ],
+    "grid": [
+     15,
+     18
+    ],
+    "injected_col_row": [
+     11,
+     6
+    ],
+    "observed_col_row": [
+     11,
+     6
+    ],
+    "passed": true
+   }
+  ],
+  "categories": [
+   "bill_shape",
+   "wing_color",
+   "upperparts_color",
+   "underparts_color",
+   "breast_pattern",
+   "back_color",
+   "tail_shape",
+   "upper_tail_color",
+   "head_pattern",
+   "breast_color",
+   "throat_color",
+   "eye_color",
+   "bill_length",
+   "forehead_color",
+   "under_tail_color",
+   "nape_color",
+   "belly_color",
+   "wing_shape",
+   "size",
+   "shape",
+   "back_pattern",
+   "tail_pattern",
+   "belly_pattern",
+   "primary_color",
+   "leg_color",
+   "bill_color",
+   "crown_color",
+   "wing_pattern"
+  ],
+  "images": [
+   {
+    "row": 4972,
+    "id": 10131,
+    "path": "data/raw/cub_200/CUB_200_2011/images/173.Orange_crowned_Warbler/Orange_Crowned_Warbler_0064_166929.jpg",
+    "size": [
+     500,
+     359
+    ],
+    "grid": [
+     19,
+     14
+    ],
+    "parts": {
+     "head_pattern": [
+      114.0,
+      63.0,
+      1.0
+     ],
+     "wing_color": [
+      303.0,
+      152.0,
+      1.0
+     ],
+     "breast_color": [
+      167.0,
+      189.0,
+      1.0
+     ],
+     "tail_pattern": [
+      420.0,
+      276.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "row": 5764,
+    "id": 11729,
+    "path": "data/raw/cub_200/CUB_200_2011/images/200.Common_Yellowthroat/Common_Yellowthroat_0020_190720.jpg",
+    "size": [
+     414,
+     500
+    ],
+    "grid": [
+     15,
+     18
+    ],
+    "parts": {
+     "head_pattern": [
+      181.0,
+      147.0,
+      1.0
+     ],
+     "wing_color": [
+      280.0,
+      207.0,
+      1.0
+     ],
+     "breast_color": [
+      156.0,
+      232.0,
+      1.0
+     ],
+     "tail_pattern": [
+      311.0,
+      400.0,
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "arms": {
+  "untrained": {
+   "checkpoint": null,
+   "rule": "loglik",
+   "concentration": {
+    "panels": {
+     "4972": {
+      "head_pattern": {
+       "positive_mass": 0.0007743486203253269,
+       "p99_5": 2.047903763013892e-05,
+       "positive_tokens": 113,
+       "tokens_above_half_display_scale": 27,
+       "peak_col_row": [
+        14,
+        2
+       ]
+      },
+      "wing_color": {
+       "positive_mass": 0.0006179411429911852,
+       "p99_5": 1.5645468010916375e-05,
+       "positive_tokens": 118,
+       "tokens_above_half_display_scale": 32,
+       "peak_col_row": [
+        18,
+        0
+       ]
+      },
+      "breast_color": {
+       "positive_mass": 0.0005971803329885006,
+       "p99_5": 1.3269030205265153e-05,
+       "positive_tokens": 133,
+       "tokens_above_half_display_scale": 31,
+       "peak_col_row": [
+        12,
+        12
+       ]
+      },
+      "tail_pattern": {
+       "positive_mass": 0.0006233209278434515,
+       "p99_5": 1.494724983786e-05,
+       "positive_tokens": 137,
+       "tokens_above_half_display_scale": 29,
+       "peak_col_row": [
+        6,
+        8
+       ]
+      }
+     },
+     "5764": {
+      "head_pattern": {
+       "positive_mass": 0.0008249538950622082,
+       "p99_5": 2.26882712013321e-05,
+       "positive_tokens": 115,
+       "tokens_above_half_display_scale": 26,
+       "peak_col_row": [
+        14,
+        6
+       ]
+      },
+      "wing_color": {
+       "positive_mass": 0.0007003296632319689,
+       "p99_5": 1.7312620911980048e-05,
+       "positive_tokens": 138,
+       "tokens_above_half_display_scale": 23,
+       "peak_col_row": [
+        9,
+        2
+       ]
+      },
+      "breast_color": {
+       "positive_mass": 0.0005405996926128864,
+       "p99_5": 1.1698030903062318e-05,
+       "positive_tokens": 148,
+       "tokens_above_half_display_scale": 28,
+       "peak_col_row": [
+        13,
+        7
+       ]
+      },
+      "tail_pattern": {
+       "positive_mass": 0.0007280779536813498,
+       "p99_5": 1.6243382560787722e-05,
+       "positive_tokens": 139,
+       "tokens_above_half_display_scale": 30,
+       "peak_col_row": [
+        7,
+        10
+       ]
+      }
+     }
+    },
+    "raw": {
+     "entropy_bits": {
+      "mean": 8.033573150634766,
+      "median": 8.022366523742676,
+      "p10": 7.977279186248779,
+      "p90": 8.076813697814941,
+      "per_category": {
+       "bill_shape": 8.033573150634766,
+       "wing_color": 8.033573150634766,
+       "upperparts_color": 8.033573150634766,
+       "underparts_color": 8.033573150634766,
+       "breast_pattern": 8.033573150634766,
+       "back_color": 8.033573150634766,
+       "tail_shape": 8.033573150634766,
+       "upper_tail_color": 8.033573150634766,
+       "head_pattern": 8.033573150634766,
+       "breast_color": 8.03357219696045,
+       "throat_color": 8.033573150634766,
+       "eye_color": 8.033573150634766,
+       "bill_length": 8.033573150634766,
+       "forehead_color": 8.033573150634766,
+       "under_tail_color": 8.033573150634766,
+       "nape_color": 8.03357219696045,
+       "belly_color": 8.03357219696045,
+       "wing_shape": 8.033573150634766,
+       "size": 8.033573150634766,
+       "shape": 8.033573150634766,
+       "back_pattern": 8.033573150634766,
+       "tail_pattern": 8.03357219696045,
+       "belly_pattern": 8.033573150634766,
+       "primary_color": 8.033573150634766,
+       "leg_color": 8.033573150634766,
+       "bill_color": 8.03357219696045,
+       "crown_color": 8.033573150634766,
+       "wing_pattern": 8.033573150634766
+      }
+     },
+     "top1_mass": {
+      "mean": 0.003833986818790436,
+      "median": 0.003859141608700156,
+      "p10": 0.003720243461430073,
+      "p90": 0.0039809090085327625,
+      "per_category": {
+       "bill_shape": 0.003830634756013751,
+       "wing_color": 0.003835737006738782,
+       "upperparts_color": 0.003832959569990635,
+       "underparts_color": 0.0038304843474179506,
+       "breast_pattern": 0.0038323381450027227,
+       "back_color": 0.0038333809934556484,
+       "tail_shape": 0.003832444781437516,
+       "upper_tail_color": 0.0038321346510201693,
+       "head_pattern": 0.003839320968836546,
+       "breast_color": 0.0038320065941661596,
+       "throat_color": 0.003836160060018301,
+       "eye_color": 0.0038331307005137205,
+       "bill_length": 0.0038328624796122313,
+       "forehead_color": 0.0038344028871506453,
+       "under_tail_color": 0.0038318149745464325,
+       "nape_color": 0.003836778923869133,
+       "belly_color": 0.0038374909199774265,
+       "wing_shape": 0.003834387054666877,
+       "size": 0.003831973299384117,
+       "shape": 0.003835445735603571,
+       "back_pattern": 0.003833530005067587,
+       "tail_pattern": 0.003834245726466179,
+       "belly_pattern": 0.003837206866592169,
+       "primary_color": 0.003835023380815983,
+       "leg_color": 0.003832230344414711,
+       "bill_color": 0.0038338631857186556,
+       "crown_color": 0.003833736525848508,
+       "wing_pattern": 0.003835907904431224
+      }
+     },
+     "top5_mass": {
+      "mean": 0.01915659010410309,
+      "median": 0.01928734965622425,
+      "p10": 0.018588021397590637,
+      "p90": 0.019896648824214935,
+      "per_category": {
+       "bill_shape": 0.019142406061291695,
+       "wing_color": 0.019161460921168327,
+       "upperparts_color": 0.019152244552969933,
+       "underparts_color": 0.019142601639032364,
+       "breast_pattern": 0.019148631021380424,
+       "back_color": 0.01915399357676506,
+       "tail_shape": 0.019152261316776276,
+       "upper_tail_color": 0.019150681793689728,
+       "head_pattern": 0.019181091338396072,
+       "breast_color": 0.019149702042341232,
+       "throat_color": 0.0191635899245739,
+       "eye_color": 0.019154956564307213,
+       "bill_length": 0.019153455272316933,
+       "forehead_color": 0.01915743574500084,
+       "under_tail_color": 0.019150372594594955,
+       "nape_color": 0.0191616453230381,
+       "belly_color": 0.01917525753378868,
+       "wing_shape": 0.019157951697707176,
+       "size": 0.019149214029312134,
+       "shape": 0.01915709674358368,
+       "back_pattern": 0.019154833629727364,
+       "tail_pattern": 0.0191621296107769,
+       "belly_pattern": 0.01916656456887722,
+       "primary_color": 0.019162455573678017,
+       "leg_color": 0.01914878562092781,
+       "bill_color": 0.01915881596505642,
+       "crown_color": 0.019155820831656456,
+       "wing_pattern": 0.01915903016924858
+      }
+     },
+     "positive_fraction": {
+      "mean": 1.0,
+      "median": 1.0,
+      "p10": 1.0,
+      "p90": 1.0000001192092896,
+      "per_category": {
+       "bill_shape": 1.0,
+       "wing_color": 1.0,
+       "upperparts_color": 1.0,
+       "underparts_color": 1.0,
+       "breast_pattern": 1.0,
+       "back_color": 1.0,
+       "tail_shape": 1.0,
+       "upper_tail_color": 1.0,
+       "head_pattern": 1.0,
+       "breast_color": 1.0,
+       "throat_color": 1.0,
+       "eye_color": 1.0,
+       "bill_length": 1.0,
+       "forehead_color": 1.0,
+       "under_tail_color": 1.0,
+       "nape_color": 1.0,
+       "belly_color": 1.0,
+       "wing_shape": 1.0,
+       "size": 1.0,
+       "shape": 1.0,
+       "back_pattern": 1.0,
+       "tail_pattern": 1.0,
+       "belly_pattern": 1.0,
+       "primary_color": 1.0,
+       "leg_color": 1.0,
+       "bill_color": 1.0,
+       "crown_color": 1.0,
+       "wing_pattern": 1.0
+      }
+     },
+     "mass": {
+      "mean": 1.0,
+      "median": 1.0,
+      "p10": 0.9999999403953552,
+      "p90": 1.0,
+      "per_category": {
+       "bill_shape": 1.0,
+       "wing_color": 1.0,
+       "upperparts_color": 1.0,
+       "underparts_color": 1.0,
+       "breast_pattern": 1.0,
+       "back_color": 1.0,
+       "tail_shape": 1.0,
+       "upper_tail_color": 1.0,
+       "head_pattern": 1.0,
+       "breast_color": 1.0,
+       "throat_color": 1.0,
+       "eye_color": 1.0,
+       "bill_length": 1.0,
+       "forehead_color": 1.0,
+       "under_tail_color": 1.0,
+       "nape_color": 1.0,
+       "belly_color": 1.0,
+       "wing_shape": 1.0,
+       "size": 1.0,
+       "shape": 1.0,
+       "back_pattern": 1.0,
+       "tail_pattern": 1.0,
+       "belly_pattern": 1.0,
+       "primary_color": 1.0,
+       "leg_color": 1.0,
+       "bill_color": 1.0,
+       "crown_color": 1.0,
+       "wing_pattern": 1.0
+      }
+     },
+     "normalized_entropy": {
+      "mean": 0.9999998807907104,
+      "median": 0.9999997615814209,
+      "p10": 0.9999996423721313,
+      "p90": 0.9999998807907104,
+      "per_category": {
+       "bill_shape": 1.0,
+       "wing_color": 0.9999999403953552,
+       "upperparts_color": 1.0,
+       "underparts_color": 1.0,
+       "breast_pattern": 1.0,
+       "back_color": 1.0,
+       "tail_shape": 0.9999999403953552,
+       "upper_tail_color": 0.9999999403953552,
+       "head_pattern": 0.9999999403953552,
+       "breast_color": 0.9999999403953552,
+       "throat_color": 1.0,
+       "eye_color": 0.9999999403953552,
+       "bill_length": 0.9999999403953552,
+       "forehead_color": 0.9999999403953552,
+       "under_tail_color": 0.9999999403953552,
+       "nape_color": 0.9999999403953552,
+       "belly_color": 0.9999999403953552,
+       "wing_shape": 0.9999999403953552,
+       "size": 0.9999999403953552,
+       "shape": 1.0,
+       "back_pattern": 0.9999999403953552,
+       "tail_pattern": 0.9999999403953552,
+       "belly_pattern": 0.9999999403953552,
+       "primary_color": 0.9999999403953552,
+       "leg_color": 1.0,
+       "bill_color": 0.9999999403953552,
+       "crown_color": 0.9999999403953552,
+       "wing_pattern": 0.9999999403953552
+      }
+     }
+    },
+    "positive_contrast": {
+     "entropy_bits": {
+      "mean": 6.603114604949951,
+      "median": 6.609893798828125,
+      "p10": 6.387879848480225,
+      "p90": 6.807742595672607,
+      "per_category": {
+       "bill_shape": 6.635329246520996,
+       "wing_color": 6.546482563018799,
+       "upperparts_color": 6.592088222503662,
+       "underparts_color": 6.646219253540039,
+       "breast_pattern": 6.557358741760254,
+       "back_color": 6.501283645629883,
+       "tail_shape": 6.65546989440918,
+       "upper_tail_color": 6.683806896209717,
+       "head_pattern": 6.347317218780518,
+       "breast_color": 6.738290786743164,
+       "throat_color": 6.521282196044922,
+       "eye_color": 6.650736331939697,
+       "bill_length": 6.597007751464844,
+       "forehead_color": 6.579505920410156,
+       "under_tail_color": 6.8067498207092285,
+       "nape_color": 6.569016933441162,
+       "belly_color": 6.465011119842529,
+       "wing_shape": 6.521068572998047,
+       "size": 6.669093132019043,
+       "shape": 6.508438587188721,
+       "back_pattern": 6.607326984405518,
+       "tail_pattern": 6.614307880401611,
+       "belly_pattern": 6.543064594268799,
+       "primary_color": 6.6030120849609375,
+       "leg_color": 6.626635551452637,
+       "bill_color": 6.862198352813721,
+       "crown_color": 6.661736488342285,
+       "wing_pattern": 6.577365875244141
+      }
+     },
+     "top1_mass": {
+      "mean": 0.028666384518146515,
+      "median": 0.027397001162171364,
+      "p10": 0.02091566100716591,
+      "p90": 0.03813973441720009,
+      "per_category": {
+       "bill_shape": 0.02757449634373188,
+       "wing_color": 0.030769016593694687,
+       "upperparts_color": 0.028635727241635323,
+       "underparts_color": 0.02685752511024475,
+       "breast_pattern": 0.0308828167617321,
+       "back_color": 0.031218387186527252,
+       "tail_shape": 0.025181084871292114,
+       "upper_tail_color": 0.025170696899294853,
+       "head_pattern": 0.03373825550079346,
+       "breast_color": 0.02408827841281891,
+       "throat_color": 0.03331850469112396,
+       "eye_color": 0.02530306950211525,
+       "bill_length": 0.026592276990413666,
+       "forehead_color": 0.030404720455408096,
+       "under_tail_color": 0.021693982183933258,
+       "nape_color": 0.03532496467232704,
+       "belly_color": 0.026998164132237434,
+       "wing_shape": 0.030698223039507866,
+       "size": 0.026009133085608482,
+       "shape": 0.03687729686498642,
+       "back_pattern": 0.028231903910636902,
+       "tail_pattern": 0.02426307648420334,
+       "belly_pattern": 0.034755196422338486,
+       "primary_color": 0.02753841131925583,
+       "leg_color": 0.028058690950274467,
+       "bill_color": 0.021020663902163506,
+       "crown_color": 0.026623660698533058,
+       "wing_pattern": 0.034830570220947266
+      }
+     },
+     "top5_mass": {
+      "mean": 0.11928444355726242,
+      "median": 0.11660796403884888,
+      "p10": 0.0938451886177063,
+      "p90": 0.14842523634433746,
+      "per_category": {
+       "bill_shape": 0.11532585322856903,
+       "wing_color": 0.12464699894189835,
+       "upperparts_color": 0.11922145634889603,
+       "underparts_color": 0.11421970278024673,
+       "breast_pattern": 0.12736709415912628,
+       "back_color": 0.13040485978126526,
+       "tail_shape": 0.1093730628490448,
+       "upper_tail_color": 0.10783392935991287,
+       "head_pattern": 0.1441107988357544,
+       "breast_color": 0.1029995009303093,
+       "throat_color": 0.1349976360797882,
+       "eye_color": 0.1095970943570137,
+       "bill_length": 0.11401784420013428,
+       "forehead_color": 0.1257050782442093,
+       "under_tail_color": 0.09470771998167038,
+       "nape_color": 0.13385756313800812,
+       "belly_color": 0.11827149987220764,
+       "wing_shape": 0.12728886306285858,
+       "size": 0.1103452667593956,
+       "shape": 0.13966695964336395,
+       "back_pattern": 0.11785896122455597,
+       "tail_pattern": 0.10823437571525574,
+       "belly_pattern": 0.1366964429616928,
+       "primary_color": 0.11744830757379532,
+       "leg_color": 0.11689523607492447,
+       "bill_color": 0.09203633666038513,
+       "crown_color": 0.11224540323019028,
+       "wing_pattern": 0.13459055125713348
+      }
+     },
+     "positive_fraction": {
+      "mean": 0.4977194666862488,
+      "median": 0.49624061584472656,
+      "p10": 0.44736847281455994,
+      "p90": 0.5481481552124023,
+      "per_category": {
+       "bill_shape": 0.5034996867179871,
+       "wing_color": 0.48086461424827576,
+       "upperparts_color": 0.49368175864219666,
+       "underparts_color": 0.5079376697540283,
+       "breast_pattern": 0.48933151364326477,
+       "back_color": 0.47427403926849365,
+       "tail_shape": 0.507752001285553,
+       "upper_tail_color": 0.5150240659713745,
+       "head_pattern": 0.4444761276245117,
+       "breast_color": 0.5256795883178711,
+       "throat_color": 0.4844602048397064,
+       "eye_color": 0.5044904947280884,
+       "bill_length": 0.48887747526168823,
+       "forehead_color": 0.4972442388534546,
+       "under_tail_color": 0.5434305667877197,
+       "nape_color": 0.500295877456665,
+       "belly_color": 0.45441022515296936,
+       "wing_shape": 0.4764409065246582,
+       "size": 0.5104681253433228,
+       "shape": 0.483523428440094,
+       "back_pattern": 0.49482807517051697,
+       "tail_pattern": 0.492265522480011,
+       "belly_pattern": 0.49008846282958984,
+       "primary_color": 0.4969458281993866,
+       "leg_color": 0.5025675892829895,
+       "bill_color": 0.5628625154495239,
+       "crown_color": 0.5086988210678101,
+       "wing_pattern": 0.5017241835594177
+      }
+     },
+     "mass": {
+      "mean": 0.0005894411006011069,
+      "median": 0.0005747366230934858,
+      "p10": 0.0004583152767736465,
+      "p90": 0.0007394016138277948,
+      "per_category": {
+       "bill_shape": 0.0004928476409986615,
+       "wing_color": 0.0006017673294991255,
+       "upperparts_color": 0.0005486243171617389,
+       "underparts_color": 0.000492298393510282,
+       "breast_pattern": 0.0004984411643818021,
+       "back_color": 0.0005218209698796272,
+       "tail_shape": 0.0006005294853821397,
+       "upper_tail_color": 0.0005603935569524765,
+       "head_pattern": 0.0006562764174304903,
+       "breast_color": 0.0006038750289008021,
+       "throat_color": 0.0005842501414008439,
+       "eye_color": 0.0005950985359959304,
+       "bill_length": 0.0006182303768582642,
+       "forehead_color": 0.0005581674049608409,
+       "under_tail_color": 0.0006661108345724642,
+       "nape_color": 0.0005655275308527052,
+       "belly_color": 0.0007347987266257405,
+       "wing_shape": 0.0005681289476342499,
+       "size": 0.000560104672331363,
+       "shape": 0.0004935054457746446,
+       "back_pattern": 0.0005694013671018183,
+       "tail_pattern": 0.0006899714935570955,
+       "belly_pattern": 0.0005989926285110414,
+       "primary_color": 0.0006270890007726848,
+       "leg_color": 0.0005340725765563548,
+       "bill_color": 0.000785897602327168,
+       "crown_color": 0.0006262015085667372,
+       "wing_pattern": 0.000551926321350038
+      }
+     },
+     "normalized_entropy": {
+      "mean": 0.8219369053840637,
+      "median": 0.8227755427360535,
+      "p10": 0.7956357598304749,
+      "p90": 0.8469238877296448,
+      "per_category": {
+       "bill_shape": 0.8259475231170654,
+       "wing_color": 0.8148884177207947,
+       "upperparts_color": 0.8205636143684387,
+       "underparts_color": 0.8273013234138489,
+       "breast_pattern": 0.8162409067153931,
+       "back_color": 0.8092593550682068,
+       "tail_shape": 0.8284552097320557,
+       "upper_tail_color": 0.8319805860519409,
+       "head_pattern": 0.7900946736335754,
+       "breast_color": 0.8387614488601685,
+       "throat_color": 0.8117514848709106,
+       "eye_color": 0.8278668522834778,
+       "bill_length": 0.8211773037910461,
+       "forehead_color": 0.8189988136291504,
+       "under_tail_color": 0.8472869396209717,
+       "nape_color": 0.817690908908844,
+       "belly_color": 0.8047459125518799,
+       "wing_shape": 0.8117256760597229,
+       "size": 0.8301482200622559,
+       "shape": 0.8101497888565063,
+       "back_pattern": 0.8224618434906006,
+       "tail_pattern": 0.823330819606781,
+       "belly_pattern": 0.814462423324585,
+       "primary_color": 0.8219233751296997,
+       "leg_color": 0.8248644471168518,
+       "bill_color": 0.8541889786720276,
+       "crown_color": 0.8292341232299805,
+       "wing_pattern": 0.8187307119369507
+      }
+     }
+    }
+   },
+   "metrics": {
+    "corrected": {
+     "accuracy": 0.09283466382959728,
+     "permuted": 0.10976627469062805,
+     "permuted_sd": 0.021938754245638847,
+     "rank": 0.49183027012298103,
+     "rank_permuted": 0.519222617149353,
+     "rank_permuted_sd": 0.035472676157951355,
+     "n": 134411,
+     "accuracy_ci": [
+      0.09128831996819371,
+      0.09439859842190122
+     ],
+     "lift": -0.016931610861030774,
+     "z_vs_permuted": -0.7717671965989851,
+     "per_category": {
+      "bill_shape": {
+       "accuracy": 0.15564404428005219,
+       "n": 5776,
+       "centroid_err": 0.31266844272613525,
+       "spread_bits": 8.03357219696045
+      },
+      "wing_color": {
+       "accuracy": 0.05308006331324577,
+       "n": 5633,
+       "centroid_err": 0.16045336425304413,
+       "spread_bits": 8.03357219696045
+      },
+      "upperparts_color": {
+       "accuracy": 0.017913831397891045,
+       "n": 4410,
+       "centroid_err": 0.18585491180419922,
+       "spread_bits": 8.03357219696045
+      },
+      "underparts_color": {
+       "accuracy": 0.15826815366744995,
+       "n": 5497,
+       "centroid_err": 0.14864780008792877,
+       "spread_bits": 8.03357219696045
+      },
+      "breast_pattern": {
+       "accuracy": 0.12866146862506866,
+       "n": 5394,
+       "centroid_err": 0.18862183392047882,
+       "spread_bits": 8.03357219696045
+      },
+      "back_color": {
+       "accuracy": 0.0065759639255702496,
+       "n": 4410,
+       "centroid_err": 0.18586380779743195,
+       "spread_bits": 8.03357219696045
+      },
+      "tail_shape": {
+       "accuracy": 0.1434130072593689,
+       "n": 5397,
+       "centroid_err": 0.41032674908638,
+       "spread_bits": 8.03357219696045
+      },
+      "upper_tail_color": {
+       "accuracy": 0.39040207862854004,
+       "n": 5397,
+       "centroid_err": 0.4101771414279938,
+       "spread_bits": 8.03357219696045
+      },
+      "head_pattern": {
+       "accuracy": 0.19398340582847595,
+       "n": 5784,
+       "centroid_err": 0.22646060585975647,
+       "spread_bits": 8.03357219696045
+      },
+      "breast_color": {
+       "accuracy": 0.03726362809538841,
+       "n": 5394,
+       "centroid_err": 0.18866710364818573,
+       "spread_bits": 8.03357219696045
+      },
+      "throat_color": {
+       "accuracy": 0.09318181872367859,
+       "n": 5720,
+       "centroid_err": 0.2441619485616684,
+       "spread_bits": 8.03357219696045
+      },
+      "eye_color": {
+       "accuracy": 0.012271029874682426,
+       "n": 5623,
+       "centroid_err": 0.27824699878692627,
+       "spread_bits": 8.03357219696045
+      },
+      "bill_length": {
+       "accuracy": 0.04345567896962166,
+       "n": 5776,
+       "centroid_err": 0.31271281838417053,
+       "spread_bits": 8.03357219696045
+      },
+      "forehead_color": {
+       "accuracy": 0.07817703485488892,
+       "n": 5705,
+       "centroid_err": 0.3114045262336731,
+       "spread_bits": 8.03357219696045
+      },
+      "under_tail_color": {
+       "accuracy": 0.05614230036735535,
+       "n": 5397,
+       "centroid_err": 0.41022998094558716,
+       "spread_bits": 8.03357219696045
+      },
+      "nape_color": {
+       "accuracy": 0.04900018125772476,
+       "n": 5551,
+       "centroid_err": 0.2334664762020111,
+       "spread_bits": 8.03357219696045
+      },
+      "belly_color": {
+       "accuracy": 0.11098016053438187,
+       "n": 5091,
+       "centroid_err": 0.1650281846523285,
+       "spread_bits": 8.03357219696045
+      },
+      "wing_shape": {
+       "accuracy": 0.051304809749126434,
+       "n": 5633,
+       "centroid_err": 0.16050463914871216,
+       "spread_bits": 8.03357219696045
+      },
+      "size": {
+       "accuracy": null,
+       "n": 0,
+       "centroid_err": null,
+       "spread_bits": 8.03357219696045
+      },
+      "shape": {
+       "accuracy": null,
+       "n": 0,
+       "centroid_err": null,
+       "spread_bits": 8.03357219696045
+      },
+      "back_pattern": {
+       "accuracy": 0.004761904943734407,
+       "n": 4410,
+       "centroid_err": 0.18589308857917786,
+       "spread_bits": 8.03357219696045
+      },
+      "tail_pattern": {
+       "accuracy": 0.040207523852586746,
+       "n": 5397,
+       "centroid_err": 0.4102630019187927,
+       "spread_bits": 8.03357219696045
+      },
+      "belly_pattern": {
+       "accuracy": 0.016892556101083755,
+       "n": 5091,
+       "centroid_err": 0.16505607962608337,
+       "spread_bits": 8.03357219696045
+      },
+      "primary_color": {
+       "accuracy": null,
+       "n": 0,
+       "centroid_err": null,
+       "spread_bits": 8.03357219696045
+      },
+      "leg_color": {
+       "accuracy": 0.09328357875347137,
+       "n": 4824,
+       "centroid_err": 0.22127081453800201,
+       "spread_bits": 8.03357219696045
+      },
+      "bill_color": {
+       "accuracy": 0.06648199260234833,
+       "n": 5776,
+       "centroid_err": 0.3128783106803894,
+       "spread_bits": 8.03357219696045
+      },
+      "crown_color": {
+       "accuracy": 0.0186226274818182,
+       "n": 5692,
+       "centroid_err": 0.30548134446144104,
+       "spread_bits": 8.03357219696045
+      },
+      "wing_pattern": {
+       "accuracy": 0.25066572427749634,
+       "n": 5633,
+       "centroid_err": 0.16051918268203735,
+       "spread_bits": 8.03357219696045
+      }
+     },
+     "centroid_err": 0.25391918420791626,
+     "spread_local_bits": 8.033573150634766,
+     "spread_global_bits": 8.033573150634766
+    },
+    "cross_image": {
+     "accuracy": 0.09954885874663133,
+     "permuted": 0.11406949907541275,
+     "permuted_sd": 0.010491771623492241,
+     "rank": 0.4940361973854652,
+     "rank_permuted": 0.5373660326004028,
+     "rank_permuted_sd": 0.019851546734571457,
+     "n": 134326,
+     "pairing": "whole-grid cyclic shift; singleton grids excluded",
+     "excluded_singleton_images": 4,
+     "accuracy_ci": [
+      0.09795270016459388,
+      0.10116232726852337
+     ],
+     "lift": -0.01452064032878142,
+     "z_vs_permuted": -1.3840027070612264,
+     "per_category": {
+      "bill_shape": {
+       "accuracy": 0.08489258587360382,
+       "n": 5772,
+       "centroid_err": 0.312645822763443,
+       "spread_bits": 8.033571243286133
+      },
+      "wing_color": {
+       "accuracy": 0.10959147661924362,
+       "n": 5630,
+       "centroid_err": 0.1604674607515335,
+       "spread_bits": 8.033571243286133
+      },
+      "upperparts_color": {
+       "accuracy": 0.060784757137298584,
+       "n": 4409,
+       "centroid_err": 0.18589359521865845,
+       "spread_bits": 8.033571243286133
+      },
+      "underparts_color": {
+       "accuracy": 0.15055525302886963,
+       "n": 5493,
+       "centroid_err": 0.1486915946006775,
+       "spread_bits": 8.033571243286133
+      },
+      "breast_pattern": {
+       "accuracy": 0.11224489659070969,
+       "n": 5390,
+       "centroid_err": 0.1886507272720337,
+       "spread_bits": 8.033571243286133
+      },
+      "back_color": {
+       "accuracy": 0.027897482737898827,
+       "n": 4409,
+       "centroid_err": 0.18590252101421356,
+       "spread_bits": 8.033571243286133
+      },
+      "tail_shape": {
+       "accuracy": 0.15297608077526093,
+       "n": 5393,
+       "centroid_err": 0.41037893295288086,
+       "spread_bits": 8.033571243286133
+      },
+      "upper_tail_color": {
+       "accuracy": 0.4096050560474396,
+       "n": 5393,
+       "centroid_err": 0.41022926568984985,
+       "spread_bits": 8.033571243286133
+      },
+      "head_pattern": {
+       "accuracy": 0.2603806257247925,
+       "n": 5780,
+       "centroid_err": 0.22645309567451477,
+       "spread_bits": 8.033571243286133
+      },
+      "breast_color": {
+       "accuracy": 0.08775509893894196,
+       "n": 5390,
+       "centroid_err": 0.18869589269161224,
+       "spread_bits": 8.033571243286133
+      },
+      "throat_color": {
+       "accuracy": 0.04968509450554848,
+       "n": 5716,
+       "centroid_err": 0.24415402114391327,
+       "spread_bits": 8.033571243286133
+      },
+      "eye_color": {
+       "accuracy": 0.026695141568779945,
+       "n": 5619,
+       "centroid_err": 0.278236985206604,
+       "spread_bits": 8.033571243286133
+      },
+      "bill_length": {
+       "accuracy": 0.04729729890823364,
+       "n": 5772,
+       "centroid_err": 0.31269022822380066,
+       "spread_bits": 8.033571243286133
+      },
+      "forehead_color": {
+       "accuracy": 0.03349701687693596,
+       "n": 5702,
+       "centroid_err": 0.31138455867767334,
+       "spread_bits": 8.033571243286133
+      },
+      "under_tail_color": {
+       "accuracy": 0.12738735973834991,
+       "n": 5393,
+       "centroid_err": 0.41028204560279846,
+       "spread_bits": 8.033571243286133
+      },
+      "nape_color": {
+       "accuracy": 0.06687094271183014,
+       "n": 5548,
+       "centroid_err": 0.23346510529518127,
+       "spread_bits": 8.033571243286133
+      },
+      "belly_color": {
+       "accuracy": 0.04344407469034195,
+       "n": 5087,
+       "centroid_err": 0.1650422066450119,
+       "spread_bits": 8.033571243286133
+      },
+      "wing_shape": {
+       "accuracy": 0.07921846956014633,
+       "n": 5630,
+       "centroid_err": 0.16051872074604034,
+       "spread_bits": 8.033571243286133
+      },
+      "size": {
+       "accuracy": null,
+       "n": 0,
+       "centroid_err": null,
+       "spread_bits": 8.033571243286133
+      },
+      "shape": {
+       "accuracy": null,
+       "n": 0,
+       "centroid_err": null,
+       "spread_bits": 8.033571243286133
+      },
+      "back_pattern": {
+       "accuracy": 0.019278747960925102,
+       "n": 4409,
+       "centroid_err": 0.1859317570924759,
+       "spread_bits": 8.033571243286133
+      },
+      "tail_pattern": {
+       "accuracy": 0.10699054598808289,
+       "n": 5393,
+       "centroid_err": 0.4103150963783264,
+       "spread_bits": 8.033571243286133
+      },
+      "belly_pattern": {
+       "accuracy": 0.025948496535420418,
+       "n": 5087,
+       "centroid_err": 0.16507013142108917,
+       "spread_bits": 8.033571243286133
+      },
+      "primary_color": {
+       "accuracy": null,
+       "n": 0,
+       "centroid_err": null,
+       "spread_bits": 8.033571243286133
+      },
+      "leg_color": {
+       "accuracy": 0.14042729139328003,
+       "n": 4821,
+       "centroid_err": 0.2212674915790558,
+       "spread_bits": 8.033571243286133
+      },
+      "bill_color": {
+       "accuracy": 0.036555785685777664,
+       "n": 5772,
+       "centroid_err": 0.31285569071769714,
+       "spread_bits": 8.033571243286133
+      },
+      "crown_color": {
+       "accuracy": 0.024789029732346535,
+       "n": 5688,
+       "centroid_err": 0.30547064542770386,
+       "spread_bits": 8.033571243286133
+      },
+      "wing_pattern": {
+       "accuracy": 0.17477796971797943,
+       "n": 5630,
+       "centroid_err": 0.16053321957588196,
+       "spread_bits": 8.033571243286133
+      }
+     },
+     "centroid_err": 0.2539277970790863,
+     "spread_local_bits": 8.03357219696045,
+     "spread_global_bits": 8.033571243286133
+    },
+    "species_accuracy": 0.005177770275622606
+   }
+  },
+  "exact": {
+   "checkpoint": {
+    "path": "models/cub_reader/cub15_loglik_exact_L18_e2b.pt",
+    "sha256": "5561ba3a4e796424678b7447019033142eeb9fa8f353c8d7c00ace6ce42e5f48"
+   },
+   "rule": "loglik",
+   "concentration": {
+    "panels": {
+     "4972": {
+      "head_pattern": {
+       "positive_mass": 0.10669165849685669,
+       "p99_5": 0.009407708421349525,
+       "positive_tokens": 51,
+       "tokens_above_half_display_scale": 4,
+       "peak_col_row": [
+        7,
+        4
+       ]
+      },
+      "wing_color": {
+       "positive_mass": 0.11052732169628143,
+       "p99_5": 0.010619807988405228,
+       "positive_tokens": 52,
+       "tokens_above_half_display_scale": 4,
+       "peak_col_row": [
+        13,
+        9
+       ]
+      },
+      "breast_color": {
+       "positive_mass": 0.10898539423942566,
+       "p99_5": 0.01010832004249096,
+       "positive_tokens": 31,
+       "tokens_above_half_display_scale": 6,
+       "peak_col_row": [
+        7,
+        4
+       ]
+      },
+      "tail_pattern": {
+       "positive_mass": 0.09089093655347824,
+       "p99_5": 0.002903423272073269,
+       "positive_tokens": 150,
+       "tokens_above_half_display_scale": 19,
+       "peak_col_row": [
+        13,
+        8
+       ]
+      }
+     },
+     "5764": {
+      "head_pattern": {
+       "positive_mass": 0.12884263694286346,
+       "p99_5": 0.009007824584841728,
+       "positive_tokens": 27,
+       "tokens_above_half_display_scale": 5,
+       "peak_col_row": [
+        6,
+        7
+       ]
+      },
+      "wing_color": {
+       "positive_mass": 0.11380414664745331,
+       "p99_5": 0.009188812226057053,
+       "positive_tokens": 23,
+       "tokens_above_half_display_scale": 6,
+       "peak_col_row": [
+        6,
+        7
+       ]
+      },
+      "breast_color": {
+       "positive_mass": 0.1287205070257187,
+       "p99_5": 0.012046699412167072,
+       "positive_tokens": 9,
+       "tokens_above_half_display_scale": 7,
+       "peak_col_row": [
+        6,
+        7
+       ]
+      },
+      "tail_pattern": {
+       "positive_mass": 0.11776202917098999,
+       "p99_5": 0.004286848474293947,
+       "positive_tokens": 158,
+       "tokens_above_half_display_scale": 14,
+       "peak_col_row": [
+        8,
+        9
+       ]
+      }
+     }
+    },
+    "raw": {
+     "entropy_bits": {
+      "mean": 5.974737167358398,
+      "median": 6.023896217346191,
+      "p10": 5.04393196105957,
+      "p90": 6.913379669189453,
+      "per_category": {
+       "bill_shape": 6.274836540222168,
+       "wing_color": 5.638641357421875,
+       "upperparts_color": 5.359218120574951,
+       "underparts_color": 5.763265132904053,
+       "breast_pattern": 6.973186016082764,
+       "back_color": 6.142707347869873,
+       "tail_shape": 7.550136089324951,
+       "upper_tail_color": 5.4056220054626465,
+       "head_pattern": 5.511922359466553,
+       "breast_color": 5.486715793609619,
+       "throat_color": 5.7644572257995605,
+       "eye_color": 6.612407684326172,
+       "bill_length": 6.691350936889648,
+       "forehead_color": 5.6384124755859375,
+       "under_tail_color": 5.277796745300293,
+       "nape_color": 3.726499080657959,
+       "belly_color": 5.739683628082275,
+       "wing_shape": 6.110142230987549,
+       "size": 6.60260534286499,
+       "shape": 6.645987510681152,
+       "back_pattern": 6.101324558258057,
+       "tail_pattern": 6.341498851776123,
+       "belly_pattern": 6.518726348876953,
+       "primary_color": 5.587824821472168,
+       "leg_color": 6.525964260101318,
+       "bill_color": 5.525450706481934,
+       "crown_color": 5.445322036743164,
+       "wing_pattern": 6.330945014953613
+      }
+     },
+     "top1_mass": {
+      "mean": 0.09831706434488297,
+      "median": 0.08714360743761063,
+      "p10": 0.048183273524045944,
+      "p90": 0.16077226400375366,
+      "per_category": {
+       "bill_shape": 0.07814941555261612,
+       "wing_color": 0.11243187636137009,
+       "upperparts_color": 0.11490323394536972,
+       "underparts_color": 0.10813836008310318,
+       "breast_pattern": 0.06957285851240158,
+       "back_color": 0.09095190465450287,
+       "tail_shape": 0.06024264544248581,
+       "upper_tail_color": 0.11756384372711182,
+       "head_pattern": 0.12041507661342621,
+       "breast_color": 0.12459953874349594,
+       "throat_color": 0.10619298368692398,
+       "eye_color": 0.0824631080031395,
+       "bill_length": 0.06799360364675522,
+       "forehead_color": 0.12390284240245819,
+       "under_tail_color": 0.1260700225830078,
+       "nape_color": 0.21780651807785034,
+       "belly_color": 0.09552119672298431,
+       "wing_shape": 0.08280889689922333,
+       "size": 0.06614526361227036,
+       "shape": 0.05639396235346794,
+       "back_pattern": 0.08317367732524872,
+       "tail_pattern": 0.07224992662668228,
+       "belly_pattern": 0.08934500068426132,
+       "primary_color": 0.10505679994821548,
+       "leg_color": 0.07134081423282623,
+       "bill_color": 0.10488182306289673,
+       "crown_color": 0.1310783177614212,
+       "wing_pattern": 0.07348427921533585
+      }
+     },
+     "top5_mass": {
+      "mean": 0.32663679122924805,
+      "median": 0.3075339198112488,
+      "p10": 0.1836889088153839,
+      "p90": 0.49217838048934937,
+      "per_category": {
+       "bill_shape": 0.26927483081817627,
+       "wing_color": 0.36376985907554626,
+       "upperparts_color": 0.38872694969177246,
+       "underparts_color": 0.3626241981983185,
+       "breast_pattern": 0.21247132122516632,
+       "back_color": 0.31832990050315857,
+       "tail_shape": 0.16353455185890198,
+       "upper_tail_color": 0.38920292258262634,
+       "head_pattern": 0.38337442278862,
+       "breast_color": 0.40443575382232666,
+       "throat_color": 0.3608955442905426,
+       "eye_color": 0.27539971470832825,
+       "bill_length": 0.24563618004322052,
+       "forehead_color": 0.3886305093765259,
+       "under_tail_color": 0.4051557779312134,
+       "nape_color": 0.6375309824943542,
+       "belly_color": 0.3348000943660736,
+       "wing_shape": 0.2995837926864624,
+       "size": 0.24027195572853088,
+       "shape": 0.218650683760643,
+       "back_pattern": 0.2942754924297333,
+       "tail_pattern": 0.26335522532463074,
+       "belly_pattern": 0.289307177066803,
+       "primary_color": 0.3597979247570038,
+       "leg_color": 0.25395581126213074,
+       "bill_color": 0.3557376563549042,
+       "crown_color": 0.4045131206512451,
+       "wing_pattern": 0.262588232755661
+      }
+     },
+     "positive_fraction": {
+      "mean": 1.0,
+      "median": 1.0,
+      "p10": 1.0,
+      "p90": 1.0000001192092896,
+      "per_category": {
+       "bill_shape": 1.0,
+       "wing_color": 1.0,
+       "upperparts_color": 1.0,
+       "underparts_color": 1.0,
+       "breast_pattern": 1.0,
+       "back_color": 1.0,
+       "tail_shape": 1.0,
+       "upper_tail_color": 1.0,
+       "head_pattern": 1.0,
+       "breast_color": 1.0,
+       "throat_color": 1.0,
+       "eye_color": 1.0,
+       "bill_length": 1.0,
+       "forehead_color": 1.0,
+       "under_tail_color": 1.0,
+       "nape_color": 1.0,
+       "belly_color": 1.0,
+       "wing_shape": 1.0,
+       "size": 1.0,
+       "shape": 1.0,
+       "back_pattern": 1.0,
+       "tail_pattern": 1.0,
+       "belly_pattern": 1.0,
+       "primary_color": 1.0,
+       "leg_color": 1.0,
+       "bill_color": 1.0,
+       "crown_color": 1.0,
+       "wing_pattern": 1.0
+      }
+     },
+     "mass": {
+      "mean": 1.0,
+      "median": 1.0,
+      "p10": 0.9999999403953552,
+      "p90": 1.0,
+      "per_category": {
+       "bill_shape": 1.0,
+       "wing_color": 1.0,
+       "upperparts_color": 1.0,
+       "underparts_color": 1.0,
+       "breast_pattern": 1.0,
+       "back_color": 1.0,
+       "tail_shape": 1.0,
+       "upper_tail_color": 1.0,
+       "head_pattern": 1.0,
+       "breast_color": 1.0,
+       "throat_color": 1.0,
+       "eye_color": 1.0,
+       "bill_length": 1.0,
+       "forehead_color": 1.0,
+       "under_tail_color": 1.0,
+       "nape_color": 1.0,
+       "belly_color": 1.0,
+       "wing_shape": 1.0,
+       "size": 1.0,
+       "shape": 1.0,
+       "back_pattern": 1.0,
+       "tail_pattern": 1.0,
+       "belly_pattern": 1.0,
+       "primary_color": 1.0,
+       "leg_color": 1.0,
+       "bill_color": 1.0,
+       "crown_color": 1.0,
+       "wing_pattern": 1.0
+      }
+     },
+     "normalized_entropy": {
+      "mean": 0.7437172532081604,
+      "median": 0.7497875690460205,
+      "p10": 0.6280381083488464,
+      "p90": 0.8602877855300903,
+      "per_category": {
+       "bill_shape": 0.7810726761817932,
+       "wing_color": 0.701880156993866,
+       "upperparts_color": 0.667097806930542,
+       "underparts_color": 0.7173936367034912,
+       "breast_pattern": 0.8680030107498169,
+       "back_color": 0.7646260261535645,
+       "tail_shape": 0.9398221373558044,
+       "upper_tail_color": 0.6728741526603699,
+       "head_pattern": 0.6861064434051514,
+       "breast_color": 0.6829686760902405,
+       "throat_color": 0.7175427079200745,
+       "eye_color": 0.823094367980957,
+       "bill_length": 0.8329212069511414,
+       "forehead_color": 0.7018522024154663,
+       "under_tail_color": 0.6569626927375793,
+       "nape_color": 0.463861882686615,
+       "belly_color": 0.7144572138786316,
+       "wing_shape": 0.7605721354484558,
+       "size": 0.8218726515769958,
+       "shape": 0.8272733092308044,
+       "back_pattern": 0.7594738006591797,
+       "tail_pattern": 0.7893701791763306,
+       "belly_pattern": 0.811432421207428,
+       "primary_color": 0.6955546736717224,
+       "leg_color": 0.8123326301574707,
+       "bill_color": 0.6877899765968323,
+       "crown_color": 0.6778168082237244,
+       "wing_pattern": 0.7880570888519287
+      }
+     }
+    },
+    "positive_contrast": {
+     "entropy_bits": {
+      "mean": 5.034855365753174,
+      "median": 4.650579452514648,
+      "p10": 2.667341947555542,
+      "p90": 7.6050848960876465,
+      "per_category": {
+       "bill_shape": 6.297658443450928,
+       "wing_color": 3.3563973903656006,
+       "upperparts_color": 3.35835862159729,
+       "underparts_color": 2.8393287658691406,
+       "breast_pattern": 7.565647602081299,
+       "back_color": 5.7535719871521,
+       "tail_shape": 7.741405487060547,
+       "upper_tail_color": 3.1880173683166504,
+       "head_pattern": 3.3511457443237305,
+       "breast_color": 2.842329263687134,
+       "throat_color": 3.9271767139434814,
+       "eye_color": 7.530819416046143,
+       "bill_length": 7.578088760375977,
+       "forehead_color": 3.137742519378662,
+       "under_tail_color": 3.033193588256836,
+       "nape_color": 2.703042507171631,
+       "belly_color": 4.063425064086914,
+       "wing_shape": 4.8660054206848145,
+       "size": 7.426600933074951,
+       "shape": 7.141938209533691,
+       "back_pattern": 5.502420902252197,
+       "tail_pattern": 6.414910793304443,
+       "belly_pattern": 7.151259422302246,
+       "primary_color": 3.6960864067077637,
+       "leg_color": 7.236855983734131,
+       "bill_color": 4.083340644836426,
+       "crown_color": 2.7952451705932617,
+       "wing_pattern": 6.393948554992676
+      }
+     },
+     "top1_mass": {
+      "mean": 0.1738525927066803,
+      "median": 0.14376570284366608,
+      "p10": 0.024568840861320496,
+      "p90": 0.3720371127128601,
+      "per_category": {
+       "bill_shape": 0.06220296770334244,
+       "wing_color": 0.27092453837394714,
+       "upperparts_color": 0.2718217074871063,
+       "underparts_color": 0.3300957977771759,
+       "breast_pattern": 0.05446315184235573,
+       "back_color": 0.14547693729400635,
+       "tail_shape": 0.01536865159869194,
+       "upper_tail_color": 0.3059566915035248,
+       "head_pattern": 0.2807222008705139,
+       "breast_color": 0.3052642345428467,
+       "throat_color": 0.23544837534427643,
+       "eye_color": 0.059898700565099716,
+       "bill_length": 0.034903839230537415,
+       "forehead_color": 0.29911115765571594,
+       "under_tail_color": 0.31839755177497864,
+       "nape_color": 0.3210028409957886,
+       "belly_color": 0.22726468741893768,
+       "wing_shape": 0.11080016940832138,
+       "size": 0.03249915689229965,
+       "shape": 0.027471182867884636,
+       "back_pattern": 0.09939537197351456,
+       "tail_pattern": 0.05690346285700798,
+       "belly_pattern": 0.11528192460536957,
+       "primary_color": 0.21264749765396118,
+       "leg_color": 0.04990950971841812,
+       "bill_color": 0.1882365494966507,
+       "crown_color": 0.35475844144821167,
+       "wing_pattern": 0.08164553344249725
+      }
+     },
+     "top5_mass": {
+      "mean": 0.45582783222198486,
+      "median": 0.457647442817688,
+      "p10": 0.08607129752635956,
+      "p90": 0.8625399470329285,
+      "per_category": {
+       "bill_shape": 0.19920876622200012,
+       "wing_color": 0.7032480835914612,
+       "upperparts_color": 0.698077917098999,
+       "underparts_color": 0.811707079410553,
+       "breast_pattern": 0.10613910108804703,
+       "back_color": 0.4235531687736511,
+       "tail_shape": 0.0445067323744297,
+       "upper_tail_color": 0.7307103872299194,
+       "head_pattern": 0.7076342105865479,
+       "breast_color": 0.8077087998390198,
+       "throat_color": 0.6461284160614014,
+       "eye_color": 0.1306637078523636,
+       "bill_length": 0.1097300574183464,
+       "forehead_color": 0.7462397217750549,
+       "under_tail_color": 0.7710276246070862,
+       "nape_color": 0.8371797204017639,
+       "belly_color": 0.5564998388290405,
+       "wing_shape": 0.409507691860199,
+       "size": 0.11611650139093399,
+       "shape": 0.11464615911245346,
+       "back_pattern": 0.33416685461997986,
+       "tail_pattern": 0.21325501799583435,
+       "belly_pattern": 0.21456490457057953,
+       "primary_color": 0.6187130808830261,
+       "leg_color": 0.13677679002285004,
+       "bill_color": 0.5425929427146912,
+       "crown_color": 0.8104756474494934,
+       "wing_pattern": 0.22240033745765686
+      }
+     },
+     "positive_fraction": {
+      "mean": 0.4277550280094147,
+      "median": 0.3214285969734192,
+      "p10": 0.0507812537252903,
+      "p90": 0.9172932505607605,
+      "per_category": {
+       "bill_shape": 0.549630343914032,
+       "wing_color": 0.10023293644189835,
+       "upperparts_color": 0.08406516909599304,
+       "underparts_color": 0.07415799796581268,
+       "breast_pattern": 0.9185509085655212,
+       "back_color": 0.7351890802383423,
+       "tail_shape": 0.8709698915481567,
+       "upper_tail_color": 0.07987996935844421,
+       "head_pattern": 0.09584774821996689,
+       "breast_color": 0.04965567588806152,
+       "throat_color": 0.3123154938220978,
+       "eye_color": 0.8844799399375916,
+       "bill_length": 0.9034253358840942,
+       "forehead_color": 0.08195764571428299,
+       "under_tail_color": 0.07639382034540176,
+       "nape_color": 0.041867468506097794,
+       "belly_color": 0.15643902122974396,
+       "wing_shape": 0.40642014145851135,
+       "size": 0.9377564191818237,
+       "shape": 0.8243647813796997,
+       "back_pattern": 0.4311124384403229,
+       "tail_pattern": 0.6562725901603699,
+       "belly_pattern": 0.8808935284614563,
+       "primary_color": 0.10338854789733887,
+       "leg_color": 0.8970373868942261,
+       "bill_color": 0.1347486823797226,
+       "crown_color": 0.06275893747806549,
+       "wing_pattern": 0.6273290514945984
+      }
+     },
+     "mass": {
+      "mean": 0.13662846386432648,
+      "median": 0.1192038506269455,
+      "p10": 0.07752124220132828,
+      "p90": 0.2031586468219757,
+      "per_category": {
+       "bill_shape": 0.09276018291711807,
+       "wing_color": 0.12338793277740479,
+       "upperparts_color": 0.12230707705020905,
+       "underparts_color": 0.09031128138303757,
+       "breast_pattern": 0.22372926771640778,
+       "back_color": 0.07107070088386536,
+       "tail_shape": 0.38489413261413574,
+       "upper_tail_color": 0.12597031891345978,
+       "head_pattern": 0.12673498690128326,
+       "breast_color": 0.12521207332611084,
+       "throat_color": 0.09660747647285461,
+       "eye_color": 0.13570383191108704,
+       "bill_length": 0.14065097272396088,
+       "forehead_color": 0.13675957918167114,
+       "under_tail_color": 0.14854057133197784,
+       "nape_color": 0.3994302451610565,
+       "belly_color": 0.08569702506065369,
+       "wing_shape": 0.04813838750123978,
+       "size": 0.12687546014785767,
+       "shape": 0.14465539157390594,
+       "back_pattern": 0.08022342622280121,
+       "tail_pattern": 0.10800035297870636,
+       "belly_pattern": 0.1237262487411499,
+       "primary_color": 0.09634973853826523,
+       "leg_color": 0.11299613118171692,
+       "bill_color": 0.1127113476395607,
+       "crown_color": 0.13963735103607178,
+       "wing_pattern": 0.10251523554325104
+      }
+     },
+     "normalized_entropy": {
+      "mean": 0.6267228126525879,
+      "median": 0.5788753628730774,
+      "p10": 0.3320273756980896,
+      "p90": 0.9468272924423218,
+      "per_category": {
+       "bill_shape": 0.7839149236679077,
+       "wing_color": 0.41778358817100525,
+       "upperparts_color": 0.4180355668067932,
+       "underparts_color": 0.35342979431152344,
+       "breast_pattern": 0.9417523741722107,
+       "back_color": 0.7161880135536194,
+       "tail_shape": 0.9636313319206238,
+       "upper_tail_color": 0.3968365490436554,
+       "head_pattern": 0.4171360433101654,
+       "breast_color": 0.3537995517253876,
+       "throat_color": 0.48884209990501404,
+       "eye_color": 0.9374169707298279,
+       "bill_length": 0.943303644657135,
+       "forehead_color": 0.3905719518661499,
+       "under_tail_color": 0.37755921483039856,
+       "nape_color": 0.3364642858505249,
+       "belly_color": 0.5057963132858276,
+       "wing_shape": 0.6057056784629822,
+       "size": 0.9244441390037537,
+       "shape": 0.8890091180801392,
+       "back_pattern": 0.684923529624939,
+       "tail_pattern": 0.7985072135925293,
+       "belly_pattern": 0.8901695609092712,
+       "primary_color": 0.46007609367370605,
+       "leg_color": 0.9008255004882812,
+       "bill_color": 0.5082774758338928,
+       "crown_color": 0.3479382395744324,
+       "wing_pattern": 0.7958998084068298
+      }
+     }
+    }
+   },
+   "metrics": {
+    "corrected": {
+     "accuracy": 0.20840556204477312,
+     "permuted": 0.10831978172063828,
+     "permuted_sd": 0.027327051386237144,
+     "rank": 0.6760381288547812,
+     "rank_permuted": 0.51906418800354,
+     "rank_permuted_sd": 0.04636688157916069,
+     "n": 134411,
+     "accuracy_ci": [
+      0.2062367651569621,
+      0.21058694527886374
+     ],
+     "lift": 0.10008578032413484,
+     "z_vs_permuted": 3.662516636337191,
+     "per_category": {
+      "bill_shape": {
+       "accuracy": 0.10786011070013046,
+       "n": 5776,
+       "centroid_err": 0.2993879020214081,
+       "spread_bits": 6.274837017059326
+      },
+      "wing_color": {
+       "accuracy": 0.46316349506378174,
+       "n": 5633,
+       "centroid_err": 0.10529980808496475,
+       "spread_bits": 5.638642311096191
+      },
+      "upperparts_color": {
+       "accuracy": 0.03900226578116417,
+       "n": 4410,
+       "centroid_err": 0.12968489527702332,
+       "spread_bits": 5.359220027923584
+      },
+      "underparts_color": {
+       "accuracy": 0.5513916611671448,
+       "n": 5497,
+       "centroid_err": 0.11473804712295532,
+       "spread_bits": 5.763266086578369
+      },
+      "breast_pattern": {
+       "accuracy": 0.0500556156039238,
+       "n": 5394,
+       "centroid_err": 0.15547704696655273,
+       "spread_bits": 6.973186016082764
+      },
+      "back_color": {
+       "accuracy": 0.0555555559694767,
+       "n": 4410,
+       "centroid_err": 0.13441069424152374,
+       "spread_bits": 6.1427083015441895
+      },
+      "tail_shape": {
+       "accuracy": 0.301463782787323,
+       "n": 5397,
+       "centroid_err": 0.4197099506855011,
+       "spread_bits": 7.550135135650635
+      },
+      "upper_tail_color": {
+       "accuracy": 0.030943116173148155,
+       "n": 5397,
+       "centroid_err": 0.3976674973964691,
+       "spread_bits": 5.40562105178833
+      },
+      "head_pattern": {
+       "accuracy": 0.2899377644062042,
+       "n": 5784,
+       "centroid_err": 0.18136164546012878,
+       "spread_bits": 5.511921405792236
+      },
+      "breast_color": {
+       "accuracy": 0.25120505690574646,
+       "n": 5394,
+       "centroid_err": 0.13660700619220734,
+       "spread_bits": 5.486716270446777
+      },
+      "throat_color": {
+       "accuracy": 0.10227272659540176,
+       "n": 5720,
+       "centroid_err": 0.21005593240261078,
+       "spread_bits": 5.7644572257995605
+      },
+      "eye_color": {
+       "accuracy": 0.134625643491745,
+       "n": 5623,
+       "centroid_err": 0.23931430280208588,
+       "spread_bits": 6.612407684326172
+      },
+      "bill_length": {
+       "accuracy": 0.012811634689569473,
+       "n": 5776,
+       "centroid_err": 0.3033539652824402,
+       "spread_bits": 6.69135046005249
+      },
+      "forehead_color": {
+       "accuracy": 0.022611744701862335,
+       "n": 5705,
+       "centroid_err": 0.27085861563682556,
+       "spread_bits": 5.6384124755859375
+      },
+      "under_tail_color": {
+       "accuracy": 0.08282379060983658,
+       "n": 5397,
+       "centroid_err": 0.38856521248817444,
+       "spread_bits": 5.277795791625977
+      },
+      "nape_color": {
+       "accuracy": 0.11439380049705505,
+       "n": 5551,
+       "centroid_err": 0.1663707047700882,
+       "spread_bits": 3.726499080657959
+      },
+      "belly_color": {
+       "accuracy": 0.5444902777671814,
+       "n": 5091,
+       "centroid_err": 0.12467421591281891,
+       "spread_bits": 5.739684104919434
+      },
+      "wing_shape": {
+       "accuracy": 0.5217468738555908,
+       "n": 5633,
+       "centroid_err": 0.10811975598335266,
+       "spread_bits": 6.110141277313232
+      },
+      "size": {
+       "accuracy": null,
+       "n": 0,
+       "centroid_err": null,
+       "spread_bits": 6.602603435516357
+      },
+      "shape": {
+       "accuracy": null,
+       "n": 0,
+       "centroid_err": null,
+       "spread_bits": 6.6459856033325195
+      },
+      "back_pattern": {
+       "accuracy": 0.11133787035942078,
+       "n": 4410,
+       "centroid_err": 0.1418961137533188,
+       "spread_bits": 6.101325988769531
+      },
+      "tail_pattern": {
+       "accuracy": 0.44950899481773376,
+       "n": 5397,
+       "centroid_err": 0.3830484449863434,
+       "spread_bits": 6.341498374938965
+      },
+      "belly_pattern": {
+       "accuracy": 0.367314875125885,
+       "n": 5091,
+       "centroid_err": 0.12619303166866302,
+       "spread_bits": 6.518726348876953
+      },
+      "primary_color": {
+       "accuracy": null,
+       "n": 0,
+       "centroid_err": null,
+       "spread_bits": 5.58782434463501
+      },
+      "leg_color": {
+       "accuracy": 0.31177446246147156,
+       "n": 4824,
+       "centroid_err": 0.1997612863779068,
+       "spread_bits": 6.525964260101318
+      },
+      "bill_color": {
+       "accuracy": 0.035491690039634705,
+       "n": 5776,
+       "centroid_err": 0.29077184200286865,
+       "spread_bits": 5.525449752807617
+      },
+      "crown_color": {
+       "accuracy": 0.0411103293299675,
+       "n": 5692,
+       "centroid_err": 0.25543832778930664,
+       "spread_bits": 5.445321083068848
+      },
+      "wing_pattern": {
+       "accuracy": 0.20734955370426178,
+       "n": 5633,
+       "centroid_err": 0.11394299566745758,
+       "spread_bits": 6.330945014953613
+      }
+     },
+     "centroid_err": 0.21826422214508057,
+     "spread_local_bits": 5.938249111175537,
+     "spread_global_bits": 6.278804779052734
+    },
+    "cross_image": {
+     "accuracy": 0.13450113901999614,
+     "permuted": 0.1183631494641304,
+     "permuted_sd": 0.01672072522342205,
+     "rank": 0.5524575589424237,
+     "rank_permuted": 0.5311183333396912,
+     "rank_permuted_sd": 0.02537536807358265,
+     "n": 134326,
+     "pairing": "whole-grid cyclic shift; singleton grids excluded",
+     "excluded_singleton_images": 4,
+     "accuracy_ci": [
+      0.13268073395081012,
+      0.13633733723967925
+     ],
+     "lift": 0.016137989555865734,
+     "z_vs_permuted": 0.9651488999568014,
+     "per_category": {
+      "bill_shape": {
+       "accuracy": 0.060984060168266296,
+       "n": 5772,
+       "centroid_err": 0.299357533454895,
+       "spread_bits": 6.274665355682373
+      },
+      "wing_color": {
+       "accuracy": 0.20586144924163818,
+       "n": 5630,
+       "centroid_err": 0.10529788583517075,
+       "spread_bits": 5.638438701629639
+      },
+      "upperparts_color": {
+       "accuracy": 0.11045588552951813,
+       "n": 4409,
+       "centroid_err": 0.12968772649765015,
+       "spread_bits": 5.3589701652526855
+      },
+      "underparts_color": {
+       "accuracy": 0.253959596157074,
+       "n": 5493,
+       "centroid_err": 0.11474449187517166,
+       "spread_bits": 5.763089179992676
+      },
+      "breast_pattern": {
+       "accuracy": 0.06697588413953781,
+       "n": 5390,
+       "centroid_err": 0.1554960161447525,
+       "spread_bits": 6.973093509674072
+      },
+      "back_color": {
+       "accuracy": 0.13154910504817963,
+       "n": 4409,
+       "centroid_err": 0.13442447781562805,
+       "spread_bits": 6.142505168914795
+      },
+      "tail_shape": {
+       "accuracy": 0.3877248167991638,
+       "n": 5393,
+       "centroid_err": 0.4197702705860138,
+       "spread_bits": 7.550122261047363
+      },
+      "upper_tail_color": {
+       "accuracy": 0.05395883694291115,
+       "n": 5393,
+       "centroid_err": 0.397712379693985,
+       "spread_bits": 5.405412673950195
+      },
+      "head_pattern": {
+       "accuracy": 0.21124567091464996,
+       "n": 5780,
+       "centroid_err": 0.18132072687149048,
+       "spread_bits": 5.511730194091797
+      },
+      "breast_color": {
+       "accuracy": 0.12374768406152725,
+       "n": 5390,
+       "centroid_err": 0.13660816848278046,
+       "spread_bits": 5.486512660980225
+      },
+      "throat_color": {
+       "accuracy": 0.053883835673332214,
+       "n": 5716,
+       "centroid_err": 0.21002700924873352,
+       "spread_bits": 5.7642388343811035
+      },
+      "eye_color": {
+       "accuracy": 0.04360206425189972,
+       "n": 5619,
+       "centroid_err": 0.23928877711296082,
+       "spread_bits": 6.612258434295654
+      },
+      "bill_length": {
+       "accuracy": 0.0928620919585228,
+       "n": 5772,
+       "centroid_err": 0.30333033204078674,
+       "spread_bits": 6.691153526306152
+      },
+      "forehead_color": {
+       "accuracy": 0.03963521495461464,
+       "n": 5702,
+       "centroid_err": 0.27084195613861084,
+       "spread_bits": 5.638240814208984
+      },
+      "under_tail_color": {
+       "accuracy": 0.08066011220216751,
+       "n": 5393,
+       "centroid_err": 0.3886096179485321,
+       "spread_bits": 5.277526378631592
+      },
+      "nape_color": {
+       "accuracy": 0.09102379530668259,
+       "n": 5548,
+       "centroid_err": 0.1663554459810257,
+       "spread_bits": 3.7261404991149902
+      },
+      "belly_color": {
+       "accuracy": 0.18458816409111023,
+       "n": 5087,
+       "centroid_err": 0.12465814501047134,
+       "spread_bits": 5.739471912384033
+      },
+      "wing_shape": {
+       "accuracy": 0.23516874015331268,
+       "n": 5630,
+       "centroid_err": 0.10811472684144974,
+       "spread_bits": 6.109901428222656
+      },
+      "size": {
+       "accuracy": null,
+       "n": 0,
+       "centroid_err": null,
+       "spread_bits": 6.602505207061768
+      },
+      "shape": {
+       "accuracy": null,
+       "n": 0,
+       "centroid_err": null,
+       "spread_bits": 6.645851135253906
+      },
+      "back_pattern": {
+       "accuracy": 0.1301882565021515,
+       "n": 4409,
+       "centroid_err": 0.14190784096717834,
+       "spread_bits": 6.101131439208984
+      },
+      "tail_pattern": {
+       "accuracy": 0.19173002243041992,
+       "n": 5393,
+       "centroid_err": 0.3830867409706116,
+       "spread_bits": 6.341325283050537
+      },
+      "belly_pattern": {
+       "accuracy": 0.1199135035276413,
+       "n": 5087,
+       "centroid_err": 0.1261851042509079,
+       "spread_bits": 6.518554210662842
+      },
+      "primary_color": {
+       "accuracy": null,
+       "n": 0,
+       "centroid_err": null,
+       "spread_bits": 5.587636470794678
+      },
+      "leg_color": {
+       "accuracy": 0.19892138242721558,
+       "n": 4821,
+       "centroid_err": 0.1997348815202713,
+       "spread_bits": 6.52583646774292
+      },
+      "bill_color": {
+       "accuracy": 0.07137907296419144,
+       "n": 5772,
+       "centroid_err": 0.29073235392570496,
+       "spread_bits": 5.525223731994629
+      },
+      "crown_color": {
+       "accuracy": 0.08087201416492462,
+       "n": 5688,
+       "centroid_err": 0.2553933262825012,
+       "spread_bits": 5.445132732391357
+      },
+      "wing_pattern": {
+       "accuracy": 0.15914742648601532,
+       "n": 5630,
+       "centroid_err": 0.11394108831882477,
+       "spread_bits": 6.330809593200684
+      }
+     },
+     "centroid_err": 0.21825389564037323,
+     "spread_local_bits": 5.938059329986572,
+     "spread_global_bits": 6.2786641120910645
+    },
+    "species_accuracy": 0.7262685298919678
+   }
+  },
+  "mean_match": {
+   "checkpoint": {
+    "path": "models/cub_reader/cub15_tool_exact_L18_e2b.pt",
+    "sha256": "1298db25a64f77423d0d70b71da3e240b4972491e847001941065721b123723b"
+   },
+   "rule": "tool",
+   "concentration": {
+    "panels": {
+     "4972": {
+      "head_pattern": {
+       "positive_mass": 0.1036190465092659,
+       "p99_5": 0.01058261375874281,
+       "positive_tokens": 39,
+       "tokens_above_half_display_scale": 5,
+       "peak_col_row": [
+        7,
+        4
+       ]
+      },
+      "wing_color": {
+       "positive_mass": 0.1385272741317749,
+       "p99_5": 0.014662624336779118,
+       "positive_tokens": 37,
+       "tokens_above_half_display_scale": 5,
+       "peak_col_row": [
+        13,
+        7
+       ]
+      },
+      "breast_color": {
+       "positive_mass": 0.0544978603720665,
+       "p99_5": 0.0069011300802230835,
+       "positive_tokens": 42,
+       "tokens_above_half_display_scale": 2,
+       "peak_col_row": [
+        5,
+        6
+       ]
+      },
+      "tail_pattern": {
+       "positive_mass": 0.12559613585472107,
+       "p99_5": 0.0011580833233892918,
+       "positive_tokens": 214,
+       "tokens_above_half_display_scale": 108,
+       "peak_col_row": [
+        12,
+        7
+       ]
+      }
+     },
+     "5764": {
+      "head_pattern": {
+       "positive_mass": 0.13229213654994965,
+       "p99_5": 0.005410532467067242,
+       "positive_tokens": 20,
+       "tokens_above_half_display_scale": 5,
+       "peak_col_row": [
+        6,
+        7
+       ]
+      },
+      "wing_color": {
+       "positive_mass": 0.16483059525489807,
+       "p99_5": 0.009313717484474182,
+       "positive_tokens": 25,
+       "tokens_above_half_display_scale": 7,
+       "peak_col_row": [
+        6,
+        7
+       ]
+      },
+      "breast_color": {
+       "positive_mass": 0.08095793426036835,
+       "p99_5": 0.017295558005571365,
+       "positive_tokens": 14,
+       "tokens_above_half_display_scale": 4,
+       "peak_col_row": [
+        6,
+        7
+       ]
+      },
+      "tail_pattern": {
+       "positive_mass": 0.15965735912322998,
+       "p99_5": 0.0035254459362477064,
+       "positive_tokens": 253,
+       "tokens_above_half_display_scale": 5,
+       "peak_col_row": [
+        7,
+        7
+       ]
+      }
+     }
+    },
+    "raw": {
+     "entropy_bits": {
+      "mean": 6.037998199462891,
+      "median": 6.076458930969238,
+      "p10": 5.07138729095459,
+      "p90": 7.060498237609863,
+      "per_category": {
+       "bill_shape": 5.963279724121094,
+       "wing_color": 5.125807762145996,
+       "upperparts_color": 6.221721649169922,
+       "underparts_color": 6.066972732543945,
+       "breast_pattern": 6.4256911277771,
+       "back_color": 5.621260166168213,
+       "tail_shape": 7.100104808807373,
+       "upper_tail_color": 5.863549709320068,
+       "head_pattern": 5.374229431152344,
+       "breast_color": 5.897482872009277,
+       "throat_color": 6.260552406311035,
+       "eye_color": 3.6961612701416016,
+       "bill_length": 6.529642105102539,
+       "forehead_color": 6.083215713500977,
+       "under_tail_color": 5.830665111541748,
+       "nape_color": 5.77550745010376,
+       "belly_color": 5.614250659942627,
+       "wing_shape": 5.869150161743164,
+       "size": 7.1110005378723145,
+       "shape": 6.778371810913086,
+       "back_pattern": 6.336945533752441,
+       "tail_pattern": 6.813817977905273,
+       "belly_pattern": 7.185229301452637,
+       "primary_color": 5.662907123565674,
+       "leg_color": 5.993990898132324,
+       "bill_color": 5.287372589111328,
+       "crown_color": 5.570171356201172,
+       "wing_pattern": 7.004891872406006
+      }
+     },
+     "top1_mass": {
+      "mean": 0.09608139097690582,
+      "median": 0.08393803238868713,
+      "p10": 0.044715382158756256,
+      "p90": 0.16034628450870514,
+      "per_category": {
+       "bill_shape": 0.09560371190309525,
+       "wing_color": 0.13549740612506866,
+       "upperparts_color": 0.09356844425201416,
+       "underparts_color": 0.07515466958284378,
+       "breast_pattern": 0.09045324474573135,
+       "back_color": 0.1022266149520874,
+       "tail_shape": 0.06249360740184784,
+       "upper_tail_color": 0.10382920503616333,
+       "head_pattern": 0.12780886888504028,
+       "breast_color": 0.10543571412563324,
+       "throat_color": 0.08924183994531631,
+       "eye_color": 0.22983203828334808,
+       "bill_length": 0.06698089838027954,
+       "forehead_color": 0.08239485323429108,
+       "under_tail_color": 0.11053220182657242,
+       "nape_color": 0.12709452211856842,
+       "belly_color": 0.09688390046358109,
+       "wing_shape": 0.0977846011519432,
+       "size": 0.05222759395837784,
+       "shape": 0.06178070232272148,
+       "back_pattern": 0.07451953738927841,
+       "tail_pattern": 0.063134104013443,
+       "belly_pattern": 0.04716625064611435,
+       "primary_color": 0.1067519411444664,
+       "leg_color": 0.08789851516485214,
+       "bill_color": 0.11834394186735153,
+       "crown_color": 0.121376633644104,
+       "wing_pattern": 0.06426361203193665
+      }
+     },
+     "top5_mass": {
+      "mean": 0.31910595297813416,
+      "median": 0.29811739921569824,
+      "p10": 0.17442761361598969,
+      "p90": 0.48762938380241394,
+      "per_category": {
+       "bill_shape": 0.32245227694511414,
+       "wing_color": 0.4270993769168854,
+       "upperparts_color": 0.31163403391838074,
+       "underparts_color": 0.28153273463249207,
+       "breast_pattern": 0.29407745599746704,
+       "back_color": 0.3529820144176483,
+       "tail_shape": 0.21317119896411896,
+       "upper_tail_color": 0.3367580771446228,
+       "head_pattern": 0.4021768867969513,
+       "breast_color": 0.34794700145721436,
+       "throat_color": 0.29760152101516724,
+       "eye_color": 0.6471761465072632,
+       "bill_length": 0.24680423736572266,
+       "forehead_color": 0.2918221354484558,
+       "under_tail_color": 0.36336129903793335,
+       "nape_color": 0.39922279119491577,
+       "belly_color": 0.3438120484352112,
+       "wing_shape": 0.3369656503200531,
+       "size": 0.18306729197502136,
+       "shape": 0.22285835444927216,
+       "back_pattern": 0.2645597755908966,
+       "tail_pattern": 0.22922822833061218,
+       "belly_pattern": 0.1693309098482132,
+       "primary_color": 0.3620305359363556,
+       "leg_color": 0.301997572183609,
+       "bill_color": 0.393415629863739,
+       "crown_color": 0.37886789441108704,
+       "wing_pattern": 0.21301285922527313
+      }
+     },
+     "positive_fraction": {
+      "mean": 1.0,
+      "median": 1.0,
+      "p10": 1.0,
+      "p90": 1.0000001192092896,
+      "per_category": {
+       "bill_shape": 1.0,
+       "wing_color": 1.0,
+       "upperparts_color": 1.0,
+       "underparts_color": 1.0,
+       "breast_pattern": 1.0,
+       "back_color": 1.0,
+       "tail_shape": 1.0,
+       "upper_tail_color": 1.0,
+       "head_pattern": 1.0,
+       "breast_color": 1.0,
+       "throat_color": 1.0,
+       "eye_color": 1.0,
+       "bill_length": 1.0,
+       "forehead_color": 1.0,
+       "under_tail_color": 1.0,
+       "nape_color": 1.0,
+       "belly_color": 1.0,
+       "wing_shape": 1.0,
+       "size": 1.0,
+       "shape": 1.0,
+       "back_pattern": 1.0,
+       "tail_pattern": 1.0,
+       "belly_pattern": 1.0,
+       "primary_color": 1.0,
+       "leg_color": 1.0,
+       "bill_color": 1.0,
+       "crown_color": 1.0,
+       "wing_pattern": 1.0
+      }
+     },
+     "mass": {
+      "mean": 1.0,
+      "median": 1.0,
+      "p10": 0.9999999403953552,
+      "p90": 1.0,
+      "per_category": {
+       "bill_shape": 1.0,
+       "wing_color": 1.0,
+       "upperparts_color": 1.0,
+       "underparts_color": 1.0,
+       "breast_pattern": 1.0,
+       "back_color": 1.0,
+       "tail_shape": 1.0,
+       "upper_tail_color": 1.0,
+       "head_pattern": 1.0,
+       "breast_color": 1.0,
+       "throat_color": 1.0,
+       "eye_color": 1.0,
+       "bill_length": 1.0,
+       "forehead_color": 1.0,
+       "under_tail_color": 1.0,
+       "nape_color": 1.0,
+       "belly_color": 1.0,
+       "wing_shape": 1.0,
+       "size": 1.0,
+       "shape": 1.0,
+       "back_pattern": 1.0,
+       "tail_pattern": 1.0,
+       "belly_pattern": 1.0,
+       "primary_color": 1.0,
+       "leg_color": 1.0,
+       "bill_color": 1.0,
+       "crown_color": 1.0,
+       "wing_pattern": 1.0
+      }
+     },
+     "normalized_entropy": {
+      "mean": 0.7515919804573059,
+      "median": 0.7563225626945496,
+      "p10": 0.6313650012016296,
+      "p90": 0.8789814114570618,
+      "per_category": {
+       "bill_shape": 0.7422909736633301,
+       "wing_color": 0.6380447149276733,
+       "upperparts_color": 0.774462103843689,
+       "underparts_color": 0.7551978230476379,
+       "breast_pattern": 0.7998510599136353,
+       "back_color": 0.6997166872024536,
+       "tail_shape": 0.8838017582893372,
+       "upper_tail_color": 0.7298764586448669,
+       "head_pattern": 0.6689671277999878,
+       "breast_color": 0.734100341796875,
+       "throat_color": 0.7792958617210388,
+       "eye_color": 0.4600869119167328,
+       "bill_length": 0.8127906322479248,
+       "forehead_color": 0.7572203278541565,
+       "under_tail_color": 0.7257829904556274,
+       "nape_color": 0.7189178466796875,
+       "belly_color": 0.6988437175750732,
+       "wing_shape": 0.7305734753608704,
+       "size": 0.8851576447486877,
+       "shape": 0.8437520861625671,
+       "back_pattern": 0.7888041138648987,
+       "tail_pattern": 0.8481661081314087,
+       "belly_pattern": 0.8943979144096375,
+       "primary_color": 0.7049005031585693,
+       "leg_color": 0.7461138367652893,
+       "bill_color": 0.6581549644470215,
+       "crown_color": 0.6933580040931702,
+       "wing_pattern": 0.871949315071106
+      }
+     }
+    },
+    "positive_contrast": {
+     "entropy_bits": {
+      "mean": 5.1089768409729,
+      "median": 4.682679176330566,
+      "p10": 2.904773473739624,
+      "p90": 7.772988796234131,
+      "per_category": {
+       "bill_shape": 4.161941051483154,
+       "wing_color": 3.176710367202759,
+       "upperparts_color": 5.3730058670043945,
+       "underparts_color": 5.301415920257568,
+       "breast_pattern": 6.578141212463379,
+       "back_color": 4.051259994506836,
+       "tail_shape": 7.759856700897217,
+       "upper_tail_color": 3.622546911239624,
+       "head_pattern": 3.1918699741363525,
+       "breast_color": 3.0897059440612793,
+       "throat_color": 5.5825276374816895,
+       "eye_color": 2.601186513900757,
+       "bill_length": 7.357273101806641,
+       "forehead_color": 5.3621039390563965,
+       "under_tail_color": 3.800100088119507,
+       "nape_color": 4.0559186935424805,
+       "belly_color": 3.9027206897735596,
+       "wing_shape": 3.649078369140625,
+       "size": 7.802057266235352,
+       "shape": 7.521679878234863,
+       "back_pattern": 6.436514854431152,
+       "tail_pattern": 7.728699684143066,
+       "belly_pattern": 7.768251419067383,
+       "primary_color": 3.5796701908111572,
+       "leg_color": 5.021224021911621,
+       "bill_color": 3.5523223876953125,
+       "crown_color": 3.229250431060791,
+       "wing_pattern": 7.794310569763184
+      }
+     },
+     "top1_mass": {
+      "mean": 0.1658790558576584,
+      "median": 0.14539583027362823,
+      "p10": 0.01063759159296751,
+      "p90": 0.35416728258132935,
+      "per_category": {
+       "bill_shape": 0.21449021995067596,
+       "wing_color": 0.29116514325141907,
+       "upperparts_color": 0.22588977217674255,
+       "underparts_color": 0.07453422248363495,
+       "breast_pattern": 0.1794460564851761,
+       "back_color": 0.1551234871149063,
+       "tail_shape": 0.015527576208114624,
+       "upper_tail_color": 0.29092273116111755,
+       "head_pattern": 0.2984384298324585,
+       "breast_color": 0.32384026050567627,
+       "throat_color": 0.15862609446048737,
+       "eye_color": 0.3439301550388336,
+       "bill_length": 0.027238165959715843,
+       "forehead_color": 0.08691556006669998,
+       "under_tail_color": 0.25859522819519043,
+       "nape_color": 0.2817593514919281,
+       "belly_color": 0.19295620918273926,
+       "wing_shape": 0.20605535805225372,
+       "size": 0.010014998726546764,
+       "shape": 0.0313255712389946,
+       "back_pattern": 0.05382552742958069,
+       "tail_pattern": 0.030576474964618683,
+       "belly_pattern": 0.01031575258821249,
+       "primary_color": 0.2132495492696762,
+       "leg_color": 0.1233757808804512,
+       "bill_color": 0.23968471586704254,
+       "crown_color": 0.29656532406806946,
+       "wing_pattern": 0.010225813835859299
+      }
+     },
+     "top5_mass": {
+      "mean": 0.43973979353904724,
+      "median": 0.460170716047287,
+      "p10": 0.04473799839615822,
+      "p90": 0.8198871612548828,
+      "per_category": {
+       "bill_shape": 0.5690334439277649,
+       "wing_color": 0.7385168671607971,
+       "upperparts_color": 0.4898415803909302,
+       "underparts_color": 0.29900500178337097,
+       "breast_pattern": 0.31165820360183716,
+       "back_color": 0.5220304131507874,
+       "tail_shape": 0.04427143931388855,
+       "upper_tail_color": 0.6656998991966248,
+       "head_pattern": 0.7280961275100708,
+       "breast_color": 0.7571588158607483,
+       "throat_color": 0.436892569065094,
+       "eye_color": 0.8572783470153809,
+       "bill_length": 0.10736601054668427,
+       "forehead_color": 0.3059413731098175,
+       "under_tail_color": 0.686549961566925,
+       "nape_color": 0.6892744302749634,
+       "belly_color": 0.5752053260803223,
+       "wing_shape": 0.6162282824516296,
+       "size": 0.043153315782547,
+       "shape": 0.09439204633235931,
+       "back_pattern": 0.19892804324626923,
+       "tail_pattern": 0.07887843996286392,
+       "belly_pattern": 0.04548568278551102,
+       "primary_color": 0.6332269906997681,
+       "leg_color": 0.38512277603149414,
+       "bill_color": 0.6582711935043335,
+       "crown_color": 0.7336013913154602,
+       "wing_pattern": 0.041607245802879333
+      }
+     },
+     "positive_fraction": {
+      "mean": 0.44178080558776855,
+      "median": 0.3014706075191498,
+      "p10": 0.061538465321063995,
+      "p90": 0.9269231557846069,
+      "per_category": {
+       "bill_shape": 0.22945456206798553,
+       "wing_color": 0.0732446014881134,
+       "upperparts_color": 0.7412511110305786,
+       "underparts_color": 0.29683345556259155,
+       "breast_pattern": 0.8991667032241821,
+       "back_color": 0.11045414209365845,
+       "tail_shape": 0.885256826877594,
+       "upper_tail_color": 0.14853262901306152,
+       "head_pattern": 0.07233159989118576,
+       "breast_color": 0.09604278951883316,
+       "throat_color": 0.8189601898193359,
+       "eye_color": 0.04012734442949295,
+       "bill_length": 0.8855753540992737,
+       "forehead_color": 0.3160248398780823,
+       "under_tail_color": 0.3460213243961334,
+       "nape_color": 0.4484826326370239,
+       "belly_color": 0.119444839656353,
+       "wing_shape": 0.0909058004617691,
+       "size": 0.9196145534515381,
+       "shape": 0.9234697818756104,
+       "back_pattern": 0.6243360042572021,
+       "tail_pattern": 0.9047859907150269,
+       "belly_pattern": 0.9195780158042908,
+       "primary_color": 0.08399185538291931,
+       "leg_color": 0.27573975920677185,
+       "bill_color": 0.09064700454473495,
+       "crown_color": 0.09957284480333328,
+       "wing_pattern": 0.9100176095962524
+      }
+     },
+     "mass": {
+      "mean": 0.12953442335128784,
+      "median": 0.10394599288702011,
+      "p10": 0.0631367638707161,
+      "p90": 0.22364240884780884,
+      "per_category": {
+       "bill_shape": 0.0659419596195221,
+       "wing_color": 0.1653994768857956,
+       "upperparts_color": 0.06273777037858963,
+       "underparts_color": 0.08463191986083984,
+       "breast_pattern": 0.10591180622577667,
+       "back_color": 0.0939548909664154,
+       "tail_shape": 0.21939055621623993,
+       "upper_tail_color": 0.07121987640857697,
+       "head_pattern": 0.13419179618358612,
+       "breast_color": 0.06434425711631775,
+       "throat_color": 0.0784045159816742,
+       "eye_color": 0.4015161097049713,
+       "bill_length": 0.09294949471950531,
+       "forehead_color": 0.0667855441570282,
+       "under_tail_color": 0.09314069151878357,
+       "nape_color": 0.1579490453004837,
+       "belly_color": 0.11117169260978699,
+       "wing_shape": 0.06748026609420776,
+       "size": 0.22249242663383484,
+       "shape": 0.15868042409420013,
+       "back_pattern": 0.07922210544347763,
+       "tail_pattern": 0.14694011211395264,
+       "belly_pattern": 0.2455260008573532,
+       "primary_color": 0.08831881731748581,
+       "leg_color": 0.08080313354730606,
+       "bill_color": 0.14292210340499878,
+       "crown_color": 0.1253194510936737,
+       "wing_pattern": 0.19961769878864288
+      }
+     },
+     "normalized_entropy": {
+      "mean": 0.6359496116638184,
+      "median": 0.5828355550765991,
+      "p10": 0.3616601526737213,
+      "p90": 0.9677706956863403,
+      "per_category": {
+       "bill_shape": 0.5180578827857971,
+       "wing_color": 0.3954222798347473,
+       "upperparts_color": 0.6688250303268433,
+       "underparts_color": 0.6599023938179016,
+       "breast_pattern": 0.8188251256942749,
+       "back_color": 0.5042868256568909,
+       "tail_shape": 0.9659280776977539,
+       "upper_tail_color": 0.45092326402664185,
+       "head_pattern": 0.3973122835159302,
+       "breast_color": 0.38458681106567383,
+       "throat_color": 0.6949028372764587,
+       "eye_color": 0.3237878382205963,
+       "bill_length": 0.9158136248588562,
+       "forehead_color": 0.6674579381942749,
+       "under_tail_color": 0.4730238616466522,
+       "nape_color": 0.5048693418502808,
+       "belly_color": 0.48579615354537964,
+       "wing_shape": 0.4542222321033478,
+       "size": 0.97118079662323,
+       "shape": 0.9362800717353821,
+       "back_pattern": 0.8011977076530457,
+       "tail_pattern": 0.9620500206947327,
+       "belly_pattern": 0.9669725298881531,
+       "primary_color": 0.4455801248550415,
+       "leg_color": 0.6250236630439758,
+       "bill_color": 0.44217854738235474,
+       "crown_color": 0.40196463465690613,
+       "wing_pattern": 0.9702162146568298
+      }
+     }
+    }
+   },
+   "metrics": {
+    "corrected": {
+     "accuracy": 0.1842483130100959,
+     "permuted": 0.11094370484352112,
+     "permuted_sd": 0.025662193074822426,
+     "rank": 0.6019921523350024,
+     "rank_permuted": 0.5148389339447021,
+     "rank_permuted_sd": 0.04056970775127411,
+     "n": 134411,
+     "accuracy_ci": [
+      0.18217883981895758,
+      0.1863314167391539
+     ],
+     "lift": 0.07330460816657478,
+     "z_vs_permuted": 2.8565215744750616,
+     "per_category": {
+      "bill_shape": {
+       "accuracy": 0.03999307379126549,
+       "n": 5776,
+       "centroid_err": 0.3023376166820526,
+       "spread_bits": 5.963278293609619
+      },
+      "wing_color": {
+       "accuracy": 0.5238771438598633,
+       "n": 5633,
+       "centroid_err": 0.10603182762861252,
+       "spread_bits": 5.125807762145996
+      },
+      "upperparts_color": {
+       "accuracy": 0.01655328832566738,
+       "n": 4410,
+       "centroid_err": 0.1451505571603775,
+       "spread_bits": 6.221722602844238
+      },
+      "underparts_color": {
+       "accuracy": 0.4104056656360626,
+       "n": 5497,
+       "centroid_err": 0.11728741973638535,
+       "spread_bits": 6.066971778869629
+      },
+      "breast_pattern": {
+       "accuracy": 0.253615140914917,
+       "n": 5394,
+       "centroid_err": 0.14593182504177094,
+       "spread_bits": 6.425691604614258
+      },
+      "back_color": {
+       "accuracy": 0.043990928679704666,
+       "n": 4410,
+       "centroid_err": 0.13470230996608734,
+       "spread_bits": 5.621261119842529
+      },
+      "tail_shape": {
+       "accuracy": 0.6625903248786926,
+       "n": 5397,
+       "centroid_err": 0.38801875710487366,
+       "spread_bits": 7.1001057624816895
+      },
+      "upper_tail_color": {
+       "accuracy": 0.0064850845374166965,
+       "n": 5397,
+       "centroid_err": 0.39678168296813965,
+       "spread_bits": 5.863548755645752
+      },
+      "head_pattern": {
+       "accuracy": 0.20798754692077637,
+       "n": 5784,
+       "centroid_err": 0.18621665239334106,
+       "spread_bits": 5.374229431152344
+      },
+      "breast_color": {
+       "accuracy": 0.2840192914009094,
+       "n": 5394,
+       "centroid_err": 0.14984339475631714,
+       "spread_bits": 5.897481441497803
+      },
+      "throat_color": {
+       "accuracy": 0.12622377276420593,
+       "n": 5720,
+       "centroid_err": 0.21430358290672302,
+       "spread_bits": 6.260551452636719
+      },
+      "eye_color": {
+       "accuracy": 0.05566423758864403,
+       "n": 5623,
+       "centroid_err": 0.23091213405132294,
+       "spread_bits": 3.6961612701416016
+      },
+      "bill_length": {
+       "accuracy": 0.06821329891681671,
+       "n": 5776,
+       "centroid_err": 0.3091152608394623,
+       "spread_bits": 6.529642105102539
+      },
+      "forehead_color": {
+       "accuracy": 0.04171779006719589,
+       "n": 5705,
+       "centroid_err": 0.2971263527870178,
+       "spread_bits": 6.083215713500977
+      },
+      "under_tail_color": {
+       "accuracy": 0.0012970168609172106,
+       "n": 5397,
+       "centroid_err": 0.4041803777217865,
+       "spread_bits": 5.830666542053223
+      },
+      "nape_color": {
+       "accuracy": 0.253467857837677,
+       "n": 5551,
+       "centroid_err": 0.17055058479309082,
+       "spread_bits": 5.775508403778076
+      },
+      "belly_color": {
+       "accuracy": 0.21901394426822662,
+       "n": 5091,
+       "centroid_err": 0.1252281814813614,
+       "spread_bits": 5.614250183105469
+      },
+      "wing_shape": {
+       "accuracy": 0.5691460967063904,
+       "n": 5633,
+       "centroid_err": 0.10998464375734329,
+       "spread_bits": 5.869149208068848
+      },
+      "size": {
+       "accuracy": null,
+       "n": 0,
+       "centroid_err": null,
+       "spread_bits": 7.110999584197998
+      },
+      "shape": {
+       "accuracy": null,
+       "n": 0,
+       "centroid_err": null,
+       "spread_bits": 6.778371334075928
+      },
+      "back_pattern": {
+       "accuracy": 0.057596370577812195,
+       "n": 4410,
+       "centroid_err": 0.14877206087112427,
+       "spread_bits": 6.336944580078125
+      },
+      "tail_pattern": {
+       "accuracy": 0.5414118766784668,
+       "n": 5397,
+       "centroid_err": 0.3919757008552551,
+       "spread_bits": 6.813817501068115
+      },
+      "belly_pattern": {
+       "accuracy": 0.004714201670140028,
+       "n": 5091,
+       "centroid_err": 0.12480803579092026,
+       "spread_bits": 7.1852288246154785
+      },
+      "primary_color": {
+       "accuracy": null,
+       "n": 0,
+       "centroid_err": null,
+       "spread_bits": 5.662906169891357
+      },
+      "leg_color": {
+       "accuracy": 0.04622719809412956,
+       "n": 4824,
+       "centroid_err": 0.1989486664533615,
+       "spread_bits": 5.993990421295166
+      },
+      "bill_color": {
+       "accuracy": 0.015927977859973907,
+       "n": 5776,
+       "centroid_err": 0.29440492391586304,
+       "spread_bits": 5.2873711585998535
+      },
+      "crown_color": {
+       "accuracy": 0.024771608412265778,
+       "n": 5692,
+       "centroid_err": 0.26952752470970154,
+       "spread_bits": 5.570171356201172
+      },
+      "wing_pattern": {
+       "accuracy": 0.05112728476524353,
+       "n": 5633,
+       "centroid_err": 0.12721668183803558,
+       "spread_bits": 7.004891872406006
+      }
+     },
+     "centroid_err": 0.22199389338493347,
+     "spread_local_bits": 5.980466842651367,
+     "spread_global_bits": 6.517426013946533
+    },
+    "cross_image": {
+     "accuracy": 0.12944627250122837,
+     "permuted": 0.11704640090465546,
+     "permuted_sd": 0.007959006354212761,
+     "rank": 0.5357979956412012,
+     "rank_permuted": 0.5234865546226501,
+     "rank_permuted_sd": 0.014971193857491016,
+     "n": 134326,
+     "pairing": "whole-grid cyclic shift; singleton grids excluded",
+     "excluded_singleton_images": 4,
+     "accuracy_ci": [
+      0.1276553712382407,
+      0.13125318604109884
+     ],
+     "lift": 0.012399871596572909,
+     "z_vs_permuted": 1.5579672944989629,
+     "per_category": {
+      "bill_shape": {
+       "accuracy": 0.06444906443357468,
+       "n": 5772,
+       "centroid_err": 0.3023025095462799,
+       "spread_bits": 5.96311616897583
+      },
+      "wing_color": {
+       "accuracy": 0.25097692012786865,
+       "n": 5630,
+       "centroid_err": 0.10602208971977234,
+       "spread_bits": 5.1255621910095215
+      },
+      "upperparts_color": {
+       "accuracy": 0.058516670018434525,
+       "n": 4409,
+       "centroid_err": 0.1451570689678192,
+       "spread_bits": 6.221582889556885
+      },
+      "underparts_color": {
+       "accuracy": 0.2754414677619934,
+       "n": 5493,
+       "centroid_err": 0.11728915572166443,
+       "spread_bits": 6.066823482513428
+      },
+      "breast_pattern": {
+       "accuracy": 0.09313543885946274,
+       "n": 5390,
+       "centroid_err": 0.14594101905822754,
+       "spread_bits": 6.425585746765137
+      },
+      "back_color": {
+       "accuracy": 0.15649807453155518,
+       "n": 4409,
+       "centroid_err": 0.13470157980918884,
+       "spread_bits": 5.621088981628418
+      },
+      "tail_shape": {
+       "accuracy": 0.3840163052082062,
+       "n": 5393,
+       "centroid_err": 0.388058602809906,
+       "spread_bits": 7.100018501281738
+      },
+      "upper_tail_color": {
+       "accuracy": 0.04264787584543228,
+       "n": 5393,
+       "centroid_err": 0.3968319594860077,
+       "spread_bits": 5.863404750823975
+      },
+      "head_pattern": {
+       "accuracy": 0.17941176891326904,
+       "n": 5780,
+       "centroid_err": 0.18617312610149384,
+       "spread_bits": 5.374032497406006
+      },
+      "breast_color": {
+       "accuracy": 0.1413729190826416,
+       "n": 5390,
+       "centroid_err": 0.1498481184244156,
+       "spread_bits": 5.897347450256348
+      },
+      "throat_color": {
+       "accuracy": 0.07942616939544678,
+       "n": 5716,
+       "centroid_err": 0.2142782211303711,
+       "spread_bits": 6.260433673858643
+      },
+      "eye_color": {
+       "accuracy": 0.02455952949821949,
+       "n": 5619,
+       "centroid_err": 0.23086147010326385,
+       "spread_bits": 3.6958768367767334
+      },
+      "bill_length": {
+       "accuracy": 0.06046431139111519,
+       "n": 5772,
+       "centroid_err": 0.3090900182723999,
+       "spread_bits": 6.529514789581299
+      },
+      "forehead_color": {
+       "accuracy": 0.022623641416430473,
+       "n": 5702,
+       "centroid_err": 0.29711323976516724,
+       "spread_bits": 6.083081245422363
+      },
+      "under_tail_color": {
+       "accuracy": 0.0550713874399662,
+       "n": 5393,
+       "centroid_err": 0.4042283892631531,
+       "spread_bits": 5.830478191375732
+      },
+      "nape_color": {
+       "accuracy": 0.115537129342556,
+       "n": 5548,
+       "centroid_err": 0.17054107785224915,
+       "spread_bits": 5.775388717651367
+      },
+      "belly_color": {
+       "accuracy": 0.19579319655895233,
+       "n": 5087,
+       "centroid_err": 0.12521770596504211,
+       "spread_bits": 5.614030838012695
+      },
+      "wing_shape": {
+       "accuracy": 0.22877442836761475,
+       "n": 5630,
+       "centroid_err": 0.10997883975505829,
+       "spread_bits": 5.868971347808838
+      },
+      "size": {
+       "accuracy": null,
+       "n": 0,
+       "centroid_err": null,
+       "spread_bits": 7.11096715927124
+      },
+      "shape": {
+       "accuracy": null,
+       "n": 0,
+       "centroid_err": null,
+       "spread_bits": 6.778292179107666
+      },
+      "back_pattern": {
+       "accuracy": 0.10115672647953033,
+       "n": 4409,
+       "centroid_err": 0.14878292381763458,
+       "spread_bits": 6.336827278137207
+      },
+      "tail_pattern": {
+       "accuracy": 0.3537919521331787,
+       "n": 5393,
+       "centroid_err": 0.392017126083374,
+       "spread_bits": 6.813660621643066
+      },
+      "belly_pattern": {
+       "accuracy": 0.036170631647109985,
+       "n": 5087,
+       "centroid_err": 0.12480470538139343,
+       "spread_bits": 7.185168266296387
+      },
+      "primary_color": {
+       "accuracy": null,
+       "n": 0,
+       "centroid_err": null,
+       "spread_bits": 5.662719249725342
+      },
+      "leg_color": {
+       "accuracy": 0.13192284107208252,
+       "n": 4821,
+       "centroid_err": 0.1989234834909439,
+       "spread_bits": 5.993844985961914
+      },
+      "bill_color": {
+       "accuracy": 0.0615038126707077,
+       "n": 5772,
+       "centroid_err": 0.29436591267585754,
+       "spread_bits": 5.2871317863464355
+      },
+      "crown_color": {
+       "accuracy": 0.05959915742278099,
+       "n": 5688,
+       "centroid_err": 0.2694825530052185,
+       "spread_bits": 5.570041179656982
+      },
+      "wing_pattern": {
+       "accuracy": 0.06749556213617325,
+       "n": 5630,
+       "centroid_err": 0.12722401320934296,
+       "spread_bits": 7.004870891571045
+      }
+     },
+     "centroid_err": 0.2219824641942978,
+     "spread_local_bits": 5.980315208435059,
+     "spread_global_bits": 6.5173258781433105
+    },
+    "species_accuracy": 0.6934760212898254
+   }
+  }
+ }
+}

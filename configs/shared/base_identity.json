@@ -1,0 +1,12 @@
+{
+ "models": {
+  "qwen": "models/qwen35_4b",
+  "gemma": "models/gemma4_e4b_it"
+ },
+ "output_dir": "data/shared/base_identity",
+ "loader_sources": [
+  "embedded_programs/models/lm_family.py",
+  "scripts/train/kinship/run_arms.py",
+  "embedded_programs/kinship/model.py"
+ ]
+}

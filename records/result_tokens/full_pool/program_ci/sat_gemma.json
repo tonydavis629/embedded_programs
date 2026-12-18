@@ -1,0 +1,73 @@
+{
+ "metric_version": "emitted_result_v2",
+ "n": 2100,
+ "n_with_token": 2092,
+ "no_token_count": 8,
+ "groups": 2100,
+ "bootstrap_replicates": 2000,
+ "adherence_bootstrap_valid_replicates": 2000,
+ "adherence": {
+  "estimate": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "direct_accuracy": {
+  "estimate": 0.4980952380952381,
+  "ci95": [
+   0.4766666666666667,
+   0.5190476190476191
+  ]
+ },
+ "audit": {
+  "published_task_accuracy": 0.4980952380952381,
+  "strict_adherence": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "accuracy_product": {
+   "estimate": 0.4980952380952381,
+   "ci95": [
+    0.4980952380952381,
+    0.4980952380952381
+   ]
+  },
+  "product_minus_direct": {
+   "estimate": 0.0,
+   "ci95": [
+    -0.020952380952381,
+    0.021428571428571408
+   ]
+  },
+  "product_definition": "published task accuracy times historical strict adherence",
+  "product_direct_disagreement": false
+ },
+ "program_accuracy": {
+  "estimate": 0.4980952380952381,
+  "ci95": [
+   0.4766666666666667,
+   0.5190476190476191
+  ]
+ },
+ "frozen_generations": {
+  "path": "records/sat/gemma/result_tokens/readback_test/generations.jsonl",
+  "sha256": "c16a8a97d53f1f99f27b363b2e112e6d70367d86059d2bc8d9f054aea5913c15"
+ },
+ "reference_artifact": {
+  "path": "data/sat/training_pool/gemma/sat/test.answers.jsonl",
+  "sha256": "f0e86577c27c0e8bbd2a6e76401a5af0c6008ae24d537f3e7721552cc7659a1b"
+ },
+ "reference_diagnostics": {
+  "subset_program_accuracy": 0.4980952380952381,
+  "speaker_corrects_program_error": 0,
+  "speaker_harms_correct_program": 0,
+  "adherence_when_program_correct": 1.0,
+  "adherence_when_program_wrong": 1.0
+ },
+ "program_agreement_with_published": 1.0,
+ "program_disagreement_ids": []
+}

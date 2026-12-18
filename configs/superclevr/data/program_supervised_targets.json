@@ -1,0 +1,15 @@
+{
+ "source_manifest": "data/shared/splits/superclevr/manifest.json",
+ "source_arguments": {
+  "path": "data/shared/splits/superclevr/train.arguments.jsonl",
+  "sha256": "fc4b661633e83b35aa00dcd542a1c75c64344519d49d6a4d8dc17d3f4c641a59"
+ },
+ "source_public_manifest": "data/superclevr/fresh_arguments/manifest.json",
+ "output_dir": "data/superclevr/program_supervised_targets",
+ "fields": [
+  "id",
+  "program"
+ ],
+ "operation": "Keep training programs only; preserve public inputs, answers and split membership byte-for-byte. Verify every target against the shared public inventory. No scene, attribute or part targets.",
+ "label": "SPACE, program-supervised"
+}

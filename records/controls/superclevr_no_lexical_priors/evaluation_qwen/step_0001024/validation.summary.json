@@ -1,0 +1,101 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 128,
+   "acc": 0.2265625,
+   "ece": 0.21093749999999997,
+   "binary_log_loss": Infinity,
+   "brier": 0.2109375,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 0.5384615384615384,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 0.53125,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.453125,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.3020833333333333,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.2265625,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.4375
+  },
+  "soft": {
+   "n": 128,
+   "acc": 0.1875,
+   "ece": 0.08438369235955179,
+   "binary_log_loss": 0.3085692952842685,
+   "brier": 0.1129054665477501,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 0.5384615384615384,
+     "min_conf": 0.6316763758659363
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 0.53125,
+     "min_conf": 0.591200053691864
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.375,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.25,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.1875,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.4375
+  }
+ },
+ "seconds": 53.67734604515135,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (answer-only; no program supervision)",
+  "answer_supervised": true,
+  "program_supervised": false,
+  "direct_program_supervision": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "runs/superclevr/qwen/controls/no_lexical_prior_8192_eval/step_0001024/validation.predictions.jsonl",
+  "sha256": "4695faa5e7d8402dd8d12ee3338acea9d4caccf0d14321cba98dfa89f0e246d1"
+ },
+ "split": "validation"
+}

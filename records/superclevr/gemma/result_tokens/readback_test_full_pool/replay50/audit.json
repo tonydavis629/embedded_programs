@@ -1,0 +1,67 @@
+{
+ "metric_version": "emitted_result_v2",
+ "n": 50,
+ "n_with_token": 46,
+ "no_token_count": 4,
+ "groups": 50,
+ "bootstrap_replicates": 2000,
+ "adherence_bootstrap_valid_replicates": 2000,
+ "adherence": {
+  "estimate": 0.9347826086956522,
+  "ci95": [
+   0.8541666666666666,
+   1.0
+  ]
+ },
+ "direct_accuracy": {
+  "estimate": 0.68,
+  "ci95": [
+   0.54,
+   0.8
+  ]
+ },
+ "audit": {
+  "published_task_accuracy": 0.6453887011105746,
+  "strict_adherence": {
+   "estimate": 0.86,
+   "ci95": [
+    0.76,
+    0.94
+   ]
+  },
+  "accuracy_product": {
+   "estimate": 0.5550342829550942,
+   "ci95": [
+    0.4904954128440367,
+    0.60666537904394
+   ]
+  },
+  "product_minus_direct": {
+   "estimate": -0.12496571704490589,
+   "ci95": [
+    -0.24499763399324,
+    -0.003689039111540393
+   ]
+  },
+  "product_definition": "published task accuracy times historical strict adherence",
+  "product_direct_disagreement": true,
+  "legacy_argmax_adherence": 0.86
+ },
+ "frozen_generations": {
+  "path": "records/superclevr/gemma/result_tokens/readback_test_full_pool/replay50/generations.jsonl",
+  "sha256": "47f1015b49c0309f5d1200209199807901a131d8d3dadd192c039fcbe33e3c73"
+ },
+ "reference_artifact": {
+  "path": "data/shared/splits/superclevr/test_big.answers.jsonl",
+  "sha256": "5363a0f4803398c83580fc24e288e6a7efd59909e4e0708a9bce82223e2f2a5b"
+ },
+ "reference_diagnostics": {
+  "subset_program_accuracy": 0.64,
+  "speaker_corrects_program_error": 2,
+  "speaker_harms_correct_program": 0,
+  "adherence_when_program_correct": 1.0,
+  "adherence_when_program_wrong": 0.6111111111111112
+ },
+ "program_agreement_with_published": 1.0,
+ "program_disagreement_ids": []
+}

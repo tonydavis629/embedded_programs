@@ -1,0 +1,103 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 128,
+   "acc": 0.84375,
+   "ece": 0.6636804981427639,
+   "binary_log_loss": 4.4608139122122,
+   "brier": 0.5700717173717951,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 1.0,
+     "min_conf": 0.5332538366872226
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 1.0,
+     "min_conf": 0.39468486639235245
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.984375,
+     "min_conf": 0.019240506225873612
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.90625,
+     "min_conf": 0.0002258567648751358
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.84375,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.9921875
+  },
+  "soft": {
+   "n": 128,
+   "acc": 0.796875,
+   "ece": 0.15947784636941034,
+   "binary_log_loss": Infinity,
+   "brier": 0.1802819721304788,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 0.8461538461538461,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 0.8125,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.828125,
+     "min_conf": 0.9090875073023923
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.7916666666666666,
+     "min_conf": 0.708513366740252
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.796875,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.9921875
+  }
+ },
+ "seconds": 274.29984994325787,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (program-supervised)",
+  "answer_supervised": false,
+  "program_supervised": true,
+  "direct_program_supervision": "direct",
+  "program_sources": [
+   "data/sat/splits/train.jsonl training coordinate clauses only"
+  ],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "records/seeds/sat_gemma_s1/evaluation/step_0000400/validation.predictions.jsonl",
+  "sha256": "f292dda2655def3465e9d68a86c16628d3883532597a225d492e38f78d67c24d"
+ },
+ "split": "validation"
+}

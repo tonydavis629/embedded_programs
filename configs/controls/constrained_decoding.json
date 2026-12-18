@@ -1,0 +1,97 @@
+{
+ "variants": {
+  "clutrr": {
+   "unconstrained": "full replay of the published greedy decode",
+   "grammar": "native call with exactly n relation names (n = public edge count), each from the 14 edge relations",
+   "grammar_legal": "grammar, and the labeling must have at least one legal bracketing (SPACE executor legality), enforced by an exact prefix check"
+  },
+  "superclevr": {
+   "unconstrained": "archived published predictions; a 64-question public-ID replay sample per split checks reproduction",
+   "grammar": "scene_program call: program from the 111-skeleton inventory, at most one filter per attribute per chain, values from the value vocabulary; optional parts list with listed slots, each object's part keys, part-space values, no duplicates",
+   "grammar_lexical": "grammar, plus SPACE's hard lexical rule from its own LexicalProgramHead: skeleton passes the arity mask and every program value has an exact surface-form mention in the question (fallback to all skeletons, then to grammar values, when nothing passes)"
+  }
+ },
+ "output_dir": "records/controls/constrained_decoding",
+ "n_boot": 2000,
+ "bootstrap_seed": 0,
+ "public_lexicon": "data/superclevr/public_lexicon/manifest.json",
+ "cohorts": [
+  {
+   "name": "clutrr_qwen_sft",
+   "device": "cuda:2",
+   "batch": 16,
+   "evaluation": "runs/clutrr/qwen/eval/sft/summary.json",
+   "space_soft": {
+    "test": "runs/clutrr/qwen/eval/space/step_0002048/test.scored.jsonl"
+   }
+  },
+  {
+   "name": "clutrr_qwen_grpo",
+   "device": "cuda:2",
+   "batch": 16,
+   "evaluation": "runs/clutrr/qwen/eval/grpo/summary.json",
+   "space_soft": {
+    "test": "runs/clutrr/qwen/eval/space/step_0002048/test.scored.jsonl"
+   }
+  },
+  {
+   "name": "clutrr_gemma_sft",
+   "device": "cuda:2",
+   "batch": 16,
+   "evaluation": "runs/clutrr/gemma/eval/sft/summary.json",
+   "space_soft": {
+    "test": "runs/clutrr/gemma/eval/space/step_0002048/test.scored.jsonl"
+   }
+  },
+  {
+   "name": "clutrr_gemma_grpo",
+   "device": "cuda:2",
+   "batch": 16,
+   "evaluation": "runs/clutrr/gemma/eval/grpo/summary.json",
+   "space_soft": {
+    "test": "runs/clutrr/gemma/eval/space/step_0002048/test.scored.jsonl"
+   }
+  },
+  {
+   "name": "superclevr_qwen_sft",
+   "device": "cuda:3",
+   "replay_sample": 64,
+   "evaluation": "runs/superclevr/qwen/eval/sft/summary.json",
+   "space_soft": {
+    "test_small": "runs/superclevr/qwen/eval/space/step_0001024/test_small.scored.jsonl",
+    "test_big": "runs/superclevr/qwen/eval/space/step_0001024/test_big.scored.jsonl"
+   }
+  },
+  {
+   "name": "superclevr_qwen_grpo",
+   "device": "cuda:1",
+   "batch": 16,
+   "replay_sample": 64,
+   "evaluation": "runs/superclevr/qwen/eval/grpo/summary.json",
+   "space_soft": {
+    "test_small": "runs/superclevr/qwen/eval/space/step_0001024/test_small.scored.jsonl",
+    "test_big": "runs/superclevr/qwen/eval/space/step_0001024/test_big.scored.jsonl"
+   }
+  },
+  {
+   "name": "superclevr_gemma_sft",
+   "device": "cuda:0",
+   "replay_sample": 64,
+   "evaluation": "data/20260922_190000_native_rerun_d1_superclevr_gemma_sft_iso_data/20260921_190000_native_sft_superclevr_gemma_data8192_evaluation/summary.json",
+   "space_soft": {
+    "test_small": "runs/superclevr/gemma/eval/space/step_0001024/test_small.scored.jsonl",
+    "test_big": "runs/superclevr/gemma/eval/space/step_0001024/test_big.scored.jsonl"
+   }
+  },
+  {
+   "name": "superclevr_gemma_grpo",
+   "device": "cuda:2",
+   "replay_sample": 64,
+   "evaluation": "runs/superclevr/gemma/eval/grpo/summary.json",
+   "space_soft": {
+    "test_small": "runs/superclevr/gemma/eval/space/step_0001024/test_small.scored.jsonl",
+    "test_big": "runs/superclevr/gemma/eval/space/step_0001024/test_big.scored.jsonl"
+   }
+  }
+ ]
+}

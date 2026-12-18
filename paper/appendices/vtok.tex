@@ -1,0 +1,80 @@
+\section{Result-token readback and language retention}
+\label{app:virtual_token}
+
+\paragraph{Training}
+We freeze each SPACE reader plotted in Figure~\ref{fig:main_results} and pretrained backbone,
+training only a learned result bridge and new LoRAs above the read layer.
+CLUTRR on both backbones and GSM8K Qwen continue matching-reader speakers;
+the other fits start fresh. Both CUB speakers use the final trained readers (epoch 40), with their reader LoRAs frozen. The continued CLUTRR and GSM8K fits inherit 128 response-text updates
+(batch two); CLUTRR Qwen also inherits 512 answer-balanced updates (batch four,
+50\% independently chosen results), and GSM8K Qwen inherits 1,536 independent
+numeric-result updates (batch eight).
+All remaining readback updates use results chosen independently of the prompt,
+with effective batch eight (four for SATBench). Categorical prompts are
+answer-balanced; 50\% of synthetic laws have close competing alternatives,
+increased to 80\% in both Super-CLEVR continuations.
+The remaining laws are smoothed one-hot codes (exact one-hot in the CUB
+continuations). GSM8K instead uses exact signed numbers encoded by the program's
+numeric features; the final Gemma continuation broadens the sampled exponent range.
+Each Gemma lineage triggers one 200-update recovery block when development
+perplexity exceeds 30, alternating 100 pretraining-text updates with 100 updates
+of its task/result recipe; no Qwen lineage triggers recovery.
+The table gives cumulative readback plus mixed updates, excluding rejected branches.
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Dataset & Qwen & Gemma-E4B \\
+\midrule
+CLUTRR & 2,688 + 0 & 2,176 + 200 \\
+CUB-200 & 6,144 + 0 & 6,144 + 200 \\
+Super-CLEVR & 10,240 + 0 & 8,192 + 200 \\
+GSM8K & 3,712 + 0 & 6,144 + 200 \\
+SATBench & 1,024 + 0 & 1,024 + 200 \\
+\bottomrule
+\end{tabular}
+\end{center}
+We select maximum emitted-result adherence on speaker-validation pools of 512
+examples for CLUTRR and Super-CLEVR, 599 for CUB-200, 446 for GSM8K, and 128 for
+SATBench, retaining the first candidate in a tie. No test score selects a speaker.
+At inference the speaker receives only the compiled program's own same-forward
+result; missing results are handled by the adherence definition below.
+These speaker updates are outside the equal-data budget of the fixed program
+readers. Appendix~\ref{app:result_token} describes the result token itself.
+
+\paragraph{Perplexity protocol}
+We score the first 128 WikiText-103 \citep{merity_pointer_2017} raw development paragraphs whose stripped text
+contains at least 200 characters, in source order, independently truncated to 512
+tokens. Each paragraph begins a fresh context; BOS is explicitly prepended when
+defined by the tokenizer, and padding is excluded. Perplexity is
+$\exp(\sum_t -\log p(x_t\mid x_{<t})/N)$ over all scored next tokens, not an average
+of per-batch perplexities. The same raw paragraphs are used for every backbone,
+whose token counts differ. The test measurement uses the corresponding first 128
+paragraphs of the separate test split. Mixed replay uses training paragraphs only,
+excluding exact token-sequence matches to either held-out sample. Because the mixed-recovery updates train on WikiText-103 training paragraphs, the same source as the scored paragraphs, post-recovery Gemma E4B test perplexities (13.02--15.92) fall below the base model's 102.12; they show that next-token prediction on this text is restored, not that general language ability is retained. Qwen checkpoints received no mixed-recovery updates, so their test perplexities (12.80--15.06, against 12.75 for the base model) reflect the interface alone, which for CUB-200 includes the trained reader LoRA (Table~\ref{tab:perplexity}).
+
+General-text perplexity exercises ordinary continuation through the full backbone,
+without requesting a task result. We separately retain qualitative training-split
+generations with the result token enabled and the program restricted to the public prompt; these
+are demonstrations rather than a new task metric. Perplexity alone does not establish
+that freely generated answers agree with the compiled result or measure general
+instruction-following quality; Table~\ref{tab:adherence} measures the agreement directly.
+
+\paragraph{Virtual-token adherence}
+We generate greedily on each Table~\ref{tab:results} checkpoint's test pool after separately fitting its speaker, with the reader fixed. We use the full test pools: 826 CLUTRR OOD stories, 5,794 CUB images, 10,355 Super-CLEVR OOD questions, 1,319 GSM8K questions and 2,100 SATBench questions. Adherence counts generated answers that match the same-forward program result among examples that emit a result token; no-token examples are counted separately. Direct accuracy scores generated text against the reference on all examples, including no-token examples. Numeric answers are compared as exact decimal values. All ten task--backbone pairings have a row.
+\begin{table}[h]\centering\scriptsize
+\caption{SPACE result-token readback on the Table~\ref{tab:results} test pools. Adherence conditions on an emitted result token; direct generated-text accuracy uses all $n$ examples. Brackets are 95\% public-group bootstrap intervals.}
+\label{tab:adherence}
+\resizebox{\linewidth}{!}{\input{etoe_readback_table}}
+\end{table}
+Reader hashes match Table~\ref{tab:results}, but CUB program predictions differ from archived
+outputs on 6 of 5,794 Qwen images and 19 of 5,794 Gemma images. On the 599-image validation pool,
+matching the batch size and disabling TF32 matrix multiplication removes these answer differences
+for both backbones, but small confidence differences remain. Replay differences also occur on CLUTRR
+and GSM8K, and their causes remain unresolved. Full-pool generations keep their original settings.
+Direct accuracy scores the frozen generated text independently.
+
+\begin{table}[h]\centering\scriptsize
+\caption{WikiText-103 development and test perplexity for zero-shot backbones and selected SPACE speakers. Each split uses 128 raw paragraphs; brackets are 95\% paragraph-bootstrap intervals. Lower is better.}
+\label{tab:perplexity}
+\resizebox{\linewidth}{!}{\input{etoe_perplexity_table}}
+\end{table}

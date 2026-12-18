@@ -1,0 +1,27 @@
+{
+ "timestamp": "20260925_170800",
+ "output_dir": "runs/figures/full_pool_spoken",
+ "summary": "records/result_tokens/full_pool/summary.json",
+ "matrix_config": "configs/calibration/brier.json",
+ "expansion_config": "configs/figures/main_results.json",
+ "domain_config": "configs/figures/domains_full_pool_input.json",
+ "config_path": "configs/figures/spoken_full_pool.json",
+ "complete_missing_baselines": [
+  {
+   "id": "figure4:superclevr:gemma:GRPO:8192",
+   "source_arm": {
+    "label": "text GRPO",
+    "kind": "summary",
+    "path": "runs/superclevr/gemma/eval/grpo/summary.json",
+    "readout": "text",
+    "split": "test_big",
+    "examples": 8192
+   },
+   "expected_n": 10355
+  }
+ ],
+ "replay_precision_evidence": {
+  "path": "runs/result_tokens/full_pool_precision.json",
+  "sha256": "cae588b67a73289e2f6c4abfde5e9124e9ae1fff85a123b83e363d56ebc568a5"
+ }
+}

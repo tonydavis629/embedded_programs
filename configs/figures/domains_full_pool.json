@@ -1,0 +1,619 @@
+{
+ "output_dir": "records/figures/domains_full_pool",
+ "columns": 3,
+ "install": {
+  "domains.pdf": "runs/figures/full_pool_spoken/proposed/paper/figures/domains.pdf",
+  "domain_results.tex": "runs/figures/full_pool_spoken/proposed/paper/domain_results.tex"
+ },
+ "panels": [
+  {
+   "key": "clutrr",
+   "title": "CLUTRR",
+   "groups": [
+    {
+     "backbone": "Qwen3.5-4B",
+     "key": "clutrr_qwen",
+     "arms": [
+      {
+       "label": "zero-shot CoT",
+       "kind": "eval_final",
+       "min_length": 5,
+       "path": "runs/clutrr/qwen/eval/cot/eval_final.json",
+       "plot": false
+      },
+      {
+       "label": "zero-shot tool call",
+       "kind": "summary",
+       "path": "runs/clutrr/qwen/eval/zero_shot/summary.json",
+       "readout": "text",
+       "min_length": 5
+      },
+      {
+       "label": "argument SFT",
+       "kind": "summary",
+       "path": "runs/clutrr/qwen/eval/sft/summary.json",
+       "readout": "text",
+       "examples": 32768,
+       "min_length": 5
+      },
+      {
+       "label": "text GRPO",
+       "kind": "summary",
+       "path": "runs/clutrr/qwen/eval/grpo/summary.json",
+       "readout": "text",
+       "examples": 32768,
+       "min_length": 5
+      },
+      {
+       "label": "SPACE Soft",
+       "kind": "spoken",
+       "source": {
+        "path": "records/clutrr/qwen/result_tokens/readback_test/summary.json",
+        "sha256": "cbcbf7a2d6128c763a2c2da7b31eea6a447a68ce9b0bfcce2a4de3ca14b23ddd"
+       },
+       "metrics": {
+        "estimate": 0.7808716707021792,
+        "ci95": [
+         0.7518159806295399,
+         0.8087469733656173
+        ]
+       },
+       "n": 826
+      },
+      {
+       "kind": "summary",
+       "path": "runs/clutrr/qwen/eval/space/summary.json",
+       "readout": "commit",
+       "examples": 32768,
+       "min_length": 5,
+       "label": "SPACE Commit"
+      }
+     ]
+    },
+    {
+     "backbone": "Gemma-4-E4B-it",
+     "key": "clutrr_gemma",
+     "arms": [
+      {
+       "label": "zero-shot CoT",
+       "kind": "eval_final",
+       "min_length": 5,
+       "path": "runs/clutrr/gemma/eval/cot/eval_final.json",
+       "plot": false
+      },
+      {
+       "label": "zero-shot tool call",
+       "kind": "summary",
+       "path": "runs/clutrr/gemma/eval/zero_shot/summary.json",
+       "readout": "text",
+       "min_length": 5
+      },
+      {
+       "label": "argument SFT",
+       "kind": "summary",
+       "path": "runs/clutrr/gemma/eval/sft/summary.json",
+       "readout": "text",
+       "examples": 32768,
+       "min_length": 5
+      },
+      {
+       "label": "text GRPO",
+       "kind": "summary",
+       "path": "runs/clutrr/gemma/eval/grpo/summary.json",
+       "readout": "text",
+       "examples": 32768,
+       "min_length": 5
+      },
+      {
+       "label": "SPACE Soft",
+       "kind": "spoken",
+       "source": {
+        "path": "records/clutrr/gemma/result_tokens/readback_test/summary.json",
+        "sha256": "05c160b5e15621dfe985af3d26f546df0788db1efb402f4c42b5cb7526ed95c6"
+       },
+       "metrics": {
+        "estimate": 0.7360774818401937,
+        "ci95": [
+         0.7046004842615012,
+         0.7663740920096851
+        ]
+       },
+       "n": 826
+      },
+      {
+       "kind": "summary",
+       "path": "runs/clutrr/gemma/eval/space/summary.json",
+       "readout": "commit",
+       "examples": 32768,
+       "min_length": 5,
+       "label": "SPACE Commit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "superclevr",
+   "title": "Super-CLEVR",
+   "groups": [
+    {
+     "backbone": "Qwen3.5-4B",
+     "key": "superclevr_qwen",
+     "arms": [
+      {
+       "label": "zero-shot CoT",
+       "kind": "json",
+       "path": "data/20260913_161000_superclevr_shift_seeds.json",
+       "keys": [
+        "sets",
+        "big",
+        "systems",
+        "zero_shot",
+        "closed_vocab",
+        "acc",
+        "mean"
+       ],
+       "note": "zero-shot closed-vocabulary answer (no chain of thought run on Super-CLEVR)",
+       "plot": false
+      },
+      {
+       "label": "zero-shot tool call",
+       "kind": "summary",
+       "path": "runs/superclevr/qwen/eval/zero_shot/summary.json",
+       "readout": "text",
+       "split": "test_big"
+      },
+      {
+       "label": "argument SFT",
+       "kind": "summary",
+       "path": "runs/superclevr/qwen/eval/sft/summary.json",
+       "readout": "text",
+       "examples": 8192,
+       "split": "test_big"
+      },
+      {
+       "label": "text GRPO",
+       "kind": "summary",
+       "path": "runs/superclevr/qwen/eval/grpo/summary.json",
+       "readout": "text",
+       "examples": 8192,
+       "split": "test_big"
+      },
+      {
+       "label": "SPACE Soft",
+       "kind": "spoken",
+       "source": {
+        "path": "records/superclevr/qwen/result_tokens/readback_test_full_pool/full/summary.json",
+        "sha256": "23f89affe2a2249af066d7f18a75ad3aa8ac71d8663bc2ce81fabfc227328336"
+       },
+       "metrics": {
+        "estimate": 0.6668276195074843,
+        "ci95": [
+         0.655455544478212,
+         0.6778228807125951
+        ]
+       },
+       "n": 10355
+      },
+      {
+       "kind": "summary",
+       "path": "runs/superclevr/qwen/eval/space/summary.json",
+       "readout": "commit",
+       "split": "test_big",
+       "label": "SPACE Commit",
+       "examples": 8192,
+       "note": "Answer-only lexical program adapter; 8,192 presentations."
+      }
+     ]
+    },
+    {
+     "backbone": "Gemma-4-E4B-it",
+     "key": "superclevr_gemma",
+     "arms": [
+      {
+       "label": "zero-shot tool call",
+       "kind": "summary",
+       "path": "runs/superclevr/gemma/eval/zero_shot/summary.json",
+       "readout": "text",
+       "split": "test_big"
+      },
+      {
+       "label": "argument SFT",
+       "kind": "summary",
+       "path": "runs/superclevr/gemma/eval/sft/summary.json",
+       "readout": "text",
+       "split": "test_big",
+       "examples": 8192
+      },
+      {
+       "label": "text GRPO",
+       "kind": "summary",
+       "path": "runs/superclevr/gemma/eval/grpo/summary.json",
+       "readout": "text",
+       "split": "test_big",
+       "examples": 8192
+      },
+      {
+       "label": "SPACE Soft",
+       "kind": "spoken",
+       "source": {
+        "path": "records/superclevr/gemma/result_tokens/readback_test_full_pool/full/summary.json",
+        "sha256": "37997ef8ed939c14aa315dee7e5f20b980acb8117c227a4e9dc4c22286f7c70d"
+       },
+       "metrics": {
+        "estimate": 0.6474167069048768,
+        "ci95": [
+         0.6366140080152008,
+         0.6582517818476036
+        ]
+       },
+       "n": 10355
+      },
+      {
+       "label": "SPACE Commit",
+       "kind": "summary",
+       "path": "runs/superclevr/gemma/eval/space/summary.json",
+       "readout": "commit",
+       "split": "test_big",
+       "examples": 8192
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "cub",
+   "title": "CUB-200",
+   "groups": [
+    {
+     "backbone": "Qwen3.5-4B",
+     "key": "cub_qwen",
+     "arms": [
+      {
+       "label": "zero-shot CoT",
+       "kind": "absent",
+       "note": "no run of this kind exists for this dataset",
+       "plot": false
+      },
+      {
+       "label": "zero-shot tool call",
+       "kind": "summary",
+       "path": "runs/cub/qwen/eval/zero_shot/summary.json",
+       "readout": "text"
+      },
+      {
+       "label": "argument SFT",
+       "kind": "summary",
+       "path": "runs/cub/qwen/eval/sft/summary.json",
+       "readout": "text",
+       "examples": 215800
+      },
+      {
+       "label": "text GRPO",
+       "kind": "absent",
+       "note": "40-epoch GRPO omitted for runtime; iso-clock reported separately."
+      },
+      {
+       "label": "SPACE Soft",
+       "kind": "spoken",
+       "source": {
+        "path": "records/cub/qwen/result_tokens/reader_lora/readback_test/full/summary.json",
+        "sha256": "166c43394eddcdd0ed89c6839309937b5dcded89de02a2f2c4d72957966cf4b1"
+       },
+       "metrics": {
+        "estimate": 0.8652053848809113,
+        "ci95": [
+         0.8560579910251985,
+         0.8736624093890232
+        ]
+       },
+       "n": 5794
+      },
+      {
+       "label": "SPACE Commit",
+       "kind": "summary",
+       "path": "records/result_tokens/full_pool/cub_qwen_compiled_summary.json",
+       "readout": "commit",
+       "examples": 215800
+      }
+     ]
+    },
+    {
+     "backbone": "Gemma-4-E4B-it",
+     "key": "cub_gemma",
+     "arms": [
+      {
+       "label": "zero-shot CoT",
+       "kind": "absent",
+       "note": "no run of this kind exists for this dataset",
+       "plot": false
+      },
+      {
+       "label": "zero-shot tool call",
+       "kind": "summary",
+       "path": "runs/cub/gemma/eval/zero_shot/summary.json",
+       "readout": "text"
+      },
+      {
+       "label": "argument SFT",
+       "kind": "summary",
+       "path": "runs/cub/gemma/eval/sft/summary.json",
+       "readout": "text",
+       "examples": 215800
+      },
+      {
+       "label": "text GRPO",
+       "kind": "absent",
+       "note": "40-epoch GRPO omitted for runtime; iso-clock reported separately."
+      },
+      {
+       "label": "SPACE Soft",
+       "kind": "spoken",
+       "source": {
+        "path": "records/cub/gemma/result_tokens/reader_lora/readback_test/full/summary.json",
+        "sha256": "bc0a3be9100778d1cfc562b5e872b99417ec369dfcce0092efc18d54914b1342"
+       },
+       "metrics": {
+        "estimate": 0.8173973075595443,
+        "ci95": [
+         0.8075595443562306,
+         0.8275802554366586
+        ]
+       },
+       "n": 5794
+      },
+      {
+       "label": "SPACE Commit",
+       "kind": "summary",
+       "path": "records/result_tokens/full_pool/cub_gemma_compiled_summary.json",
+       "readout": "commit",
+       "examples": 215800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "sat",
+   "title": "SATBench",
+   "groups": [
+    {
+     "backbone": "Qwen3.5-4B",
+     "key": "sat_qwen",
+     "arms": [
+      {
+       "label": "zero-shot CoT",
+       "kind": "eval_final",
+       "path": "runs/sat/qwen/eval/cot/eval_final.json",
+       "plot": false
+      },
+      {
+       "label": "zero-shot tool call",
+       "kind": "summary",
+       "path": "runs/sat/qwen/eval/zero_shot/summary.json",
+       "readout": "text"
+      },
+      {
+       "label": "argument SFT",
+       "kind": "summary",
+       "path": "runs/sat/qwen/eval/sft/summary.json",
+       "readout": "text",
+       "examples": 3200
+      },
+      {
+       "label": "text GRPO",
+       "kind": "summary",
+       "path": "runs/sat/qwen/eval/grpo/summary.json",
+       "readout": "text",
+       "examples": 3200
+      },
+      {
+       "label": "SPACE Soft",
+       "kind": "spoken",
+       "source": {
+        "path": "records/sat/qwen/result_tokens/readback_test/summary.json",
+        "sha256": "6b88aef50064d72d4b3a119e4f4d64eccbbb34f3b1677b59c429daccca84f280"
+       },
+       "metrics": {
+        "estimate": 0.4980952380952381,
+        "ci95": [
+         0.4766547619047619,
+         0.5185714285714286
+        ]
+       },
+       "n": 2100
+      },
+      {
+       "kind": "summary",
+       "path": "runs/sat/qwen/eval/space/summary.json",
+       "readout": "commit",
+       "label": "SPACE Commit",
+       "examples": 3200
+      }
+     ]
+    },
+    {
+     "backbone": "Gemma-4-E4B-it",
+     "key": "sat_gemma",
+     "arms": [
+      {
+       "label": "zero-shot CoT",
+       "kind": "eval_final",
+       "path": "runs/sat/gemma/eval/cot/eval_final.json",
+       "plot": false
+      },
+      {
+       "label": "zero-shot tool call",
+       "kind": "macro",
+       "path": "runs/paper/native_results_b200.tex",
+       "name": "domainSatGemmaZeroShotToolCallAcc"
+      },
+      {
+       "label": "argument SFT",
+       "kind": "macro",
+       "path": "runs/paper/native_results_b200.tex",
+       "name": "domainSatGemmaArgumentSftAcc"
+      },
+      {
+       "label": "text GRPO",
+       "kind": "summary",
+       "path": "runs/sat/gemma/eval/grpo/summary.json",
+       "readout": "text",
+       "examples": 3200
+      },
+      {
+       "label": "SPACE Soft",
+       "kind": "spoken",
+       "source": {
+        "path": "records/sat/gemma/result_tokens/readback_test/summary.json",
+        "sha256": "69708e8920f4ad55200949e16f82abf63986c7c5ef028042f2d677ee8cb7a1da"
+       },
+       "metrics": {
+        "estimate": 0.4980952380952381,
+        "ci95": [
+         0.4766666666666667,
+         0.5190476190476191
+        ]
+       },
+       "n": 2100
+      },
+      {
+       "kind": "summary",
+       "path": "runs/sat/gemma/eval/space/summary.json",
+       "readout": "commit",
+       "label": "SPACE Commit",
+       "examples": 3200
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gsm",
+   "title": "GSM8K",
+   "groups": [
+    {
+     "backbone": "Qwen3.5-4B",
+     "key": "gsm_qwen",
+     "arms": [
+      {
+       "label": "zero-shot CoT",
+       "kind": "eval_final",
+       "path": "runs/gsm8k/qwen/eval/cot/eval_final.json",
+       "plot": false
+      },
+      {
+       "label": "zero-shot tool call",
+       "kind": "summary",
+       "path": "runs/gsm8k/qwen/eval/zero_shot/summary.json",
+       "readout": "text"
+      },
+      {
+       "label": "argument SFT",
+       "kind": "summary",
+       "path": "runs/gsm8k/qwen/eval/sft/summary.json",
+       "readout": "text",
+       "examples": 8192
+      },
+      {
+       "label": "text GRPO",
+       "kind": "summary",
+       "path": "runs/gsm8k/qwen/eval/grpo/summary.json",
+       "readout": "text",
+       "examples": 8192
+      },
+      {
+       "label": "SPACE Soft",
+       "kind": "spoken",
+       "source": {
+        "path": "records/gsm8k/qwen/result_tokens/readback_test/summary.json",
+        "sha256": "2b1e77aa7e2d24bde32df966da2c7b9fe7909aa3bcf69aca43473e5374147372"
+       },
+       "metrics": {
+        "estimate": 0.025018953752843062,
+        "ci95": [
+         0.016679302501895376,
+         0.03411675511751327
+        ]
+       },
+       "n": 1319
+      },
+      {
+       "kind": "summary",
+       "path": "runs/gsm8k/qwen/eval/space/summary.json",
+       "readout": "commit",
+       "label": "SPACE Commit"
+      }
+     ]
+    },
+    {
+     "backbone": "Gemma-4-E4B-it",
+     "key": "gsm_gemma",
+     "arms": [
+      {
+       "label": "zero-shot CoT",
+       "kind": "eval_final",
+       "path": "runs/gsm8k/gemma/eval/cot/eval_final.json",
+       "plot": false
+      },
+      {
+       "label": "zero-shot tool call",
+       "kind": "summary",
+       "path": "runs/gsm8k/gemma/eval/zero_shot/summary.json",
+       "readout": "text"
+      },
+      {
+       "label": "argument SFT",
+       "kind": "summary",
+       "path": "runs/gsm8k/gemma/eval/sft/summary.json",
+       "readout": "text",
+       "examples": 8192
+      },
+      {
+       "label": "text GRPO",
+       "kind": "summary",
+       "path": "runs/gsm8k/gemma/eval/grpo/summary.json",
+       "readout": "text",
+       "examples": 8192
+      },
+      {
+       "label": "SPACE Soft",
+       "kind": "spoken",
+       "source": {
+        "path": "records/gsm8k/gemma/result_tokens/readback_test/summary.json",
+        "sha256": "bdb9e4fe9e7316bbd44cc33eaca1cb674a9df0f5fdff0d6eeea00d532398678b"
+       },
+       "metrics": {
+        "estimate": 0.025018953752843062,
+        "ci95": [
+         0.017418498862774832,
+         0.03411675511751327
+        ]
+       },
+       "n": 1319
+      },
+      {
+       "kind": "summary",
+       "path": "runs/gsm8k/gemma/eval/space/summary.json",
+       "readout": "commit",
+       "label": "SPACE Commit"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "row_labels": [
+  {
+   "text": "SPACE-compatible",
+   "color": "#197449"
+  },
+  {
+   "text": "SPACE-incompatible",
+   "color": "#a33a3a"
+  }
+ ],
+ "replace_source": true,
+ "spoken_input_adapter": "scripts/eval/result_tokens/spoken_full_pool_figures.py",
+ "config_path": "configs/figures/domains_full_pool.json"
+}

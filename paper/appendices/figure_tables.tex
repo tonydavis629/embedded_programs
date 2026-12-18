@@ -1,0 +1,172 @@
+\section{Values shown in Figures~\ref{fig:main_results} and~\ref{fig:domains}}
+\label{app:figure_tables}
+
+This appendix lists the values plotted in Figures~\ref{fig:main_results} and~\ref{fig:domains} as
+tables. Each model is one training run (Table~\ref{tab:results} gives the means of three seeds), and accuracies are fractions of the test pool answered
+correctly. Tables~\ref{tab:fig_main_equal},~\ref{tab:fig_main_clutrr_curve}
+and~\ref{tab:fig_main_sc_curve} give the points of Figure~\ref{fig:main_results}, and
+Table~\ref{tab:fig_domains} gives the bars of Figure~\ref{fig:domains}.
+
+\begin{table}[h]
+\centering\scriptsize
+\caption{Large markers (equal-data checkpoints) in all four panels of
+Figure~\ref{fig:main_results}. Pres.\ is the number of training presentations (32,768 on CLUTRR,
+8,192 on Super-CLEVR). Clock is the recorded training clock time in minutes (the horizontal
+axis). Acc.\ is OOD accuracy (top panels): 826 CLUTRR stories with five to ten
+relations, and 10,355 Super-CLEVR questions on scenes with eight to ten objects. For SPACE
+this accuracy scores the generated answer text. Brier is the multiclass Brier score on 128 shared
+test questions per dataset (bottom panels; lower is better), with 8 sampled tool calls per question
+for SFT and GRPO and the complete answer distribution for SPACE. The figure draws no
+intervals for these points; Table~\ref{tab:brier_intervals} gives paired Brier intervals.}
+\label{tab:fig_main_equal}
+\begin{tabular}{llrrrrrrr}
+\toprule
+& & & \multicolumn{3}{c}{Qwen3.5-4B} & \multicolumn{3}{c}{Gemma-4-E4B-it} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+Dataset & Method & Pres. & Clock (min) & Acc.$\uparrow$ & Brier$\downarrow$ & Clock (min) & Acc.$\uparrow$ & Brier$\downarrow$ \\
+\midrule
+CLUTRR & SFT & 32,768 & 31.84 & 0.470 & 0.859 & 29.32 & 0.729 & 0.486 \\
+& GRPO & 32,768 & 596.67 & 0.728 & 0.462 & 521.40 & 0.696 & 0.632 \\
+& SPACE & 32,768 & 9.27 & 0.781 & 0.368 & 10.42 & 0.736 & 0.426 \\
+\midrule
+Super-CLEVR & SFT & 8,192 & 134.15 & 0.676 & 0.632 & 231.01 & 0.627 & 0.701 \\
+& GRPO & 8,192 & 1,719.32 & 0.597 & 0.825 & 2,176.04 & 0.485 & 0.846 \\
+& SPACE & 8,192 & 29.83 & 0.667 & 0.693 & 23.63 & 0.647 & 0.754 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\scriptsize
+\caption{Small markers (checkpoints before the equal-data checkpoint) in the two CLUTRR panels of
+Figure~\ref{fig:main_results}; SPACE small markers use the program's Soft readout. Pres.\ is the number of training presentations at the checkpoint.
+Clock is the recorded training clock time in minutes. Acc.\ is OOD accuracy on the 826
+stories with five to ten relations (top panel). Brier is the multiclass Brier score on the 128
+shared test questions (bottom panel; lower is better). The last point of each curve is in
+Table~\ref{tab:fig_main_equal}.}
+\label{tab:fig_main_clutrr_curve}
+\begin{tabular}{lrrrrrrr}
+\toprule
+& & \multicolumn{3}{c}{Qwen3.5-4B} & \multicolumn{3}{c}{Gemma-4-E4B-it} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Method & Pres. & Clock (min) & Acc.$\uparrow$ & Brier$\downarrow$ & Clock (min) & Acc.$\uparrow$ & Brier$\downarrow$ \\
+\midrule
+SFT & 512 & 0.68 & 0.470 & 0.890 & 0.60 & 0.538 & 0.718 \\
+ & 1,024 & 1.17 & 0.567 & 0.680 & 1.06 & 0.596 & 0.643 \\
+ & 2,048 & 2.16 & 0.639 & 0.571 & 1.99 & 0.638 & 0.625 \\
+ & 4,096 & 4.14 & 0.637 & 0.559 & 3.81 & 0.684 & 0.571 \\
+ & 8,192 & 8.11 & 0.671 & 0.576 & 7.46 & 0.734 & 0.475 \\
+ & 16,384 & 16.02 & 0.639 & 0.672 & 14.77 & 0.748 & 0.407 \\
+\midrule
+GRPO & 512 & 11.19 & 0.467 & 0.902 & 9.12 & 0.584 & 0.687 \\
+ & 1,024 & 19.58 & 0.570 & 0.702 & 17.34 & 0.611 & 0.696 \\
+ & 2,048 & 36.37 & 0.610 & 0.625 & 33.92 & 0.605 & 0.799 \\
+ & 4,096 & 70.02 & 0.626 & 0.604 & 66.50 & 0.608 & 0.819 \\
+ & 8,192 & 138.64 & 0.684 & 0.506 & 132.70 & 0.667 & 0.677 \\
+ & 16,384 & 285.86 & 0.714 & 0.483 & 263.52 & 0.700 & 0.585 \\
+\midrule
+SPACE & 512 & 0.34 & 0.125 & 0.915 & 0.30 & 0.082 & 0.941 \\
+ & 1,024 & 0.51 & 0.182 & 0.855 & 0.46 & 0.082 & 0.940 \\
+ & 2,048 & 0.79 & 0.464 & 0.606 & 0.78 & 0.102 & 0.930 \\
+ & 4,096 & 1.36 & 0.742 & 0.358 & 1.43 & 0.138 & 0.883 \\
+ & 8,192 & 2.50 & 0.827 & 0.292 & 2.72 & 0.577 & 0.505 \\
+ & 16,384 & 4.76 & 0.800 & 0.332 & 5.29 & 0.742 & 0.430 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\scriptsize
+\caption{Small markers (all checkpoints other than the equal-data checkpoint) in the two
+Super-CLEVR panels of Figure~\ref{fig:main_results}; SPACE small markers use the program's Soft readout. Pres.\ is the number of training
+presentations at the checkpoint. The equal-clock row is the first SFT or GRPO checkpoint that
+crosses the SPACE training clock at its equal-data checkpoint (1,789.83 seconds on Qwen and 1,417.62 seconds on Gemma). It
+falls at 1,800 SFT and 88 GRPO presentations on Qwen and at 840 SFT and 64 GRPO presentations on
+Gemma, so on the time axis it lies between the 1,024 and 2,048 checkpoints for Qwen SFT and
+between the 512 and 1,024 checkpoints for Gemma SFT. Clock is the recorded training clock time in
+minutes. Acc.\ is OOD accuracy (top panel). The SFT and GRPO checkpoints at 512 to 4,096
+presentations are scored on a 2,048-question subset of the OOD pool; the equal-clock rows and all
+SPACE rows use all 10,355 OOD questions. Brier is the multiclass Brier score on the 128 shared
+test questions (bottom panel; lower is better). A dash marks a checkpoint that the figure does not
+plot: the Gemma SPACE curve ends at its equal-data checkpoint. The equal-data points are in
+Table~\ref{tab:fig_main_equal}.}
+\label{tab:fig_main_sc_curve}
+\begin{tabular}{lrrrrrrr}
+\toprule
+& & \multicolumn{3}{c}{Qwen3.5-4B} & \multicolumn{3}{c}{Gemma-4-E4B-it} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Method & Pres. & Clock (min) & Acc.$\uparrow$ & Brier$\downarrow$ & Clock (min) & Acc.$\uparrow$ & Brier$\downarrow$ \\
+\midrule
+SFT & equal clock & 29.87 & 0.606 & 0.789 & 23.83 & 0.514 & 0.990 \\
+ & 512 & 8.66 & 0.479 & 0.967 & 14.59 & 0.454 & 1.045 \\
+ & 1,024 & 17.06 & 0.624 & 0.826 & 28.93 & 0.540 & 0.798 \\
+ & 2,048 & 33.96 & 0.643 & 0.728 & 58.00 & 0.585 & 0.912 \\
+ & 4,096 & 67.51 & 0.665 & 0.654 & 115.86 & 0.589 & 0.710 \\
+\midrule
+GRPO & equal clock & 29.88 & 0.095 & 1.552 & 25.28 & 0.007 & 1.963 \\
+ & 512 & 123.76 & 0.250 & 1.205 & 186.72 & 0.088 & 1.462 \\
+ & 1,024 & 225.47 & 0.467 & 1.010 & 356.48 & 0.167 & 1.316 \\
+ & 2,048 & 432.17 & 0.535 & 0.912 & 626.28 & 0.276 & 1.256 \\
+ & 4,096 & 876.23 & 0.545 & 0.865 & 1,155.58 & 0.410 & 1.009 \\
+\midrule
+SPACE & 512 & 1.94 & 0.593 & 1.168 & 1.65 & 0.533 & 1.218 \\
+ & 1,024 & 3.75 & 0.584 & 1.046 & 3.10 & 0.605 & 1.156 \\
+ & 2,048 & 7.49 & 0.625 & 0.859 & 5.98 & 0.601 & 0.902 \\
+ & 4,096 & 14.99 & 0.572 & 0.927 & 11.81 & 0.605 & 0.806 \\
+ & 16,384 & 64.22 & 0.677 & 0.689 & --- & --- & --- \\
+ & 32,768 & 120.37 & 0.673 & 0.673 & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\scriptsize
+\caption{Bars of Figure~\ref{fig:domains}: test accuracy of each method, one panel per dataset in
+the figure's order. The test pools are the CLUTRR OOD stories with five to ten relations (826),
+the Super-CLEVR OOD questions (10,355), the CUB-200 official test images (5,794), the SATBench test
+questions (2,100) and the GSM8K official test questions (1,319). Qwen3.5-4B is the filled bar and
+Gemma-4-E4B-it the hollow bar. The figure labels show the same accuracies in percent. The 95\%
+column is the cluster-bootstrap interval drawn as the error bar (one training run); a dash marks a
+bar drawn without an error bar. SPACE scores the answer text generated from the result
+token. ``Not run'' marks CUB-200 text GRPO, which was not trained to the 40-epoch budget.}
+\label{tab:fig_domains}
+\begin{tabular}{llrcrc}
+\toprule
+& & \multicolumn{2}{c}{Qwen3.5-4B} & \multicolumn{2}{c}{Gemma-4-E4B-it} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Dataset & Method & Acc.$\uparrow$ & 95\% interval & Acc.$\uparrow$ & 95\% interval \\
+\midrule
+\multicolumn{6}{l}{\textit{SPACE-compatible}} \\
+CLUTRR & zero-shot tool call & 0.288 & [0.258, 0.318] & 0.492 & [0.458, 0.527] \\
+ & argument SFT & 0.470 & [0.436, 0.505] & 0.729 & [0.697, 0.759] \\
+ & text GRPO & 0.728 & [0.696, 0.758] & 0.696 & [0.665, 0.728] \\
+ & SPACE & 0.781 & [0.752, 0.809] & 0.736 & [0.705, 0.766] \\
+ & SPACE Commit & 0.594 & [0.559, 0.627] & 0.507 & [0.472, 0.541] \\
+\midrule
+Super-CLEVR & zero-shot tool call & 0.028 & [0.025, 0.031] & 0.005 & [0.004, 0.007] \\
+ & argument SFT & 0.676 & [0.664, 0.688] & 0.627 & [0.615, 0.639] \\
+ & text GRPO & 0.597 & [0.585, 0.608] & 0.485 & [0.474, 0.495] \\
+ & SPACE & 0.667 & [0.655, 0.678] & 0.647 & [0.637, 0.658] \\
+ & SPACE Commit & 0.588 & [0.577, 0.599] & 0.564 & [0.553, 0.576] \\
+\midrule
+CUB-200 & zero-shot tool call & 0.227 & [0.217, 0.239] & 0.115 & [0.106, 0.123] \\
+ & argument SFT & 0.440 & [0.426, 0.452] & 0.418 & [0.405, 0.431] \\
+ & text GRPO & not run & --- & not run & --- \\
+ & SPACE & 0.865 & [0.856, 0.874] & 0.817 & [0.808, 0.828] \\
+ & SPACE Commit & 0.864 & [0.855, 0.873] & 0.809 & [0.798, 0.818] \\
+\midrule
+\multicolumn{6}{l}{\textit{SPACE-incompatible}} \\
+SATBench & zero-shot tool call & 0.787 & [0.768, 0.804] & 0.620 & --- \\
+ & argument SFT & 0.981 & [0.975, 0.987] & 0.970 & --- \\
+ & text GRPO & 0.940 & [0.930, 0.951] & 0.747 & [0.729, 0.764] \\
+ & SPACE & 0.498 & [0.477, 0.519] & 0.498 & [0.477, 0.519] \\
+ & SPACE Commit & 0.498 & [0.478, 0.520] & 0.498 & [0.478, 0.520] \\
+\midrule
+GSM8K & zero-shot tool call & 0.697 & [0.672, 0.723] & 0.120 & [0.102, 0.137] \\
+ & argument SFT & 0.629 & [0.603, 0.655] & 0.608 & [0.583, 0.635] \\
+ & text GRPO & 0.846 & [0.826, 0.865] & 0.782 & [0.757, 0.805] \\
+ & SPACE & 0.025 & [0.017, 0.034] & 0.025 & [0.017, 0.034] \\
+ & SPACE Commit & 0.013 & [0.007, 0.019] & 0.030 & [0.021, 0.040] \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,9 @@
+task: satbench
+backbone: gemma
+mode: cot
+reward: rlcr
+seed: 0
+device: cuda:1
+gen_batch: 4
+max_new: 1024
+output_dir: runs/sat/gemma/eval/cot

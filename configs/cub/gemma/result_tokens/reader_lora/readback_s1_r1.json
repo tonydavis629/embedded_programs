@@ -1,0 +1,46 @@
+{
+ "entry": {
+  "name": "cub_gemma_live_epoch40",
+  "task": "cub",
+  "family": "gemma",
+  "base": "models/gemma4_e4b_it",
+  "checkpoint": null,
+  "reader_artifact": {
+   "path": "runs/cub/gemma/space/checkpoints/epoch_040.pt",
+   "sha256": "14f89585afb8d1642f8c6b4a0fb0cd06e5e00e4cf0f69f4e26dc1cd29bcd7ca7"
+  },
+  "task_config": "configs/cub/gemma/train/space.json",
+  "feature_checkpoint": "runs/cub/gemma/space/checkpoints/epoch_040.pt",
+  "task_paths": {
+   "database_root": "data/raw/cub_200/CUB_200_2011",
+   "feature_summary": "data/cub/gemma_features/summary.json",
+   "manifest": "data/cub/training_pool/cub/manifest.json",
+   "vlm": "models/gemma4_e4b_it"
+  }
+ },
+ "data_config": "configs/shared/language_retention.json",
+ "device": "cuda:1",
+ "cpu_threads": 4,
+ "seed": 1,
+ "task_train_examples": 8192,
+ "task_eval_examples": 128,
+ "task_batch": 8,
+ "task_micro_batch": 4,
+ "language_batch": 2,
+ "bridge_steps": 4096,
+ "bridge_lr": 0.0005,
+ "speaker_lr": 5e-05,
+ "speaker_rank": 16,
+ "speaker_alpha": 32,
+ "threshold": 30.0,
+ "recovery_steps": 200,
+ "max_recovery_rounds": 8,
+ "minimum_recovery_rounds": 0,
+ "log_every": 50,
+ "output_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r1",
+ "balance_answers": true,
+ "result_replay_fraction": 1.0,
+ "result_replay_smoothing": 0.3,
+ "normalize_result": true,
+ "ambiguous_replay": true
+}

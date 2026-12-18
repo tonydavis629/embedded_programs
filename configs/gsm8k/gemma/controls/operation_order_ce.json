@@ -1,0 +1,56 @@
+{
+ "task": "gsm8k",
+ "method": "SPACE",
+ "phase": "final",
+ "backbone": "gemma",
+ "seed": 0,
+ "device": "cuda:1",
+ "supervision": {
+  "answers": true,
+  "program": "direct",
+  "program_sources": [
+   "data/gsm8k/common_pool/train.arguments.jsonl"
+  ],
+  "inherited": []
+ },
+ "manifest": "data/gsm8k/common_pool/manifest.json",
+ "output_dir": "runs/gsm8k/gemma/controls/operation_order_ce",
+ "cap_seconds": 57600,
+ "batch_size": 16,
+ "micro_batch": 16,
+ "eval_batch": 16,
+ "validation_limit": 128,
+ "data_marks": [
+  512,
+  1024,
+  2048,
+  4096,
+  8192,
+  16384,
+  32768,
+  65536
+ ],
+ "evaluate_final": true,
+ "learning_rate": 1e-05,
+ "head_learning_rate": 0.0001,
+ "lora_rank": 16,
+ "lora_alpha": 32,
+ "read_layer": 18,
+ "max_ops": 10,
+ "top_k": 32,
+ "k_in": 32,
+ "cpu_threads": 4,
+ "protocol_version": "gsm8k_common_pool_answer_only_v3",
+ "base_identity": {
+  "path": "data/20261109_193000_baseline_seed_base_identity/gemma.json",
+  "sha256": "4525e8781432db9c5e03f444fdc4cc94ce706777bd73131d093aa9b173d27333"
+ },
+ "time_schedule": true,
+ "warmup_fraction": 0.02,
+ "step_reserve_seconds": 3,
+ "upstream_seconds": 0,
+ "max_steps": 512,
+ "equal_data_target": 8192,
+ "checkpoint_selection": "Use exact data_8192 checkpoint for paper evaluation; no development/test accuracy selection.",
+ "order_supervision": "ce"
+}

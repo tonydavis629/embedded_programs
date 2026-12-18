@@ -1,0 +1,27 @@
+{
+ "training_summary": {
+  "path": "runs/cub/gemma/controls/frozen_reader_s2/summary.json",
+  "sha256": "bc00267211425ac629369cddf10e8beef8f8846be751ede0c17e2945a39cbac5"
+ },
+ "data_presentations": 215800,
+ "output_dir": "runs/cub/gemma/controls/frozen_reader_s2_eval",
+ "device": "cpu",
+ "cpu_threads": 4,
+ "eval_batch": 48,
+ "calibration_ridge": 0.0001,
+ "n_boot": 10000,
+ "database_identity": [
+  {
+   "path": "data/raw/cub_200/CUB_200_2011/attributes/attributes.txt",
+   "sha256": "d5b158c197a8548071114150b2384c55cbd8881b32e57816c6ccc1437e946a1a"
+  },
+  {
+   "path": "data/raw/cub_200/CUB_200_2011/attributes/class_attribute_labels_continuous.txt",
+   "sha256": "2f253a4be38f8c55f30d8456e845edf3d45bd6349504b4401ef464b78a4647bb"
+  },
+  {
+   "path": "data/raw/cub_200/CUB_200_2011/classes.txt",
+   "sha256": "66a884364a73edde6c71eeb7fd5d8bb791e80979b64759bd6a5d5d209bdc02ba"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "manifest": "data/shared/splits/superclevr/manifest.json",
+ "training_scenes": "data/shared/splits/superclevr/train.scenes.jsonl",
+ "public_grammar": "data/superclevr/public_grammar/manifest.json",
+ "input_audit": "data/superclevr/frozen_inputs/input_audit.json",
+ "min_iou": 0.25,
+ "output_dir": "data/superclevr/fresh_arguments",
+ "device": "cpu",
+ "method": "SFT",
+ "phase": "argument_preparation",
+ "backbone": "qwen",
+ "supervision": {
+  "answers": false,
+  "program": "direct",
+  "program_sources": [
+   "data/shared/splits/superclevr/train.scenes.jsonl",
+   "training program sidecar in the frozen manifest"
+  ],
+  "inherited": []
+ }
+}

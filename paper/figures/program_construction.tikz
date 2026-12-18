@@ -1,0 +1,90 @@
+\begin{tikzpicture}[x=1cm, y=1cm,
+  tiny/.style={font=\tiny\sffamily, inner sep=1pt},
+  lab/.style={font=\scriptsize\sffamily, inner sep=1pt},
+  oplab/.style={font=\tiny\sffamily, fill=white, inner sep=1pt, rounded corners=1pt},
+  story/.style={blk, fill=cHead, draw=cHeadb, font=\tiny\sffamily, align=left, text width=104mm, inner sep=3pt},
+  stack/.style={blk, font=\tiny\sffamily, align=center, text width=34mm, inner sep=2pt, minimum height=5mm},
+  flow/.style={arr, cSolverb},
+  every node/.style={inner sep=1pt}]
+
+  \newcommand{\bars}[2]{%
+    \begin{scope}[shift={#1}]
+      \draw[cDatab, line width=0.4pt] (0,0.04) -- (0,-0.66);
+      \foreach [count=\i] \n/\v/\c/\sfx in {#2} {%
+        \fill[\c] (0.02,{-0.22*\i+0.18}) rectangle ({0.02+0.8*\v},{-0.22*\i+0.02});
+        \node[tiny, anchor=east] at (-0.04,{-0.22*\i+0.1}) {\n};
+        \node[tiny, anchor=west] at ({0.05+0.8*\v},{-0.22*\i+0.1}) {\sfx};}
+    \end{scope}}
+  \newcommand{\grid}[3]{%
+    \begin{scope}[shift={#1}]
+      \fill[white] (0,0) rectangle (2.2,0.24);
+      \foreach \cc/\c in {#2} {\fill[\c] ({0.55*\cc},0) rectangle ++(0.55,0.24);}
+      \draw[cDatab!60, line width=0.3pt, xstep=0.55, ystep=0.24] (0,0) grid (2.2,0.24);
+      \draw[cDatab, line width=0.5pt] (0,0) rectangle (2.2,0.24);
+      \node[tiny, anchor=south east] at (-0.02,0.27) {#3};
+    \end{scope}}
+  \newcommand{\cell}[5]{%
+    \grid{(#1,#2)}{#3}{#4}
+    \draw[flow] ({#1+1.1},{#2+0.3}) -- node[oplab, right=-1pt]{$K$} ({#1+1.1},{#2+0.72});
+    \bars{({#1+1.4},{#2+1.45})}{#5}}
+
+  \begin{scope}[shift={(-5.0,0)}]
+    \node[stack, fill=cLLM, draw=cLLMb, anchor=south west] (t0) at (0,0.0) {token embeddings of the story and question};
+    \node[stack, fill=cLLM, draw=cLLMb, anchor=south west] (t1) at (0,0.85) {layers $1{:}\ell$: attention + feed-forward\\ (reader LoRA)};
+    \node[stack, fill=cHead, draw=cHeadb, anchor=south west] (t2) at (0,1.85) {adapter: linear map + softmax at each sentence\\ $\to$ beliefs $b_1,b_2,b_3$ over 14 relations};
+    \node[stack, fill=cSolver!60, draw=cSolverb, anchor=south west] (t3) at (0,3.15) {lift $E$: $14\to21$ states\\ (constant embedding table)};
+    \node[stack, fill=cSolver!60, draw=cSolverb, anchor=south west] (t4) at (0,4.1) {width-2 layer: outer product of neighbours, $441\to21$ contraction with $K$};
+    \node[stack, fill=cSolver!60, draw=cSolverb, anchor=south west] (t5) at (0,5.2) {width-3 layer: the same map on (span, edge) pairs, summed over splits};
+    \node[stack, fill=cSolver!60, draw=cSolverb, anchor=south west] (t6) at (0,6.3) {drop INVALID, normalize $\to P(y\mid x)$};
+    \node[stack, fill=cVtok, draw=cVtokb, anchor=south west] (t7) at (0,7.25) {result token written into layer $\ell$};
+    \node[stack, fill=cLLM, draw=cLLMb, anchor=south west] (t8) at (0,8.2) {layers $\ell{:}L$ + language head\\ (speaker LoRA)};
+    \node[io, font=\tiny\sffamily\itshape, anchor=south west, text width=34mm] at (0,9.3) {answer text: ``Felicia is James's granddaughter.''};
+    \foreach \a/\b in {t0/t1, t1/t2, t2/t3, t3/t4, t4/t5, t5/t6, t6/t7, t7/t8} {\draw[arr] (\a) -- (\b);}
+    \draw[arr] (t8.north) -- (1.7,9.3);
+    \node[tiny, text=cSolverb, align=left, text width=34mm, anchor=north west] at (0,-0.15)
+      {Green layers have constant weights: $K$ is the 64 generator rules as a one-hot $21{\times}21{\to}21$ table; a chain of $n$ edges uses $n-1$ such layers. Commit feeds one-hot $b_i$ into the same layers.};
+  \end{scope}
+
+  \node[story, anchor=south west] (story) at (0,-0.95)
+    {\textbf{Story.} (1) [Frances] was happy as this meant she would have some alone time with her \textbf{husband} [James].
+     (2) [Frances]'s \textbf{son} [Joshua] decided to spend the night at a friend's house.
+     (3) [Felicia] was always arguing with her \textbf{mother's husband} [Joshua].\quad
+     \textbf{Question.} Felicia is James's \ldots? \quad \textbf{Reference.} granddaughter.};
+  \draw[arr] (1.4,0.3) -- (1.4,1.05); \draw[arr] (4.6,0.3) -- (4.6,1.05); \draw[arr] (7.8,0.3) -- (7.8,1.05);
+  \node[tiny, text=cHeadb, anchor=east] at (1.0,1.95) {$b_1$ (1) Frances is James's};
+  \node[tiny, text=cHeadb, anchor=east] at (4.2,1.95) {$b_2$ (2) Joshua is Frances's};
+  \node[tiny, text=cHeadb, anchor=east] at (7.4,2.1) {$b_3$ (3) Felicia is Joshua's};
+  \bars{(1.0,1.8)}{wife/1.00/cHeadb/1.00}
+  \bars{(4.2,1.8)}{son/1.00/cHeadb/1.00}
+  \bars{(7.4,1.95)}{granddaughter/0.72/cHeadb/0.72, daughter/0.09/cHeadb!60/0.09, wife/0.08/cHeadb!60/0.08, aunt/0.07/cHeadb!60/0.07}
+  
+
+  \cell{1.9}{3.3}{0/cSolverb}{wife}{son/1.00/cSolverb/1.00}
+  \node[tiny, anchor=north west, rotate=-35] at (2.15,3.28) {son};
+  \node[lab, text=cSolverb, anchor=south] at (3.5,4.85) {$s_{0,2} = b_1 \otimes b_2$};
+  \draw[flow] (1.4,2.15) -- (1.4,3.42) -- (1.85,3.42);
+  \draw[flow] (4.3,2.15) -- (4.35,3.0) -- (4.15,3.0);
+  \cell{6.0}{3.3}{0/cDatab!50, 1/cSolverb, 2/cSolverb!70, 3/cSolverb!50}{son}{granddaughter/0.09/cSolverb/0.09, daughter-in-law/0.08/cSolverb!70/0.08, sister/0.07/cSolverb!50/0.07}
+  \foreach \j/\n in {0/granddaughter, 1/daughter, 2/wife, 3/aunt} {\node[tiny, anchor=north west, rotate=-35] at ({6.25+0.55*\j},3.28) {\n};}
+  \node[lab, text=cSolverb, anchor=south] at (7.6,4.85) {$s_{1,3} = b_2 \otimes b_3$};
+  \node[tiny, text=cDatab, anchor=west, text width=22mm] at (9.3,4.3) {grey: son$\circ$granddaughter has no rule, 0.72 dropped};
+  \draw[flow] (4.9,2.15) -- (5.4,3.42) -- (5.95,3.42);
+  \draw[flow] (8.4,2.15) -- (8.4,3.0) -- (8.25,3.0);
+
+  \cell{1.9}{6.6}{0/cDatab!50, 1/cSolverb, 2/cSolverb!70, 3/cSolverb!50}{son}{granddaughter/0.09/cSolverb/0.09, daughter-in-law/0.08/cSolverb!70/0.08, sister/0.07/cSolverb!50/0.07}
+  \foreach \j/\n in {0/granddaughter, 1/daughter, 2/wife, 3/aunt} {\node[tiny, anchor=north west, rotate=-35] at ({2.15+0.55*\j},6.58) {\n};}
+  \node[lab, text=cSolverb, anchor=south] at (3.5,8.15) {$(1\,2)\,3 = s_{0,2} \otimes b_3$};
+  \draw[flow] (3.0,5.1) -- (3.0,6.3) -- (2.4,6.3) -- (2.4,6.56);
+  \cell{6.0}{6.6}{0/cSolverb, 1/cDatab!50, 2/cDatab!50}{wife}{granddaughter/0.10/cSolverb/0.10}
+  \foreach \j/\n in {0/granddaughter, 1/daughter-in-law, 2/sister} {\node[tiny, anchor=north west, rotate=-35] at ({6.25+0.55*\j},6.58) {\n};}
+  \node[lab, text=cSolverb, anchor=south] at (7.6,8.15) {$1\,(2\,3) = b_1 \otimes s_{1,3}$};
+  \node[tiny, text=cDatab, anchor=west, text width=22mm] at (9.3,7.6) {grey: wife$\circ$daughter-in-law and wife$\circ$sister have no rule};
+  \draw[flow] (7.1,5.1) -- (7.1,6.3) -- (6.5,6.3) -- (6.5,6.56);
+
+  \draw[arr] (3.0,8.45) -- (3.0,8.8) -- (4.2,8.8);
+  \draw[arr] (7.1,8.45) -- (7.1,8.8) -- (5.3,8.8);
+  \node[oplab] at (4.75,8.8) {$+$, normalize};
+  \draw[arr] (4.75,8.95) -- (4.75,9.2);
+  \bars{(4.4,9.85)}{granddaughter/0.48/cSolverb/{0.19 $\to$ 0.48}, daughter-in-law/0.21/cSolverb!70/{0.08 $\to$ 0.21}, sister/0.17/cSolverb!50/{0.07 $\to$ 0.17}}
+  \node[lab, text=cSolverb, anchor=south] at (4.75,9.9) {$P(y\mid x)$; Commit returns nothing};
+\end{tikzpicture}

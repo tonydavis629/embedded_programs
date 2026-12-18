@@ -1,0 +1,205 @@
+{
+ "job": {
+  "key": "sat_qwen_GRPO",
+  "task": "sat",
+  "backbone": "qwen",
+  "method": "GRPO",
+  "source_summary": "runs/sat/qwen/eval/grpo/summary.json",
+  "training_config": {
+   "task": "sat",
+   "method": "GRPO",
+   "phase": "final",
+   "backbone": "qwen",
+   "device": "cuda:0",
+   "seed": 20260602,
+   "supervision": {
+    "answers": true,
+    "program": "none",
+    "program_sources": [],
+    "inherited": []
+   },
+   "manifest": "data/sat/training_pool/qwen/sat/manifest.json",
+   "example_order": {
+    "path": "data/sat/training_pool/qwen/example_order.json",
+    "sha256": "1c96be82d1ac1e0124f82c89c02bb8e3648391a0592f860c7dd2416688d70277"
+   },
+   "output_dir": "runs/sat/qwen/grpo",
+   "cap_seconds": 2592000,
+   "learning_rate": 1e-05,
+   "lora_rank": 16,
+   "lora_alpha": 32,
+   "batch_size": 8,
+   "micro_batch": 1,
+   "gen_batch": 8,
+   "eval_batch": 8,
+   "validation_limit": 128,
+   "max_steps": 1615,
+   "max_new": 4096,
+   "sat_tool": {
+    "n_max": 130,
+    "m_max": 130,
+    "k_max": 9,
+    "d_max": 5,
+    "solver_steps": 31,
+    "max_program_bytes": 32768,
+    "max_line_bytes": 256,
+    "execution_batch": 8
+   },
+   "max_gradient_tokens": 4096,
+   "gradient_checkpointing": true,
+   "time_schedule": false,
+   "data_marks": [
+    3200
+   ],
+   "evaluate_final": false,
+   "cpu_threads": 4,
+   "upstream_seconds": 0,
+   "base_identity": {
+    "path": "data/shared/base_identity/qwen.json",
+    "sha256": "04a77a0238ce9f00442c8cb9b3598be7456269d88c5d3b15d0c9578715665721"
+   },
+   "protocol_version": "sat_shared_coordinate_program_v1",
+   "G": 8,
+   "temperature": 1.0,
+   "w_kl": 0.01,
+   "training_allocation_presentations": 12913,
+   "selection_note": "Exactly one complete pass over the frozen eligible training pool; partial final batch retained.",
+   "pilot_presentation_cost": 32,
+   "pilot_wall_seconds": 985.8647570051253,
+   "pilot_training_seconds": 628.5081276418641,
+   "comparison_presentations": 12913,
+   "equal_data_target": 12913,
+   "selected_presentations": 12913,
+   "checkpoint_selection": "Prescribed final one-pass checkpoint; no development/test score selection.",
+   "equal_data_design": "Exactly one complete frozen eligible pool per method and backbone; no dropped final batch, no score-based checkpoint selection. Eight GRPO rollouts per question are additional compute, not eight unique training questions.",
+   "accounting_note": "Record all elapsed time, preprocessing, prior attempts, checks and evaluation separately. Equal retained training data, not equal compute.",
+   "previous_training_time_extrapolation_seconds": 761280.4696062079,
+   "native_tool": {
+    "mode": "call",
+    "max_new": 4096
+   },
+   "clock_marks": [
+    569.8024052428082
+   ],
+   "native_rerun": {
+    "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count"
+   },
+   "stop_after_presentations": 3200,
+   "config_path": "configs/sat/qwen/train/grpo.json",
+   "resume": false
+  },
+  "checkpoint": {
+   "step": 400,
+   "path": "runs/sat/qwen/grpo/checkpoints/step_0000400",
+   "seconds": 68352.27531147562,
+   "examples": 3200,
+   "marks": [
+    "data_3200",
+    "pilot_final"
+   ]
+  },
+  "weights_sha256": "b26bdef58c2c33aad19d8e554e9ee480649b5546cd9c35f805991eaa3c07e6c7",
+  "inputs": {
+   "path": "records/calibration/brier/inputs/sat_qwen_GRPO.jsonl",
+   "sha256": "d1270398faea4db8cdfe02265f720a1c39b5871326173919fc84f6b9b28c0962"
+  },
+  "answers": "data/sat/training_pool/qwen/sat/test.answers.jsonl",
+  "split": "test",
+  "generation_batch": 16,
+  "output_dir": "records/calibration/brier/sat_qwen_GRPO"
+ },
+ "status": "complete",
+ "samples_per_question": 8,
+ "seed": 579393574,
+ "seconds": 4133.07216356881,
+ "prompt_sha256": "91d9afa88b79fb627db71db88227c8a73433012b8faf96dd70b311b03bb2438c",
+ "attempted_batches": [
+  64
+ ],
+ "environment": {
+  "torch": "2.10.0+cu128",
+  "generation_config": {
+   "max_length": null,
+   "max_new_tokens": null,
+   "min_length": null,
+   "min_new_tokens": null,
+   "early_stopping": null,
+   "max_time": null,
+   "stop_strings": null,
+   "do_sample": null,
+   "num_beams": null,
+   "use_cache": true,
+   "cache_implementation": null,
+   "cache_config": null,
+   "temperature": null,
+   "top_k": null,
+   "top_p": null,
+   "min_p": null,
+   "top_h": null,
+   "typical_p": null,
+   "epsilon_cutoff": null,
+   "eta_cutoff": null,
+   "repetition_penalty": null,
+   "encoder_repetition_penalty": null,
+   "length_penalty": null,
+   "no_repeat_ngram_size": null,
+   "bad_words_ids": null,
+   "renormalize_logits": null,
+   "forced_bos_token_id": null,
+   "forced_eos_token_id": null,
+   "remove_invalid_values": null,
+   "exponential_decay_length_penalty": null,
+   "suppress_tokens": null,
+   "begin_suppress_tokens": null,
+   "sequence_bias": null,
+   "token_healing": null,
+   "guidance_scale": null,
+   "watermarking_config": null,
+   "num_return_sequences": null,
+   "output_attentions": null,
+   "output_hidden_states": null,
+   "output_scores": null,
+   "output_logits": null,
+   "return_dict_in_generate": null,
+   "pad_token_id": null,
+   "bos_token_id": null,
+   "eos_token_id": 248044,
+   "encoder_no_repeat_ngram_size": null,
+   "decoder_start_token_id": null,
+   "is_assistant": null,
+   "num_assistant_tokens": null,
+   "num_assistant_tokens_schedule": null,
+   "assistant_confidence_threshold": null,
+   "prompt_lookup_num_tokens": null,
+   "max_matching_ngram_size": null,
+   "assistant_early_exit": null,
+   "assistant_lookbehind": null,
+   "target_lookbehind": null,
+   "compile_config": null,
+   "disable_compile": null,
+   "continuous_batching_config": null,
+   "low_memory": null,
+   "penalty_alpha": null,
+   "dola_layers": null,
+   "diversity_penalty": null,
+   "num_beam_groups": null,
+   "constraints": null,
+   "force_words_ids": null,
+   "prefill_chunk_size": null,
+   "_from_model_config": true,
+   "transformers_version": "5.6.2"
+  }
+ },
+ "calls": {
+  "path": "records/calibration/brier/sat_qwen_GRPO/calls.jsonl",
+  "sha256": "a53a061c86f677e4c325d1e55897ea11898ce0fee35e2dbfcebd4ead78a7b510"
+ },
+ "predictions": {
+  "path": "records/calibration/brier/sat_qwen_GRPO/counts.predictions.jsonl",
+  "sha256": "7948a187e407bb27302a3ba6a0148c4e195d7c3994601a8ae459a16cdfa9015b"
+ },
+ "scored": {
+  "path": "records/calibration/brier/sat_qwen_GRPO/counts.scored.jsonl",
+  "sha256": "0693c13cd5023bea7e21be4837814d791998817a419e67601f1eb87ffbc4c065"
+ }
+}

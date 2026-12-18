@@ -1,0 +1,137 @@
+\section{Super-CLEVR}
+\label{app:superclevr}
+
+\paragraph{Scenes and question families}
+The source has 30,000 rendered scenes with 21 vehicle shapes, five categories, eight
+colors, two materials and two sizes. Scenes 0--23,999 train, 24,000--26,999 form
+development, and 27,000--29,999 form test. A generator constructs executable programs
+and renders questions from them in seven families: part query, count, existence,
+equality and comparison, plus deep query and count over relation chains. Object parts
+have independently colored regions that can be smaller than one image token.
+The part pool contains 210,000 training questions, 26,000 development
+questions and \scPartsN{} test questions, generated separately from the answer-training test pools below over the same 3,000 test scenes. To test generalization out of distribution,
+answer training uses scenes with three to six objects and count answers at most three,
+while the larger-scene test has eight to ten objects and count answers up to ten.
+The equal-data study draws from a common 64,000-row
+pool, including 21,820 count and 42,180 non-count questions, with no inherited
+program-supervised weights.
+
+\paragraph{Public objects and learned arguments}
+A zero-shot Qwen object listing supplies boxes and attribute probabilities, with
+left/right and front/behind relations derived from box geometry. Every method uses the
+same listings. Part queries cross-attend vision tokens inside each box in relative
+coordinates, predicting a gate for inheritance from the body and categorical laws for
+color, material and size. The program adapter predicts a skeleton and its typed filter
+and relation slots. SPACE learns a fresh part adapter and a lexical program adapter
+from final answers in the common pool, without reference-program targets.
+The lexical adapter uses the 111-skeleton
+inventory but reads every slot value from the question: a slot points at one question token
+or at nothing, and a pointed token scores each value by the cosine between the backbone's
+frozen input embedding of the token and those of the value's surface forms, plus a learned
+correction. The surface forms are the value names, the size and material synonyms of the
+public Super-CLEVR synonym file (big, tiny, metallic, shiny, matte), the generator's category
+nouns (bike, motorcycle, airplane, plane) and plurals. Three priors use only the question and
+these forms. The pointer of block $b$ prefers words followed by $b$ relation words, which is
+the postfix order of the program, and the second half of a comparison is numbered after the
+first. A slot reads only a word that names a value of its own attribute group. A skeleton is
+masked unless it has one relate per relation word, one part key or role per part word and
+at least as many attribute slots as attribute words, a rule that holds for every reference
+program in training and development. A coverage loss with weight 0.3 asks each value word to
+be read by exactly one slot of the chosen skeleton, all 111 skeletons are scored in every
+update, and the part adapter uses learning rate $5\times10^{-4}$.
+
+\paragraph{The exact scene executor}
+The scene belief has $K=10$ slots, each a categorical over 672 joint attribute states plus absent,
+independent relation Bernoullis $r[j,k,\mathrm{rel}]$, and per-slot part laws. Object sets are
+per-slot membership masses. A \texttt{filter} multiplies by an indicator over states (coarse shapes
+are unions of fine ones). A \texttt{unique} opens one context per candidate slot $j$, conditioning slot
+$j$ on membership and the others on non-membership, with legal weight equal to the mass of exactly one
+member; nothing is divided. \texttt{same\_attr} adds the anchor's attribute value to the context so
+that the anchor's own state and the compared slots are conditioned consistently. \texttt{count} is an
+unnormalized Poisson-binomial dynamic program over per-slot masses; \texttt{exist} is one minus the
+all-absent product; comparisons of two counts use a joint two-count dynamic program; part functions
+condition on the owning slot's part law. Every output term is a sum over contexts of a product of
+per-slot sums in which each declared simplex appears once, so the output is the multilinear extension
+of the discrete executor. Behavioral tests check vertex agreement with the discrete executor on real questions,
+agreement with a float64 brute-force enumerator on small scenes for one program per family, and the
+pushforward property; the mean-field executor passes the vertex test and fails the pushforward test.
+The mean-field executor propagates per-slot membership marginals, normalizes \texttt{unique} by the
+total, and counts by the Poisson-binomial over marginals, following the quasi-symbolic execution of NS-CL \citep{mao_nscl_2019}.
+
+
+Figure~\ref{fig:scene_executor} shows the distribution tensors and count contraction.
+Exactness here is conditional on a retained program: selecting a top-eight program
+mixture remains an approximation over program uncertainty.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/scene_executor.tikz}}
+\caption{Scene-executor tensors. Attribute filters produce membership weights;
+conditioning on an anchor preserves dependencies for relations and shared attributes.
+Each context contributes an unnormalized answer mass, summed over contexts and retained
+programs. The count branch uses a Poisson-binomial recurrence.}
+\label{fig:scene_executor}
+\end{figure}
+
+\paragraph{Readouts}
+Soft selects the answer with largest legal mass. Commit selects the most probable
+values for presence, attributes, relations, parts and the program, then runs the same
+executor with these one-hot arguments. Failed uniqueness conditions count as errors.
+The small-scene test contains 5,507 count and 10,535 non-count questions. The large-scene
+test contains \scBigHeadMCountLowN{} count questions in the familiar range,
+\scBigHeadMCountHighN{} above that range, and 6,434 non-count questions. Slices are
+formed only after predictions are frozen.
+
+\paragraph{Equal-data comparison}
+All three methods use 8,192 retained training presentations (Table~\ref{tab:results}).
+SFT receives reference arguments; SPACE and GRPO receive answer supervision. SPACE additionally
+uses the public lexical and structural priors above. Its adapter design was checked on development
+scenes with three to six objects and on questions generated for development scenes with eight to ten
+objects. SFT and GRPO set their learning rates on development scenes with three to six objects only.
+No method used test scenes or selected a checkpoint, and all use the fixed 8,192-presentation mark.
+The skeleton mask holds for every training program on its own. Because only SPACE was checked on
+larger development scenes, its larger-scene margins may be optimistic.
+Over three seeds of each method on Qwen, SPACE minus GRPO is \rbSeedSuperclevrQwenGrpoDiff{} points \rbSeedSuperclevrQwenGrpoDiffCi{} on the larger scenes and \rbSeedSuperclevrQwenGrpoIDDiff{} points \rbSeedSuperclevrQwenGrpoIDDiffCi{} on the small scenes, and SPACE minus SFT is \rbSeedSuperclevrQwenSftDiff{} points \rbSeedSuperclevrQwenSftDiffCi{} and \rbSeedSuperclevrQwenSftIDDiff{} points \rbSeedSuperclevrQwenSftIDDiffCi{}. The 95\% intervals resample seeds and scenes (Appendix~\ref{app:baseline_seeds}). Committing each argument to its most probable value lowers SPACE's larger-scene accuracy by 7.9 points (Table~\ref{tab:additional_controls}, panel D).
+Intervals use 2,000 paired resamples of the 1,540 small or 1,086 large scenes.
+Retaining distributions therefore improves the paired readout, SPACE generalizes better than GRPO,
+and SFT keeps a small OOD accuracy advantage in aggregate. The Gemma arm copies the Qwen recipe
+with read layer 24 (Table~\ref{tab:config}).
+
+\paragraph{Where SFT's aggregate lead comes from}
+Table~\ref{tab:sc_slices} slices the same frozen larger-scene predictions by what the
+question asks: relation chains are the deep count and deep query templates, and part attributes
+are the part query, count, equality, comparison and existence templates. Slices are formed after prediction, and test labels enter only the
+correctness flag. SFT's argument target serializes the program and the ground-truth
+part attributes of every object matched to the public listing by shape and box overlap,
+so SFT is the only method with part-attribute supervision. It leads on every
+part-attribute template and on no other. SPACE leads on count answers above the training
+range, on familiar counts in the larger scenes, and on relation-chain templates, the
+axes along which the compiled program composes readings. Argument SFT runs the same
+compiled executor on the program it writes, so the executor performs the count. SFT writes an invalid call on 16\% of
+larger-scene questions, and on 31 to 37\% of the relation-chain templates; all count as
+errors.
+
+\begin{table}[h]
+\centering\small
+\caption{Larger-scene test questions by slice at 8,192 training presentations, Qwen3.5-4B,
+one training run. The difference is SPACE minus argument SFT with a 95\% paired
+scene-bootstrap interval over 1,086 scenes.}
+\label{tab:sc_slices}
+\begin{tabular}{lrccc}
+\toprule
+slice & $n$ & SFT & SPACE & SPACE $-$ SFT \\
+\midrule
+all questions & 10,355 & 0.676 & 0.666 & $-1.1$ [$-2.1$, $-0.1$] \\
+count answers 4 to 10 & 2,913 & 0.540 & 0.615 & $+7.4$ [$+5.9$, $+9.0$] \\
+count answers 0 to 3 & 1,008 & 0.617 & 0.677 & $+6.0$ [$+3.3$, $+8.6$] \\
+relation chains & 3,576 & 0.551 & 0.711 & $+16.0$ [$+14.7$, $+17.3$] \\
+part attributes & 6,779 & 0.743 & 0.642 & $-10.1$ [$-11.3$, $-8.8$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:results} and Figure~\ref{fig:main_results} evaluate probabilistic answer
+quality with multiclass Brier on 128 shared larger-scene questions, retaining failed calls.
+This score measures both calibration and discrimination.
+The accuracy evaluations retain their original pools. A longer SPACE run reaches 0.709 on the small
+scenes and 0.673 on the larger scenes at 32,768 presentations, outside the matched comparison.

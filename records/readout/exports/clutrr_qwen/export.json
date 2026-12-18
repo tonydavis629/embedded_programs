@@ -1,0 +1,78 @@
+{
+ "checkpoint": "runs/clutrr/qwen/space/checkpoints/step_0002048",
+ "weights_sha256": "b0889fe75684552ed8f85f0fd9d8c11c128f5014ea8499dc457d8642218985f5",
+ "replay": {
+  "n": 2096,
+  "changed_answers": 8,
+  "max_absolute_confidence_change": 1.0,
+  "changed": [
+   {
+    "id": "55fc99eb-1440-4247-b53d-96540206ce2f",
+    "readout": "commit",
+    "archived": null,
+    "replayed": "granddaughter"
+   },
+   {
+    "id": "c46b35ec-3768-4556-9786-8edd10b1050c",
+    "readout": "soft",
+    "archived": "nephew",
+    "replayed": "brother"
+   },
+   {
+    "id": "f6b4c5ec-e48b-4687-aa28-20733d8541cd",
+    "readout": "commit",
+    "archived": null,
+    "replayed": "brother"
+   },
+   {
+    "id": "ce66f737-29a7-41e6-b09e-e0377b779318",
+    "readout": "soft",
+    "archived": "father",
+    "replayed": "nephew"
+   },
+   {
+    "id": "2defec5b-bbf2-431a-8a58-7ba9903c1f5a",
+    "readout": "commit",
+    "archived": "sister",
+    "replayed": "niece"
+   },
+   {
+    "id": "1dfe61de-cab8-4bf1-b822-5297a2384dcb",
+    "readout": "commit",
+    "archived": "father",
+    "replayed": "brother"
+   },
+   {
+    "id": "4a29e9b4-8d0a-4fcd-aca2-5de0d0d6f381",
+    "readout": "soft",
+    "archived": "brother",
+    "replayed": "son"
+   },
+   {
+    "id": "ab38cacf-3af2-44dd-8694-4e588bdec1e2",
+    "readout": "commit",
+    "archived": null,
+    "replayed": "aunt"
+   }
+  ],
+  "confidence_changes_above_tolerance": 204
+ },
+ "rows": 1048,
+ "archived_predictions": {
+  "path": "runs/clutrr/qwen/eval/space/step_0002048/test.predictions.jsonl",
+  "sha256": "4389f2ebf215e53d303c0f60d136402f5f11bea29b4fc1a5aba0473e6f8f49c9"
+ },
+ "source": {
+  "name": "clutrr_qwen",
+  "task": "clutrr",
+  "backbone": "qwen",
+  "view": "data_32768",
+  "summary": "runs/clutrr/qwen/eval/space/summary.json",
+  "overrides": {
+   "record_drift": true
+  }
+ },
+ "config": "configs/readout/export.json",
+ "config_sha256": "9407d42f7e87de7ecb2423c2a5519d92612998e2701144a87a5ff8c2342a2589",
+ "seconds": 66.3348681088537
+}

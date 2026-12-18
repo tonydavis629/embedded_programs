@@ -1,0 +1,223 @@
+{
+ "config": {
+  "variants": {
+   "clutrr": {
+    "unconstrained": "full replay of the published greedy decode",
+    "grammar": "native call with exactly n relation names (n = public edge count), each from the 14 edge relations",
+    "grammar_legal": "grammar, and the labeling must have at least one legal bracketing (SPACE executor legality), enforced by an exact prefix check"
+   },
+   "superclevr": {
+    "unconstrained": "archived published predictions; a 64-question public-ID replay sample per split checks reproduction",
+    "grammar": "scene_program call: program from the 111-skeleton inventory, at most one filter per attribute per chain, values from the value vocabulary; optional parts list with listed slots, each object's part keys, part-space values, no duplicates",
+    "grammar_lexical": "grammar, plus SPACE's hard lexical rule from its own LexicalProgramHead: skeleton passes the arity mask and every program value has an exact surface-form mention in the question (fallback to all skeletons, then to grammar values, when nothing passes)"
+   }
+  },
+  "output_dir": "records/controls/constrained_decoding",
+  "n_boot": 2000,
+  "bootstrap_seed": 0,
+  "public_lexicon": "data/superclevr/public_lexicon/manifest.json",
+  "cohorts": [
+   {
+    "name": "clutrr_qwen_sft",
+    "device": "cuda:2",
+    "batch": 16,
+    "evaluation": "runs/clutrr/qwen/eval/sft/summary.json",
+    "space_soft": {
+     "test": "runs/clutrr/qwen/eval/space/step_0002048/test.scored.jsonl"
+    }
+   },
+   {
+    "name": "clutrr_qwen_grpo",
+    "device": "cuda:2",
+    "batch": 16,
+    "evaluation": "runs/clutrr/qwen/eval/grpo/summary.json",
+    "space_soft": {
+     "test": "runs/clutrr/qwen/eval/space/step_0002048/test.scored.jsonl"
+    }
+   },
+   {
+    "name": "clutrr_gemma_sft",
+    "device": "cuda:2",
+    "batch": 16,
+    "evaluation": "runs/clutrr/gemma/eval/sft/summary.json",
+    "space_soft": {
+     "test": "runs/clutrr/gemma/eval/space/step_0002048/test.scored.jsonl"
+    }
+   },
+   {
+    "name": "clutrr_gemma_grpo",
+    "device": "cuda:2",
+    "batch": 16,
+    "evaluation": "runs/clutrr/gemma/eval/grpo/summary.json",
+    "space_soft": {
+     "test": "runs/clutrr/gemma/eval/space/step_0002048/test.scored.jsonl"
+    }
+   },
+   {
+    "name": "superclevr_qwen_sft",
+    "device": "cuda:3",
+    "replay_sample": 64,
+    "evaluation": "runs/superclevr/qwen/eval/sft/summary.json",
+    "space_soft": {
+     "test_small": "runs/superclevr/qwen/eval/space/step_0001024/test_small.scored.jsonl",
+     "test_big": "runs/superclevr/qwen/eval/space/step_0001024/test_big.scored.jsonl"
+    }
+   },
+   {
+    "name": "superclevr_qwen_grpo",
+    "device": "cuda:3",
+    "replay_sample": 64,
+    "evaluation": "runs/superclevr/qwen/eval/grpo/summary.json",
+    "space_soft": {
+     "test_small": "runs/superclevr/qwen/eval/space/step_0001024/test_small.scored.jsonl",
+     "test_big": "runs/superclevr/qwen/eval/space/step_0001024/test_big.scored.jsonl"
+    }
+   },
+   {
+    "name": "superclevr_gemma_sft",
+    "device": "cuda:0",
+    "replay_sample": 64,
+    "evaluation": "data/20260922_190000_native_rerun_d1_superclevr_gemma_sft_iso_data/20260921_190000_native_sft_superclevr_gemma_data8192_evaluation/summary.json",
+    "space_soft": {
+     "test_small": "runs/superclevr/gemma/eval/space/step_0001024/test_small.scored.jsonl",
+     "test_big": "runs/superclevr/gemma/eval/space/step_0001024/test_big.scored.jsonl"
+    }
+   },
+   {
+    "name": "superclevr_gemma_grpo",
+    "device": "cuda:0",
+    "replay_sample": 64,
+    "evaluation": "runs/superclevr/gemma/eval/grpo/summary.json",
+    "space_soft": {
+     "test_small": "runs/superclevr/gemma/eval/space/step_0001024/test_small.scored.jsonl",
+     "test_big": "runs/superclevr/gemma/eval/space/step_0001024/test_big.scored.jsonl"
+    }
+   }
+  ],
+  "config_path": "configs/controls/constrained_decoding.json"
+ },
+ "cohort": {
+  "name": "clutrr_gemma_grpo",
+  "device": "cuda:2",
+  "batch": 16,
+  "evaluation": "runs/clutrr/gemma/eval/grpo/summary.json",
+  "space_soft": {
+   "test": "runs/clutrr/gemma/eval/space/step_0002048/test.scored.jsonl"
+  }
+ },
+ "evaluation_config": {
+  "task": "clutrr",
+  "method": "GRPO",
+  "phase": "final",
+  "backbone": "gemma",
+  "device": "cuda:2",
+  "seed": 0,
+  "supervision": {
+   "answers": true,
+   "program": "none",
+   "program_sources": [],
+   "inherited": []
+  },
+  "manifest": "data/shared/splits/clutrr/manifest_relations.json",
+  "output_dir": "runs/clutrr/gemma/grpo",
+  "cap_seconds": 43200,
+  "learning_rate": 1e-05,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "protocol_version": "clutrr_shared_pool_v3",
+  "batch_size": 8,
+  "micro_batch": 16,
+  "G": 8,
+  "temperature": 1.0,
+  "w_kl": 0.01,
+  "eval_batch": 16,
+  "validation_limit": 128,
+  "data_marks": [
+   512,
+   1024,
+   2048,
+   4096,
+   8192,
+   16384,
+   32768
+  ],
+  "evaluate_final": true,
+  "max_new": 128,
+  "gen_batch": 64,
+  "max_gradient_tokens": 4096,
+  "time_schedule": true,
+  "warmup_fraction": 0.01,
+  "step_reserve_seconds": 20,
+  "upstream_seconds": 0,
+  "cpu_threads": 4,
+  "native_tool": {
+   "mode": "call",
+   "max_new": 128
+  },
+  "clock_marks": [
+   625.0164569858462
+  ],
+  "native_rerun": {
+   "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count",
+   "overrides": {
+    "cap_seconds": 43200,
+    "warmup_fraction": 0.01
+   }
+  },
+  "stop_after_presentations": 32768,
+  "config_path": "configs/clutrr/gemma/train/grpo.json",
+  "resume": false,
+  "inference_gen_batch": 16
+ },
+ "checkpoint": {
+  "step": 4096,
+  "path": "runs/clutrr/gemma/grpo/checkpoints/step_0004096",
+  "seconds": 31283.82639851421,
+  "examples": 32768,
+  "marks": [
+   "data_32768",
+   "pilot_final"
+  ]
+ },
+ "weights_sha256": "a232504c6c6b646cb342db77e05375939f2f1723ec6c9cf2c3c2fa6138a2e6f4",
+ "archived_predictions": {
+  "test": "runs/clutrr/gemma/eval/grpo/step_0004096/test.predictions.jsonl"
+ },
+ "splits": {
+  "test": {
+   "unconstrained": {
+    "replayed": 1048,
+    "same_text": 1035,
+    "same_answer": 1045,
+    "changed_ids": [
+     "225325ae-0ffd-4f0c-9f16-5ed74d536582",
+     "3b6c9594-a2a6-46f4-a761-19fbdffdac8c",
+     "58d48c00-ff54-4b63-bde5-ad108d8b74c4",
+     "0fcc4f03-60d0-46e2-b1bd-d0424d12a2fc",
+     "2a0986a8-69fe-492a-829e-66350af0f5d3",
+     "073359cd-8a89-4742-88b2-6ea4c6ddb876",
+     "47c4117b-fe4e-4355-88e2-77f1501589d7",
+     "4dfd9cb0-8f77-4e18-905c-c82f7b2ed2f3",
+     "d377b6a5-0dff-4d31-8ebf-3fbf5195b3ed",
+     "b2c2a136-70d1-4290-aab3-bbbd4ef89f6f",
+     "829f4663-bdb3-48a9-8a19-29a8800df344",
+     "b9ad4c27-fdd4-4dc0-a266-bc1ee2709de7",
+     "443e4452-10ba-4c8b-a3df-550c3034c278"
+    ],
+    "seconds": 298.80884911864996
+   },
+   "grammar": {
+    "decoded": 1048,
+    "previous_accepted": 1046,
+    "accepted_previous_unchanged": 1046,
+    "seconds": 308.53022880107164
+   },
+   "grammar_legal": {
+    "decoded": 1048,
+    "previous_accepted": 841,
+    "accepted_previous_unchanged": 841,
+    "seconds": 305.6674370877445
+   }
+  }
+ }
+}

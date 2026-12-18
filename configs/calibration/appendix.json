@@ -1,0 +1,19 @@
+{
+ "config_path": "configs/calibration/appendix.json",
+ "source": "records/calibration/corp",
+ "output": "runs/calibration/appendix.tex",
+ "figure_dir": "runs/paper/figures/calibration",
+ "close_accuracy_gap": 0.05,
+ "recalibration_cells": [
+  "clutrr_gemma_SFT",
+  "clutrr_gemma_Soft",
+  "superclevr_qwen_SFT",
+  "superclevr_qwen_Soft"
+ ],
+ "figures": [
+  "corp_reliability_clutrr_qwen.png",
+  "corp_reliability_clutrr_gemma.png",
+  "corp_reliability_superclevr_qwen.png",
+  "corp_reliability_superclevr_gemma.png"
+ ]
+}

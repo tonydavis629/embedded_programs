@@ -1,0 +1,105 @@
+{
+ "timestamp": "20260925_170800",
+ "report_dir": "records/result_tokens/full_pool",
+ "output_dir": "runs/20260925_170800_cub_adopt_e2e",
+ "rounds": [
+  {
+   "backbone": "qwen",
+   "seed": 0,
+   "stage": "r1",
+   "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s0_r1.json",
+   "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s0_r1",
+   "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s0_r1_validation.json",
+   "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s0_r1_validation"
+  },
+  {
+   "backbone": "qwen",
+   "seed": 0,
+   "stage": "r2",
+   "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback.json",
+   "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback",
+   "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_validation.json",
+   "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_validation"
+  },
+  {
+   "backbone": "qwen",
+   "seed": 1,
+   "stage": "r1",
+   "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r1.json",
+   "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s1_r1",
+   "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r1_validation.json",
+   "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s1_r1_validation"
+  },
+  {
+   "backbone": "qwen",
+   "seed": 1,
+   "stage": "r2",
+   "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r2.json",
+   "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s1_r2",
+   "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r2_validation.json",
+   "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s1_r2_validation"
+  },
+  {
+   "backbone": "gemma",
+   "seed": 3,
+   "stage": "r3",
+   "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s3_r3",
+   "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r3.json",
+   "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s3_r3_validation",
+   "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r3_validation.json"
+  },
+  {
+   "backbone": "qwen",
+   "seed": 2,
+   "stage": "warm",
+   "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s2_warm.json",
+   "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s2_warm",
+   "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s2_warm_validation.json",
+   "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s2_warm_validation"
+  },
+  {
+   "backbone": "qwen",
+   "seed": 3,
+   "stage": "warm",
+   "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s3_warm.json",
+   "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s3_warm",
+   "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s3_warm_validation.json",
+   "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s3_warm_validation"
+  },
+  {
+   "backbone": "gemma",
+   "seed": 5,
+   "stage": "r5",
+   "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s5_r5.json",
+   "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s5_r5",
+   "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s5_r5_validation.json",
+   "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s5_r5_validation"
+  },
+  {
+   "backbone": "gemma",
+   "seed": 3,
+   "stage": "r4",
+   "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r4.json",
+   "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s3_r4",
+   "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r4_validation.json",
+   "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s3_r4_validation"
+  }
+ ],
+ "selection": "maximum emitted-result adherence on all 599 speaker-validation images; no test selection",
+ "reader_artifact": {
+  "path": "runs/cub/qwen/space/checkpoints/epoch_040.pt",
+  "sha256": "a5a6b41036409d69e7024ced5be28cd6e0ab62f84d50a0f6a5e7756f32cacdf9"
+ },
+ "gemma_reader_artifact": {
+  "path": "runs/cub/gemma/space/checkpoints/epoch_040.pt",
+  "sha256": "14f89585afb8d1642f8c6b4a0fb0cd06e5e00e4cf0f69f4e26dc1cd29bcd7ca7"
+ },
+ "gemma_selection_cutoff_utc": "2026-09-25T18:40:00+00:00",
+ "selection_tie_order": "seed then stage, ascending; first retained on equal validation adherence",
+ "source_validation": {
+  "focused_tests_passed": 47,
+  "at": "2026-09-25T17:17:00+00:00",
+  "behavior": "Reader LoRA restoration, speaker-only initialization, full-pool coverage/audit and renderer source mapping"
+ },
+ "qwen_candidate_extension": "Two short speaker-only initializations from previous selected speaker, with standard and lower refinement rate; declared before any new-reader test generation."
+}

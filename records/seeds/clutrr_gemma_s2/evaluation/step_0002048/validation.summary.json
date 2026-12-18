@@ -1,0 +1,339 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 128,
+   "acc": 0.96875,
+   "ece": 0.009375000372529023,
+   "binary_log_loss": Infinity,
+   "brier": 0.011875000074505815,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 0.9230769230769231,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 0.96875,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.984375,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.9895833333333334,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.96875,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.984375,
+   "by_length": {
+    "2": {
+     "n": 37,
+     "acc": 1.0,
+     "ece": 0.0,
+     "binary_log_loss": 0.0,
+     "brier": 0.0,
+     "selective_accuracy": [
+      {
+       "coverage": 0.1,
+       "n": 4,
+       "acc": 1.0,
+       "min_conf": 1.0
+      },
+      {
+       "coverage": 0.25,
+       "n": 9,
+       "acc": 1.0,
+       "min_conf": 1.0
+      },
+      {
+       "coverage": 0.5,
+       "n": 18,
+       "acc": 1.0,
+       "min_conf": 1.0
+      },
+      {
+       "coverage": 0.75,
+       "n": 28,
+       "acc": 1.0,
+       "min_conf": 1.0
+      },
+      {
+       "coverage": 1.0,
+       "n": 37,
+       "acc": 1.0,
+       "min_conf": 1.0
+      }
+     ]
+    },
+    "3": {
+     "n": 43,
+     "acc": 0.9534883720930233,
+     "ece": 0.023255813953488396,
+     "binary_log_loss": Infinity,
+     "brier": 0.023255813953488372,
+     "selective_accuracy": [
+      {
+       "coverage": 0.1,
+       "n": 4,
+       "acc": 0.75,
+       "min_conf": 1.0
+      },
+      {
+       "coverage": 0.25,
+       "n": 11,
+       "acc": 0.9090909090909091,
+       "min_conf": 1.0
+      },
+      {
+       "coverage": 0.5,
+       "n": 22,
+       "acc": 0.9545454545454546,
+       "min_conf": 1.0
+      },
+      {
+       "coverage": 0.75,
+       "n": 32,
+       "acc": 0.96875,
+       "min_conf": 1.0
+      },
+      {
+       "coverage": 1.0,
+       "n": 43,
+       "acc": 0.9534883720930233,
+       "min_conf": 0.0
+      }
+     ]
+    },
+    "4": {
+     "n": 48,
+     "acc": 0.9583333333333334,
+     "ece": 0.004166667660077413,
+     "binary_log_loss": 0.029731591156424236,
+     "brier": 0.010833333532015507,
+     "selective_accuracy": [
+      {
+       "coverage": 0.1,
+       "n": 5,
+       "acc": 1.0,
+       "min_conf": 1.0
+      },
+      {
+       "coverage": 0.25,
+       "n": 12,
+       "acc": 1.0,
+       "min_conf": 1.0
+      },
+      {
+       "coverage": 0.5,
+       "n": 24,
+       "acc": 1.0,
+       "min_conf": 1.0
+      },
+      {
+       "coverage": 0.75,
+       "n": 36,
+       "acc": 1.0,
+       "min_conf": 1.0
+      },
+      {
+       "coverage": 1.0,
+       "n": 48,
+       "acc": 0.9583333333333334,
+       "min_conf": 0.0
+      }
+     ]
+    }
+   }
+  },
+  "soft": {
+   "n": 128,
+   "acc": 0.9765625,
+   "ece": 0.013051433488726576,
+   "binary_log_loss": 0.036250322509873326,
+   "brier": 0.012703414571369087,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 1.0,
+     "min_conf": 0.999951183795929
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 1.0,
+     "min_conf": 0.9999146461486816
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 1.0,
+     "min_conf": 0.9998533725738525
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 1.0,
+     "min_conf": 0.9996412992477417
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.9765625,
+     "min_conf": 0.5708114504814148
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 1.0,
+   "by_length": {
+    "2": {
+     "n": 37,
+     "acc": 1.0,
+     "ece": 0.0016621560663789836,
+     "binary_log_loss": 0.0016943935203903634,
+     "brier": 6.246407349648448e-05,
+     "selective_accuracy": [
+      {
+       "coverage": 0.1,
+       "n": 4,
+       "acc": 1.0,
+       "min_conf": 0.9999632835388184
+      },
+      {
+       "coverage": 0.25,
+       "n": 9,
+       "acc": 1.0,
+       "min_conf": 0.9999350905418396
+      },
+      {
+       "coverage": 0.5,
+       "n": 18,
+       "acc": 1.0,
+       "min_conf": 0.9999037981033325
+      },
+      {
+       "coverage": 0.75,
+       "n": 28,
+       "acc": 1.0,
+       "min_conf": 0.9997921586036682
+      },
+      {
+       "coverage": 1.0,
+       "n": 37,
+       "acc": 1.0,
+       "min_conf": 0.9524850845336914
+      }
+     ]
+    },
+    "3": {
+     "n": 43,
+     "acc": 0.9767441860465116,
+     "ece": 0.014994222064350958,
+     "binary_log_loss": 0.021413049559432577,
+     "brier": 0.007620986464319013,
+     "selective_accuracy": [
+      {
+       "coverage": 0.1,
+       "n": 4,
+       "acc": 1.0,
+       "min_conf": 0.9999599456787109
+      },
+      {
+       "coverage": 0.25,
+       "n": 11,
+       "acc": 1.0,
+       "min_conf": 0.9998952150344849
+      },
+      {
+       "coverage": 0.5,
+       "n": 22,
+       "acc": 1.0,
+       "min_conf": 0.9998493194580078
+      },
+      {
+       "coverage": 0.75,
+       "n": 32,
+       "acc": 1.0,
+       "min_conf": 0.9997572302818298
+      },
+      {
+       "coverage": 1.0,
+       "n": 43,
+       "acc": 0.9767441860465116,
+       "min_conf": 0.5708114504814148
+      }
+     ]
+    },
+    "4": {
+     "n": 48,
+     "acc": 0.9583333333333334,
+     "ece": 0.020090253402789394,
+     "binary_log_loss": 0.07617890812403627,
+     "brier": 0.027000489092711577,
+     "selective_accuracy": [
+      {
+       "coverage": 0.1,
+       "n": 5,
+       "acc": 1.0,
+       "min_conf": 0.9999435544013977
+      },
+      {
+       "coverage": 0.25,
+       "n": 12,
+       "acc": 1.0,
+       "min_conf": 0.9998919367790222
+      },
+      {
+       "coverage": 0.5,
+       "n": 24,
+       "acc": 1.0,
+       "min_conf": 0.9998154640197754
+      },
+      {
+       "coverage": 0.75,
+       "n": 36,
+       "acc": 1.0,
+       "min_conf": 0.9994701743125916
+      },
+      {
+       "coverage": 1.0,
+       "n": 48,
+       "acc": 0.9583333333333334,
+       "min_conf": 0.5999794006347656
+      }
+     ]
+    }
+   }
+  }
+ },
+ "seconds": 1.626055826433003,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (answer-only; no program supervision)",
+  "answer_supervised": true,
+  "program_supervised": false,
+  "direct_program_supervision": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "runs/clutrr/gemma/eval/space_s2/step_0002048/validation.predictions.jsonl",
+  "sha256": "175592ee1419a34faeb8bcdb09269901f5b9cb6cb09c1a281ad88c092b35eb86"
+ },
+ "split": "validation"
+}

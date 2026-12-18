@@ -1,0 +1,50 @@
+{
+ "output_dir": "records/calibration/failure_mass_pruned",
+ "bootstrap_replicates": 2000,
+ "seed": 20260923,
+ "selection": {
+  "clutrr": {
+   "128": {
+    "path": "records/calibration/brier/inputs/clutrr.jsonl",
+    "sha256": "41ec7dea7bbedcb05d581a07fb6ad221ce8a22b594f097b9d8f27023570e5b27"
+   },
+   "512": {
+    "path": "records/calibration/corp/clutrr.inputs.jsonl",
+    "sha256": "f96fdfde6e85f367027275b00c1b9ba6773712b93e6e6806ff23a76a8f57b31a"
+   }
+  },
+  "superclevr": {
+   "128": {
+    "path": "records/calibration/brier/inputs/superclevr.jsonl",
+    "sha256": "1096fa5f5256482145957409faa9710b3fa7946c8bb5729dd5eabd08d6ffb3da"
+   },
+   "512": {
+    "path": "records/calibration/corp/superclevr.inputs.jsonl",
+    "sha256": "86f43eb76371cdb3a6ce1ca6fdf40e60adc35d727e6da6c97f471fb0975bdabc"
+   }
+  }
+ },
+ "space_laws": {
+  "superclevr": {
+   "qwen": "records/calibration/brier/superclevr_qwen_SPACE/full.scored.jsonl",
+   "gemma": "records/calibration/brier/superclevr_gemma_SPACE/full.scored.jsonl"
+  },
+  "clutrr": {
+   "qwen": "records/calibration/brier/clutrr_qwen_SPACE/full.scored.jsonl",
+   "gemma": "records/calibration/brier/clutrr_gemma_SPACE/full.scored.jsonl"
+  }
+ },
+ "mass_export_configs": {
+  "qwen": "configs/clutrr/qwen/controls/law_export.json",
+  "gemma": "configs/clutrr/gemma/controls/law_export.json"
+ },
+ "question_counts": [
+  128,
+  512
+ ],
+ "confidence": "CORP primary: confidence and correctness of argmax over answers plus failure; secondary fixed-emitted-answer CORP retained separately",
+ "mass_exports": {
+  "qwen": "runs/clutrr/qwen/controls/law_export",
+  "gemma": "runs/clutrr/gemma/controls/law_export"
+ }
+}

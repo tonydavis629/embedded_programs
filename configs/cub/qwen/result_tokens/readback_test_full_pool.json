@@ -1,0 +1,56 @@
+{
+ "timestamp": "20260925_154556",
+ "source_summary": {
+  "path": "records/cub/qwen/result_tokens/readback_test/summary.json",
+  "sha256": "39d20b3383f09d4eb7748d993a47075db0d6e207ae7d71d3e31a44e6dbff404e"
+ },
+ "evaluation": {
+  "task": "cub",
+  "backbone": "qwen",
+  "reader_artifact": {
+   "path": "runs/cub/qwen/controls/frozen_reader/checkpoints/epoch_040.pt",
+   "sha256": "14905cbee2b628e920b76db61aa53fb3d62e77cd9f3d1aef21ebfb83a3f45b46"
+  },
+  "base_identity": {
+   "path": "records/result_tokens/spoken_full_pool/qwen_base_identity.json",
+   "sha256": "de7da683d4cc9e1dbbb5a6579c2d2f5aca6bb077a5c336fa5202fc74349e3d78"
+  },
+  "base_content_sha256": "7c242c273b01df106cf3dadb71e1c3529c06446e4b92c63dfe8f4b12cc2a20c8",
+  "manifest": "data/cub/training_pool/cub/manifest.json",
+  "evaluation_split": "test",
+  "minimum_length": 0,
+  "published_accuracy": 0.8598550224370038,
+  "published_predictions": {
+   "path": "runs/cub/qwen/controls/frozen_reader_eval/test.predictions.jsonl",
+   "sha256": "50963a1b3ad6a0fe12d3175373be21a6301e914caa88ec16f4a17f92a324051a"
+  },
+  "sample_artifact": {
+   "path": "records/result_tokens/end_to_end/cub_qwen/test_sample.json",
+   "sha256": "c6c01e93ca9289d83d1e8322e3ff9becfbb9e9ca3859d8525d445b6826facdbe"
+  },
+  "device": "cuda:0",
+  "cpu_threads": 4,
+  "selection": {
+   "run": "runs/cub/qwen/result_tokens/readback_r2",
+   "validation_adherence": 0.994991652754591,
+   "validation_n": 599,
+   "validation_artifact": "records/cub/qwen/result_tokens/readback_validation/summary.json",
+   "validation_sha256": "a7348e2f5fd6940a10236e4723a051981073654ee94ef89f3ddf6a5cb000050e",
+   "speaker_sha256": "bf0f29001c28f90d774402b4f399c638cbc87acec8eae2b7c83417b164d26f73",
+   "frozen_at_utc": "2026-09-24T16:35:23.073438+00:00"
+  },
+  "examples": 2000,
+  "pool": 1000000,
+  "hash_sample": true,
+  "seed": "14905cbee2b628e920b76db61aa53fb3d62e77cd9f3d1aef21ebfb83a3f45b46",
+  "bootstrap_seed": 345005246,
+  "bootstrap_replicates": 2000,
+  "max_new_tokens": 32,
+  "output_dir": "records/cub/qwen/result_tokens/readback_test",
+  "config_path": "configs/cub/qwen/result_tokens/readback_test.json"
+ },
+ "expected_n": 5794,
+ "output_dir": "runs/cub/qwen/result_tokens/readback_test_full_pool",
+ "config_dir": "scripts/data/configs",
+ "reuse_policy": "50-row exact generated-text/program-result replay; all rows regenerated on any mismatch"
+}

@@ -1,0 +1,22 @@
+# Supervised program head (v2, key-sorted inventory): frozen text-only Qwen3.5-4B truncated at layer 12, gold programs of the
+# Retrained after the inventory was made count-independent (the 20260911_214733 head decoded the reordered ids).
+# original and the generated (parts + deep chains) training questions.
+name: superclevr_program_head_v2
+model_path: models/qwen35_4b
+device: cuda:3
+seed: 0
+read_layer: 12
+tags: ["", parts]
+max_train_rows: 200000
+val_limit: 6000
+dim: 512
+n_layers: 3
+batch_size: 128
+epochs: 2
+lr: 5.0e-4
+weight_decay: 0.01
+warmup_fraction: 0.05
+top_k: 8
+log_every: 100
+eval_every: 500
+output_root: runs/superclevr

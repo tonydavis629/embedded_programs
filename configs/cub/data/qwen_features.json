@@ -1,0 +1,20 @@
+{
+ "output_dir": "data/cub/qwen_features",
+ "manifest": "data/cub/training_pool/cub/manifest.json",
+ "device": "cuda:0",
+ "cpu_threads": 4,
+ "vlm": "models/qwen35_4b",
+ "base_identity": {
+  "path": "data/shared/base_identity/qwen.json",
+  "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+ },
+ "read_layer": 14,
+ "n_img": 320,
+ "max_image_pixels": 401408,
+ "batch_size": 16,
+ "splits": [
+  "train",
+  "validation",
+  "test"
+ ]
+}

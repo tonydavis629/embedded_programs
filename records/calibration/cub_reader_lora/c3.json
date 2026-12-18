@@ -1,0 +1,84 @@
+{
+ "config": {
+  "device": "cpu",
+  "output_dir": "runs/calibration/cub_reader_lora",
+  "matrix_config": "configs/calibration/brier.json",
+  "extension_results": "records/calibration/corp/k8_512_brier.json",
+  "seed": 0,
+  "bootstrap_replicates": 1000,
+  "curve_bootstrap_replicates": 500,
+  "close_accuracy_gap": 0.03,
+  "runs": {
+   "qwen": "runs/cub/qwen/space/run.json",
+   "gemma": "runs/cub/gemma/space/run.json"
+  },
+  "exports": {
+   "qwen": "runs/cub/qwen/eval/space_answer_laws/summary.json",
+   "gemma": "runs/cub/gemma/eval/space_answer_laws/summary.json"
+  },
+  "matching_text": {
+   "qwen": [
+    {
+     "summary": "runs/cub/qwen/eval/sft_clock/summary.json",
+     "arm": "SFT",
+     "examples": 960
+    },
+    {
+     "summary": "runs/cub/qwen/eval/sft/summary.json",
+     "arm": "SFT",
+     "examples": 215800
+    },
+    {
+     "summary": "runs/cub/qwen/eval/grpo_clock/summary.json",
+     "arm": "GRPO",
+     "examples": 40
+    }
+   ],
+   "gemma": [
+    {
+     "summary": "runs/cub/gemma/eval/sft_clock/summary.json",
+     "arm": "SFT",
+     "examples": 640
+    },
+    {
+     "summary": "runs/cub/gemma/eval/sft/summary.json",
+     "arm": "SFT",
+     "examples": 215800
+    },
+    {
+     "summary": "runs/cub/gemma/eval/grpo_clock/summary.json",
+     "arm": "GRPO",
+     "examples": 40
+    }
+   ]
+  },
+  "config_path": "configs/calibration/cub_reader_lora.json",
+  "matrix_results": "runs/calibration/cub_reader_lora/matrix/results.json"
+ },
+ "rows": [
+  {
+   "task": "cub",
+   "backbone": "qwen",
+   "comparison": "Soft minus SFT",
+   "n_questions": 128,
+   "K": 8,
+   "mean": -0.33030779869453264,
+   "low": -0.46118990684754574,
+   "high": -0.19746642999661335,
+   "ordering": "Soft lower",
+   "source": "runs/calibration/cub_reader_lora/matrix/results.json"
+  },
+  {
+   "task": "cub",
+   "backbone": "gemma",
+   "comparison": "Soft minus SFT",
+   "n_questions": 128,
+   "K": 8,
+   "mean": -0.3546852321172578,
+   "low": -0.4974670695040019,
+   "high": -0.21033573731039634,
+   "ordering": "Soft lower",
+   "source": "runs/calibration/cub_reader_lora/matrix/results.json"
+  }
+ ]
+}

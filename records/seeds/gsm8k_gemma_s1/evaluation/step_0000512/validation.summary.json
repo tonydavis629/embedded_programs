@@ -1,0 +1,101 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 128,
+   "acc": 0.0,
+   "ece": 0.9921875,
+   "binary_log_loss": Infinity,
+   "brier": 0.9921875,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 0.0,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 0.0,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.0,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.0,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.0,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.9921875
+  },
+  "soft": {
+   "n": 128,
+   "acc": 0.0,
+   "ece": 0.08348289236892015,
+   "binary_log_loss": 0.08952761885498271,
+   "brier": 0.01035741709210486,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 0.0,
+     "min_conf": 0.13733062148094177
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 0.0,
+     "min_conf": 0.10264500230550766
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.0,
+     "min_conf": 0.0728684589266777
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.0,
+     "min_conf": 0.04857282713055611
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.0,
+     "min_conf": 0.008724706247448921
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 1.0
+  }
+ },
+ "seconds": 3.3376791020855308,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (answer-only; no program supervision)",
+  "answer_supervised": true,
+  "program_supervised": false,
+  "direct_program_supervision": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "runs/gsm8k/gemma/eval/space_s1/step_0000512/validation.predictions.jsonl",
+  "sha256": "03d3c477ac45299dc316973954c553ba79c98458285086827de30aa45beb74a7"
+ },
+ "split": "validation"
+}

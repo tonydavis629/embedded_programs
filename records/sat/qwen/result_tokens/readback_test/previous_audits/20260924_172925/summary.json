@@ -1,0 +1,153 @@
+{
+ "status": "complete",
+ "config": {
+  "task": "sat",
+  "backbone": "qwen",
+  "reader_artifact": {
+   "path": "runs/sat/qwen/space/checkpoints/step_0000400/trainable.pt",
+   "sha256": "023fba2f40446a4ab315ab58731795ce0bd8409769f6c540806925017f262ae4"
+  },
+  "base_identity": {
+   "path": "data/shared/base_identity/qwen.json",
+   "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+  },
+  "manifest": "data/sat/training_pool/qwen/sat/manifest.json",
+  "evaluation_split": "test",
+  "minimum_length": 0,
+  "published_accuracy": 0.4980952380952381,
+  "published_predictions": {
+   "path": "runs/sat/qwen/eval/space/step_0000400/test.scored.jsonl",
+   "sha256": "48ac1ed6cdbd28a2f0110879dcbf9339d7474d3c91035fcae7661a97b2f97c63"
+  },
+  "sample_artifact": {
+   "path": "records/result_tokens/end_to_end/sat_qwen/test_sample.json",
+   "sha256": "f49a4b4e199f0c50781bef943e2f7130444dda9684cae8c95b8848b830614dce"
+  },
+  "device": "cuda:1",
+  "cpu_threads": 4,
+  "selection": {
+   "run": "runs/sat/qwen/result_tokens/readback_r1",
+   "validation_adherence": 1.0,
+   "validation_n": 128,
+   "validation_artifact": "records/sat/qwen/result_tokens/readback_validation/summary.json",
+   "validation_sha256": "baf0f7eb2367b98f62fb30fc96cdc2b74c6d9ea5d5a36fd97e87741ecaab097b",
+   "speaker_sha256": "59567efc0f0a5ac57069d46c2854cf890b9625c93e0af3f108a8e75b261d327b",
+   "frozen_at_utc": "2026-09-24T15:34:54.988156+00:00"
+  },
+  "examples": 2100,
+  "pool": 1000000,
+  "hash_sample": true,
+  "seed": "023fba2f40446a4ab315ab58731795ce0bd8409769f6c540806925017f262ae4",
+  "bootstrap_seed": 37730863,
+  "bootstrap_replicates": 2000,
+  "max_new_tokens": 32,
+  "output_dir": "records/sat/qwen/result_tokens/readback_test",
+  "base_content_sha256": "7c242c273b01df106cf3dadb71e1c3529c06446e4b92c63dfe8f4b12cc2a20c8",
+  "config_path": "configs/sat/qwen/result_tokens/readback_test.json"
+ },
+ "selection": {
+  "run": "runs/sat/qwen/result_tokens/readback_r1",
+  "validation_adherence": 1.0,
+  "validation_n": 128,
+  "validation_artifact": "records/sat/qwen/result_tokens/readback_validation/summary.json",
+  "validation_sha256": "baf0f7eb2367b98f62fb30fc96cdc2b74c6d9ea5d5a36fd97e87741ecaab097b",
+  "speaker_sha256": "59567efc0f0a5ac57069d46c2854cf890b9625c93e0af3f108a8e75b261d327b",
+  "frozen_at_utc": "2026-09-24T15:34:54.988156+00:00"
+ },
+ "metrics": {
+  "n": 2100,
+  "groups": 2100,
+  "bootstrap_replicates": 2000,
+  "published_task_accuracy": 0.4980952380952381,
+  "adherence": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "accuracy_product": {
+   "estimate": 0.4980952380952381,
+   "ci95": [
+    0.4980952380952381,
+    0.4980952380952381
+   ]
+  },
+  "direct_accuracy": {
+   "estimate": 0.4980952380952381,
+   "ci95": [
+    0.4766547619047619,
+    0.5185714285714286
+   ]
+  },
+  "product_minus_direct": {
+   "estimate": 0.0,
+   "ci95": [
+    -0.02047619047619048,
+    0.021440476190476107
+   ]
+  },
+  "product_direct_disagreement": false,
+  "unresolved_programs": 8,
+  "resolved_only_adherence": 1.0,
+  "frozen_generations": {
+   "path": "records/sat/qwen/result_tokens/readback_test/generations.jsonl",
+   "sha256": "2c5315d98d352d57383674b86ca161b10015fc61ec5e7d1c616c0de199ec7abe"
+  },
+  "reference_artifact": {
+   "path": "data/sat/training_pool/qwen/sat/test.answers.jsonl",
+   "sha256": "f0e86577c27c0e8bbd2a6e76401a5af0c6008ae24d537f3e7721552cc7659a1b"
+  },
+  "reference_diagnostics": {
+   "subset_program_accuracy": 0.4980952380952381,
+   "speaker_corrects_program_error": 0,
+   "speaker_harms_correct_program": 0,
+   "adherence_when_program_correct": 1.0,
+   "adherence_when_program_wrong": 1.0
+  },
+  "program_agreement_with_published": 1.0,
+  "program_disagreement_ids": []
+ },
+ "generation_seconds": 4648.428083552979,
+ "language_development": {
+  "perplexity": 11.00208974737551,
+  "mean_nll": 2.3980852317891563,
+  "total_nll": 50506.073066711426,
+  "scored_tokens": 21061
+ },
+ "language_protocol": {
+  "dataset": "WikiText-103 raw v1",
+  "arrow_root": "data/hf/datasets/wikitext/wikitext-103-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3",
+  "selection": "first nonempty paragraphs with at least 200 stripped characters, in source order",
+  "min_characters": 200,
+  "validation_paragraphs": 128,
+  "test_paragraphs": 128,
+  "train_paragraphs": 4096,
+  "max_length": 512,
+  "sequence_format": "Native special tokens plus explicit BOS when bos_token_id is defined but absent; fresh paragraph context; right padding excluded",
+  "threshold_split": "validation",
+  "final_split": "test"
+ },
+ "reader_artifact": {
+  "path": "runs/sat/qwen/space/checkpoints/step_0000400/trainable.pt",
+  "sha256": "023fba2f40446a4ab315ab58731795ce0bd8409769f6c540806925017f262ae4"
+ },
+ "base_identity": {
+  "status": "verified",
+  "root": "models/qwen35_4b",
+  "content_sha256": "7c242c273b01df106cf3dadb71e1c3529c06446e4b92c63dfe8f4b12cc2a20c8",
+  "manifest": {
+   "path": "data/shared/base_identity/qwen.json",
+   "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+  },
+  "observed_at": "2026-09-15T00:50:58.431768+00:00",
+  "checked_at": "2026-09-24T16:05:56.082068+00:00",
+  "verification": "snapshot SHA256 plus unchanged file set, resolved targets, sizes, inodes, mtime and ctime"
+ },
+ "source_sha256": {
+  "scripts/eval/result_tokens/end_to_end.py": "caf3054df0febfeaf3ed3a46699968caef4f48f17c8b422e33c0890b460a30c4",
+  "scripts/eval/result_tokens/adherence.py": "fbce5ea76ee8b3d5ac43f2784c5caf07e2a2eda132752155d0af2addfdc927d0",
+  "scripts/eval/result_tokens/end_to_end_audit.py": "cf60f6d87feb2b25c47fc1b94e5894596d8d58f2659ebb6186be89144dcd8d48",
+  "embedded_programs/result_tokens/end_to_end.py": "cc41243a642fb1c74044fcc3678c0e05fdb0cf3fd1a8b50a61dcdd95a78c2689"
+ }
+}

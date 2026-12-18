@@ -1,0 +1,2203 @@
+{
+ "config": {
+  "matrix_config": "configs/calibration/brier.json",
+  "matrix_results": "records/calibration/brier/results.json",
+  "extension_results": "records/calibration/corp/k8_512_brier.json",
+  "output_dir": "records/calibration/vote_and_temperature",
+  "bootstrap_replicates": 2000,
+  "seed": 20260923,
+  "samples_per_question": 8,
+  "question_counts": [
+   128,
+   512
+  ],
+  "temperature_fit": "one scalar T on logit of native text confidence using development correctness for valid calls; invalid calls assigned confidence zero on test",
+  "empirical_confidence": "frequency of the modal valid sampled answer among all eight draws, including failures in denominator; all-failure prediction has confidence zero"
+ },
+ "records": [
+  {
+   "key": "clutrr_gemma_GRPO",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "method": "GRPO",
+   "n": 128,
+   "K": 8,
+   "failures": 269,
+   "empirical_modal_answer": {
+    "brier": {
+     "mean": 0.1170654296875,
+     "low": 0.0729949951171875,
+     "high": 0.16687622070312497
+    },
+    "mcb": {
+     "mean": 0.02573829361155064,
+     "low": 0.01367681370881692,
+     "high": 0.0556068814064419
+    },
+    "dsc": {
+     "mean": 0.11741309829905064,
+     "low": 0.08331373369092132,
+     "high": 0.15717472667719196
+    },
+    "unc": {
+     "mean": 0.208740234375,
+     "low": 0.1708984375,
+     "high": 0.234375
+    },
+    "accuracy": {
+     "mean": 0.703125,
+     "low": 0.625,
+     "high": 0.78125
+    }
+   },
+   "sample_source": {
+    "path": "records/calibration/brier/clutrr_gemma_GRPO/k8.scored.jsonl",
+    "sha256": "1e56c9c8dc51ac7852f8250361bb15a81e8fe25a376971bddb03d464bdcf0f71"
+   },
+   "space_source": {
+    "path": "records/calibration/brier/clutrr_gemma_SPACE/full.scored.jsonl",
+    "sha256": "b1911b2aa54e2ec733ffa06b68c8a0113984f5ea689baa6e8143d49f5a03b953"
+   },
+   "native_confidence_temperature": {
+    "fit": {
+     "temperature": 3.3083074231033516,
+     "n_dev": 128,
+     "n_valid_dev": 123,
+     "dev_nll": 0.1623062617445003,
+     "temperature_bounds": [
+      0.05,
+      100.0
+     ]
+    },
+    "raw_failure_gated": {
+     "brier": {
+      "mean": 0.1003233964180941,
+      "low": 0.053949312965781863,
+      "high": 0.1544340032524753
+     },
+     "mcb": {
+      "mean": 0.023954562401233767,
+      "low": 0.008287435007990746,
+      "high": 0.062031502126609295
+     },
+     "dsc": {
+      "mean": 0.15800616598313966,
+      "low": 0.13077662691156916,
+      "high": 0.19296819980715185
+     },
+     "unc": {
+      "mean": 0.234375,
+      "low": 0.208740234375,
+      "high": 0.24847412109375
+     },
+     "accuracy": {
+      "mean": 0.625,
+      "low": 0.5390625,
+      "high": 0.703125
+     }
+    },
+    "temperature_scaled": {
+     "brier": {
+      "mean": 0.08278704167501139,
+      "low": 0.04773172051499551,
+      "high": 0.12303799774219869
+     },
+     "mcb": {
+      "mean": 0.006418207658151057,
+      "low": 0.0038232995319884486,
+      "high": 0.02966524031294329
+     },
+     "dsc": {
+      "mean": 0.15800616598313966,
+      "low": 0.13077662691156916,
+      "high": 0.19296819980715185
+     },
+     "unc": {
+      "mean": 0.234375,
+      "low": 0.208740234375,
+      "high": 0.24847412109375
+     },
+     "accuracy": {
+      "mean": 0.625,
+      "low": 0.5390625,
+      "high": 0.703125
+     }
+    },
+    "development_source": {
+     "path": "runs/clutrr/gemma/eval/grpo/step_0004096/validation.scored.jsonl",
+     "sha256": "3ab151c904504046e1f2ee6950a580bbcb3ca3f1a7f8a67eaef2972d4b0cc63e"
+    },
+    "test_source": {
+     "path": "runs/clutrr/gemma/eval/grpo/step_0004096/test.scored.jsonl",
+     "sha256": "1db1756f5962b9f8cdd69cc2001dd88765a9eda5d5b793250e48be5b8362c5f1"
+    },
+    "same_answers_as_empirical_modal": 115
+   }
+  },
+  {
+   "key": "clutrr_gemma_SFT",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "method": "SFT",
+   "n": 128,
+   "K": 8,
+   "failures": 188,
+   "empirical_modal_answer": {
+    "brier": {
+     "mean": 0.1119384765625,
+     "low": 0.0668914794921875,
+     "high": 0.1605224609375
+    },
+    "mcb": {
+     "mean": 0.024990166211802015,
+     "low": 0.010934840004442685,
+     "high": 0.05267752641097639
+    },
+    "dsc": {
+     "mean": 0.08828362324305201,
+     "low": 0.05464223036361282,
+     "high": 0.12516572168573334
+    },
+    "unc": {
+     "mean": 0.17523193359375,
+     "low": 0.1318359375,
+     "high": 0.208740234375
+    },
+    "accuracy": {
+     "mean": 0.7734375,
+     "low": 0.703125,
+     "high": 0.84375
+    }
+   },
+   "sample_source": {
+    "path": "records/calibration/brier/clutrr_gemma_SFT/k8.scored.jsonl",
+    "sha256": "976e8b860ec5d616d82ac18215d7c126ff96564dff4fc0fa6c6ac535e2c6e7d3"
+   },
+   "space_source": {
+    "path": "records/calibration/brier/clutrr_gemma_SPACE/full.scored.jsonl",
+    "sha256": "b1911b2aa54e2ec733ffa06b68c8a0113984f5ea689baa6e8143d49f5a03b953"
+   },
+   "native_confidence_temperature": {
+    "fit": {
+     "temperature": 2.556841822775141,
+     "n_dev": 128,
+     "n_valid_dev": 128,
+     "dev_nll": 0.06400342322596106,
+     "temperature_bounds": [
+      0.05,
+      100.0
+     ]
+    },
+    "raw_failure_gated": {
+     "brier": {
+      "mean": 0.09328900147236635,
+      "low": 0.04675403515110294,
+      "high": 0.14727361657044896
+     },
+     "mcb": {
+      "mean": 0.022131594064958945,
+      "low": 0.00590897487234004,
+      "high": 0.050016847567753674
+     },
+     "dsc": {
+      "mean": 0.1201878074363426,
+      "low": 0.08493364887852822,
+      "high": 0.15582298642113096
+     },
+     "unc": {
+      "mean": 0.19134521484375,
+      "low": 0.14739990234375,
+      "high": 0.22308349609375
+     },
+     "accuracy": {
+      "mean": 0.7421875,
+      "low": 0.6640625,
+      "high": 0.8203125
+     }
+    },
+    "temperature_scaled": {
+     "brier": {
+      "mean": 0.08607593904548279,
+      "low": 0.04469823492236103,
+      "high": 0.13138637847217696
+     },
+     "mcb": {
+      "mean": 0.014918531638075383,
+      "low": 0.004094416158334251,
+      "high": 0.03628751937854946
+     },
+     "dsc": {
+      "mean": 0.1201878074363426,
+      "low": 0.08493364887852822,
+      "high": 0.15582298642113096
+     },
+     "unc": {
+      "mean": 0.19134521484375,
+      "low": 0.14739990234375,
+      "high": 0.22308349609375
+     },
+     "accuracy": {
+      "mean": 0.7421875,
+      "low": 0.6640625,
+      "high": 0.8203125
+     }
+    },
+    "development_source": {
+     "path": "runs/clutrr/gemma/eval/sft/step_0002048/validation.scored.jsonl",
+     "sha256": "e90e5da34de5049c580e2cd25a76cf9bc0a216854876fe436acd6ade6c6ac109"
+    },
+    "test_source": {
+     "path": "runs/clutrr/gemma/eval/sft/step_0002048/test.scored.jsonl",
+     "sha256": "72990f7bfd9f3a664ecae6c08f132d85a694ff3b540a23dcf4a27fa5f353b71c"
+    },
+    "same_answers_as_empirical_modal": 123
+   }
+  },
+  {
+   "key": "clutrr_qwen_GRPO",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "method": "GRPO",
+   "n": 128,
+   "K": 8,
+   "failures": 168,
+   "empirical_modal_answer": {
+    "brier": {
+     "mean": 0.1219482421875,
+     "low": 0.0750701904296875,
+     "high": 0.17457275390624993
+    },
+    "mcb": {
+     "mean": 0.021998868107971303,
+     "low": 0.010949864440170622,
+     "high": 0.04788410522118665
+    },
+    "dsc": {
+     "mean": 0.0752825595142213,
+     "low": 0.046138218470982144,
+     "high": 0.11558708100748916
+    },
+    "unc": {
+     "mean": 0.17523193359375,
+     "low": 0.1318359375,
+     "high": 0.20881805419921834
+    },
+    "accuracy": {
+     "mean": 0.7734375,
+     "low": 0.7029296875,
+     "high": 0.84375
+    }
+   },
+   "sample_source": {
+    "path": "records/calibration/brier/clutrr_qwen_GRPO/k8.scored.jsonl",
+    "sha256": "4db5f9e770828a56e4ea913a89515cfac0b6193a7542a5413cb5a34e4a3f4716"
+   },
+   "space_source": {
+    "path": "records/calibration/brier/clutrr_qwen_SPACE/full.scored.jsonl",
+    "sha256": "0ad4e0b04e1b2940c8b0189a32703ca52023496dc0e9a498f906c089a40da170"
+   },
+   "native_confidence_temperature": {
+    "fit": {
+     "temperature": 1.4745926710145023,
+     "n_dev": 128,
+     "n_valid_dev": 126,
+     "dev_nll": 0.12920569200712842,
+     "temperature_bounds": [
+      0.05,
+      100.0
+     ]
+    },
+    "raw_failure_gated": {
+     "brier": {
+      "mean": 0.1069414467451288,
+      "low": 0.060715113554183166,
+      "high": 0.1662090316493209
+     },
+     "mcb": {
+      "mean": 0.025172616616923674,
+      "low": 0.008612577956273505,
+      "high": 0.05992757053447095
+     },
+     "dsc": {
+      "mean": 0.10573116987179487,
+      "low": 0.07297278899928636,
+      "high": 0.14215103489873854
+     },
+     "unc": {
+      "mean": 0.1875,
+      "low": 0.14739990234375,
+      "high": 0.220458984375
+     },
+     "accuracy": {
+      "mean": 0.75,
+      "low": 0.671875,
+      "high": 0.8203125
+     }
+    },
+    "temperature_scaled": {
+     "brier": {
+      "mean": 0.10089771291152769,
+      "low": 0.05718558055125913,
+      "high": 0.1547860248012815
+     },
+     "mcb": {
+      "mean": 0.01912888278332256,
+      "low": 0.005657150407057159,
+      "high": 0.05038966894531554
+     },
+     "dsc": {
+      "mean": 0.10573116987179487,
+      "low": 0.07297278899928636,
+      "high": 0.14215103489873854
+     },
+     "unc": {
+      "mean": 0.1875,
+      "low": 0.14739990234375,
+      "high": 0.220458984375
+     },
+     "accuracy": {
+      "mean": 0.75,
+      "low": 0.671875,
+      "high": 0.8203125
+     }
+    },
+    "development_source": {
+     "path": "runs/clutrr/qwen/eval/grpo/step_0004096/validation.scored.jsonl",
+     "sha256": "7ce5932c7901f768db69ae3df333fa98683dbdde12c835e2fef641bc274fa7b9"
+    },
+    "test_source": {
+     "path": "runs/clutrr/qwen/eval/grpo/step_0004096/test.scored.jsonl",
+     "sha256": "33a9fbbb229051dfbc19669645985d3b8f6a1763be0a10e7ecf7d2e6dd38b541"
+    },
+    "same_answers_as_empirical_modal": 119
+   }
+  },
+  {
+   "key": "clutrr_qwen_SFT",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "method": "SFT",
+   "n": 128,
+   "K": 8,
+   "failures": 344,
+   "empirical_modal_answer": {
+    "brier": {
+     "mean": 0.157470703125,
+     "low": 0.1108306884765625,
+     "high": 0.20741271972656242
+    },
+    "mcb": {
+     "mean": 0.02765044168709152,
+     "low": 0.013400282804053587,
+     "high": 0.0559292691947575
+    },
+    "dsc": {
+     "mean": 0.11627348856209152,
+     "low": 0.08886263147524136,
+     "high": 0.15174511519888587
+    },
+    "unc": {
+     "mean": 0.24609375,
+     "low": 0.230224609375,
+     "high": 0.24993896484375
+    },
+    "accuracy": {
+     "mean": 0.5625,
+     "low": 0.4765625,
+     "high": 0.640625
+    }
+   },
+   "sample_source": {
+    "path": "records/calibration/brier/clutrr_qwen_SFT/k8.scored.jsonl",
+    "sha256": "933483fc8ad5d12b94322570ad0f3930e4bfde2228ec8ed0be6c23075a9f3543"
+   },
+   "space_source": {
+    "path": "records/calibration/brier/clutrr_qwen_SPACE/full.scored.jsonl",
+    "sha256": "0ad4e0b04e1b2940c8b0189a32703ca52023496dc0e9a498f906c089a40da170"
+   },
+   "native_confidence_temperature": {
+    "fit": {
+     "temperature": 2.838436388947422,
+     "n_dev": 128,
+     "n_valid_dev": 128,
+     "dev_nll": 0.08778912398260072,
+     "temperature_bounds": [
+      0.05,
+      100.0
+     ]
+    },
+    "raw_failure_gated": {
+     "brier": {
+      "mean": 0.17767134350489922,
+      "low": 0.11577815425458851,
+      "high": 0.24683959039505343
+     },
+     "mcb": {
+      "mean": 0.06150874421560154,
+      "low": 0.0313191757272122,
+      "high": 0.11868246511509624
+     },
+     "dsc": {
+      "mean": 0.13383740071070233,
+      "low": 0.10654852281591783,
+      "high": 0.17294907310627133
+     },
+     "unc": {
+      "mean": 0.25,
+      "low": 0.23968505859375,
+      "high": 0.25
+     },
+     "accuracy": {
+      "mean": 0.5,
+      "low": 0.4140625,
+      "high": 0.578125
+     }
+    },
+    "temperature_scaled": {
+     "brier": {
+      "mean": 0.14791294624893456,
+      "low": 0.09716584622350048,
+      "high": 0.20215461440752627
+     },
+     "mcb": {
+      "mean": 0.03175034695963688,
+      "low": 0.01484837869112682,
+      "high": 0.07305971301480471
+     },
+     "dsc": {
+      "mean": 0.13383740071070233,
+      "low": 0.10654852281591783,
+      "high": 0.17294907310627133
+     },
+     "unc": {
+      "mean": 0.25,
+      "low": 0.23968505859375,
+      "high": 0.25
+     },
+     "accuracy": {
+      "mean": 0.5,
+      "low": 0.4140625,
+      "high": 0.578125
+     }
+    },
+    "development_source": {
+     "path": "runs/clutrr/qwen/eval/sft/step_0002048/validation.scored.jsonl",
+     "sha256": "08cc076b9a90bee25f01eb29f2964838e28a001f3975e99fe45d92d555a059f6"
+    },
+    "test_source": {
+     "path": "runs/clutrr/qwen/eval/sft/step_0002048/test.scored.jsonl",
+     "sha256": "b1b717beafaa332bb3f84c4c04e4a870bc4bd5a5a2f2bac71fb1a0a4af20265f"
+    },
+    "same_answers_as_empirical_modal": 115
+   }
+  },
+  {
+   "key": "cub_gemma_SFT",
+   "task": "cub",
+   "backbone": "gemma",
+   "method": "SFT",
+   "n": 128,
+   "K": 8,
+   "failures": 81,
+   "empirical_modal_answer": {
+    "brier": {
+     "mean": 0.2120361328125,
+     "low": 0.1662567138671875,
+     "high": 0.2616058349609375
+    },
+    "mcb": {
+     "mean": 0.029375117017293007,
+     "low": 0.015525345851324614,
+     "high": 0.0662954565594415
+    },
+    "dsc": {
+     "mean": 0.066789667798543,
+     "low": 0.04080678733677331,
+     "high": 0.10673820496065192
+    },
+    "unc": {
+     "mean": 0.24945068359375,
+     "low": 0.238037109375,
+     "high": 0.25
+    },
+    "accuracy": {
+     "mean": 0.5234375,
+     "low": 0.4375,
+     "high": 0.609375
+    }
+   },
+   "sample_source": {
+    "path": "records/calibration/brier/cub_gemma_SFT/k8.scored.jsonl",
+    "sha256": "f959edfbd19ddba173c73221622de904330a054ed38a977629e8b9f11b4ec922"
+   },
+   "space_source": {
+    "path": "records/calibration/brier/cub_gemma_SPACE/full.scored.jsonl",
+    "sha256": "abe501c11cb2d263654ccd721f0e174a514d2e226e77a19e97f5a8617de1b241"
+   },
+   "native_confidence_temperature": {
+    "fit": {
+     "temperature": 99.99992537604977,
+     "n_dev": 599,
+     "n_valid_dev": 575,
+     "dev_nll": 0.6951337273581442,
+     "temperature_bounds": [
+      0.05,
+      100.0
+     ]
+    },
+    "raw_failure_gated": {
+     "brier": {
+      "mean": 0.4754470709469009,
+      "low": 0.3911718063370192,
+      "high": 0.5593180458591119
+     },
+     "mcb": {
+      "mean": 0.25213305490621235,
+      "low": 0.18042732605558653,
+      "high": 0.3464275706588368
+     },
+     "dsc": {
+      "mean": 0.024488718334311432,
+      "low": 0.013732697023046046,
+      "high": 0.05306136305144868
+     },
+     "unc": {
+      "mean": 0.247802734375,
+      "low": 0.234375,
+      "high": 0.25
+     },
+     "accuracy": {
+      "mean": 0.453125,
+      "low": 0.375,
+      "high": 0.5390625
+     }
+    },
+    "temperature_scaled": {
+     "brier": {
+      "mean": 0.23485826699376267,
+      "low": 0.22464162481327846,
+      "high": 0.24484291276254844
+     },
+     "mcb": {
+      "mean": 0.011544250953074098,
+      "low": 0.0054106027356106996,
+      "high": 0.039284259661409936
+     },
+     "dsc": {
+      "mean": 0.024488718334311432,
+      "low": 0.013732697023046046,
+      "high": 0.05306136305144868
+     },
+     "unc": {
+      "mean": 0.247802734375,
+      "low": 0.234375,
+      "high": 0.25
+     },
+     "accuracy": {
+      "mean": 0.453125,
+      "low": 0.375,
+      "high": 0.5390625
+     }
+    },
+    "development_source": {
+     "path": "runs/cub/gemma/eval/sft/step_0027000/validation.scored.jsonl",
+     "sha256": "3b5891e39ffd25a3b13c767913c14d6fc2281ddc433ccccfbc622cacdb9530b0"
+    },
+    "test_source": {
+     "path": "runs/cub/gemma/eval/sft/step_0027000/test.scored.jsonl",
+     "sha256": "14cbffd14333b4c5a580b180006eb45d5124372916b10c63cc01eef2c69d945b"
+    },
+    "same_answers_as_empirical_modal": 101
+   }
+  },
+  {
+   "key": "cub_qwen_SFT",
+   "task": "cub",
+   "backbone": "qwen",
+   "method": "SFT",
+   "n": 128,
+   "K": 8,
+   "failures": 69,
+   "empirical_modal_answer": {
+    "brier": {
+     "mean": 0.233154296875,
+     "low": 0.187744140625,
+     "high": 0.28174133300781246
+    },
+    "mcb": {
+     "mean": 0.03736753326854067,
+     "low": 0.020492715065552794,
+     "high": 0.07887875736489083
+    },
+    "dsc": {
+     "mean": 0.05396909576854067,
+     "low": 0.02785746074428794,
+     "high": 0.09522345393901523
+    },
+    "unc": {
+     "mean": 0.249755859375,
+     "low": 0.238037109375,
+     "high": 0.25
+    },
+    "accuracy": {
+     "mean": 0.515625,
+     "low": 0.4296875,
+     "high": 0.609375
+    }
+   },
+   "sample_source": {
+    "path": "records/calibration/brier/cub_qwen_SFT/k8.scored.jsonl",
+    "sha256": "2d7d45067156cda195d4629ce67c75bc79cd5b1cd23b521caaf5667674c9a067"
+   },
+   "space_source": {
+    "path": "records/calibration/brier/cub_qwen_SPACE/full.scored.jsonl",
+    "sha256": "78940247c556f5399ca75e4da363622f94431fc75f49b7c84e25507b749bfca6"
+   },
+   "native_confidence_temperature": {
+    "fit": {
+     "temperature": 99.99995591857854,
+     "n_dev": 599,
+     "n_valid_dev": 565,
+     "dev_nll": 0.6946159576861235,
+     "temperature_bounds": [
+      0.05,
+      100.0
+     ]
+    },
+    "raw_failure_gated": {
+     "brier": {
+      "mean": 0.4781372893992063,
+      "low": 0.3929838631934787,
+      "high": 0.5633222069026176
+     },
+     "mcb": {
+      "mean": 0.24980311012025957,
+      "low": 0.17643952401052101,
+      "high": 0.3508324193714523
+     },
+     "dsc": {
+      "mean": 0.020689258221053275,
+      "low": 0.011199329712094197,
+      "high": 0.048631675636375354
+     },
+     "unc": {
+      "mean": 0.2490234375,
+      "low": 0.23626708984375,
+      "high": 0.25
+     },
+     "accuracy": {
+      "mean": 0.46875,
+      "low": 0.3828125,
+      "high": 0.5546875
+     }
+    },
+    "temperature_scaled": {
+     "brier": {
+      "mean": 0.23863676326052974,
+      "low": 0.22815241900959898,
+      "high": 0.24727770313531278
+     },
+     "mcb": {
+      "mean": 0.010302583981583013,
+      "low": 0.004961234532841524,
+      "high": 0.03809097778707518
+     },
+     "dsc": {
+      "mean": 0.020689258221053275,
+      "low": 0.011199329712094197,
+      "high": 0.048631675636375354
+     },
+     "unc": {
+      "mean": 0.2490234375,
+      "low": 0.23626708984375,
+      "high": 0.25
+     },
+     "accuracy": {
+      "mean": 0.46875,
+      "low": 0.3828125,
+      "high": 0.5546875
+     }
+    },
+    "development_source": {
+     "path": "runs/cub/qwen/eval/sft/step_0027000/validation.scored.jsonl",
+     "sha256": "097e7142925ff075572f8eaeb4c38396cdde1a598ce6aa2df118e57aaa4f0fb1"
+    },
+    "test_source": {
+     "path": "runs/cub/qwen/eval/sft/step_0027000/test.scored.jsonl",
+     "sha256": "fa159ea8f330d72713520f0b0ff53424ad1e30e419d1b0d645d633253f53d2eb"
+    },
+    "same_answers_as_empirical_modal": 98
+   }
+  },
+  {
+   "key": "gsm8k_gemma_GRPO",
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "method": "GRPO",
+   "n": 128,
+   "K": 8,
+   "failures": 36,
+   "empirical_modal_answer": {
+    "brier": {
+     "mean": 0.1055908203125,
+     "low": 0.0716522216796875,
+     "high": 0.14624328613281248
+    },
+    "mcb": {
+     "mean": 0.008829989469637922,
+     "low": 0.006515890925389054,
+     "high": 0.02789038254613858
+    },
+    "dsc": {
+     "mean": 0.07847110275088792,
+     "low": 0.04589710462150758,
+     "high": 0.12011634947151978
+    },
+    "unc": {
+     "mean": 0.17523193359375,
+     "low": 0.1318359375,
+     "high": 0.21185302734375
+    },
+    "accuracy": {
+     "mean": 0.7734375,
+     "low": 0.6953125,
+     "high": 0.84375
+    }
+   },
+   "sample_source": {
+    "path": "records/calibration/brier/gsm8k_gemma_GRPO/k8.scored.jsonl",
+    "sha256": "9deaada74d33cdb0d1ee5128200935abe00982cec5ee1cdf18f59a24d370064f"
+   },
+   "space_source": {
+    "path": "records/calibration/brier/gsm8k_gemma_SPACE/full.scored.jsonl",
+    "sha256": "62f1d4b0e09bf7f888ccffac1dfe3ea6dcb01ad5109b11fadc8a01ed33f7968c"
+   },
+   "native_confidence_temperature": {
+    "fit": {
+     "temperature": 2.718282854712873,
+     "n_dev": 128,
+     "n_valid_dev": 125,
+     "dev_nll": 0.46462508836245064,
+     "temperature_bounds": [
+      0.05,
+      100.0
+     ]
+    },
+    "raw_failure_gated": {
+     "brier": {
+      "mean": 0.1963343036005133,
+      "low": 0.13293469677016778,
+      "high": 0.2676886251534142
+     },
+     "mcb": {
+      "mean": 0.06917746074973663,
+      "low": 0.040478551710789644,
+      "high": 0.12439918092872744
+     },
+     "dsc": {
+      "mean": 0.060343157149223337,
+      "low": 0.03686729682444096,
+      "high": 0.09786744759752852
+     },
+     "unc": {
+      "mean": 0.1875,
+      "low": 0.14739990234375,
+      "high": 0.220458984375
+     },
+     "accuracy": {
+      "mean": 0.75,
+      "low": 0.671875,
+      "high": 0.8203125
+     }
+    },
+    "temperature_scaled": {
+     "brier": {
+      "mean": 0.15595023593154234,
+      "low": 0.11602981849313058,
+      "high": 0.20263953942953833
+     },
+     "mcb": {
+      "mean": 0.028793393080765672,
+      "low": 0.0170756920710263,
+      "high": 0.060279750068351984
+     },
+     "dsc": {
+      "mean": 0.060343157149223337,
+      "low": 0.03686729682444096,
+      "high": 0.09786744759752852
+     },
+     "unc": {
+      "mean": 0.1875,
+      "low": 0.14739990234375,
+      "high": 0.220458984375
+     },
+     "accuracy": {
+      "mean": 0.75,
+      "low": 0.671875,
+      "high": 0.8203125
+     }
+    },
+    "development_source": {
+     "path": "runs/gsm8k/gemma/eval/grpo/step_0001024/validation.scored.jsonl",
+     "sha256": "59f8514b2eeb3cebc3bcad3504d2f08119a0ad38c87aa81e9a13079aca4e0b5e"
+    },
+    "test_source": {
+     "path": "runs/gsm8k/gemma/eval/grpo/step_0001024/test.scored.jsonl",
+     "sha256": "e303521e3729bf47f6158701b7b4e521dfe3c1208cd8c8512c730e8a6a203e68"
+    },
+    "same_answers_as_empirical_modal": 114
+   }
+  },
+  {
+   "key": "gsm8k_gemma_SFT",
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "method": "SFT",
+   "n": 128,
+   "K": 8,
+   "failures": 38,
+   "empirical_modal_answer": {
+    "brier": {
+     "mean": 0.1685791015625,
+     "low": 0.1387908935546875,
+     "high": 0.20080871582031248
+    },
+    "mcb": {
+     "mean": 0.048775597774621204,
+     "low": 0.02874068744526443,
+     "high": 0.0861318121862627
+    },
+    "dsc": {
+     "mean": 0.1125573360558712,
+     "low": 0.07859496639391071,
+     "high": 0.15141190755977457
+    },
+    "unc": {
+     "mean": 0.23236083984375,
+     "low": 0.20550537109375,
+     "high": 0.247802734375
+    },
+    "accuracy": {
+     "mean": 0.6328125,
+     "low": 0.546875,
+     "high": 0.7109375
+    }
+   },
+   "sample_source": {
+    "path": "records/calibration/brier/gsm8k_gemma_SFT/k8.scored.jsonl",
+    "sha256": "161b6773350679c6ad2b332bc57c23ef2788f1a5a7cfff364f045aca05733087"
+   },
+   "space_source": {
+    "path": "records/calibration/brier/gsm8k_gemma_SPACE/full.scored.jsonl",
+    "sha256": "62f1d4b0e09bf7f888ccffac1dfe3ea6dcb01ad5109b11fadc8a01ed33f7968c"
+   },
+   "native_confidence_temperature": {
+    "fit": {
+     "temperature": 3.251056110925665,
+     "n_dev": 128,
+     "n_valid_dev": 127,
+     "dev_nll": 0.588353562833654,
+     "temperature_bounds": [
+      0.05,
+      100.0
+     ]
+    },
+    "raw_failure_gated": {
+     "brier": {
+      "mean": 0.3519182574392931,
+      "low": 0.2873293976112913,
+      "high": 0.42661527180452175
+     },
+     "mcb": {
+      "mean": 0.2175106473308558,
+      "low": 0.16624190432183936,
+      "high": 0.3027971291571534
+     },
+     "dsc": {
+      "mean": 0.11339512426656267,
+      "low": 0.08845774725443917,
+      "high": 0.15595774378369454
+     },
+     "unc": {
+      "mean": 0.247802734375,
+      "low": 0.234375,
+      "high": 0.25
+     },
+     "accuracy": {
+      "mean": 0.546875,
+      "low": 0.453125,
+      "high": 0.625
+     }
+    },
+    "temperature_scaled": {
+     "brier": {
+      "mean": 0.23674410669395693,
+      "low": 0.20738725598413893,
+      "high": 0.27094066688546337
+     },
+     "mcb": {
+      "mean": 0.1023364965855196,
+      "low": 0.0763983983681681,
+      "high": 0.15481219499154342
+     },
+     "dsc": {
+      "mean": 0.11339512426656267,
+      "low": 0.08845774725443917,
+      "high": 0.15595774378369454
+     },
+     "unc": {
+      "mean": 0.247802734375,
+      "low": 0.234375,
+      "high": 0.25
+     },
+     "accuracy": {
+      "mean": 0.546875,
+      "low": 0.453125,
+      "high": 0.625
+     }
+    },
+    "development_source": {
+     "path": "runs/gsm8k/gemma/eval/sft/step_0000512/validation.scored.jsonl",
+     "sha256": "5394083ac97375689725eb40210173e3c2674c16339f6cf9c4538ff04b139c23"
+    },
+    "test_source": {
+     "path": "runs/gsm8k/gemma/eval/sft/step_0000512/test.scored.jsonl",
+     "sha256": "1d7107ac609f8b3ab3ac8b769a8651efb5344ed527bd114d1ed91ab075876307"
+    },
+    "same_answers_as_empirical_modal": 77
+   }
+  },
+  {
+   "key": "gsm8k_qwen_GRPO",
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "method": "GRPO",
+   "n": 128,
+   "K": 8,
+   "failures": 39,
+   "empirical_modal_answer": {
+    "brier": {
+     "mean": 0.098876953125,
+     "low": 0.0673797607421875,
+     "high": 0.13586730957031248
+    },
+    "mcb": {
+     "mean": 0.015550335840155027,
+     "low": 0.006898930676300122,
+     "high": 0.042266476741574376
+    },
+    "dsc": {
+     "mean": 0.020127972558905027,
+     "low": 0.005929712157828109,
+     "high": 0.051739134503599765
+    },
+    "unc": {
+     "mean": 0.10345458984375,
+     "low": 0.05859375,
+     "high": 0.14739990234375
+    },
+    "accuracy": {
+     "mean": 0.8828125,
+     "low": 0.8203125,
+     "high": 0.9375
+    }
+   },
+   "sample_source": {
+    "path": "records/calibration/brier/gsm8k_qwen_GRPO/k8.scored.jsonl",
+    "sha256": "ef544e3acf30cfea5581eabed01de3d9287c4030e5bb8e8d98c018dcc53da73e"
+   },
+   "space_source": {
+    "path": "records/calibration/brier/gsm8k_qwen_SPACE/full.scored.jsonl",
+    "sha256": "8cee214b81691ae5018c11f724f513be7e43084f2ebc00f76da089a6ea774f0f"
+   },
+   "native_confidence_temperature": {
+    "fit": {
+     "temperature": 1.7717560783172368,
+     "n_dev": 128,
+     "n_valid_dev": 128,
+     "dev_nll": 0.37764820394213616,
+     "temperature_bounds": [
+      0.05,
+      100.0
+     ]
+    },
+    "raw_failure_gated": {
+     "brier": {
+      "mean": 0.14917499226197584,
+      "low": 0.09568490074745992,
+      "high": 0.2103681143736687
+     },
+     "mcb": {
+      "mean": 0.027283952465375377,
+      "low": 0.011478667254715809,
+      "high": 0.06445245566387908
+     },
+     "dsc": {
+      "mean": 0.03045271020339954,
+      "low": 0.01392257788848059,
+      "high": 0.061365646343673676
+     },
+     "unc": {
+      "mean": 0.15234375,
+      "low": 0.109375,
+      "high": 0.19134521484375
+     },
+     "accuracy": {
+      "mean": 0.8125,
+      "low": 0.7421875,
+      "high": 0.875
+     }
+    },
+    "temperature_scaled": {
+     "brier": {
+      "mean": 0.13332322906933486,
+      "low": 0.09145444362206921,
+      "high": 0.18182682295666314
+     },
+     "mcb": {
+      "mean": 0.0114321892727344,
+      "low": 0.005316661226618206,
+      "high": 0.036471389509515506
+     },
+     "dsc": {
+      "mean": 0.03045271020339954,
+      "low": 0.01392257788848059,
+      "high": 0.061365646343673676
+     },
+     "unc": {
+      "mean": 0.15234375,
+      "low": 0.109375,
+      "high": 0.19134521484375
+     },
+     "accuracy": {
+      "mean": 0.8125,
+      "low": 0.7421875,
+      "high": 0.875
+     }
+    },
+    "development_source": {
+     "path": "runs/gsm8k/qwen/eval/grpo/step_0001024/validation.scored.jsonl",
+     "sha256": "f78ded435ea36601f4a51237565959977631905fb84f3f65da96e87f9cd1cd36"
+    },
+    "test_source": {
+     "path": "runs/gsm8k/qwen/eval/grpo/step_0001024/test.scored.jsonl",
+     "sha256": "2b3ef45d23c48ba1c563e8627062247515b44080ce3e27810d44f01a7b65612b"
+    },
+    "same_answers_as_empirical_modal": 111
+   }
+  },
+  {
+   "key": "gsm8k_qwen_SFT",
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "method": "SFT",
+   "n": 128,
+   "K": 8,
+   "failures": 24,
+   "empirical_modal_answer": {
+    "brier": {
+     "mean": 0.140625,
+     "low": 0.1140106201171875,
+     "high": 0.17163391113281248
+    },
+    "mcb": {
+     "mean": 0.026650752060148497,
+     "low": 0.013669358318607792,
+     "high": 0.057240720390515705
+    },
+    "dsc": {
+     "mean": 0.1240628614351485,
+     "low": 0.09091831493275061,
+     "high": 0.16653189204783764
+    },
+    "unc": {
+     "mean": 0.238037109375,
+     "low": 0.21185302734375,
+     "high": 0.24945068359375
+    },
+    "accuracy": {
+     "mean": 0.609375,
+     "low": 0.5234375,
+     "high": 0.6953125
+    }
+   },
+   "sample_source": {
+    "path": "records/calibration/brier/gsm8k_qwen_SFT/k8.scored.jsonl",
+    "sha256": "fd6a1c3598e1bf99a5db9a7a8094185557b4a1f255b2519d6835b848da254bdc"
+   },
+   "space_source": {
+    "path": "records/calibration/brier/gsm8k_qwen_SPACE/full.scored.jsonl",
+    "sha256": "8cee214b81691ae5018c11f724f513be7e43084f2ebc00f76da089a6ea774f0f"
+   },
+   "native_confidence_temperature": {
+    "fit": {
+     "temperature": 4.267155384577553,
+     "n_dev": 128,
+     "n_valid_dev": 128,
+     "dev_nll": 0.6033917652448332,
+     "temperature_bounds": [
+      0.05,
+      100.0
+     ]
+    },
+    "raw_failure_gated": {
+     "brier": {
+      "mean": 0.3361305807107576,
+      "low": 0.26663707567148665,
+      "high": 0.41614152465591264
+     },
+     "mcb": {
+      "mean": 0.22847189824738762,
+      "low": 0.16511823568192882,
+      "high": 0.31189084468308004
+     },
+     "dsc": {
+      "mean": 0.13037842691163004,
+      "low": 0.09890313529014126,
+      "high": 0.17308594080813852
+     },
+     "unc": {
+      "mean": 0.238037109375,
+      "low": 0.21484375,
+      "high": 0.249755859375
+     },
+     "accuracy": {
+      "mean": 0.609375,
+      "low": 0.515625,
+      "high": 0.6875
+     }
+    },
+    "temperature_scaled": {
+     "brier": {
+      "mean": 0.21988690328853033,
+      "low": 0.1931030734071691,
+      "high": 0.25070564353808034
+     },
+     "mcb": {
+      "mean": 0.11222822082516037,
+      "low": 0.08279167183473453,
+      "high": 0.15830836749733954
+     },
+     "dsc": {
+      "mean": 0.13037842691163004,
+      "low": 0.09890313529014126,
+      "high": 0.17308594080813852
+     },
+     "unc": {
+      "mean": 0.238037109375,
+      "low": 0.21484375,
+      "high": 0.249755859375
+     },
+     "accuracy": {
+      "mean": 0.609375,
+      "low": 0.515625,
+      "high": 0.6875
+     }
+    },
+    "development_source": {
+     "path": "runs/gsm8k/qwen/eval/sft/step_0000512/validation.scored.jsonl",
+     "sha256": "776c9c8b487b207fd8df31fb23e776d41be954222067ef6892fcc9c822b7eaab"
+    },
+    "test_source": {
+     "path": "runs/gsm8k/qwen/eval/sft/step_0000512/test.scored.jsonl",
+     "sha256": "74f0bfda3364cf692c4e2afaf1c6c52fcc15396aa14aa3fe7eee83cecfce304b"
+    },
+    "same_answers_as_empirical_modal": 81
+   }
+  },
+  {
+   "key": "sat_gemma_GRPO",
+   "task": "sat",
+   "backbone": "gemma",
+   "method": "GRPO",
+   "n": 128,
+   "K": 8,
+   "failures": 228,
+   "empirical_modal_answer": {
+    "brier": {
+     "mean": 0.09619140625,
+     "low": 0.0615234375,
+     "high": 0.13550109863281248
+    },
+    "mcb": {
+     "mean": 0.06551885190217391,
+     "low": 0.03446233575994318,
+     "high": 0.10901370198722127
+    },
+    "dsc": {
+     "mean": 0.07278203549592391,
+     "low": 0.03983663504464286,
+     "high": 0.11156050144281603
+    },
+    "unc": {
+     "mean": 0.10345458984375,
+     "low": 0.05859375,
+     "high": 0.14739990234375
+    },
+    "accuracy": {
+     "mean": 0.8828125,
+     "low": 0.8203125,
+     "high": 0.9375
+    }
+   },
+   "sample_source": {
+    "path": "records/calibration/brier/sat_gemma_GRPO/k8.scored.jsonl",
+    "sha256": "818e91f860b242c1fd69eb7bc79705bae323b625b34dc88645ff3ff36e67ac82"
+   },
+   "space_source": {
+    "path": "records/calibration/brier/sat_gemma_SPACE/full.scored.jsonl",
+    "sha256": "56d7f4a386ee4e29d5c482af38a5122fe458684a9831fac28f62a14722e74613"
+   },
+   "native_confidence_temperature": {
+    "fit": {
+     "temperature": 2.250406913602667,
+     "n_dev": 128,
+     "n_valid_dev": 88,
+     "dev_nll": 0.3021853757550373,
+     "temperature_bounds": [
+      0.05,
+      100.0
+     ]
+    },
+    "raw_failure_gated": {
+     "brier": {
+      "mean": 0.030257725840736382,
+      "low": 0.007457785021759353,
+      "high": 0.06054057038411283
+     },
+     "mcb": {
+      "mean": 0.0068202258407363825,
+      "low": 0.00037997351489041565,
+      "high": 0.028455026477585958
+     },
+     "dsc": {
+      "mean": 0.15179443359375,
+      "low": 0.11458241780598959,
+      "high": 0.18960253034319197
+     },
+     "unc": {
+      "mean": 0.17523193359375,
+      "low": 0.1318359375,
+      "high": 0.21185302734375
+     },
+     "accuracy": {
+      "mean": 0.7734375,
+      "low": 0.6953125,
+      "high": 0.84375
+     }
+    },
+    "temperature_scaled": {
+     "brier": {
+      "mean": 0.029828067205785472,
+      "low": 0.011517589803854068,
+      "high": 0.053130271933431054
+     },
+     "mcb": {
+      "mean": 0.006390567205785472,
+      "low": 0.0048440550528999595,
+      "high": 0.02082180307335485
+     },
+     "dsc": {
+      "mean": 0.15179443359375,
+      "low": 0.11458241780598959,
+      "high": 0.18960253034319197
+     },
+     "unc": {
+      "mean": 0.17523193359375,
+      "low": 0.1318359375,
+      "high": 0.21185302734375
+     },
+     "accuracy": {
+      "mean": 0.7734375,
+      "low": 0.6953125,
+      "high": 0.84375
+     }
+    },
+    "development_source": {
+     "path": "runs/sat/gemma/eval/grpo/step_0000400/validation.scored.jsonl",
+     "sha256": "79c0163307cbd138cadaec45c83c51d96dec31292360152a8513520352871df3"
+    },
+    "test_source": {
+     "path": "runs/sat/gemma/eval/grpo/step_0000400/test.scored.jsonl",
+     "sha256": "c293972d9fabc5c387712dd4d667207562cb68482905dde2cc73c0cecabc1d81"
+    },
+    "same_answers_as_empirical_modal": 106
+   }
+  },
+  {
+   "key": "sat_gemma_SFT",
+   "task": "sat",
+   "backbone": "gemma",
+   "method": "SFT",
+   "n": 128,
+   "K": 8,
+   "failures": 173,
+   "empirical_modal_answer": {
+    "brier": {
+     "mean": 0.0538330078125,
+     "low": 0.0344146728515625,
+     "high": 0.0760498046875
+    },
+    "mcb": {
+     "mean": 0.008976236979166663,
+     "low": 0.007540173652844544,
+     "high": 0.028345743815104168
+    },
+    "dsc": {
+     "mean": 0.09228922526041666,
+     "low": 0.05644500048554578,
+     "high": 0.13691560789064444
+    },
+    "unc": {
+     "mean": 0.13714599609375,
+     "low": 0.09124755859375,
+     "high": 0.17533721923828066
+    },
+    "accuracy": {
+     "mean": 0.8359375,
+     "low": 0.7732421875,
+     "high": 0.8984375
+    }
+   },
+   "sample_source": {
+    "path": "records/calibration/brier/sat_gemma_SFT/k8.scored.jsonl",
+    "sha256": "2970eed9ab228c87cbf9ec53ae86080a7c46cc09e27e6e890b94fcab2fdc712b"
+   },
+   "space_source": {
+    "path": "records/calibration/brier/sat_gemma_SPACE/full.scored.jsonl",
+    "sha256": "56d7f4a386ee4e29d5c482af38a5122fe458684a9831fac28f62a14722e74613"
+   },
+   "native_confidence_temperature": {
+    "fit": {
+     "temperature": 2.808811646352948,
+     "n_dev": 128,
+     "n_valid_dev": 123,
+     "dev_nll": 0.28880036080170224,
+     "temperature_bounds": [
+      0.05,
+      100.0
+     ]
+    },
+    "raw_failure_gated": {
+     "brier": {
+      "mean": 0.007627929688474141,
+      "low": 7.360102688666235e-06,
+      "high": 0.022862007278624703
+     },
+     "mcb": {
+      "mean": 0.002419596355140807,
+      "low": 7.360102688666235e-06,
+      "high": 0.01699796861555649
+     },
+     "dsc": {
+      "mean": 0.010172526041666666,
+      "low": 0.0,
+      "high": 0.032328287760416664
+     },
+     "unc": {
+      "mean": 0.015380859375,
+      "low": 0.0,
+      "high": 0.03753662109375
+     },
+     "accuracy": {
+      "mean": 0.984375,
+      "low": 0.9609375,
+      "high": 1.0
+     }
+    },
+    "temperature_scaled": {
+     "brier": {
+      "mean": 0.01293690974584187,
+      "low": 0.00673352725715403,
+      "high": 0.02407310047307258
+     },
+     "mcb": {
+      "mean": 0.007728576412508537,
+      "low": 0.006497723547289647,
+      "high": 0.0181713948876641
+     },
+     "dsc": {
+      "mean": 0.010172526041666666,
+      "low": 0.0,
+      "high": 0.032328287760416664
+     },
+     "unc": {
+      "mean": 0.015380859375,
+      "low": 0.0,
+      "high": 0.03753662109375
+     },
+     "accuracy": {
+      "mean": 0.984375,
+      "low": 0.9609375,
+      "high": 1.0
+     }
+    },
+    "development_source": {
+     "path": "runs/sat/gemma/eval/sft/step_0000400/validation.scored.jsonl",
+     "sha256": "98209696dded6c282575206826febf9d7cf32579e9f124841f7bb69a2a8be075"
+    },
+    "test_source": {
+     "path": "runs/sat/gemma/eval/sft/step_0000400/test.scored.jsonl",
+     "sha256": "b373322e6916130269728e63fe03d9f00f64f13e866ccef359c886adbd93efe2"
+    },
+    "same_answers_as_empirical_modal": 109
+   }
+  },
+  {
+   "key": "sat_qwen_GRPO",
+   "task": "sat",
+   "backbone": "qwen",
+   "method": "GRPO",
+   "n": 128,
+   "K": 8,
+   "failures": 43,
+   "empirical_modal_answer": {
+    "brier": {
+     "mean": 0.0181884765625,
+     "low": 0.0063446044921875,
+     "high": 0.03576965332031248
+    },
+    "mcb": {
+     "mean": 0.007337782118055556,
+     "low": 0.0032714843749999997,
+     "high": 0.023073175603693173
+    },
+    "dsc": {
+     "mean": 0.012037489149305556,
+     "low": 0.0,
+     "high": 0.037646484375
+    },
+    "unc": {
+     "mean": 0.02288818359375,
+     "low": 0.0,
+     "high": 0.05169677734375
+    },
+    "accuracy": {
+     "mean": 0.9765625,
+     "low": 0.9453125,
+     "high": 1.0
+    }
+   },
+   "sample_source": {
+    "path": "records/calibration/brier/sat_qwen_GRPO/k8.scored.jsonl",
+    "sha256": "0693c13cd5023bea7e21be4837814d791998817a419e67601f1eb87ffbc4c065"
+   },
+   "space_source": {
+    "path": "records/calibration/brier/sat_qwen_SPACE/full.scored.jsonl",
+    "sha256": "1188b259fb3e2ee2ec95f199dcb244e89e2037529f9d493ca0faccecb145271c"
+   },
+   "native_confidence_temperature": {
+    "fit": {
+     "temperature": 3.0169268529759083,
+     "n_dev": 128,
+     "n_valid_dev": 127,
+     "dev_nll": 0.4030615291381645,
+     "temperature_bounds": [
+      0.05,
+      100.0
+     ]
+    },
+    "raw_failure_gated": {
+     "brier": {
+      "mean": 0.00779399972703697,
+      "low": 6.854146615446216e-05,
+      "high": 0.023218357939296917
+     },
+     "mcb": {
+      "mean": 0.000131740111652354,
+      "low": 6.854146615446216e-05,
+      "high": 0.0012289861102081985
+     },
+     "dsc": {
+      "mean": 0.029874361478365384,
+      "low": 0.007705420778508772,
+      "high": 0.05859375
+     },
+     "unc": {
+      "mean": 0.03753662109375,
+      "low": 0.00775146484375,
+      "high": 0.072021484375
+     },
+     "accuracy": {
+      "mean": 0.9609375,
+      "low": 0.921875,
+      "high": 0.9921875
+     }
+    },
+    "temperature_scaled": {
+     "brier": {
+      "mean": 0.029132378017853285,
+      "low": 0.022204115034411356,
+      "high": 0.040879498278688454
+     },
+     "mcb": {
+      "mean": 0.02147011840246867,
+      "low": 0.016893098544718727,
+      "high": 0.02544798540195017
+     },
+     "dsc": {
+      "mean": 0.029874361478365384,
+      "low": 0.007705420778508772,
+      "high": 0.05859375
+     },
+     "unc": {
+      "mean": 0.03753662109375,
+      "low": 0.00775146484375,
+      "high": 0.072021484375
+     },
+     "accuracy": {
+      "mean": 0.9609375,
+      "low": 0.921875,
+      "high": 0.9921875
+     }
+    },
+    "development_source": {
+     "path": "runs/sat/qwen/eval/grpo/step_0000400/validation.scored.jsonl",
+     "sha256": "c666c2060b07ff788222717d77e7e65e15c5765283bf18219bc202ef77117531"
+    },
+    "test_source": {
+     "path": "runs/sat/qwen/eval/grpo/step_0000400/test.scored.jsonl",
+     "sha256": "59173370a6cbc7c73b901eea2ab989e8339de6cdc2008978130cd8074685194f"
+    },
+    "same_answers_as_empirical_modal": 125
+   }
+  },
+  {
+   "key": "sat_qwen_SFT",
+   "task": "sat",
+   "backbone": "qwen",
+   "method": "SFT",
+   "n": 128,
+   "K": 8,
+   "failures": 61,
+   "empirical_modal_answer": {
+    "brier": {
+     "mean": 0.02978515625,
+     "low": 0.016357421875,
+     "high": 0.0474853515625
+    },
+    "mcb": {
+     "mean": 0.019368489583333332,
+     "low": 0.01215398879278274,
+     "high": 0.03361104329427082
+    },
+    "dsc": {
+     "mean": 0.027119954427083332,
+     "low": 0.00384521484375,
+     "high": 0.06536865234375
+    },
+    "unc": {
+     "mean": 0.03753662109375,
+     "low": 0.00775146484375,
+     "high": 0.072021484375
+    },
+    "accuracy": {
+     "mean": 0.9609375,
+     "low": 0.921875,
+     "high": 0.9921875
+    }
+   },
+   "sample_source": {
+    "path": "records/calibration/brier/sat_qwen_SFT/k8.scored.jsonl",
+    "sha256": "c570672dfffdfc72b6763fa336ab934f6202027159671c9ac035d8774957fa05"
+   },
+   "space_source": {
+    "path": "records/calibration/brier/sat_qwen_SPACE/full.scored.jsonl",
+    "sha256": "1188b259fb3e2ee2ec95f199dcb244e89e2037529f9d493ca0faccecb145271c"
+   },
+   "native_confidence_temperature": {
+    "fit": {
+     "temperature": 3.3283655816100324,
+     "n_dev": 128,
+     "n_valid_dev": 126,
+     "dev_nll": 0.31278159393105265,
+     "temperature_bounds": [
+      0.05,
+      100.0
+     ]
+    },
+    "raw_failure_gated": {
+     "brier": {
+      "mean": 0.007752539203815694,
+      "low": 1.2038651813002808e-06,
+      "high": 0.023254382896681636
+     },
+     "mcb": {
+      "mean": 0.0018931642038156936,
+      "low": 1.2038651813002808e-06,
+      "high": 0.01739352862369119
+     },
+     "dsc": {
+      "mean": 0.009521484375,
+      "low": 0.0,
+      "high": 0.03167724609375
+     },
+     "unc": {
+      "mean": 0.015380859375,
+      "low": 0.0,
+      "high": 0.03753662109375
+     },
+     "accuracy": {
+      "mean": 0.984375,
+      "low": 0.9609375,
+      "high": 1.0
+     }
+    },
+    "temperature_scaled": {
+     "brier": {
+      "mean": 0.01415973369361696,
+      "low": 0.007856663430156868,
+      "high": 0.025960228646476683
+     },
+     "mcb": {
+      "mean": 0.00830035869361696,
+      "low": 0.0074424119769117775,
+      "high": 0.018808925053180735
+     },
+     "dsc": {
+      "mean": 0.009521484375,
+      "low": 0.0,
+      "high": 0.03167724609375
+     },
+     "unc": {
+      "mean": 0.015380859375,
+      "low": 0.0,
+      "high": 0.03753662109375
+     },
+     "accuracy": {
+      "mean": 0.984375,
+      "low": 0.9609375,
+      "high": 1.0
+     }
+    },
+    "development_source": {
+     "path": "runs/sat/qwen/eval/sft/step_0000400/validation.scored.jsonl",
+     "sha256": "8704981513806e116127ccc86af319ecef9cae914c55e2fa9d53a8e2bd2d84b3"
+    },
+    "test_source": {
+     "path": "runs/sat/qwen/eval/sft/step_0000400/test.scored.jsonl",
+     "sha256": "162e5a11b6efd8370622c47dd32fd2ac0d60f7b934d9c7ffa63b7850fef0693a"
+    },
+    "same_answers_as_empirical_modal": 123
+   }
+  },
+  {
+   "key": "superclevr_gemma_SFT",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "method": "SFT",
+   "n": 128,
+   "K": 8,
+   "failures": 251,
+   "empirical_modal_answer": {
+    "brier": {
+     "mean": 0.1646728515625,
+     "low": 0.11613608141823842,
+     "high": 0.21730391365202406
+    },
+    "mcb": {
+     "mean": 0.018562980530753947,
+     "low": 0.010509696119607751,
+     "high": 0.04627394788310429
+    },
+    "dsc": {
+     "mean": 0.09357518756200395,
+     "low": 0.06591554918596626,
+     "high": 0.13149040704441536
+    },
+    "unc": {
+     "mean": 0.23968505859375,
+     "low": 0.21576043152086302,
+     "high": 0.24951557309688582
+    },
+    "accuracy": {
+     "mean": 0.6015625,
+     "low": 0.519992125984252,
+     "high": 0.6850393700787402
+    }
+   },
+   "sample_source": {
+    "path": "records/calibration/brier/superclevr_gemma_SFT/k8.scored.jsonl",
+    "sha256": "6ebbdbf3cb5db8151cb15d482a665711537b006151902e62b4f9918c606576b7"
+   },
+   "space_source": {
+    "path": "records/calibration/brier/superclevr_gemma_SPACE/full.scored.jsonl",
+    "sha256": "aa4fa20728c14c981988e529e5db232cf9efd51cd1c3c183f292ad67caa6e66f"
+   },
+   "native_confidence_temperature": {
+    "fit": {
+     "temperature": 1.4305506996768067,
+     "n_dev": 128,
+     "n_valid_dev": 121,
+     "dev_nll": 0.41539446718491835,
+     "temperature_bounds": [
+      0.05,
+      100.0
+     ]
+    },
+    "raw_failure_gated": {
+     "brier": {
+      "mean": 0.19063385997812834,
+      "low": 0.13534899087963556,
+      "high": 0.25371987905242466
+     },
+     "mcb": {
+      "mean": 0.04786212084769356,
+      "low": 0.02247028416515988,
+      "high": 0.09149215932054462
+     },
+     "dsc": {
+      "mean": 0.09843919836956522,
+      "low": 0.07129936191760874,
+      "high": 0.1316834752973743
+     },
+     "unc": {
+      "mean": 0.2412109375,
+      "low": 0.21681389339582957,
+      "high": 0.24974804736709497
+     },
+     "accuracy": {
+      "mean": 0.59375,
+      "low": 0.5118064457059146,
+      "high": 0.6821705426356589
+     }
+    },
+    "temperature_scaled": {
+     "brier": {
+      "mean": 0.17343453632236616,
+      "low": 0.12770300913507218,
+      "high": 0.22529258104528918
+     },
+     "mcb": {
+      "mean": 0.03066279719193138,
+      "low": 0.014396455653576612,
+      "high": 0.06419215640071743
+     },
+     "dsc": {
+      "mean": 0.09843919836956522,
+      "low": 0.07129936191760874,
+      "high": 0.1316834752973743
+     },
+     "unc": {
+      "mean": 0.2412109375,
+      "low": 0.21681389339582957,
+      "high": 0.24974804736709497
+     },
+     "accuracy": {
+      "mean": 0.59375,
+      "low": 0.5118064457059146,
+      "high": 0.6821705426356589
+     }
+    },
+    "development_source": {
+     "path": "runs/superclevr/gemma/eval/sft/step_0001024/validation.scored.jsonl",
+     "sha256": "8be1f3d134ad3a2949299a911981b02b74bc2ef734dd5968d57e02f2a5f2925d"
+    },
+    "test_source": {
+     "path": "runs/superclevr/gemma/eval/sft/step_0001024/test_big.scored.jsonl",
+     "sha256": "ea36f9112a529df5b4d91d53fa5b76629824fb81f8caf5b3b70e7791b37bc9b1"
+    },
+    "same_answers_as_empirical_modal": 115
+   }
+  },
+  {
+   "key": "superclevr_qwen_GRPO",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "method": "GRPO",
+   "n": 128,
+   "K": 8,
+   "failures": 113,
+   "empirical_modal_answer": {
+    "brier": {
+     "mean": 0.353515625,
+     "low": 0.28427427325581395,
+     "high": 0.42730405233739827
+    },
+    "mcb": {
+     "mean": 0.11929381127450983,
+     "low": 0.07388561106267312,
+     "high": 0.18786219920695377
+    },
+    "dsc": {
+     "mean": 0.012787463618259831,
+     "low": 0.004383107612173005,
+     "high": 0.03079979283845957
+    },
+    "unc": {
+     "mean": 0.24700927734375,
+     "low": 0.23082840236686392,
+     "high": 0.24998497686437113
+    },
+    "accuracy": {
+     "mean": 0.5546875,
+     "low": 0.4687375992063492,
+     "high": 0.6384615384615384
+    }
+   },
+   "sample_source": {
+    "path": "records/calibration/brier/superclevr_qwen_GRPO/k8.scored.jsonl",
+    "sha256": "10235f4da822db1c1863fb9d77dbbe572c11d18a210f6e53485dd1e504adc553"
+   },
+   "space_source": {
+    "path": "records/calibration/brier/superclevr_qwen_SPACE/full.scored.jsonl",
+    "sha256": "eadfe41499debb36504c06874b2b668737271247180b655672c2a2a6e699764e"
+   },
+   "native_confidence_temperature": {
+    "fit": {
+     "temperature": 6.060957996594792,
+     "n_dev": 128,
+     "n_valid_dev": 126,
+     "dev_nll": 0.6242127343517045,
+     "temperature_bounds": [
+      0.05,
+      100.0
+     ]
+    },
+    "raw_failure_gated": {
+     "brier": {
+      "mean": 0.38176951701226075,
+      "low": 0.3041055711556672,
+      "high": 0.46195746723855424
+     },
+     "mcb": {
+      "mean": 0.16265269633294005,
+      "low": 0.1076601779407578,
+      "high": 0.24374188453425372
+     },
+     "dsc": {
+      "mean": 0.0286859136956793,
+      "low": 0.015879773722498106,
+      "high": 0.05266169332373972
+     },
+     "unc": {
+      "mean": 0.247802734375,
+      "low": 0.23215056475501755,
+      "high": 0.24998543208437746
+     },
+     "accuracy": {
+      "mean": 0.546875,
+      "low": 0.4609219990079365,
+      "high": 0.6336017501396387
+     }
+    },
+    "temperature_scaled": {
+     "brier": {
+      "mean": 0.23980689072707406,
+      "low": 0.2094834661152268,
+      "high": 0.2734426240635681
+     },
+     "mcb": {
+      "mean": 0.02069007004775336,
+      "low": 0.010981670464873361,
+      "high": 0.051717807289413095
+     },
+     "dsc": {
+      "mean": 0.0286859136956793,
+      "low": 0.015879773722498106,
+      "high": 0.05266169332373972
+     },
+     "unc": {
+      "mean": 0.247802734375,
+      "low": 0.23215056475501755,
+      "high": 0.24998543208437746
+     },
+     "accuracy": {
+      "mean": 0.546875,
+      "low": 0.4609219990079365,
+      "high": 0.6336017501396387
+     }
+    },
+    "development_source": {
+     "path": "runs/superclevr/qwen/eval/grpo/step_0001024/validation.scored.jsonl",
+     "sha256": "dce96d096e4604b707425f2b0e91ac16463b95407261b12d556f3e41d5e4a271"
+    },
+    "test_source": {
+     "path": "runs/superclevr/qwen/eval/grpo/step_0001024/test_big.scored.jsonl",
+     "sha256": "055ea0c92869413657cf8adbff1f670cc0271415b04200e9c63dbff1c6c9203c"
+    },
+    "same_answers_as_empirical_modal": 122
+   }
+  },
+  {
+   "key": "superclevr_qwen_SFT",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "method": "SFT",
+   "n": 128,
+   "K": 8,
+   "failures": 341,
+   "empirical_modal_answer": {
+    "brier": {
+     "mean": 0.1444091796875,
+     "low": 0.10849077015347587,
+     "high": 0.18400286923476877
+    },
+    "mcb": {
+     "mean": 0.023784722222222235,
+     "low": 0.011618247404507096,
+     "high": 0.05094787170942564
+    },
+    "dsc": {
+     "mean": 0.09421929253472223,
+     "low": 0.06381213239298891,
+     "high": 0.13157066016003371
+    },
+    "unc": {
+     "mean": 0.21484375,
+     "low": 0.179443359375,
+     "high": 0.23833600000000002
+    },
+    "accuracy": {
+     "mean": 0.6875,
+     "low": 0.608,
+     "high": 0.765625
+    }
+   },
+   "sample_source": {
+    "path": "records/calibration/brier/superclevr_qwen_SFT/k8.scored.jsonl",
+    "sha256": "e4c7ab8c4de5e95b0d713fe0d3f8a886a5ac501a7c7e3461e55c6fc716398628"
+   },
+   "space_source": {
+    "path": "records/calibration/brier/superclevr_qwen_SPACE/full.scored.jsonl",
+    "sha256": "eadfe41499debb36504c06874b2b668737271247180b655672c2a2a6e699764e"
+   },
+   "native_confidence_temperature": {
+    "fit": {
+     "temperature": 1.4068122481680854,
+     "n_dev": 128,
+     "n_valid_dev": 120,
+     "dev_nll": 0.2995772642540038,
+     "temperature_bounds": [
+      0.05,
+      100.0
+     ]
+    },
+    "raw_failure_gated": {
+     "brier": {
+      "mean": 0.1677463006320964,
+      "low": 0.11342976988515908,
+      "high": 0.22849542664641426
+     },
+     "mcb": {
+      "mean": 0.03029444488979946,
+      "low": 0.013606731491599938,
+      "high": 0.07168564703614289
+     },
+     "dsc": {
+      "mean": 0.08813408175770307,
+      "low": 0.06232692069486488,
+      "high": 0.12532016504976884
+     },
+     "unc": {
+      "mean": 0.2255859375,
+      "low": 0.19313609467455622,
+      "high": 0.2450603586217449
+     },
+     "accuracy": {
+      "mean": 0.65625,
+      "low": 0.5702823297764228,
+      "high": 0.7384615384615385
+     }
+    },
+    "temperature_scaled": {
+     "brier": {
+      "mean": 0.15417915352027928,
+      "low": 0.1070637496014981,
+      "high": 0.2073264620265718
+     },
+     "mcb": {
+      "mean": 0.016727297777982347,
+      "low": 0.006941521827639892,
+      "high": 0.0504482116869932
+     },
+     "dsc": {
+      "mean": 0.08813408175770307,
+      "low": 0.06232692069486488,
+      "high": 0.12532016504976884
+     },
+     "unc": {
+      "mean": 0.2255859375,
+      "low": 0.19313609467455622,
+      "high": 0.2450603586217449
+     },
+     "accuracy": {
+      "mean": 0.65625,
+      "low": 0.5702823297764228,
+      "high": 0.7384615384615385
+     }
+    },
+    "development_source": {
+     "path": "runs/superclevr/qwen/eval/sft/step_0001024/validation.scored.jsonl",
+     "sha256": "588c0e30177f68c6c9315c80cd298619d871b3569080fc8fb69f701c2d1e7092"
+    },
+    "test_source": {
+     "path": "runs/superclevr/qwen/eval/sft/step_0001024/test_big.scored.jsonl",
+     "sha256": "d7ef710bec53773c2d324b7a34de0620be779cc42209dcee84610bb61bd2a650"
+    },
+    "same_answers_as_empirical_modal": 120
+   }
+  }
+ ],
+ "paired_mcb": [
+  {
+   "key": "clutrr_gemma_GRPO",
+   "contrast": "SPACE Soft minus empirical text MCB",
+   "mean": 0.03466261049180677,
+   "low": -0.0002634101693466225,
+   "high": 0.07868180657587713,
+   "n": 128,
+   "n_groups": 128
+  },
+  {
+   "key": "clutrr_gemma_SFT",
+   "contrast": "SPACE Soft minus empirical text MCB",
+   "mean": 0.0354107378915554,
+   "low": 0.0017686502653964814,
+   "high": 0.08577747599672571,
+   "n": 128,
+   "n_groups": 128
+  },
+  {
+   "key": "clutrr_qwen_GRPO",
+   "contrast": "SPACE Soft minus empirical text MCB",
+   "mean": 0.032496337765536815,
+   "low": 0.0006295445168172674,
+   "high": 0.07577452321469176,
+   "n": 128,
+   "n_groups": 128
+  },
+  {
+   "key": "clutrr_qwen_SFT",
+   "contrast": "SPACE Soft minus empirical text MCB",
+   "mean": 0.026844764186416598,
+   "low": -0.010687423686373074,
+   "high": 0.07682896806932223,
+   "n": 128,
+   "n_groups": 128
+  },
+  {
+   "key": "cub_gemma_SFT",
+   "contrast": "SPACE Soft minus empirical text MCB",
+   "mean": -0.003244006068818847,
+   "low": -0.03444522664503335,
+   "high": 0.033608898376100024,
+   "n": 128,
+   "n_groups": 128
+  },
+  {
+   "key": "cub_qwen_SFT",
+   "contrast": "SPACE Soft minus empirical text MCB",
+   "mean": -0.0031370372750726405,
+   "low": -0.042625906687277657,
+   "high": 0.0346782492783986,
+   "n": 128,
+   "n_groups": 128
+  },
+  {
+   "key": "gsm8k_gemma_GRPO",
+   "contrast": "SPACE Soft minus empirical text MCB",
+   "mean": -0.0033447322662418406,
+   "low": -0.0224831729941201,
+   "high": 0.0005103595811710899,
+   "n": 128,
+   "n_groups": 128
+  },
+  {
+   "key": "gsm8k_gemma_SFT",
+   "contrast": "SPACE Soft minus empirical text MCB",
+   "mean": -0.04329034057122512,
+   "low": -0.08049964070112167,
+   "high": -0.02174629870417498,
+   "n": 128,
+   "n_groups": 128
+  },
+  {
+   "key": "gsm8k_qwen_GRPO",
+   "contrast": "SPACE Soft minus empirical text MCB",
+   "mean": -0.010009122338956566,
+   "low": -0.035979293039362086,
+   "high": -0.00011027692982787186,
+   "n": 128,
+   "n_groups": 128
+  },
+  {
+   "key": "gsm8k_qwen_SFT",
+   "contrast": "SPACE Soft minus empirical text MCB",
+   "mean": -0.021109538558950036,
+   "low": -0.05111081941636027,
+   "high": -0.007471843842124787,
+   "n": 128,
+   "n_groups": 128
+  },
+  {
+   "key": "sat_gemma_GRPO",
+   "contrast": "SPACE Soft minus empirical text MCB",
+   "mean": 0.20244374652302302,
+   "low": 0.11196266849764883,
+   "high": 0.299630511835712,
+   "n": 128,
+   "n_groups": 128
+  },
+  {
+   "key": "sat_gemma_SFT",
+   "contrast": "SPACE Soft minus empirical text MCB",
+   "mean": 0.25898636144603027,
+   "low": 0.170627974475072,
+   "high": 0.35335039411272323,
+   "n": 128,
+   "n_groups": 128
+  },
+  {
+   "key": "sat_qwen_GRPO",
+   "contrast": "SPACE Soft minus empirical text MCB",
+   "mean": 0.26062481630714135,
+   "low": 0.17502514067150302,
+   "high": 0.35590946601340345,
+   "n": 128,
+   "n_groups": 128
+  },
+  {
+   "key": "sat_qwen_SFT",
+   "contrast": "SPACE Soft minus empirical text MCB",
+   "mean": 0.2485941088418636,
+   "low": 0.1647714766245039,
+   "high": 0.34450853963536515,
+   "n": 128,
+   "n_groups": 128
+  },
+  {
+   "key": "superclevr_gemma_SFT",
+   "contrast": "SPACE Soft minus empirical text MCB",
+   "mean": 0.03195364492337996,
+   "low": -0.003593217687903664,
+   "high": 0.07338423914382841,
+   "n": 128,
+   "n_groups": 120
+  },
+  {
+   "key": "superclevr_qwen_GRPO",
+   "contrast": "SPACE Soft minus empirical text MCB",
+   "mean": -0.07973598256450659,
+   "low": -0.1477281438248895,
+   "high": -0.014350779495557298,
+   "n": 128,
+   "n_groups": 120
+  },
+  {
+   "key": "superclevr_qwen_SFT",
+   "contrast": "SPACE Soft minus empirical text MCB",
+   "mean": 0.015773106487781005,
+   "low": -0.013342809361761495,
+   "high": 0.052445771640172355,
+   "n": 128,
+   "n_groups": 120
+  }
+ ],
+ "missing": [
+  {
+   "key": "superclevr_gemma_GRPO",
+   "reason": "K=8 scored sample absent"
+  }
+ ]
+}

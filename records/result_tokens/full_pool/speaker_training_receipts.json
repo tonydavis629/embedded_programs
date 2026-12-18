@@ -1,0 +1,388 @@
+{
+ "config": {
+  "timestamp": "20260925_170800",
+  "output_dir": "records/result_tokens/full_pool",
+  "full_pool_summary": "records/result_tokens/spoken_full_pool/summary.json",
+  "speaker_master": "configs/result_tokens/end_to_end.json",
+  "full_pool_results_config": "configs/result_tokens/spoken_full_pool_results.json",
+  "perplexity_results_config": "configs/result_tokens/perplexity_results.json",
+  "domain_config": "configs/figures/domains.json",
+  "figure_template": "configs/figures/spoken_full_pool.json",
+  "pdf_template": "configs/20260925_154556_spoken_full_pool_pdf.json",
+  "original_speakers": {
+   "qwen": "runs/cub/qwen/result_tokens/readback_r2",
+   "gemma": "runs/cub/gemma/result_tokens/readback_r3"
+  },
+  "cub": {
+   "qwen": {
+    "summary": "records/cub/qwen/result_tokens/reader_lora/readback_test/full/summary.json",
+    "selection": "runs/cub/qwen/result_tokens/reader_lora/selection/selection.json",
+    "perplexity": "records/cub/qwen/result_tokens/reader_lora/perplexity/summary.json",
+    "reader_run": "runs/cub/qwen/space/run.json"
+   },
+   "gemma": {
+    "summary": "records/cub/gemma/result_tokens/reader_lora/readback_test/full/summary.json",
+    "selection": "runs/cub/gemma/result_tokens/reader_lora/selection/selection.json",
+    "perplexity": "records/cub/gemma/result_tokens/reader_lora/perplexity/summary.json",
+    "reader_run": "runs/cub/gemma/space/run.json"
+   }
+  },
+  "attention_proposal": {
+   "recommended_qwen_figure": "records/figures/cub_attention_reader_lora/fig_cub_attention.pdf",
+   "caption": "records/result_tokens/full_pool/attention_comparison/recommended_caption.md",
+   "comparison_sheet": "records/result_tokens/full_pool/attention_comparison/comparison_sheet.png",
+   "recommendation": "records/result_tokens/full_pool/attention_recommendation.md"
+  },
+  "config_path": "configs/result_tokens/full_pool_end_to_end.json"
+ },
+ "cells": {
+  "qwen": {
+   "backbone": "qwen",
+   "selection": {
+    "run": "runs/cub/qwen/result_tokens/reader_lora/readback",
+    "validation_adherence": 0.998330550918197,
+    "validation_n": 599,
+    "validation_result_n": 599,
+    "validation_no_token_count": 0,
+    "metric_version": "emitted_result_v2",
+    "validation_artifact": "records/cub/qwen/result_tokens/reader_lora/readback_validation/summary.json",
+    "validation_sha256": "ae326e46f95b9421350f48ba10826e3a68c031e516a4ae04991dcc892106be54",
+    "speaker_sha256": "aeef8f8cbb4e0ffe289810b798a8f3e4b96ad9065ccd3233c35da7e421d27e1c",
+    "frozen_at_utc": "2026-09-25T18:11:35.427809+00:00",
+    "candidates_considered": [
+     {
+      "backbone": "qwen",
+      "seed": 0,
+      "stage": "r1",
+      "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s0_r1.json",
+      "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s0_r1",
+      "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s0_r1_validation.json",
+      "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s0_r1_validation"
+     },
+     {
+      "backbone": "qwen",
+      "seed": 0,
+      "stage": "r2",
+      "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback.json",
+      "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback",
+      "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_validation.json",
+      "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_validation"
+     },
+     {
+      "backbone": "qwen",
+      "seed": 1,
+      "stage": "r1",
+      "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r1.json",
+      "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s1_r1",
+      "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r1_validation.json",
+      "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s1_r1_validation"
+     },
+     {
+      "backbone": "qwen",
+      "seed": 1,
+      "stage": "r2",
+      "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r2.json",
+      "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s1_r2",
+      "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r2_validation.json",
+      "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s1_r2_validation"
+     },
+     {
+      "backbone": "qwen",
+      "seed": 2,
+      "stage": "warm",
+      "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s2_warm.json",
+      "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s2_warm",
+      "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s2_warm_validation.json",
+      "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s2_warm_validation"
+     },
+     {
+      "backbone": "qwen",
+      "seed": 3,
+      "stage": "warm",
+      "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s3_warm.json",
+      "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s3_warm",
+      "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s3_warm_validation.json",
+      "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s3_warm_validation"
+     }
+    ]
+   },
+   "training_summary": {
+    "path": "runs/cub/qwen/result_tokens/reader_lora/readback/summary.json",
+    "sha256": "c442d60fadcab3d7336a286757e1377461d6078be8aa7198223e735a201c79f9"
+   },
+   "config": {
+    "entry": {
+     "name": "cub_qwen_live_epoch40",
+     "task": "cub",
+     "family": "qwen",
+     "base": "models/qwen35_4b",
+     "checkpoint": null,
+     "reader_artifact": {
+      "path": "runs/cub/qwen/space/checkpoints/epoch_040.pt",
+      "sha256": "a5a6b41036409d69e7024ced5be28cd6e0ab62f84d50a0f6a5e7756f32cacdf9"
+     },
+     "task_config": "configs/cub/qwen/train/space.json",
+     "feature_checkpoint": "runs/cub/qwen/space/checkpoints/epoch_040.pt"
+    },
+    "data_config": "configs/shared/language_retention.json",
+    "device": "cuda:0",
+    "cpu_threads": 4,
+    "seed": 0,
+    "task_train_examples": 8192,
+    "task_eval_examples": 128,
+    "task_batch": 8,
+    "task_micro_batch": 4,
+    "language_batch": 2,
+    "bridge_steps": 2048,
+    "bridge_lr": 0.0002,
+    "speaker_lr": 2e-05,
+    "speaker_rank": 16,
+    "speaker_alpha": 32,
+    "threshold": 30.0,
+    "recovery_steps": 200,
+    "max_recovery_rounds": 4,
+    "minimum_recovery_rounds": 0,
+    "log_every": 50,
+    "output_dir": "runs/cub/qwen/result_tokens/reader_lora/readback",
+    "balance_answers": true,
+    "result_replay_fraction": 1.0,
+    "result_replay_smoothing": 0.0,
+    "normalize_result": true,
+    "ambiguous_replay": true,
+    "resume_from": "runs/cub/qwen/result_tokens/reader_lora/readback_s0_r1",
+    "config_path": "configs/cub/qwen/result_tokens/reader_lora/readback.json"
+   },
+   "initialization_summary": null,
+   "new_reader_fit_updates": {
+    "readback": 6144,
+    "mixed": 0
+   },
+   "inherited_speaker_updates": {
+    "readback": 0,
+    "mixed": 0
+   },
+   "cumulative_updates": {
+    "readback": 6144,
+    "mixed": 0
+   },
+   "before_general": {
+    "perplexity": 12.54838881130275,
+    "mean_nll": 2.529592275766672,
+    "total_nll": 53275.742919921875,
+    "scored_tokens": 21061
+   },
+   "final_general_validation": {
+    "perplexity": 12.532506838743785,
+    "mean_nll": 2.5283258158361055,
+    "total_nll": 53249.07000732422,
+    "scored_tokens": 21061
+   },
+   "reader_updates": 0,
+   "pretrained_weight_updates": 0
+  },
+  "gemma": {
+   "backbone": "gemma",
+   "selection": {
+    "run": "runs/cub/gemma/result_tokens/reader_lora/readback",
+    "validation_adherence": 0.996661101836394,
+    "validation_n": 599,
+    "validation_result_n": 599,
+    "validation_no_token_count": 0,
+    "metric_version": "emitted_result_v2",
+    "validation_artifact": "records/cub/gemma/result_tokens/reader_lora/readback_validation/summary.json",
+    "validation_sha256": "d6cccdac974ec44f3c7e9b4b011b42a9a3dc3baddefca514331747cff3ec18bf",
+    "speaker_sha256": "61cf0f3c1864de707f0119347f393bd278da75585c4d60d6cfa0d94aaff8276f",
+    "frozen_at_utc": "2026-09-25T18:40:53.729467+00:00",
+    "candidates_considered": [
+     {
+      "seed": 0,
+      "stage": "r1",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s0_r1",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s0_r1.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s0_r1_validation",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s0_r1_validation.json",
+      "backbone": "gemma",
+      "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s0_r1",
+      "speaker_sha256": "fadd71815d4640f9b4ad5cd72a9e7645b02ea11eea94a84256cd735eb27e257c",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s0_r1_validation/clock.json",
+       "sha256": "b80c2bcb289c65981e5668ccb08411152d9a9f28ab077de52b4def5dd702ccd3"
+      }
+     },
+     {
+      "seed": 0,
+      "stage": "r2",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_validation",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_validation.json",
+      "backbone": "gemma",
+      "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback",
+      "speaker_sha256": "61cf0f3c1864de707f0119347f393bd278da75585c4d60d6cfa0d94aaff8276f",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_validation/clock.json",
+       "sha256": "20f541a5f9bddd5cff14fab81e12624e8c7528e7b0da3fbf4a4f534f79790110"
+      }
+     },
+     {
+      "seed": 1,
+      "stage": "r1",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r1",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r1.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r1_validation",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r1_validation.json",
+      "backbone": "gemma",
+      "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r1",
+      "speaker_sha256": "5090790ccade39fd3a27dfa83c51575adfb80f98c762221d05fe1880512d4df1",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r1_validation/clock.json",
+       "sha256": "97947d7ade089a53e1c065763199fd24f1d602140a78a6da2178e1bd115e95ae"
+      }
+     },
+     {
+      "seed": 1,
+      "stage": "r2",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r2",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r2.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r2_validation",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r2_validation.json",
+      "backbone": "gemma",
+      "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r2",
+      "speaker_sha256": "03f6fae22b165ed5b7aadb4c76502f3edf9791c1d464865f227a94278e99916a",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r2_validation/clock.json",
+       "sha256": "6c494e2b6443388a86293eab72f09db1773771c4c54e06a8a0819e34bc943fb6"
+      }
+     },
+     {
+      "seed": 2,
+      "stage": "r3",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s2_r3",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s2_r3.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s2_r3_validation",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s2_r3_validation.json",
+      "backbone": "gemma",
+      "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s2_r3",
+      "speaker_sha256": "1136e34964dbf7224aaee5e985f1425871c6fc7dfc9c591f1366642d94978975",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s2_r3_validation/clock.json",
+       "sha256": "e2b882fa2c140433e412f828da2c0a09401c1d0ffdf088a60a6b94dfd9f05e9b"
+      }
+     },
+     {
+      "backbone": "gemma",
+      "seed": 3,
+      "stage": "r3",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s3_r3",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r3.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s3_r3_validation",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r3_validation.json",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s3_r3_validation/clock.json",
+       "sha256": "fbbefc521f09e42a4f5e1dd3804b4d6a54177236beaf85d10b67325ad57a99e5"
+      }
+     },
+     {
+      "backbone": "gemma",
+      "seed": 3,
+      "stage": "r4",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r4.json",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s3_r4",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r4_validation.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s3_r4_validation",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s3_r4_validation/clock.json",
+       "sha256": "c3a7cd516ec6b13d1bb612aa2ae8a96144c4e915a77ae1c0bc78ba9b8b439c3e"
+      }
+     },
+     {
+      "backbone": "gemma",
+      "seed": 5,
+      "stage": "r5",
+      "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s5_r5.json",
+      "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s5_r5",
+      "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s5_r5_validation.json",
+      "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s5_r5_validation",
+      "validation_clock": {
+       "path": "records/cub/gemma/result_tokens/reader_lora/readback_s5_r5_validation/clock.json",
+       "sha256": "b8d1f7ebeb70045a16321fbcf9e5a4544a819fe4398011230f57fdfe3b3b2521"
+      }
+     }
+    ]
+   },
+   "training_summary": {
+    "path": "runs/cub/gemma/result_tokens/reader_lora/readback/summary.json",
+    "sha256": "db5e7f705aaf7efeff63250e08faf90d6f55b9e778e94df7034fd5c99c9fa053"
+   },
+   "config": {
+    "entry": {
+     "name": "cub_gemma_live_epoch40",
+     "task": "cub",
+     "family": "gemma",
+     "base": "models/gemma4_e4b_it",
+     "checkpoint": null,
+     "reader_artifact": {
+      "path": "runs/cub/gemma/space/checkpoints/epoch_040.pt",
+      "sha256": "14f89585afb8d1642f8c6b4a0fb0cd06e5e00e4cf0f69f4e26dc1cd29bcd7ca7"
+     },
+     "task_config": "configs/cub/gemma/train/space.json",
+     "feature_checkpoint": "runs/cub/gemma/space/checkpoints/epoch_040.pt"
+    },
+    "data_config": "configs/shared/language_retention.json",
+    "device": "cuda:0",
+    "cpu_threads": 4,
+    "seed": 0,
+    "task_train_examples": 8192,
+    "task_eval_examples": 128,
+    "task_batch": 8,
+    "task_micro_batch": 4,
+    "language_batch": 2,
+    "bridge_steps": 2048,
+    "bridge_lr": 0.0002,
+    "speaker_lr": 2e-05,
+    "speaker_rank": 16,
+    "speaker_alpha": 32,
+    "threshold": 30.0,
+    "recovery_steps": 200,
+    "max_recovery_rounds": 4,
+    "minimum_recovery_rounds": 0,
+    "log_every": 50,
+    "output_dir": "runs/cub/gemma/result_tokens/reader_lora/readback",
+    "balance_answers": true,
+    "result_replay_fraction": 1.0,
+    "result_replay_smoothing": 0.0,
+    "normalize_result": true,
+    "ambiguous_replay": true,
+    "resume_from": "runs/cub/gemma/result_tokens/reader_lora/readback_s0_r1",
+    "config_path": "configs/cub/gemma/result_tokens/reader_lora/readback.json"
+   },
+   "initialization_summary": null,
+   "new_reader_fit_updates": {
+    "readback": 6144,
+    "mixed": 200
+   },
+   "inherited_speaker_updates": {
+    "readback": 0,
+    "mixed": 0
+   },
+   "cumulative_updates": {
+    "readback": 6144,
+    "mixed": 200
+   },
+   "before_general": {
+    "perplexity": 11.494020666185289,
+    "mean_nll": 2.4418269580816094,
+    "total_nll": 50731.396881103516,
+    "scored_tokens": 20776
+   },
+   "final_general_validation": {
+    "perplexity": 11.478540151939361,
+    "mean_nll": 2.440479218340122,
+    "total_nll": 50703.396240234375,
+    "scored_tokens": 20776
+   },
+   "reader_updates": 0,
+   "pretrained_weight_updates": 0
+  }
+ }
+}

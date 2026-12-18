@@ -1,0 +1,30 @@
+{
+ "item": "R6 diagnosis",
+ "device": "cpu",
+ "cpu_threads": 4,
+ "n_boot": 10000,
+ "bootstrap_seed": 0,
+ "sources": [
+  {
+   "family": "qwen",
+   "belief_scores": "runs/clutrr/qwen/length_study/space_dump_factored_reinforce_seed0/test_scores.json",
+   "table_summaries": [
+    "runs/clutrr/qwen/length_study/space_factored_reinforce_seed0/summary.json",
+    "runs/clutrr/qwen/length_study/space_factored_reinforce_seed1/summary.json"
+   ]
+  },
+  {
+   "family": "gemma",
+   "belief_scores": "runs/clutrr/gemma/length_study/grpo_factored_reinforce_seed0/test_scores.json",
+   "table_summaries": [
+    "runs/clutrr/gemma/length_study/grpo_factored_reinforce_seed0/summary.json"
+   ]
+  }
+ ],
+ "output_dir": "records/clutrr/controls/grpo_replay_diagnosis",
+ "result_log": "runs/controls/results.md",
+ "answer_sidecar": {
+  "path": "data/shared/splits/clutrr/test.answers.jsonl",
+  "sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d"
+ }
+}

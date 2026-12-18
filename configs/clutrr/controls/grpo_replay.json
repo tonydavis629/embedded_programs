@@ -1,0 +1,26 @@
+{
+ "item": "R6",
+ "device": "cpu",
+ "cpu_threads": 4,
+ "n_boot": 10000,
+ "bootstrap_seed": 0,
+ "sources": [
+  {
+   "family": "qwen",
+   "belief_scores": "runs/clutrr/qwen/length_study/space_dump_factored_reinforce_seed0/test_scores.json",
+   "table_summaries": [
+    "runs/clutrr/qwen/length_study/space_factored_reinforce_seed0/summary.json",
+    "runs/clutrr/qwen/length_study/space_factored_reinforce_seed1/summary.json"
+   ]
+  },
+  {
+   "family": "gemma",
+   "belief_scores": "runs/clutrr/gemma/length_study/grpo_factored_reinforce_seed0/test_scores.json",
+   "table_summaries": [
+    "runs/clutrr/gemma/length_study/grpo_factored_reinforce_seed0/summary.json"
+   ]
+  }
+ ],
+ "output_dir": "records/clutrr/controls/grpo_replay",
+ "result_log": "runs/controls/results.md"
+}

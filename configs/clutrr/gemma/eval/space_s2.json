@@ -1,0 +1,26 @@
+{
+ "run_dir": "runs/clutrr/gemma/space_s2",
+ "comparison_runs": [
+  "runs/clutrr/gemma/space_s2",
+  "runs/clutrr/gemma/grpo_plain_text",
+  "runs/clutrr/gemma/sft_plain_text"
+ ],
+ "output_dir": "runs/clutrr/gemma/eval/space_s2",
+ "device": "cuda:3",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "inference_profile": {
+  "questions": 64,
+  "batch_sizes": [
+   1,
+   16
+  ],
+  "warmup_questions": 2,
+  "confidence_tolerance": 0.001
+ },
+ "base_identity": {
+  "path": "data/shared/base_identity/gemma.json",
+  "sha256": "913a151e5487a1c4cb2ca01fbc35a4050fb5d5e43114df8471a21f2a24e1a7dd"
+ },
+ "data_presentations": 32768
+}

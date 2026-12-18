@@ -1,0 +1,174 @@
+{
+ "status": "complete",
+ "config": "configs/seeds/aggregation.json",
+ "cell_config": {
+  "task": "gsm8k",
+  "backbone": "qwen",
+  "presentations": 8192,
+  "source_training_config": "configs/gsm8k/qwen/train/space.json",
+  "source_training_sha256": "e835b2bf7254f97ed82d84e9011b31f32bb58de72e63713ede1a6cf350393fa3",
+  "source_evaluation_config": "configs/gsm8k/qwen/eval/space.json",
+  "source_evaluation_sha256": "3ea566781caa984aa34e57d3a5146aa47a1cf0b0a397d8353cd8772218a92b99",
+  "seeds": [
+   {
+    "seed": 0,
+    "evaluation_summary": "runs/gsm8k/qwen/eval/space/summary.json",
+    "original": true
+   },
+   {
+    "seed": 1,
+    "training_config": "configs/gsm8k/qwen/train/space_s1.json",
+    "training_config_sha256": "f37740fdc3b3f4dbd25cc79cc2e55f6e763ddd9155da1bf4690583b03da98f76",
+    "training_dir": "runs/gsm8k/qwen/space_s1",
+    "evaluation_config": "configs/gsm8k/qwen/eval/space_s1.json",
+    "evaluation_summary": "runs/gsm8k/qwen/eval/space_s1/summary.json",
+    "config_changes": {
+     "output_dir": {
+      "original": "runs/gsm8k/qwen/space",
+      "new": "runs/gsm8k/qwen/space_s1"
+     },
+     "seed": {
+      "original": 0,
+      "new": 1
+     },
+     "stop_after_presentations": {
+      "original": null,
+      "new": 8192
+     },
+     "device": {
+      "original": "cuda:0",
+      "new": "cuda:3"
+     }
+    }
+   },
+   {
+    "seed": 2,
+    "training_config": "configs/gsm8k/qwen/train/space_s2.json",
+    "training_config_sha256": "465f01fcb905d90cbea963e5c2e7e3060346a9a20a2a7bba74adc119f3b82751",
+    "training_dir": "runs/gsm8k/qwen/space_s2",
+    "evaluation_config": "configs/gsm8k/qwen/eval/space_s2.json",
+    "evaluation_summary": "runs/gsm8k/qwen/eval/space_s2/summary.json",
+    "config_changes": {
+     "output_dir": {
+      "original": "runs/gsm8k/qwen/space",
+      "new": "runs/gsm8k/qwen/space_s2"
+     },
+     "seed": {
+      "original": 0,
+      "new": 2
+     },
+     "stop_after_presentations": {
+      "original": null,
+      "new": 8192
+     },
+     "device": {
+      "original": "cuda:0",
+      "new": "cuda:3"
+     }
+    }
+   }
+  ],
+  "published_reference": {
+   "path": "records/seeds/20260923_234600_one_pass_results.tex",
+   "sha256": "c7c99a988fe61cfd39f0bcf6e924678e634ed1079c0c2663782e098173dc3235",
+   "source_path": "runs/paper/one_pass_results.tex",
+   "macros": {
+    "ID": {
+     "soft": "onePassGsmQwenSoftIDAcc",
+     "commit": "onePassGsmQwenCommitIDAcc"
+    },
+    "Test": {
+     "soft": "onePassGsmQwenSoftAcc",
+     "commit": "onePassGsmQwenCommitAcc"
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "presentations": 8192,
+   "subset": "ID",
+   "readout": "soft",
+   "n": 128,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.015625,
+    0.03125,
+    0.015625
+   ],
+   "mean": 0.020833333333333332,
+   "std": 0.009021097956087902
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "presentations": 8192,
+   "subset": "ID",
+   "readout": "commit",
+   "n": 128,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.0078125,
+    0.0234375,
+    0.0
+   ],
+   "mean": 0.010416666666666666,
+   "std": 0.011933790872280834
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "presentations": 8192,
+   "subset": "Test",
+   "readout": "soft",
+   "n": 1319,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.024260803639120546,
+    0.03335860500379075,
+    0.01819560272934041
+   ],
+   "mean": 0.025271670457417236,
+   "std": 0.007631877114248927
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "presentations": 8192,
+   "subset": "Test",
+   "readout": "commit",
+   "n": 1319,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.01288855193328279,
+    0.03335860500379075,
+    0.0075815011372251705
+   ],
+   "mean": 0.017942886024766236,
+   "std": 0.013611557249932
+  }
+ ],
+ "verified_at_utc": "2026-09-24T00:30:09.483635+00:00"
+}

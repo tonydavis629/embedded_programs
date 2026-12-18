@@ -1,0 +1,190 @@
+{
+ "qwen": {
+  "SPACE (paper)": {
+   "file": "runs/gsm8k/qwen/eval/space/step_0000512/test.scored.jsonl",
+   "subset": {
+    "correct": 17,
+    "n": 669,
+    "acc": 0.025411061285500747,
+    "low": 0.013452914798206279,
+    "high": 0.03736920777279522
+   },
+   "all": {
+    "correct": 32,
+    "n": 1319,
+    "acc": 0.024260803639120546,
+    "low": 0.01592115238817286,
+    "high": 0.03335860500379075
+   }
+  },
+  "argument SFT (paper)": {
+   "file": "runs/gsm8k/qwen/eval/sft/step_0000512/test.scored.jsonl",
+   "subset": {
+    "correct": 487,
+    "n": 669,
+    "acc": 0.7279521674140508,
+    "low": 0.6935724962630793,
+    "high": 0.7608370702541106
+   },
+   "all": {
+    "correct": 830,
+    "n": 1319,
+    "acc": 0.6292645943896892,
+    "low": 0.6027293404094011,
+    "high": 0.6557998483699773
+   }
+  },
+  "clamp soft": {
+   "file": "runs/gsm8k/qwen/controls/operation_order_clamp/test.scored.jsonl",
+   "status": null,
+   "subset": {
+    "correct": 104,
+    "n": 669,
+    "acc": 0.1554559043348281,
+    "low": 0.12855007473841554,
+    "high": 0.18385650224215247
+   }
+  },
+  "clamp commit": {
+   "file": "runs/gsm8k/qwen/controls/operation_order_clamp/test.scored.jsonl",
+   "status": null,
+   "subset": {
+    "correct": 105,
+    "n": 669,
+    "acc": 0.15695067264573992,
+    "low": 0.13004484304932734,
+    "high": 0.18385650224215247
+   }
+  },
+  "ce soft": {
+   "file": "runs/gsm8k/qwen/controls/operation_order_ce/test.scored.jsonl",
+   "status": null,
+   "subset": {
+    "correct": 23,
+    "n": 669,
+    "acc": 0.0343796711509716,
+    "low": 0.02092675635276532,
+    "high": 0.04932735426008968
+   },
+   "all": {
+    "correct": 34,
+    "n": 1319,
+    "acc": 0.02577710386656558,
+    "low": 0.017437452615617893,
+    "high": 0.034874905231235785
+   }
+  },
+  "ce commit": {
+   "file": "runs/gsm8k/qwen/controls/operation_order_ce/test.scored.jsonl",
+   "status": null,
+   "subset": {
+    "correct": 22,
+    "n": 669,
+    "acc": 0.03288490284005979,
+    "low": 0.02092675635276532,
+    "high": 0.04633781763826607
+   },
+   "all": {
+    "correct": 31,
+    "n": 1319,
+    "acc": 0.02350265352539803,
+    "low": 0.01592115238817286,
+    "high": 0.03184230477634572
+   }
+  }
+ },
+ "gemma": {
+  "SPACE (paper)": {
+   "file": "runs/gsm8k/gemma/eval/space/step_0000512/test.scored.jsonl",
+   "subset": {
+    "correct": 15,
+    "n": 669,
+    "acc": 0.02242152466367713,
+    "low": 0.01195814648729447,
+    "high": 0.0343796711509716
+   },
+   "all": {
+    "correct": 33,
+    "n": 1319,
+    "acc": 0.025018953752843062,
+    "low": 0.017437452615617893,
+    "high": 0.03335860500379075
+   }
+  },
+  "argument SFT (paper)": {
+   "file": "runs/gsm8k/gemma/eval/sft/step_0000512/test.scored.jsonl",
+   "subset": {
+    "correct": 477,
+    "n": 669,
+    "acc": 0.7130044843049327,
+    "low": 0.6771300448430493,
+    "high": 0.7458893871449925
+   },
+   "all": {
+    "correct": 802,
+    "n": 1319,
+    "acc": 0.6080363912054587,
+    "low": 0.5830174374526156,
+    "high": 0.6345716451857468
+   }
+  },
+  "clamp soft": {
+   "file": "runs/gsm8k/gemma/controls/operation_order_clamp/test.scored.jsonl",
+   "status": null,
+   "subset": {
+    "correct": 74,
+    "n": 669,
+    "acc": 0.11061285500747384,
+    "low": 0.08819133034379671,
+    "high": 0.13452914798206278
+   }
+  },
+  "clamp commit": {
+   "file": "runs/gsm8k/gemma/controls/operation_order_clamp/test.scored.jsonl",
+   "status": null,
+   "subset": {
+    "correct": 69,
+    "n": 669,
+    "acc": 0.1031390134529148,
+    "low": 0.08071748878923767,
+    "high": 0.12705530642750373
+   }
+  },
+  "ce soft": {
+   "file": "runs/gsm8k/gemma/controls/operation_order_ce/test.scored.jsonl",
+   "status": null,
+   "subset": {
+    "correct": 22,
+    "n": 669,
+    "acc": 0.03288490284005979,
+    "low": 0.01943198804185351,
+    "high": 0.04783258594917788
+   },
+   "all": {
+    "correct": 34,
+    "n": 1319,
+    "acc": 0.02577710386656558,
+    "low": 0.017437452615617893,
+    "high": 0.034874905231235785
+   }
+  },
+  "ce commit": {
+   "file": "runs/gsm8k/gemma/controls/operation_order_ce/test.scored.jsonl",
+   "status": null,
+   "subset": {
+    "correct": 13,
+    "n": 669,
+    "acc": 0.01943198804185351,
+    "low": 0.008968609865470852,
+    "high": 0.029895366218236172
+   },
+   "all": {
+    "correct": 23,
+    "n": 1319,
+    "acc": 0.017437452615617893,
+    "low": 0.01061410159211524,
+    "high": 0.025018953752843062
+   }
+  }
+ }
+}

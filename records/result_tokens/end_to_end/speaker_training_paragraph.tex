@@ -1,0 +1,40 @@
+% Generated proposal; sources: speaker_training_receipts.json and its training configs.
+\paragraph{Training}
+We freeze each Table~\ref{tab:results} SPACE Soft reader and pretrained backbone,
+training only a learned result bridge and new LoRAs above the read layer.
+CLUTRR on both backbones and GSM8K Qwen continue matching-reader speakers;
+the other fits start fresh. Their inherited fits use 128 response-text updates
+(batch two); CLUTRR Qwen also inherits 512 answer-balanced updates (batch four,
+50\% independently chosen results), and GSM8K Qwen inherits 1,536 independent
+numeric-result updates (batch eight).
+All remaining readback updates use results chosen independently of the prompt,
+with effective batch eight (four for SATBench). Categorical prompts are
+answer-balanced; 50\% of synthetic laws have close competing alternatives,
+increased to 80\% in the final CUB Gemma and both Super-CLEVR continuations.
+The remaining laws are smoothed one-hot codes (exact one-hot in the CUB
+continuations). GSM8K instead uses exact signed numbers encoded by the program's
+numeric features; the final Gemma continuation broadens the sampled exponent range.
+Each Gemma lineage triggers one 200-update recovery block when development
+perplexity exceeds 30, alternating 100 pretraining-text updates with 100 updates
+of its task/result recipe; no Qwen lineage triggers recovery.
+The table gives cumulative readback plus mixed updates, excluding rejected branches.
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Dataset & Qwen & Gemma-E4B \\
+\midrule
+CLUTRR & 2,688 + 0 & 2,176 + 200 \\
+CUB-200 & 6,144 + 0 & 10,240 + 200 \\
+Super-CLEVR & 10,240 + 0 & 8,192 + 200 \\
+GSM8K & 3,712 + 0 & 6,144 + 200 \\
+SATBench & 1,024 + 0 & 1,024 + 200 \\
+\bottomrule
+\end{tabular}
+\end{center}
+We select maximum emitted-result adherence on speaker-validation pools of 512
+examples for CLUTRR and Super-CLEVR, 599 for CUB-200, 446 for GSM8K, and 128 for
+SATBench, retaining the first candidate in a tie. No test score selects a speaker.
+At inference the speaker receives only the compiled program's own same-forward
+result; missing results are handled by the adherence definition below.
+These speaker updates are outside the equal-data budget of the fixed program
+readers. Appendix~\ref{app:result_token} describes the result token itself.

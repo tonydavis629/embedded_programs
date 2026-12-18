@@ -1,0 +1,637 @@
+{
+ "created_utc": "2026-09-23T16:07:02.068421+00:00",
+ "source_matrix_config": "configs/calibration/brier.json",
+ "source_matrix_sha256": "b3db38b33fb622c6294adc88b2195f5f4afb70e3f87d517e4b567765ab78519c",
+ "source_matrix_results": "records/calibration/brier/results.json",
+ "source_128_output": "records/calibration/brier",
+ "output_dir": "records/calibration/corp",
+ "deadline_unix": 1790210004.0,
+ "n_questions": 512,
+ "samples_per_question": 8,
+ "seed": 0,
+ "bootstrap_replicates": 10000,
+ "cpu_threads": 4,
+ "verified_local_base_identities": {
+  "gemma": {
+   "path": "data/shared/base_identity/gemma.json",
+   "sha256": "ebd5c4db03e7fe87c41d0a45f6ff329a99bdf4e49459ea075c7402306073cf5f"
+  },
+  "qwen": {
+   "path": "data/shared/base_identity/qwen.json",
+   "sha256": "547ca9bf806462dee28e3046862290d22421d30addec091650af1e7aacf73a6e"
+  }
+ },
+ "jobs": [
+  {
+   "key": "superclevr_gemma_SFT",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "method": "SFT",
+   "source_summary": "runs/superclevr/gemma/eval/sft/summary.json",
+   "training_config": {
+    "task": "superclevr",
+    "method": "SFT",
+    "phase": "final",
+    "backbone": "gemma",
+    "seed": 0,
+    "device": "cuda:1",
+    "supervision": {
+     "answers": false,
+     "program": "direct",
+     "program_sources": [
+      "Frozen training reference programs and geometrically matched part labels in data/superclevr/fresh_arguments/manifest.json"
+     ],
+     "inherited": []
+    },
+    "manifest": "data/superclevr/fresh_arguments/manifest.json",
+    "public_grammar": "data/superclevr/public_grammar/manifest.json",
+    "input_audit": "data/superclevr/frozen_inputs/input_audit.json",
+    "output_dir": "runs/superclevr/gemma/sft",
+    "cap_seconds": 345600,
+    "learning_rate": 0.0001,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "image_scale": 2,
+    "gradient_checkpointing": true,
+    "protocol_version": "superclevr_multimodal_text_public_grammar_v2",
+    "base_identity": {
+     "path": "data/shared/base_identity/gemma.json",
+     "sha256": "cacf3ceb1cba66cb5929d80dd237441b9809f052f3ab9d1c466797d554fd7419"
+    },
+    "max_steps": 1024,
+    "batch_size": 8,
+    "micro_batch": 1,
+    "eval_batch": 8,
+    "validation_limit": 128,
+    "data_marks": [
+     512,
+     1024,
+     2048,
+     4096,
+     8192
+    ],
+    "evaluate_final": false,
+    "upstream_seconds": 0,
+    "accounting_note": "This pilot records only its own load/train/evaluation work. Shared preprocessing has already run and is reported separately; each final standalone system must charge its full required construction cost.",
+    "standalone_upstream_seconds_for_final": 22378.300459533,
+    "max_new": 1024,
+    "gen_batch": 16,
+    "G": 8,
+    "temperature": 1.0,
+    "w_kl": 0.01,
+    "equal_data_target": 8192,
+    "time_schedule": false,
+    "checkpoint_selection": "Exact 8192 question presentations, seed zero, no test or development checkpoint selection.",
+    "equal_data_design": "All three methods will train for 8192 presentations from the same seeded stream of the 64000-question restricted pool. This is a data-efficiency regime, not a full pass through the pool. Horizon fixed from availability and throughput before final test evaluation; no score-based choice.",
+    "native_tool": {
+     "mode": "call",
+     "max_new": 1024
+    },
+    "clock_marks": [
+     1417.6218865108676
+    ],
+    "native_rerun": {
+     "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count",
+     "overrides": {
+      "backbone": "gemma"
+     }
+    },
+    "stop_after_presentations": 8192,
+    "config_path": "configs/superclevr/gemma/train/sft.json",
+    "resume": false
+   },
+   "checkpoint": {
+    "step": 1024,
+    "examples": 8192,
+    "path": "runs/superclevr/gemma/sft/checkpoints/step_0001024"
+   },
+   "weights_sha256": "4ce61ccf12a903309289bd7fb53f9dae6b2a5905c6a10ca8a8deab0fffafd4e2",
+   "inputs": {
+    "path": "records/calibration/corp/superclevr_gemma_SFT/inputs.jsonl",
+    "sha256": "86f43eb76371cdb3a6ce1ca6fdf40e60adc35d727e6da6c97f471fb0975bdabc"
+   },
+   "answers": "data/shared/splits/superclevr/test_big.answers.jsonl",
+   "split": "test_big",
+   "generation_batch": 8,
+   "output_dir": "records/calibration/corp/superclevr_gemma_SFT"
+  },
+  {
+   "key": "superclevr_qwen_SFT",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "method": "SFT",
+   "source_summary": "runs/superclevr/qwen/eval/sft/summary.json",
+   "training_config": {
+    "task": "superclevr",
+    "method": "SFT",
+    "phase": "final",
+    "backbone": "qwen",
+    "seed": 0,
+    "device": "cuda:2",
+    "supervision": {
+     "answers": false,
+     "program": "direct",
+     "program_sources": [
+      "Frozen training reference programs and geometrically matched part labels in data/superclevr/fresh_arguments/manifest.json"
+     ],
+     "inherited": []
+    },
+    "manifest": "data/superclevr/fresh_arguments/manifest.json",
+    "public_grammar": "data/superclevr/public_grammar/manifest.json",
+    "input_audit": "data/superclevr/frozen_inputs/input_audit.json",
+    "output_dir": "runs/superclevr/qwen/sft",
+    "cap_seconds": 345600,
+    "learning_rate": 0.0001,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "image_scale": 2,
+    "gradient_checkpointing": true,
+    "protocol_version": "superclevr_multimodal_text_public_grammar_v2",
+    "base_identity": {
+     "path": "data/shared/base_identity/qwen.json",
+     "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+    },
+    "max_steps": 1024,
+    "batch_size": 8,
+    "micro_batch": 1,
+    "eval_batch": 8,
+    "validation_limit": 128,
+    "data_marks": [
+     512,
+     1024,
+     2048,
+     4096,
+     8192
+    ],
+    "evaluate_final": false,
+    "upstream_seconds": 0,
+    "accounting_note": "This pilot records only its own load/train/evaluation work. Shared preprocessing has already run and is reported separately; each final standalone system must charge its full required construction cost.",
+    "standalone_upstream_seconds_for_final": 22378.300459533,
+    "max_new": 1024,
+    "gen_batch": 16,
+    "G": 8,
+    "temperature": 1.0,
+    "w_kl": 0.01,
+    "equal_data_target": 8192,
+    "time_schedule": false,
+    "checkpoint_selection": "Exact 8192 question presentations, seed zero, no test or development checkpoint selection.",
+    "equal_data_design": "All three methods will train for 8192 presentations from the same seeded stream of the 64000-question restricted pool. This is a data-efficiency regime, not a full pass through the pool. Horizon fixed from availability and throughput before final test evaluation; no score-based choice.",
+    "native_tool": {
+     "mode": "call",
+     "max_new": 1024
+    },
+    "clock_marks": [
+     1789.8345322115347
+    ],
+    "native_rerun": {
+     "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count"
+    },
+    "stop_after_presentations": 8192,
+    "config_path": "configs/superclevr/qwen/train/sft.json",
+    "resume": false
+   },
+   "checkpoint": {
+    "step": 1024,
+    "path": "runs/superclevr/qwen/sft/checkpoints/step_0001024",
+    "seconds": 8049.152964308858,
+    "examples": 8192,
+    "marks": [
+     "data_8192",
+     "pilot_final"
+    ]
+   },
+   "weights_sha256": "93e5c50d0bdb5d719393d2b6e9db1c5cc0ff13d42346d8f8fc793387fe574a7d",
+   "inputs": {
+    "path": "records/calibration/corp/superclevr_qwen_SFT/inputs.jsonl",
+    "sha256": "86f43eb76371cdb3a6ce1ca6fdf40e60adc35d727e6da6c97f471fb0975bdabc"
+   },
+   "answers": "data/shared/splits/superclevr/test_big.answers.jsonl",
+   "split": "test_big",
+   "generation_batch": 16,
+   "output_dir": "records/calibration/corp/superclevr_qwen_SFT"
+  },
+  {
+   "key": "superclevr_qwen_GRPO",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "method": "GRPO",
+   "source_summary": "runs/superclevr/qwen/eval/grpo/summary.json",
+   "training_config": {
+    "task": "superclevr",
+    "method": "GRPO",
+    "phase": "final",
+    "backbone": "qwen",
+    "seed": 0,
+    "device": "cuda:0",
+    "supervision": {
+     "answers": true,
+     "program": "none",
+     "program_sources": [],
+     "inherited": []
+    },
+    "manifest": "data/superclevr/fresh_arguments/manifest.json",
+    "public_grammar": "data/superclevr/public_grammar/manifest.json",
+    "input_audit": "data/superclevr/frozen_inputs/input_audit.json",
+    "output_dir": "runs/superclevr/qwen/grpo",
+    "cap_seconds": 345600,
+    "learning_rate": 1e-05,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "image_scale": 2,
+    "gradient_checkpointing": true,
+    "protocol_version": "superclevr_multimodal_text_public_grammar_v2",
+    "base_identity": {
+     "path": "data/shared/base_identity/qwen.json",
+     "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+    },
+    "max_steps": 1024,
+    "batch_size": 8,
+    "micro_batch": 1,
+    "eval_batch": 8,
+    "validation_limit": 128,
+    "data_marks": [
+     512,
+     1024,
+     2048,
+     4096,
+     8192
+    ],
+    "evaluate_final": false,
+    "upstream_seconds": 0,
+    "accounting_note": "This pilot records only its own load/train/evaluation work. Shared preprocessing has already run and is reported separately; each final standalone system must charge its full required construction cost.",
+    "standalone_upstream_seconds_for_final": 22378.300459533,
+    "max_new": 1024,
+    "gen_batch": 16,
+    "G": 8,
+    "temperature": 1.0,
+    "w_kl": 0.01,
+    "equal_data_target": 8192,
+    "time_schedule": false,
+    "checkpoint_selection": "Exact data_8192 checkpoint, independent of development/test accuracy.",
+    "native_tool": {
+     "mode": "call",
+     "max_new": 1024
+    },
+    "clock_marks": [
+     1789.8345322115347
+    ],
+    "native_rerun": {
+     "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count"
+    },
+    "stop_after_presentations": 8192,
+    "config_path": "configs/superclevr/qwen/train/grpo.json",
+    "resume": false
+   },
+   "checkpoint": {
+    "step": 1024,
+    "path": "runs/superclevr/qwen/grpo/checkpoints/step_0001024",
+    "seconds": 103158.991850717,
+    "examples": 8192,
+    "marks": [
+     "data_8192",
+     "pilot_final"
+    ]
+   },
+   "weights_sha256": "6d3df3896ca8411a16d0a6868abe58d6377f529d72b98ee090589664f64b1dfe",
+   "inputs": {
+    "path": "records/calibration/corp/superclevr_qwen_GRPO/inputs.jsonl",
+    "sha256": "86f43eb76371cdb3a6ce1ca6fdf40e60adc35d727e6da6c97f471fb0975bdabc"
+   },
+   "answers": "data/shared/splits/superclevr/test_big.answers.jsonl",
+   "split": "test_big",
+   "generation_batch": 16,
+   "output_dir": "records/calibration/corp/superclevr_qwen_GRPO"
+  },
+  {
+   "key": "clutrr_gemma_SFT",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "method": "SFT",
+   "source_summary": "runs/clutrr/gemma/eval/sft/summary.json",
+   "training_config": {
+    "task": "clutrr",
+    "method": "SFT",
+    "phase": "final",
+    "backbone": "gemma",
+    "device": "cuda:0",
+    "seed": 0,
+    "supervision": {
+     "answers": false,
+     "program": "direct",
+     "program_sources": [
+      "CLUTRR train edge_types; train.arguments_relations.jsonl"
+     ],
+     "inherited": []
+    },
+    "manifest": "data/shared/splits/clutrr/manifest_relations.json",
+    "output_dir": "runs/clutrr/gemma/sft",
+    "cap_seconds": 21600,
+    "batch_size": 16,
+    "micro_batch": 16,
+    "gen_batch": 16,
+    "max_new": 128,
+    "eval_batch": 16,
+    "validation_limit": 128,
+    "data_marks": [
+     512,
+     1024,
+     2048,
+     4096,
+     8192,
+     16384,
+     32768
+    ],
+    "evaluate_final": true,
+    "learning_rate": 0.0001,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "cpu_threads": 4,
+    "protocol_version": "clutrr_shared_pool_v3",
+    "time_schedule": true,
+    "warmup_fraction": 0.02,
+    "step_reserve_seconds": 5,
+    "max_gradient_tokens": 4096,
+    "upstream_seconds": 0,
+    "base_identity": {
+     "path": "data/shared/base_identity/gemma.json",
+     "sha256": "913a151e5487a1c4cb2ca01fbc35a4050fb5d5e43114df8471a21f2a24e1a7dd"
+    },
+    "native_tool": {
+     "mode": "call",
+     "max_new": 128
+    },
+    "clock_marks": [
+     625.0164569858462
+    ],
+    "native_rerun": {
+     "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count"
+    },
+    "stop_after_presentations": 32768,
+    "config_path": "configs/clutrr/gemma/train/sft.json",
+    "resume": false
+   },
+   "checkpoint": {
+    "step": 2048,
+    "path": "runs/clutrr/gemma/sft/checkpoints/step_0002048",
+    "seconds": 1759.0682114325464,
+    "examples": 32768,
+    "marks": [
+     "data_32768",
+     "pilot_final"
+    ]
+   },
+   "weights_sha256": "24d8beecee77d40259e6380079cb3ead586139997239e0bfdf3fa1c2d81ee8dd",
+   "inputs": {
+    "path": "records/calibration/corp/clutrr_gemma_SFT/inputs.jsonl",
+    "sha256": "f96fdfde6e85f367027275b00c1b9ba6773712b93e6e6806ff23a76a8f57b31a"
+   },
+   "answers": "data/shared/splits/clutrr/test.answers.jsonl",
+   "split": "test",
+   "generation_batch": 128,
+   "output_dir": "records/calibration/corp/clutrr_gemma_SFT"
+  },
+  {
+   "key": "clutrr_gemma_GRPO",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "method": "GRPO",
+   "source_summary": "runs/clutrr/gemma/eval/grpo/summary.json",
+   "training_config": {
+    "task": "clutrr",
+    "method": "GRPO",
+    "phase": "final",
+    "backbone": "gemma",
+    "device": "cuda:0",
+    "seed": 0,
+    "supervision": {
+     "answers": true,
+     "program": "none",
+     "program_sources": [],
+     "inherited": []
+    },
+    "manifest": "data/shared/splits/clutrr/manifest_relations.json",
+    "output_dir": "runs/clutrr/gemma/grpo",
+    "cap_seconds": 43200,
+    "learning_rate": 1e-05,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "protocol_version": "clutrr_shared_pool_v3",
+    "batch_size": 8,
+    "micro_batch": 16,
+    "G": 8,
+    "temperature": 1.0,
+    "w_kl": 0.01,
+    "eval_batch": 16,
+    "validation_limit": 128,
+    "data_marks": [
+     512,
+     1024,
+     2048,
+     4096,
+     8192,
+     16384,
+     32768
+    ],
+    "evaluate_final": true,
+    "max_new": 128,
+    "gen_batch": 64,
+    "max_gradient_tokens": 4096,
+    "time_schedule": true,
+    "warmup_fraction": 0.01,
+    "step_reserve_seconds": 20,
+    "upstream_seconds": 0,
+    "cpu_threads": 4,
+    "native_tool": {
+     "mode": "call",
+     "max_new": 128
+    },
+    "clock_marks": [
+     625.0164569858462
+    ],
+    "base_identity": null,
+    "native_rerun": {
+     "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count",
+     "overrides": {
+      "cap_seconds": 43200,
+      "warmup_fraction": 0.01
+     }
+    },
+    "stop_after_presentations": 32768,
+    "config_path": "configs/clutrr/gemma/train/grpo.json",
+    "resume": false
+   },
+   "checkpoint": {
+    "step": 4096,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0004096",
+    "seconds": 31283.82639851421,
+    "examples": 32768,
+    "marks": [
+     "data_32768",
+     "pilot_final"
+    ]
+   },
+   "weights_sha256": "a232504c6c6b646cb342db77e05375939f2f1723ec6c9cf2c3c2fa6138a2e6f4",
+   "inputs": {
+    "path": "records/calibration/corp/clutrr_gemma_GRPO/inputs.jsonl",
+    "sha256": "f96fdfde6e85f367027275b00c1b9ba6773712b93e6e6806ff23a76a8f57b31a"
+   },
+   "answers": "data/shared/splits/clutrr/test.answers.jsonl",
+   "split": "test",
+   "generation_batch": 128,
+   "output_dir": "records/calibration/corp/clutrr_gemma_GRPO"
+  },
+  {
+   "key": "clutrr_qwen_GRPO",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "method": "GRPO",
+   "source_summary": "runs/clutrr/qwen/eval/grpo/summary.json",
+   "training_config": {
+    "task": "clutrr",
+    "method": "GRPO",
+    "phase": "final",
+    "backbone": "qwen",
+    "device": "cuda:0",
+    "seed": 0,
+    "supervision": {
+     "answers": true,
+     "program": "none",
+     "program_sources": [],
+     "inherited": []
+    },
+    "manifest": "data/shared/splits/clutrr/manifest_relations.json",
+    "output_dir": "runs/clutrr/qwen/grpo",
+    "cap_seconds": 43200,
+    "learning_rate": 1e-05,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "protocol_version": "clutrr_shared_pool_v3",
+    "batch_size": 8,
+    "micro_batch": 16,
+    "G": 8,
+    "temperature": 1.0,
+    "w_kl": 0.01,
+    "eval_batch": 16,
+    "validation_limit": 128,
+    "data_marks": [
+     512,
+     1024,
+     2048,
+     4096,
+     8192,
+     16384,
+     32768
+    ],
+    "evaluate_final": true,
+    "max_new": 128,
+    "gen_batch": 64,
+    "time_schedule": true,
+    "warmup_fraction": 0.01,
+    "step_reserve_seconds": 20,
+    "upstream_seconds": 77.89473109785467,
+    "cpu_threads": 4,
+    "max_gradient_tokens": 4096,
+    "native_tool": {
+     "mode": "call",
+     "max_new": 128
+    },
+    "clock_marks": [
+     556.1219025999308
+    ],
+    "base_identity": null,
+    "native_rerun": {
+     "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count",
+     "overrides": {
+      "cap_seconds": 43200,
+      "warmup_fraction": 0.01
+     }
+    },
+    "stop_after_presentations": 32768,
+    "config_path": "configs/clutrr/qwen/train/grpo.json",
+    "resume": false
+   },
+   "checkpoint": {
+    "step": 4096,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0004096",
+    "seconds": 35800.436948959716,
+    "examples": 32768,
+    "marks": [
+     "data_32768",
+     "pilot_final"
+    ]
+   },
+   "weights_sha256": "895435a67d8358402701d1a8505dfeb3415260c396609ccb71547b2bf1c51a68",
+   "inputs": {
+    "path": "records/calibration/corp/clutrr_qwen_GRPO/inputs.jsonl",
+    "sha256": "f96fdfde6e85f367027275b00c1b9ba6773712b93e6e6806ff23a76a8f57b31a"
+   },
+   "answers": "data/shared/splits/clutrr/test.answers.jsonl",
+   "split": "test",
+   "generation_batch": 128,
+   "output_dir": "records/calibration/corp/clutrr_qwen_GRPO"
+  }
+ ],
+ "curve_jobs": [],
+ "supplementary_jobs": [],
+ "job_priority": [
+  "superclevr_gemma_SFT",
+  "superclevr_qwen_SFT",
+  "superclevr_qwen_GRPO",
+  "clutrr_gemma_SFT",
+  "clutrr_gemma_GRPO",
+  "clutrr_qwen_GRPO"
+ ],
+ "generation_batches": {
+  "superclevr_gemma_SFT": 16,
+  "superclevr_qwen_SFT": 16,
+  "superclevr_qwen_GRPO": 16,
+  "clutrr_gemma_SFT": 128,
+  "clutrr_gemma_GRPO": 128,
+  "clutrr_qwen_GRPO": 128
+ },
+ "selection": {
+  "clutrr": {
+   "eligible": 826,
+   "split": "test",
+   "inputs_512": {
+    "path": "records/calibration/corp/clutrr.inputs.jsonl",
+    "sha256": "f96fdfde6e85f367027275b00c1b9ba6773712b93e6e6806ff23a76a8f57b31a"
+   },
+   "inputs_128": {
+    "path": "records/calibration/brier/inputs/clutrr.jsonl",
+    "sha256": "41ec7dea7bbedcb05d581a07fb6ad221ce8a22b594f097b9d8f27023570e5b27"
+   },
+   "selection": "digest([0, public_id]) order"
+  },
+  "superclevr": {
+   "eligible": 10355,
+   "split": "test_big",
+   "inputs_512": {
+    "path": "records/calibration/corp/superclevr.inputs.jsonl",
+    "sha256": "86f43eb76371cdb3a6ce1ca6fdf40e60adc35d727e6da6c97f471fb0975bdabc"
+   },
+   "inputs_128": {
+    "path": "records/calibration/brier/inputs/superclevr.jsonl",
+    "sha256": "1096fa5f5256482145957409faa9710b3fa7946c8bb5729dd5eabd08d6ffb3da"
+   },
+   "selection": "digest([0, public_id]) order"
+  }
+ },
+ "requested_job_keys": [
+  "clutrr_qwen_GRPO",
+  "clutrr_gemma_SFT",
+  "clutrr_gemma_GRPO",
+  "superclevr_qwen_SFT",
+  "superclevr_qwen_GRPO",
+  "superclevr_gemma_SFT"
+ ],
+ "estimated_incremental_gpu_hours": {
+  "superclevr_gemma_SFT": 7.647790728559096,
+  "superclevr_qwen_SFT": 4.28920259979864,
+  "superclevr_qwen_GRPO": 1.3255623754362265,
+  "clutrr_gemma_SFT": 0.10869507095466058,
+  "clutrr_gemma_GRPO": 0.10779092096413176,
+  "clutrr_qwen_GRPO": 0.050528544404854374
+ },
+ "reuse": "The original 128 per-question draws and saved RNG are copied, never modified; 384 new questions are appended."
+}

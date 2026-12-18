@@ -1,0 +1,59 @@
+{
+ "device": "cuda:0",
+ "cpu_threads": 4,
+ "vlm": "models/gemma4_e2b_it",
+ "database_root": "data/raw/cub_200/CUB_200_2011",
+ "table1_checkpoint": {
+  "path": "models/cub_reader/cub15_loglik_exact_L18_e2b.pt",
+  "sha256": "5561ba3a4e796424678b7447019033142eeb9fa8f353c8d7c00ace6ce42e5f48"
+ },
+ "rule": "loglik",
+ "n_birds": 2,
+ "sigma": 1.0,
+ "n_perm": 200,
+ "batch": 192,
+ "arms": [
+  {
+   "name": "untrained",
+   "checkpoint": null
+  },
+  {
+   "name": "exact",
+   "checkpoint": {
+    "path": "models/cub_reader/cub15_loglik_exact_L18_e2b.pt",
+    "sha256": "5561ba3a4e796424678b7447019033142eeb9fa8f353c8d7c00ace6ce42e5f48"
+   }
+  },
+  {
+   "name": "mean_match",
+   "rule": "tool",
+   "checkpoint": {
+    "path": "models/cub_reader/cub15_tool_exact_L18_e2b.pt",
+    "sha256": "1298db25a64f77423d0d70b71da3e240b4972491e847001941065721b123723b"
+   }
+  }
+ ],
+ "maps_png": "records/figures/cub_attention/fig_cub_attention_maps.png",
+ "image_ids": [
+  10131,
+  11729
+ ],
+ "rendering": {
+  "upsampling": "uint8 PIL bilinear",
+  "smoothing": null,
+  "normalization": "positive contrast / per-panel p99.5",
+  "alpha": "up ** 1.35",
+  "colormap": "inferno",
+  "grey": 0.72,
+  "crop": "none; full native aspect",
+  "dpi": 200
+ },
+ "coordinate_convention": "token centers: x/W*grid_width - 0.5",
+ "output_dir": "records/figures/cub_attention",
+ "legacy_cache": {
+  "path": "data/cub/cache_test_L18_e2b.pt",
+  "sha256": "efb7d64d5f7ceae63560b46dbeff7e3ad8341f18b59df1b546e566b67f19b992"
+ },
+ "display_arm": "mean_match",
+ "cross_image_pairing": "whole-grid cyclic shift; singleton grids excluded"
+}

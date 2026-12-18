@@ -1,0 +1,74 @@
+{
+ "step": 1024,
+ "active_operation": null,
+ "evaluation_seconds": 17.073783235624433,
+ "checkpoint_seconds": 3.5007521025836468,
+ "checkpoints": [
+  {
+   "step": 0,
+   "path": "runs/superclevr/gemma/controls/adapter_grpo_s1/checkpoints/step_0000000",
+   "seconds": 22.173162080347538,
+   "examples": 0,
+   "marks": [
+    "initial"
+   ]
+  },
+  {
+   "step": 64,
+   "path": "runs/superclevr/gemma/controls/adapter_grpo_s1/checkpoints/step_0000064",
+   "seconds": 49.33022608794272,
+   "examples": 512,
+   "marks": [
+    "data_512"
+   ]
+  },
+  {
+   "step": 128,
+   "path": "runs/superclevr/gemma/controls/adapter_grpo_s1/checkpoints/step_0000128",
+   "seconds": 74.53022479824722,
+   "examples": 1024,
+   "marks": [
+    "data_1024"
+   ]
+  },
+  {
+   "step": 256,
+   "path": "runs/superclevr/gemma/controls/adapter_grpo_s1/checkpoints/step_0000256",
+   "seconds": 124.41473536007106,
+   "examples": 2048,
+   "marks": [
+    "data_2048"
+   ]
+  },
+  {
+   "step": 512,
+   "path": "runs/superclevr/gemma/controls/adapter_grpo_s1/checkpoints/step_0000512",
+   "seconds": 221.86284471303225,
+   "examples": 4096,
+   "marks": [
+    "data_4096"
+   ]
+  },
+  {
+   "step": 1024,
+   "path": "runs/superclevr/gemma/controls/adapter_grpo_s1/checkpoints/step_0001024",
+   "seconds": 422.77026586048305,
+   "examples": 8192,
+   "marks": [
+    "data_8192",
+    "pilot_final"
+   ]
+  }
+ ],
+ "selection": [
+  {
+   "mark": "pilot_final",
+   "path": "runs/superclevr/gemma/controls/adapter_grpo_s1/checkpoints/step_0001024",
+   "step": 1024,
+   "seconds": 422.77026586048305,
+   "validation_acc": 0.6796875
+  }
+ ],
+ "max_step_seconds": 1.0,
+ "operation_started_at": null
+}

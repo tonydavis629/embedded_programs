@@ -1,0 +1,1238 @@
+{
+ "20260914_195810_paper_clutrr_space_no_program_qwen_s0": {
+  "step": 2048,
+  "train": {
+   "edge_entropy_weight": 0.0,
+   "belief_floor": 0.0
+  },
+  "test_floor": {
+   "0.0": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.8423423423423423,
+      "commit": 0.7567567567567568,
+      "legal_map": 0.8198198198198198,
+      "max_law": 0.8243243243243243
+     },
+     "brier": {
+      "soft": 0.26715253591976373,
+      "commit": 0.32882882882882886,
+      "legal_map": 0.36036036036036034,
+      "max_law": 0.27265408958281057
+     },
+     "soft_ne_legal_map": 10,
+     "soft_right_there": 7,
+     "legal_map_right_there": 2,
+     "median_top_prob": 0.9993467926979065,
+     "share_top_below_0p9": 0.09929078014184398
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.7796610169491526,
+      "commit": 0.5980629539951574,
+      "legal_map": 0.7832929782082324,
+      "max_law": 0.7832929782082324
+     },
+     "brier": {
+      "soft": 0.39002180034494405,
+      "commit": 0.49515738498789347,
+      "legal_map": 0.43341404358353514,
+      "max_law": 0.3909143586196958
+     },
+     "soft_ne_legal_map": 29,
+     "soft_right_there": 7,
+     "legal_map_right_there": 10,
+     "median_top_prob": 0.9997751414775848,
+     "share_top_below_0p9": 0.045079260237780715
+    }
+   },
+   "0.05": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.8333333333333334,
+      "commit": 0.7567567567567568,
+      "legal_map": 0.8198198198198198,
+      "max_law": 0.8198198198198198
+     },
+     "brier": {
+      "soft": 0.2512221301491951,
+      "commit": 0.32882882882882886,
+      "legal_map": 0.36036036036036034,
+      "max_law": 0.26221141608905785
+     },
+     "soft_ne_legal_map": 10,
+     "soft_right_there": 6,
+     "legal_map_right_there": 3,
+     "median_top_prob": 0.9529508816344396,
+     "share_top_below_0p9": 0.12198581560283688
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.7493946731234867,
+      "commit": 0.5980629539951574,
+      "legal_map": 0.7832929782082324,
+      "max_law": 0.7832929782082324
+     },
+     "brier": {
+      "soft": 0.40574244445934043,
+      "commit": 0.49515738498789347,
+      "legal_map": 0.43341404358353514,
+      "max_law": 0.3824297829114147
+     },
+     "soft_ne_legal_map": 81,
+     "soft_right_there": 17,
+     "legal_map_right_there": 45,
+     "median_top_prob": 0.9533578129751341,
+     "share_top_below_0p9": 0.05630779392338177
+    }
+   },
+   "0.2": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.8333333333333334,
+      "commit": 0.7567567567567568,
+      "legal_map": 0.8198198198198198,
+      "max_law": 0.8243243243243243
+     },
+     "brier": {
+      "soft": 0.2691532685691396,
+      "commit": 0.32882882882882886,
+      "legal_map": 0.36036036036036034,
+      "max_law": 0.2634012131557077
+     },
+     "soft_ne_legal_map": 10,
+     "soft_right_there": 6,
+     "legal_map_right_there": 3,
+     "median_top_prob": 0.8137631484440395,
+     "share_top_below_0p9": 1.0
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.648910411622276,
+      "commit": 0.5980629539951574,
+      "legal_map": 0.7832929782082324,
+      "max_law": 0.7832929782082324
+     },
+     "brier": {
+      "soft": 0.5283843227425579,
+      "commit": 0.49515738498789347,
+      "legal_map": 0.43341404358353514,
+      "max_law": 0.3809969936967877
+     },
+     "soft_ne_legal_map": 187,
+     "soft_right_there": 21,
+     "legal_map_right_there": 132,
+     "median_top_prob": 0.8141058274677822,
+     "share_top_below_0p9": 1.0
+    }
+   }
+  }
+ },
+ "20261106_161535_control_clutrr_spread_entropy0p1_qwen_s0": {
+  "step": 2048,
+  "train": {
+   "edge_entropy_weight": 0.1,
+   "belief_floor": 0.0
+  },
+  "test_floor": {
+   "0.0": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.8918918918918919,
+      "commit": 0.35585585585585583,
+      "legal_map": 0.8873873873873874,
+      "max_law": 0.8963963963963963
+     },
+     "brier": {
+      "soft": 0.16005234434473312,
+      "commit": 0.6891891891891891,
+      "legal_map": 0.22522522522522523,
+      "max_law": 0.16140067518831544
+     },
+     "soft_ne_legal_map": 3,
+     "soft_right_there": 2,
+     "legal_map_right_there": 1,
+     "median_top_prob": 0.6498647928237915,
+     "share_top_below_0p9": 0.7092198581560284
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.784503631961259,
+      "commit": 0.3644067796610169,
+      "legal_map": 0.7832929782082324,
+      "max_law": 0.7832929782082324
+     },
+     "brier": {
+      "soft": 0.3561493636922194,
+      "commit": 0.6900726392251816,
+      "legal_map": 0.43341404358353514,
+      "max_law": 0.37045033948683714
+     },
+     "soft_ne_legal_map": 41,
+     "soft_right_there": 17,
+     "legal_map_right_there": 16,
+     "median_top_prob": 0.7643173933029175,
+     "share_top_below_0p9": 0.582562747688243
+    }
+   },
+   "0.05": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.8558558558558559,
+      "commit": 0.35585585585585583,
+      "legal_map": 0.8738738738738738,
+      "max_law": 0.8693693693693694
+     },
+     "brier": {
+      "soft": 0.21602633771785681,
+      "commit": 0.6891891891891891,
+      "legal_map": 0.25225225225225223,
+      "max_law": 0.20499934846501
+     },
+     "soft_ne_legal_map": 11,
+     "soft_right_there": 3,
+     "legal_map_right_there": 7,
+     "median_top_prob": 0.6209429817540305,
+     "share_top_below_0p9": 0.8127659574468085
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.7263922518159807,
+      "commit": 0.3644067796610169,
+      "legal_map": 0.774818401937046,
+      "max_law": 0.7736077481840193
+     },
+     "brier": {
+      "soft": 0.4168953915042479,
+      "commit": 0.6900726392251816,
+      "legal_map": 0.45036319612590797,
+      "max_law": 0.3703716447296694
+     },
+     "soft_ne_legal_map": 101,
+     "soft_right_there": 18,
+     "legal_map_right_there": 58,
+     "median_top_prob": 0.7296729522092001,
+     "share_top_below_0p9": 0.732661822985469
+    }
+   },
+   "0.2": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.8288288288288288,
+      "commit": 0.35585585585585583,
+      "legal_map": 0.8693693693693694,
+      "max_law": 0.8648648648648649
+     },
+     "brier": {
+      "soft": 0.3129903340478363,
+      "commit": 0.6891891891891891,
+      "legal_map": 0.26126126126126126,
+      "max_law": 0.25640063912144845
+     },
+     "soft_ne_legal_map": 20,
+     "soft_right_there": 4,
+     "legal_map_right_there": 13,
+     "median_top_prob": 0.5341775485447474,
+     "share_top_below_0p9": 1.0
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.5665859564164649,
+      "commit": 0.3644067796610169,
+      "legal_map": 0.7723970944309927,
+      "max_law": 0.7723970944309927
+     },
+     "brier": {
+      "soft": 0.5854414823652264,
+      "commit": 0.6900726392251816,
+      "legal_map": 0.4552058111380145,
+      "max_law": 0.3928614259667953
+     },
+     "soft_ne_legal_map": 255,
+     "soft_right_there": 20,
+     "legal_map_right_there": 190,
+     "median_top_prob": 0.6257396289280482,
+     "share_top_below_0p9": 1.0
+    }
+   }
+  }
+ },
+ "20261106_161535_control_clutrr_spread_floor0p05_qwen_s0": {
+  "step": 2048,
+  "train": {
+   "edge_entropy_weight": 0.0,
+   "belief_floor": 0.05
+  },
+  "test_floor": {
+   "0.0": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.9279279279279279,
+      "commit": 0.7972972972972973,
+      "legal_map": 0.9234234234234234,
+      "max_law": 0.9234234234234234
+     },
+     "brier": {
+      "soft": 0.13278911696445558,
+      "commit": 0.26576576576576577,
+      "legal_map": 0.15315315315315314,
+      "max_law": 0.1331714200400218
+     },
+     "soft_ne_legal_map": 3,
+     "soft_right_there": 2,
+     "legal_map_right_there": 1,
+     "median_top_prob": 0.999886155128479,
+     "share_top_below_0p9": 0.014184397163120567
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.7966101694915254,
+      "commit": 0.6138014527845036,
+      "legal_map": 0.7941888619854721,
+      "max_law": 0.7941888619854721
+     },
+     "brier": {
+      "soft": 0.3752621318719325,
+      "commit": 0.5072639225181598,
+      "legal_map": 0.4116222760290557,
+      "max_law": 0.3781520296732043
+     },
+     "soft_ne_legal_map": 19,
+     "soft_right_there": 8,
+     "legal_map_right_there": 6,
+     "median_top_prob": 0.9999442100524902,
+     "share_top_below_0p9": 0.02691545574636724
+    }
+   },
+   "0.05": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.8873873873873874,
+      "commit": 0.7972972972972973,
+      "legal_map": 0.918918918918919,
+      "max_law": 0.918918918918919
+     },
+     "brier": {
+      "soft": 0.16912651093041978,
+      "commit": 0.26576576576576577,
+      "legal_map": 0.16216216216216217,
+      "max_law": 0.1687219158323712
+     },
+     "soft_ne_legal_map": 9,
+     "soft_right_there": 1,
+     "legal_map_right_there": 8,
+     "median_top_prob": 0.9534632759434836,
+     "share_top_below_0p9": 0.02127659574468085
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.7542372881355932,
+      "commit": 0.6138014527845036,
+      "legal_map": 0.7941888619854721,
+      "max_law": 0.7917675544794189
+     },
+     "brier": {
+      "soft": 0.41152114477743973,
+      "commit": 0.5072639225181598,
+      "legal_map": 0.4116222760290557,
+      "max_law": 0.38864423679887766
+     },
+     "soft_ne_legal_map": 76,
+     "soft_right_there": 13,
+     "legal_map_right_there": 46,
+     "median_top_prob": 0.9535184281212943,
+     "share_top_below_0p9": 0.03484147952443857
+    }
+   },
+   "0.2": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.8828828828828829,
+      "commit": 0.7972972972972973,
+      "legal_map": 0.918918918918919,
+      "max_law": 0.918918918918919
+     },
+     "brier": {
+      "soft": 0.2073685824833695,
+      "commit": 0.26576576576576577,
+      "legal_map": 0.16216216216216217,
+      "max_law": 0.19116507785671535
+     },
+     "soft_ne_legal_map": 10,
+     "soft_right_there": 1,
+     "legal_map_right_there": 9,
+     "median_top_prob": 0.8141946383884975,
+     "share_top_below_0p9": 1.0
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.6464891041162227,
+      "commit": 0.6138014527845036,
+      "legal_map": 0.7941888619854721,
+      "max_law": 0.7941888619854721
+     },
+     "brier": {
+      "soft": 0.5311541037287291,
+      "commit": 0.5072639225181598,
+      "legal_map": 0.4116222760290557,
+      "max_law": 0.38581765284207176
+     },
+     "soft_ne_legal_map": 188,
+     "soft_right_there": 14,
+     "legal_map_right_there": 136,
+     "median_top_prob": 0.8142410823277064,
+     "share_top_below_0p9": 1.0
+    }
+   }
+  }
+ },
+ "20261106_161535_control_clutrr_spread_floor0p2_qwen_s0": {
+  "step": 2048,
+  "train": {
+   "edge_entropy_weight": 0.0,
+   "belief_floor": 0.2
+  },
+  "test_floor": {
+   "0.0": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.9054054054054054,
+      "commit": 0.8108108108108109,
+      "legal_map": 0.8828828828828829,
+      "max_law": 0.8828828828828829
+     },
+     "brier": {
+      "soft": 0.16734872236266443,
+      "commit": 0.25225225225225223,
+      "legal_map": 0.23423423423423423,
+      "max_law": 0.17224869875354729
+     },
+     "soft_ne_legal_map": 9,
+     "soft_right_there": 7,
+     "legal_map_right_there": 2,
+     "median_top_prob": 0.9999324083328247,
+     "share_top_below_0p9": 0.018439716312056736
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.8002421307506054,
+      "commit": 0.6610169491525424,
+      "legal_map": 0.8111380145278451,
+      "max_law": 0.8111380145278451
+     },
+     "brier": {
+      "soft": 0.36157087070319543,
+      "commit": 0.44794188861985473,
+      "legal_map": 0.37772397094430993,
+      "max_law": 0.36044953830380577
+     },
+     "soft_ne_legal_map": 19,
+     "soft_right_there": 2,
+     "legal_map_right_there": 11,
+     "median_top_prob": 0.999965250492096,
+     "share_top_below_0p9": 0.016347424042272126
+    }
+   },
+   "0.05": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.8918918918918919,
+      "commit": 0.8108108108108109,
+      "legal_map": 0.8828828828828829,
+      "max_law": 0.8828828828828829
+     },
+     "brier": {
+      "soft": 0.17447217293509126,
+      "commit": 0.25225225225225223,
+      "legal_map": 0.23423423423423423,
+      "max_law": 0.18606725223441273
+     },
+     "soft_ne_legal_map": 11,
+     "soft_right_there": 4,
+     "legal_map_right_there": 2,
+     "median_top_prob": 0.9535072164876119,
+     "share_top_below_0p9": 0.02695035460992908
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.7687651331719129,
+      "commit": 0.6610169491525424,
+      "legal_map": 0.8075060532687651,
+      "max_law": 0.8075060532687651
+     },
+     "brier": {
+      "soft": 0.38359805687702375,
+      "commit": 0.44794188861985473,
+      "legal_map": 0.38498789346246975,
+      "max_law": 0.36069008024992205
+     },
+     "soft_ne_legal_map": 70,
+     "soft_right_there": 11,
+     "legal_map_right_there": 43,
+     "median_top_prob": 0.9535384165389196,
+     "share_top_below_0p9": 0.019815059445178335
+    }
+   },
+   "0.2": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.8783783783783784,
+      "commit": 0.8108108108108109,
+      "legal_map": 0.8828828828828829,
+      "max_law": 0.8783783783783784
+     },
+     "brier": {
+      "soft": 0.20687035894521738,
+      "commit": 0.25225225225225223,
+      "legal_map": 0.23423423423423423,
+      "max_law": 0.19872156041933825
+     },
+     "soft_ne_legal_map": 14,
+     "soft_right_there": 4,
+     "legal_map_right_there": 5,
+     "median_top_prob": 0.8142316409519741,
+     "share_top_below_0p9": 1.0
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.662227602905569,
+      "commit": 0.6610169491525424,
+      "legal_map": 0.8026634382566586,
+      "max_law": 0.8002421307506054
+     },
+     "brier": {
+      "soft": 0.509176986995172,
+      "commit": 0.44794188861985473,
+      "legal_map": 0.3946731234866828,
+      "max_law": 0.3552677017322582
+     },
+     "soft_ne_legal_map": 169,
+     "soft_right_there": 12,
+     "legal_map_right_there": 128,
+     "median_top_prob": 0.8142579146793911,
+     "share_top_below_0p9": 1.0
+    }
+   }
+  }
+ },
+ "20261106_161535_control_clutrr_spread_entropy0p03_qwen_s0": {
+  "step": 2048,
+  "train": {
+   "edge_entropy_weight": 0.03,
+   "belief_floor": 0.0
+  },
+  "test_floor": {
+   "0.0": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.8648648648648649,
+      "commit": 0.6441441441441441,
+      "legal_map": 0.8738738738738738,
+      "max_law": 0.8693693693693694
+     },
+     "brier": {
+      "soft": 0.1955932668893781,
+      "commit": 0.42342342342342343,
+      "legal_map": 0.25225225225225223,
+      "max_law": 0.19982803126597246
+     },
+     "soft_ne_legal_map": 6,
+     "soft_right_there": 2,
+     "legal_map_right_there": 4,
+     "median_top_prob": 0.9992790818214417,
+     "share_top_below_0p9": 0.19432624113475178
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.7941888619854721,
+      "commit": 0.5920096852300242,
+      "legal_map": 0.8026634382566586,
+      "max_law": 0.801452784503632
+     },
+     "brier": {
+      "soft": 0.3674639647115476,
+      "commit": 0.5145278450363197,
+      "legal_map": 0.3946731234866828,
+      "max_law": 0.36637018847189406
+     },
+     "soft_ne_legal_map": 21,
+     "soft_right_there": 5,
+     "legal_map_right_there": 12,
+     "median_top_prob": 0.9994345307350159,
+     "share_top_below_0p9": 0.06340819022457067
+    }
+   },
+   "0.05": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.8648648648648649,
+      "commit": 0.6441441441441441,
+      "legal_map": 0.8738738738738738,
+      "max_law": 0.8738738738738738
+     },
+     "brier": {
+      "soft": 0.20436542997117765,
+      "commit": 0.42342342342342343,
+      "legal_map": 0.25225225225225223,
+      "max_law": 0.20815130751141134
+     },
+     "soft_ne_legal_map": 11,
+     "soft_right_there": 4,
+     "legal_map_right_there": 6,
+     "median_top_prob": 0.9528865563017981,
+     "share_top_below_0p9": 0.20709219858156028
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.7433414043583535,
+      "commit": 0.5920096852300242,
+      "legal_map": 0.801452784503632,
+      "max_law": 0.8002421307506054
+     },
+     "brier": {
+      "soft": 0.41978848145569964,
+      "commit": 0.5145278450363197,
+      "legal_map": 0.39709443099273606,
+      "max_law": 0.3851930906913565
+     },
+     "soft_ne_legal_map": 71,
+     "soft_right_there": 4,
+     "legal_map_right_there": 52,
+     "median_top_prob": 0.9530342327696937,
+     "share_top_below_0p9": 0.07595772787318363
+    }
+   },
+   "0.2": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.8468468468468469,
+      "commit": 0.6441441441441441,
+      "legal_map": 0.8648648648648649,
+      "max_law": 0.8648648648648649
+     },
+     "brier": {
+      "soft": 0.25178200562109304,
+      "commit": 0.42342342342342343,
+      "legal_map": 0.2702702702702703,
+      "max_law": 0.22660211234862204
+     },
+     "soft_ne_legal_map": 15,
+     "soft_right_there": 5,
+     "legal_map_right_there": 9,
+     "median_top_prob": 0.8137089797428676,
+     "share_top_below_0p9": 1.0
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.6307506053268765,
+      "commit": 0.5920096852300242,
+      "legal_map": 0.8026634382566586,
+      "max_law": 0.8002421307506054
+     },
+     "brier": {
+      "soft": 0.5444784979741953,
+      "commit": 0.5145278450363197,
+      "legal_map": 0.3946731234866828,
+      "max_law": 0.3830589588228724
+     },
+     "soft_ne_legal_map": 195,
+     "soft_right_there": 10,
+     "legal_map_right_there": 152,
+     "median_top_prob": 0.8138333388737269,
+     "share_top_below_0p9": 1.0
+    }
+   }
+  }
+ },
+ "20261106_163915_control_clutrr_legal_map_train_qwen_s0": {
+  "step": 2048,
+  "train": {
+   "edge_entropy_weight": 0.0,
+   "belief_floor": 0.0
+  },
+  "test_floor": {
+   "0.0": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.8963963963963963,
+      "commit": 0.7657657657657657,
+      "legal_map": 0.8828828828828829,
+      "max_law": 0.8828828828828829
+     },
+     "brier": {
+      "soft": 0.17235936295694995,
+      "commit": 0.3063063063063063,
+      "legal_map": 0.23423423423423423,
+      "max_law": 0.18497116431586538
+     },
+     "soft_ne_legal_map": 5,
+     "soft_right_there": 4,
+     "legal_map_right_there": 1,
+     "median_top_prob": 0.9997234344482422,
+     "share_top_below_0p9": 0.075177304964539
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.8026634382566586,
+      "commit": 0.6138014527845036,
+      "legal_map": 0.8135593220338984,
+      "max_law": 0.8123486682808717
+     },
+     "brier": {
+      "soft": 0.35243054447916927,
+      "commit": 0.4721549636803874,
+      "legal_map": 0.3728813559322034,
+      "max_law": 0.3490686711897555
+     },
+     "soft_ne_legal_map": 17,
+     "soft_right_there": 3,
+     "legal_map_right_there": 12,
+     "median_top_prob": 0.9996547698974609,
+     "share_top_below_0p9": 0.045739762219286655
+    }
+   }
+  }
+ },
+ "20261106_163915_control_clutrr_legal_map_train_qwen_s1": {
+  "step": 2048,
+  "train": {
+   "edge_entropy_weight": 0.0,
+   "belief_floor": 0.0
+  },
+  "test_floor": {
+   "0.0": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.8828828828828829,
+      "commit": 0.6081081081081081,
+      "legal_map": 0.8963963963963963,
+      "max_law": 0.8963963963963963
+     },
+     "brier": {
+      "soft": 0.18081344409007125,
+      "commit": 0.46396396396396394,
+      "legal_map": 0.2072072072072072,
+      "max_law": 0.1804322232958648
+     },
+     "soft_ne_legal_map": 9,
+     "soft_right_there": 3,
+     "legal_map_right_there": 6,
+     "median_top_prob": 0.9978103041648865,
+     "share_top_below_0p9": 0.06808510638297872
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.8147699757869249,
+      "commit": 0.6501210653753027,
+      "legal_map": 0.8256658595641646,
+      "max_law": 0.8256658595641646
+     },
+     "brier": {
+      "soft": 0.3205885630780132,
+      "commit": 0.43946731234866826,
+      "legal_map": 0.3486682808716707,
+      "max_law": 0.3240337898708677
+     },
+     "soft_ne_legal_map": 22,
+     "soft_right_there": 5,
+     "legal_map_right_there": 14,
+     "median_top_prob": 0.9984333217144012,
+     "share_top_below_0p9": 0.0559775429326288
+    }
+   }
+  }
+ },
+ "20260923_223000_space_clutrr_qwen_s1": {
+  "step": 2048,
+  "train": {
+   "edge_entropy_weight": 0.0,
+   "belief_floor": 0.0
+  },
+  "test_floor": {
+   "0.0": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.9099099099099099,
+      "commit": 0.7567567567567568,
+      "legal_map": 0.9009009009009009,
+      "max_law": 0.9009009009009009
+     },
+     "brier": {
+      "soft": 0.14645213992260256,
+      "commit": 0.2972972972972973,
+      "legal_map": 0.1981981981981982,
+      "max_law": 0.14921576732149097
+     },
+     "soft_ne_legal_map": 8,
+     "soft_right_there": 5,
+     "legal_map_right_there": 3,
+     "median_top_prob": 0.9961557388305664,
+     "share_top_below_0p9": 0.17588652482269504
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.8099273607748184,
+      "commit": 0.6210653753026635,
+      "legal_map": 0.8171912832929782,
+      "max_law": 0.8171912832929782
+     },
+     "brier": {
+      "soft": 0.3124004022205032,
+      "commit": 0.4721549636803874,
+      "legal_map": 0.36561743341404357,
+      "max_law": 0.32733447869593874
+     },
+     "soft_ne_legal_map": 23,
+     "soft_right_there": 8,
+     "legal_map_right_there": 14,
+     "median_top_prob": 0.9994640946388245,
+     "share_top_below_0p9": 0.10402906208718626
+    }
+   }
+  }
+ },
+ "20260923_223000_space_clutrr_qwen_s2": {
+  "step": 2048,
+  "train": {
+   "edge_entropy_weight": 0.0,
+   "belief_floor": 0.0
+  },
+  "test_floor": {
+   "0.0": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.8918918918918919,
+      "commit": 0.7837837837837838,
+      "legal_map": 0.8963963963963963,
+      "max_law": 0.8963963963963963
+     },
+     "brier": {
+      "soft": 0.17341645762043084,
+      "commit": 0.28378378378378377,
+      "legal_map": 0.2072072072072072,
+      "max_law": 0.17316329756180066
+     },
+     "soft_ne_legal_map": 7,
+     "soft_right_there": 3,
+     "legal_map_right_there": 4,
+     "median_top_prob": 0.9995377659797668,
+     "share_top_below_0p9": 0.00851063829787234
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.7736077481840193,
+      "commit": 0.6440677966101694,
+      "legal_map": 0.784503631961259,
+      "max_law": 0.784503631961259
+     },
+     "brier": {
+      "soft": 0.4083929115334962,
+      "commit": 0.49878934624697335,
+      "legal_map": 0.43099273607748184,
+      "max_law": 0.3920899588476824
+     },
+     "soft_ne_legal_map": 25,
+     "soft_right_there": 6,
+     "legal_map_right_there": 15,
+     "median_top_prob": 0.9998331964015961,
+     "share_top_below_0p9": 0.023612945838837517
+    }
+   }
+  }
+ },
+ "20261106_163915_control_clutrr_legal_map_train_qwen_s2": {
+  "step": 2048,
+  "train": {
+   "edge_entropy_weight": 0.0,
+   "belief_floor": 0.0
+  },
+  "test_floor": {
+   "0.0": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.9054054054054054,
+      "commit": 0.7972972972972973,
+      "legal_map": 0.8963963963963963,
+      "max_law": 0.8963963963963963
+     },
+     "brier": {
+      "soft": 0.16258713991690293,
+      "commit": 0.26576576576576577,
+      "legal_map": 0.2072072072072072,
+      "max_law": 0.16798689308720494
+     },
+     "soft_ne_legal_map": 4,
+     "soft_right_there": 3,
+     "legal_map_right_there": 1,
+     "median_top_prob": 0.9997499585151672,
+     "share_top_below_0p9": 0.03687943262411347
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.8244552058111381,
+      "commit": 0.6924939467312349,
+      "legal_map": 0.8341404358353511,
+      "max_law": 0.8341404358353511
+     },
+     "brier": {
+      "soft": 0.31330349574465904,
+      "commit": 0.41404358353510895,
+      "legal_map": 0.33171912832929784,
+      "max_law": 0.3108734316857115
+     },
+     "soft_ne_legal_map": 24,
+     "soft_right_there": 5,
+     "legal_map_right_there": 13,
+     "median_top_prob": 0.9998222589492798,
+     "share_top_below_0p9": 0.033190224570673714
+    }
+   }
+  }
+ },
+ "20261106_163915_control_clutrr_legal_map_train_gemma_s0": {
+  "step": 2048,
+  "train": {
+   "edge_entropy_weight": 0.0,
+   "belief_floor": 0.0
+  },
+  "test_floor": {
+   "0.0": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.9144144144144144,
+      "commit": 0.7522522522522522,
+      "legal_map": 0.8918918918918919,
+      "max_law": 0.8918918918918919
+     },
+     "brier": {
+      "soft": 0.15917322533594971,
+      "commit": 0.3153153153153153,
+      "legal_map": 0.21621621621621623,
+      "max_law": 0.16838992078153597
+     },
+     "soft_ne_legal_map": 5,
+     "soft_right_there": 5,
+     "legal_map_right_there": 0,
+     "median_top_prob": 0.9989664554595947,
+     "share_top_below_0p9": 0.04964539007092199
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.7590799031476998,
+      "commit": 0.572639225181598,
+      "legal_map": 0.7772397094430993,
+      "max_law": 0.7772397094430993
+     },
+     "brier": {
+      "soft": 0.43207756400333863,
+      "commit": 0.5532687651331719,
+      "legal_map": 0.44552058111380144,
+      "max_law": 0.41552831730040196
+     },
+     "soft_ne_legal_map": 28,
+     "soft_right_there": 4,
+     "legal_map_right_there": 19,
+     "median_top_prob": 0.9996412098407745,
+     "share_top_below_0p9": 0.040620871862615586
+    }
+   }
+  }
+ },
+ "20260914_195810_paper_clutrr_space_no_program_gemma_s0": {
+  "step": 2048,
+  "train": {
+   "edge_entropy_weight": 0.0,
+   "belief_floor": 0.0
+  },
+  "test_floor": {
+   "0.0": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.8918918918918919,
+      "commit": 0.7072072072072072,
+      "legal_map": 0.8783783783783784,
+      "max_law": 0.8783783783783784
+     },
+     "brier": {
+      "soft": 0.1888552898905867,
+      "commit": 0.3738738738738739,
+      "legal_map": 0.24324324324324326,
+      "max_law": 0.19703262526432772
+     },
+     "soft_ne_legal_map": 5,
+     "soft_right_there": 4,
+     "legal_map_right_there": 1,
+     "median_top_prob": 0.9981951117515564,
+     "share_top_below_0p9": 0.12340425531914893
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.7397094430992736,
+      "commit": 0.5048426150121066,
+      "legal_map": 0.7493946731234867,
+      "max_law": 0.7493946731234867
+     },
+     "brier": {
+      "soft": 0.47123544374675197,
+      "commit": 0.6271186440677966,
+      "legal_map": 0.5012106537530266,
+      "max_law": 0.45892222410473393
+     },
+     "soft_ne_legal_map": 38,
+     "soft_right_there": 12,
+     "legal_map_right_there": 20,
+     "median_top_prob": 0.9988785982131958,
+     "share_top_below_0p9": 0.08437912813738441
+    }
+   }
+  }
+ },
+ "20260923_223000_space_clutrr_gemma_s1": {
+  "step": 2048,
+  "train": {
+   "edge_entropy_weight": 0.0,
+   "belief_floor": 0.0
+  },
+  "test_floor": {
+   "0.0": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.8738738738738738,
+      "commit": 0.7522522522522522,
+      "legal_map": 0.8693693693693694,
+      "max_law": 0.8603603603603603
+     },
+     "brier": {
+      "soft": 0.19970395180442854,
+      "commit": 0.3153153153153153,
+      "legal_map": 0.26126126126126126,
+      "max_law": 0.20842015473459827
+     },
+     "soft_ne_legal_map": 7,
+     "soft_right_there": 4,
+     "legal_map_right_there": 3,
+     "median_top_prob": 0.9989325404167175,
+     "share_top_below_0p9": 0.10780141843971631
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.7542372881355932,
+      "commit": 0.4975786924939467,
+      "legal_map": 0.761501210653753,
+      "max_law": 0.761501210653753
+     },
+     "brier": {
+      "soft": 0.4419121246103679,
+      "commit": 0.5980629539951574,
+      "legal_map": 0.47699757869249393,
+      "max_law": 0.4357033904744133
+     },
+     "soft_ne_legal_map": 31,
+     "soft_right_there": 9,
+     "legal_map_right_there": 15,
+     "median_top_prob": 0.9995209574699402,
+     "share_top_below_0p9": 0.09379128137384413
+    }
+   }
+  }
+ },
+ "20260923_223000_space_clutrr_gemma_s2": {
+  "step": 2048,
+  "train": {
+   "edge_entropy_weight": 0.0,
+   "belief_floor": 0.0
+  },
+  "test_floor": {
+   "0.0": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.918918918918919,
+      "commit": 0.8468468468468469,
+      "legal_map": 0.9144144144144144,
+      "max_law": 0.9099099099099099
+     },
+     "brier": {
+      "soft": 0.13527704696279005,
+      "commit": 0.22972972972972974,
+      "legal_map": 0.17117117117117117,
+      "max_law": 0.13791207630779959
+     },
+     "soft_ne_legal_map": 5,
+     "soft_right_there": 3,
+     "legal_map_right_there": 2,
+     "median_top_prob": 0.9997093677520752,
+     "share_top_below_0p9": 0.03404255319148936
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.7518159806295399,
+      "commit": 0.5907990314769975,
+      "legal_map": 0.7627118644067796,
+      "max_law": 0.7627118644067796
+     },
+     "brier": {
+      "soft": 0.4328392972157117,
+      "commit": 0.5472154963680388,
+      "legal_map": 0.4745762711864407,
+      "max_law": 0.42833852542937123
+     },
+     "soft_ne_legal_map": 29,
+     "soft_right_there": 8,
+     "legal_map_right_there": 17,
+     "median_top_prob": 0.9997517764568329,
+     "share_top_below_0p9": 0.043262879788639366
+    }
+   }
+  }
+ },
+ "20261106_163915_control_clutrr_legal_map_train_gemma_s2": {
+  "step": 2048,
+  "train": {
+   "edge_entropy_weight": 0.0,
+   "belief_floor": 0.0
+  },
+  "test_floor": {
+   "0.0": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.8918918918918919,
+      "commit": 0.7477477477477478,
+      "legal_map": 0.9054054054054054,
+      "max_law": 0.9054054054054054
+     },
+     "brier": {
+      "soft": 0.16350305113462058,
+      "commit": 0.30180180180180183,
+      "legal_map": 0.1891891891891892,
+      "max_law": 0.1548778802477177
+     },
+     "soft_ne_legal_map": 11,
+     "soft_right_there": 4,
+     "legal_map_right_there": 7,
+     "median_top_prob": 0.9987777471542358,
+     "share_top_below_0p9": 0.032624113475177303
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.7530266343825666,
+      "commit": 0.6186440677966102,
+      "legal_map": 0.7639225181598063,
+      "max_law": 0.7639225181598063
+     },
+     "brier": {
+      "soft": 0.4273097848438956,
+      "commit": 0.5072639225181598,
+      "legal_map": 0.4721549636803874,
+      "max_law": 0.41157502055915407
+     },
+     "soft_ne_legal_map": 29,
+     "soft_right_there": 8,
+     "legal_map_right_there": 17,
+     "median_top_prob": 0.9991270005702972,
+     "share_top_below_0p9": 0.04078599735799207
+    }
+   }
+  }
+ },
+ "20261106_163915_control_clutrr_legal_map_train_gemma_s1": {
+  "step": 2048,
+  "train": {
+   "edge_entropy_weight": 0.0,
+   "belief_floor": 0.0
+  },
+  "test_floor": {
+   "0.0": {
+    "ID": {
+     "n": 222,
+     "acc": {
+      "soft": 0.918918918918919,
+      "commit": 0.8018018018018018,
+      "legal_map": 0.9099099099099099,
+      "max_law": 0.9099099099099099
+     },
+     "brier": {
+      "soft": 0.15122417899414645,
+      "commit": 0.26576576576576577,
+      "legal_map": 0.18018018018018017,
+      "max_law": 0.15500684112501303
+     },
+     "soft_ne_legal_map": 4,
+     "soft_right_there": 3,
+     "legal_map_right_there": 1,
+     "median_top_prob": 0.9991607666015625,
+     "share_top_below_0p9": 0.07092198581560284
+    },
+    "OOD": {
+     "n": 826,
+     "acc": {
+      "soft": 0.7312348668280871,
+      "commit": 0.5193704600484261,
+      "legal_map": 0.7457627118644068,
+      "max_law": 0.7457627118644068
+     },
+     "brier": {
+      "soft": 0.4653159405949668,
+      "commit": 0.612590799031477,
+      "legal_map": 0.5084745762711864,
+      "max_law": 0.4536841132763163
+     },
+     "soft_ne_legal_map": 43,
+     "soft_right_there": 11,
+     "legal_map_right_there": 23,
+     "median_top_prob": 0.99952033162117,
+     "share_top_below_0p9": 0.0761228533685601
+    }
+   }
+  }
+ }
+}

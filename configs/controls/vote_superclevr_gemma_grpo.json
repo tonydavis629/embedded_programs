@@ -1,0 +1,45 @@
+{
+ "item": "R3",
+ "device": "cpu",
+ "cpu_threads": 4,
+ "samples_per_question": 8,
+ "n_boot": 10000,
+ "bootstrap_seed": 0,
+ "sources": [
+  {
+   "key": "superclevr_gemma_GRPO_n128",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "method": "GRPO",
+   "calls": "records/calibration/brier/superclevr_gemma_GRPO/calls.jsonl",
+   "inputs": {
+    "path": "records/calibration/brier/inputs/superclevr.jsonl",
+    "sha256": "1096fa5f5256482145957409faa9710b3fa7946c8bb5729dd5eabd08d6ffb3da"
+   },
+   "answers": "data/shared/splits/superclevr/test_big.answers.jsonl",
+   "base": "models/gemma4_e4b_it",
+   "space_scored": "records/calibration/brier/superclevr_gemma_SPACE/full.scored.jsonl",
+   "source_matrix_config": "configs/calibration/brier.json",
+   "checkpoint": {
+    "path": "runs/superclevr/gemma/grpo/checkpoints/step_0001024",
+    "step": 1024,
+    "examples": 8192,
+    "seconds": 130562.13832607027,
+    "marks": [
+     "data_8192",
+     "pilot_final"
+    ]
+   },
+   "public_grammar": "data/superclevr/public_grammar/manifest.json",
+   "sampling_summary": {
+    "path": "records/calibration/brier/superclevr_gemma_GRPO/summary.json",
+    "sha256": "d90be8ce098896c5027859f9ca043f5a767924a9203549fbf6637a3b516f5bba"
+   },
+   "weights_sha256": "5f744ed0c68574d42f1150e9168153046c2a0334c07dafe45133fffe41c266ad",
+   "calls_sha256": "0c2be2f02d9be8915e172c44118fd461fa0d50be7b74fe2e1ca569978f6ab643"
+  }
+ ],
+ "output_dir": "records/controls/vote_superclevr_gemma_grpo",
+ "result_log": "runs/controls/results.md",
+ "voting_rule": "Plurality including failure class; first draw breaks ties. Legal filter checks predicted program syntax/64-rule derivability only. All-failed questions remain wrong. Same 128 or 512 frozen questions as source Brier pool."
+}

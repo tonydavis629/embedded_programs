@@ -1,0 +1,66 @@
+{
+ "n_questions": 128,
+ "samples_per_question": 8,
+ "seed": 0,
+ "bootstrap_replicates": 10000,
+ "selected_inputs": {
+  "clutrr": {
+   "path": "records/calibration/brier/inputs/clutrr.jsonl",
+   "sha256": "41ec7dea7bbedcb05d581a07fb6ad221ce8a22b594f097b9d8f27023570e5b27"
+  },
+  "cub": {
+   "path": "records/calibration/brier/inputs/cub.jsonl",
+   "sha256": "e5e1042a2dda8bed8ce84a04722cb2ccf368d9b04e3aee72c2efc401c353f51d"
+  },
+  "gsm8k": {
+   "path": "records/calibration/brier/inputs/gsm8k.jsonl",
+   "sha256": "84124c271e31f1140b8c4eb7231fe65df8d6be9780489e6d0bbc728f345eebee"
+  },
+  "sat": {
+   "path": "records/calibration/brier/inputs/sat.jsonl",
+   "sha256": "d1270398faea4db8cdfe02265f720a1c39b5871326173919fc84f6b9b28c0962"
+  },
+  "superclevr": {
+   "path": "records/calibration/brier/inputs/superclevr.jsonl",
+   "sha256": "1096fa5f5256482145957409faa9710b3fa7946c8bb5729dd5eabd08d6ffb3da"
+  }
+ },
+ "output_dir": "runs/calibration/cub_reader_lora/matrix",
+ "sources": [
+  {
+   "task": "cub",
+   "backbone": "qwen",
+   "method": "SPACE",
+   "summary": "runs/cub/qwen/eval/space_answer_laws/summary.json"
+  },
+  {
+   "task": "cub",
+   "backbone": "qwen",
+   "method": "SFT",
+   "summary": "runs/cub/qwen/eval/sft/summary.json",
+   "splits": {
+    "test": "test"
+   }
+  },
+  {
+   "task": "cub",
+   "backbone": "gemma",
+   "method": "SPACE",
+   "summary": "runs/cub/gemma/eval/space_answer_laws/summary.json"
+  },
+  {
+   "task": "cub",
+   "backbone": "gemma",
+   "method": "SFT",
+   "summary": "runs/cub/gemma/eval/sft/summary.json",
+   "splits": {
+    "test": "test"
+   }
+  }
+ ],
+ "jobs": [],
+ "cached_jobs": [],
+ "space_exports": {
+  "cub": "runs/calibration/cub_reader_lora/exports.json"
+ }
+}

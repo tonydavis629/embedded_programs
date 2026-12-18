@@ -1,0 +1,4349 @@
+{
+ "config": {
+  "task": "cub",
+  "method": "SPACE",
+  "backbone": "qwen",
+  "phase": "final",
+  "seed": 0,
+  "device": "cuda:0",
+  "cpu_threads": 4,
+  "vlm": "models/qwen35_4b",
+  "manifest": "data/cub/training_pool/cub/manifest.json",
+  "feature_summary": "data/cub/qwen_features/summary.json",
+  "database_root": "data/raw/cub_200/CUB_200_2011",
+  "output_dir": "records/cub/qwen/controls/linear_head",
+  "supervision": {
+   "answers": true,
+   "program": "none",
+   "program_sources": [],
+   "inherited": []
+  },
+  "rule": "loglik",
+  "read_layer": 14,
+  "n_img": 320,
+  "dim": 512,
+  "layers": 2,
+  "temperature": 1.0,
+  "epochs": 40,
+  "batch_size": 48,
+  "eval_batch": 48,
+  "lr": 0.0003,
+  "calibration_ridge": 0.0001,
+  "n_boot": 10000,
+  "tag": "qwen35_4b",
+  "val_frac": 0.1,
+  "commit_in_training": "soft",
+  "expected_train_images": 5395,
+  "expected_presentations": 215800,
+  "checkpoint_selection": "fixed final epoch 40, matching Table 1",
+  "item": "R1",
+  "kind": "direct",
+  "variant": "linear",
+  "table_seed": 1729,
+  "bootstrap_seed": 0,
+  "space_reference": "runs/cub/qwen/controls/frozen_reader_eval/summary.json",
+  "result_log": "runs/controls/results.md",
+  "supersedes_config": "configs/cub/qwen/controls/linear_head.json",
+  "numerical_correction": "Use log_softmax directly as species scores; eliminate log(softmax().clamp_min(1e-30)) and its clipped rare-class gradients. Architecture and all training settings unchanged.",
+  "entrypoint_source_sha256": "97cc81fff8547f730b455373db3ed695ea98c08a747b029aa9eb12342d468c3e",
+  "config_path": "configs/cub/qwen/controls/linear_head.json"
+ },
+ "status": "complete",
+ "presentations": 215800,
+ "updates": 4520,
+ "history": [
+  {
+   "epoch": 1,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 4.617127245062473,
+   "gradient_norm": 42.28301357168012,
+   "seconds": 4.215768564492464,
+   "order_sha256": "766a2fcd0b57b4a8eaecd73bbebd35432c1927e651eafe91d94d2bfb4d8e9dfa",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_001/validation.predictions.jsonl",
+     "sha256": "00f97f26c3b9ab60feba7e2b2ce93586b206d13b260e4079a94d6aae60cba954"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_001/validation.scored.jsonl",
+     "sha256": "c2a18f80d3afb98a651a73c3dac118589798ad187d7739adbbf7c8704f88bfe4"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.34891485809682804,
+      "ece": 0.04009973143347118,
+      "binary_log_loss": 0.5373176603529659,
+      "brier": 0.17886631021143332,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.8166666666666667,
+        "min_conf": 0.6451979279518127
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.6666666666666666,
+        "min_conf": 0.4749838411808014
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.5333333333333333,
+        "min_conf": 0.29389870166778564
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.4142538975501114,
+        "min_conf": 0.19045792520046234
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.34891485809682804,
+        "min_conf": 0.05569829046726227
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.34891485809682804,
+      "ece": 0.04009973143347118,
+      "binary_log_loss": 0.5373176603529659,
+      "brier": 0.17886631021143332,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.8166666666666667,
+        "min_conf": 0.6451979279518127
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.6666666666666666,
+        "min_conf": 0.4749838411808014
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.5333333333333333,
+        "min_conf": 0.29389870166778564
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.4142538975501114,
+        "min_conf": 0.19045792520046234
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.34891485809682804,
+        "min_conf": 0.05569829046726227
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 2,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 1.8622723871740177,
+   "gradient_norm": 50.27048097458561,
+   "seconds": 3.94689101818949,
+   "order_sha256": "06c697b23cd37ffc8b8dd2ef7097fe6cb26e9a4b81a2edc6b7e69e0641406533",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_002/validation.predictions.jsonl",
+     "sha256": "09e736de3d9a1cf2a38b001e6c0f218cc4ee2b357d8fd5231488dde903ce877d"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_002/validation.scored.jsonl",
+     "sha256": "1bc464612e46fc6f1e3395b3df2618f9f90fb1fb012b86bc26dede6638813117"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.48580968280467446,
+      "ece": 0.21810989263459712,
+      "binary_log_loss": 0.8207937607153188,
+      "brier": 0.278074540652109,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9799149632453918
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.7066666666666667,
+        "min_conf": 0.9090371131896973
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.6066666666666667,
+        "min_conf": 0.7516345977783203
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.5545657015590201,
+        "min_conf": 0.4970751106739044
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.48580968280467446,
+        "min_conf": 0.13232344388961792
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.48580968280467446,
+      "ece": 0.21810989263459712,
+      "binary_log_loss": 0.8207937607153188,
+      "brier": 0.278074540652109,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9799149632453918
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.7066666666666667,
+        "min_conf": 0.9090371131896973
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.6066666666666667,
+        "min_conf": 0.7516345977783203
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.5545657015590201,
+        "min_conf": 0.4970751106739044
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.48580968280467446,
+        "min_conf": 0.13232344388961792
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 3,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 1.6310181197245106,
+   "gradient_norm": 24.10090004237352,
+   "seconds": 3.984816813841462,
+   "order_sha256": "e3d675cda64df02983868cde667c1189134aba30a46b703c30efb7c574419c21",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_003/validation.predictions.jsonl",
+     "sha256": "cee2b7ca51db4492c19e015d57d0b9c18e910ff85e9d0de95d94264b603a5714"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_003/validation.scored.jsonl",
+     "sha256": "831b3388a5a452b9ca3220bb70a6f7f4188fe2dc4d610e5044f4d156385c2c14"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.5776293823038398,
+      "ece": 0.04220340578802837,
+      "binary_log_loss": 0.5741485256240603,
+      "brier": 0.1917854725997194,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9,
+        "min_conf": 0.951430082321167
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.8866666666666667,
+        "min_conf": 0.8600767254829407
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.7933333333333333,
+        "min_conf": 0.60970538854599
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.6726057906458798,
+        "min_conf": 0.39499369263648987
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.5776293823038398,
+        "min_conf": 0.1509888917207718
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.5776293823038398,
+      "ece": 0.04220340578802837,
+      "binary_log_loss": 0.5741485256240603,
+      "brier": 0.1917854725997194,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9,
+        "min_conf": 0.951430082321167
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.8866666666666667,
+        "min_conf": 0.8600767254829407
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.7933333333333333,
+        "min_conf": 0.60970538854599
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.6726057906458798,
+        "min_conf": 0.39499369263648987
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.5776293823038398,
+        "min_conf": 0.1509888917207718
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 4,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 1.2217173924150015,
+   "gradient_norm": 8.954720332559232,
+   "seconds": 3.9230388049036264,
+   "order_sha256": "6985b46002a8a2980d1e3b6a0b545bdb49752d5af5b7deb3d475631788363e57",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_004/validation.predictions.jsonl",
+     "sha256": "4b8c5a1a26a5f1619170864c2bb16ea3fbbdaeb8dbad3b994d9845255d5f2e2b"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_004/validation.scored.jsonl",
+     "sha256": "485ef8ebfabd8a6e8646446359c68ae2da6b6c772d5e73bfae5e1b5effee0dd6"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.657762938230384,
+      "ece": 0.059005754867658786,
+      "binary_log_loss": 0.49116415780894185,
+      "brier": 0.16371190294742444,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.973983108997345
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9533333333333334,
+        "min_conf": 0.903196394443512
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.8966666666666666,
+        "min_conf": 0.7276504635810852
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.7728285077951003,
+        "min_conf": 0.5289870500564575
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.657762938230384,
+        "min_conf": 0.17043185234069824
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.657762938230384,
+      "ece": 0.059005754867658786,
+      "binary_log_loss": 0.49116415780894185,
+      "brier": 0.16371190294742444,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.973983108997345
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9533333333333334,
+        "min_conf": 0.903196394443512
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.8966666666666666,
+        "min_conf": 0.7276504635810852
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.7728285077951003,
+        "min_conf": 0.5289870500564575
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.657762938230384,
+        "min_conf": 0.17043185234069824
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 5,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.9535473945518684,
+   "gradient_norm": 5.80458144171048,
+   "seconds": 4.012773987837136,
+   "order_sha256": "c3853fac9279aa0bd165b611d9338856f5d333321025e40ccce7a7aa826c31e4",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_005/validation.predictions.jsonl",
+     "sha256": "ad779c5be2c98054a114c1a1fda457fdf3e68e46d725d9f880ae36d87f866967"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_005/validation.scored.jsonl",
+     "sha256": "54cf985912016afc4479397d62b5f6e9b57112c58f6669e553640099fa86dac6"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7161936560934892,
+      "ece": 0.02919952486811179,
+      "binary_log_loss": 0.460471818689882,
+      "brier": 0.14924951941415274,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9832552671432495
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.94,
+        "min_conf": 0.9429875612258911
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9066666666666666,
+        "min_conf": 0.7796085476875305
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8329621380846325,
+        "min_conf": 0.5641368627548218
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7161936560934892,
+        "min_conf": 0.16181716322898865
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7161936560934892,
+      "ece": 0.02919952486811179,
+      "binary_log_loss": 0.460471818689882,
+      "brier": 0.14924951941415274,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9832552671432495
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.94,
+        "min_conf": 0.9429875612258911
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9066666666666666,
+        "min_conf": 0.7796085476875305
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8329621380846325,
+        "min_conf": 0.5641368627548218
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7161936560934892,
+        "min_conf": 0.16181716322898865
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 6,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.7513428023835925,
+   "gradient_norm": 4.66870651624899,
+   "seconds": 4.107818661257625,
+   "order_sha256": "ac7f6cb64428c4773ab20c8fa5721fbb2a40d31505175f4008896fc48c088fdc",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_006/validation.predictions.jsonl",
+     "sha256": "69b62dd1ded6aa75372e3101c817c8e55b15bc6d25b3708b9c603eec2e0a43bb"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_006/validation.scored.jsonl",
+     "sha256": "fd35498d7e9c26db642adff076611b7e2f1e8f5d5033e916ac5e7c2d00e8da6e"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7529215358931552,
+      "ece": 0.0517365019239846,
+      "binary_log_loss": 0.4461215943251821,
+      "brier": 0.14678097929906062,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9841719269752502
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9573208093643188
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.93,
+        "min_conf": 0.8619542717933655
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8463251670378619,
+        "min_conf": 0.6244053840637207
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7529215358931552,
+        "min_conf": 0.12386646866798401
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7529215358931552,
+      "ece": 0.0517365019239846,
+      "binary_log_loss": 0.4461215943251821,
+      "brier": 0.14678097929906062,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9841719269752502
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9573208093643188
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.93,
+        "min_conf": 0.8619542717933655
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8463251670378619,
+        "min_conf": 0.6244053840637207
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7529215358931552,
+        "min_conf": 0.12386646866798401
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 7,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.6200695473469442,
+   "gradient_norm": 3.9046784628809026,
+   "seconds": 4.050993151962757,
+   "order_sha256": "f471df69e4b1943a00107bed3f75828a3ebf6dbc42f4d58d8d447ffc67c84ccc",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_007/validation.predictions.jsonl",
+     "sha256": "578d9a244c04928f0b136ed8562ff80e500bd1f7210cb504a76f76a553f085af"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_007/validation.scored.jsonl",
+     "sha256": "d794a51319a04ebea0331c830006d31ccb6fcb54ad642824ab8c472c99698d22"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7646076794657763,
+      "ece": 0.04846022436037685,
+      "binary_log_loss": 0.3888147335635768,
+      "brier": 0.12484092354893579,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.985334038734436
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9623886942863464
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.96,
+        "min_conf": 0.8654532432556152
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8997772828507795,
+        "min_conf": 0.6282126903533936
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7646076794657763,
+        "min_conf": 0.13607071340084076
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7646076794657763,
+      "ece": 0.04846022436037685,
+      "binary_log_loss": 0.3888147335635768,
+      "brier": 0.12484092354893579,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.985334038734436
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9623886942863464
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.96,
+        "min_conf": 0.8654532432556152
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8997772828507795,
+        "min_conf": 0.6282126903533936
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7646076794657763,
+        "min_conf": 0.13607071340084076
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 8,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.5077893427061305,
+   "gradient_norm": 3.497495222935634,
+   "seconds": 4.153346959501505,
+   "order_sha256": "3a47c297d9489454097b6b09d3d3f23553fe0097bd66e86fee38c9689535fb73",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_008/validation.predictions.jsonl",
+     "sha256": "3842ceb62d28d8ad97ef3ce4c6536b92d62630c7911cceb58a2a472cd9eba5fa"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_008/validation.scored.jsonl",
+     "sha256": "769a5e599d380968d58cbf08dfa24a1df0554fc16e1f7c10d34d83a3a72704cd"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7879799666110183,
+      "ece": 0.07492978124566788,
+      "binary_log_loss": 0.4130235268680547,
+      "brier": 0.12548581238984197,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.997471809387207
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.96,
+        "min_conf": 0.990665853023529
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9466666666666667,
+        "min_conf": 0.9545848369598389
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9086859688195991,
+        "min_conf": 0.776256799697876
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7879799666110183,
+        "min_conf": 0.21495912969112396
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7879799666110183,
+      "ece": 0.07492978124566788,
+      "binary_log_loss": 0.4130235268680547,
+      "brier": 0.12548581238984197,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.997471809387207
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.96,
+        "min_conf": 0.990665853023529
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9466666666666667,
+        "min_conf": 0.9545848369598389
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9086859688195991,
+        "min_conf": 0.776256799697876
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7879799666110183,
+        "min_conf": 0.21495912969112396
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 9,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.450118671555117,
+   "gradient_norm": 3.1940185084807133,
+   "seconds": 4.126465614885092,
+   "order_sha256": "59c854a69bd897a4514cd610e6c822f2313b5f44d02c1797db70c3395dd930d0",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_009/validation.predictions.jsonl",
+     "sha256": "c6a354e1a48b792a4ac785031b525deb1062299751f237cd0a576f7cff8b32a0"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_009/validation.scored.jsonl",
+     "sha256": "2bdbdf1cd870787a6eba45e89fd1008b0ef94ddf90454b52b63a70bdddf79049"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8180300500834724,
+      "ece": 0.03618260511571854,
+      "binary_log_loss": 0.346371391412818,
+      "brier": 0.11127782677612713,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9947852492332458
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9933333333333333,
+        "min_conf": 0.9839455485343933
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9308367967605591
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.910913140311804,
+        "min_conf": 0.7511002421379089
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8180300500834724,
+        "min_conf": 0.16249431669712067
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8180300500834724,
+      "ece": 0.03618260511571854,
+      "binary_log_loss": 0.346371391412818,
+      "brier": 0.11127782677612713,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9947852492332458
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9933333333333333,
+        "min_conf": 0.9839455485343933
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9308367967605591
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.910913140311804,
+        "min_conf": 0.7511002421379089
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8180300500834724,
+        "min_conf": 0.16249431669712067
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 10,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.37539535149918096,
+   "gradient_norm": 2.9323453470668963,
+   "seconds": 4.204394269734621,
+   "order_sha256": "ef971f7ec2676ad8891acb79dc9e9d6eac4a5f36250bfb1a4a3a760e44ab3f35",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_010/validation.predictions.jsonl",
+     "sha256": "588aecbed3c68a91fa408af79917ff8fd110d2896784466544f0346fcd7c2244"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_010/validation.scored.jsonl",
+     "sha256": "251524e2a1b6e419e2fc6c200d5c67170e68f07f4967c1312433dc9c69262c5e"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8313856427378965,
+      "ece": 0.05086968804341124,
+      "binary_log_loss": 0.3667401707706611,
+      "brier": 0.11178307658429143,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.998928964138031
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9933333333333333,
+        "min_conf": 0.9958327412605286
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9687060713768005
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9175946547884187,
+        "min_conf": 0.7968571186065674
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8313856427378965,
+        "min_conf": 0.23149026930332184
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8313856427378965,
+      "ece": 0.05086968804341124,
+      "binary_log_loss": 0.3667401707706611,
+      "brier": 0.11178307658429143,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.998928964138031
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9933333333333333,
+        "min_conf": 0.9958327412605286
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9687060713768005
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9175946547884187,
+        "min_conf": 0.7968571186065674
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8313856427378965,
+        "min_conf": 0.23149026930332184
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 11,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.3013350780966991,
+   "gradient_norm": 2.744966394078415,
+   "seconds": 4.149618147872388,
+   "order_sha256": "233b28194b393faa5cd2785a5529612d522cc61978464fad4365e44be768d3e2",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_011/validation.predictions.jsonl",
+     "sha256": "2575c674918cb903b2f35d62168f523a4c6556337e09ed33fd54e8e8f8d3a838"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_011/validation.scored.jsonl",
+     "sha256": "658cf7501d4012c8f790a53bade8d159af2ada29d8575a196c3eccb7999792a0"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8180300500834724,
+      "ece": 0.06325239838662254,
+      "binary_log_loss": 0.3737211683616648,
+      "brier": 0.11105700733186967,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9990622401237488
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9962555170059204
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9794352054595947
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.933184855233853,
+        "min_conf": 0.8265889883041382
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8180300500834724,
+        "min_conf": 0.22294312715530396
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8180300500834724,
+      "ece": 0.06325239838662254,
+      "binary_log_loss": 0.3737211683616648,
+      "brier": 0.11105700733186967,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9990622401237488
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9962555170059204
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9794352054595947
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.933184855233853,
+        "min_conf": 0.8265889883041382
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8180300500834724,
+        "min_conf": 0.22294312715530396
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 12,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.2374821567667978,
+   "gradient_norm": 2.573487271249822,
+   "seconds": 4.165023196488619,
+   "order_sha256": "4d1f492af5f233958675ae692cf84485f61aacea11bb45e884a0605b3d392777",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_012/validation.predictions.jsonl",
+     "sha256": "5d88052737cbc387cd513b0222b677da45532cdc9ccfb02354e531a0e24e9e5b"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_012/validation.scored.jsonl",
+     "sha256": "d84d2fba10cf04dde42fb83f61a11d82afa1b2d0f208099176271b9da562baeb"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8247078464106845,
+      "ece": 0.08836243962107196,
+      "binary_log_loss": 0.4091651750003765,
+      "brier": 0.11661123202870578,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9995836615562439
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9983552098274231
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9890469908714294
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9287305122494433,
+        "min_conf": 0.907005786895752
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8247078464106845,
+        "min_conf": 0.1693882793188095
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8247078464106845,
+      "ece": 0.08836243962107196,
+      "binary_log_loss": 0.4091651750003765,
+      "brier": 0.11661123202870578,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9995836615562439
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9983552098274231
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9890469908714294
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9287305122494433,
+        "min_conf": 0.907005786895752
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8247078464106845,
+        "min_conf": 0.1693882793188095
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 13,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.20197138062663605,
+   "gradient_norm": 2.475700233889892,
+   "seconds": 4.123954066075385,
+   "order_sha256": "5af236adb9791308bb6e5aa80271975e2e376a2eb299dbe43e42e9e91b8ce586",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_013/validation.predictions.jsonl",
+     "sha256": "ffa98ee7ecd0ce2dfb208264187859ee9f6939e967a887d9203a3c088bf79ff8"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_013/validation.scored.jsonl",
+     "sha256": "b34bfa658516543d5477053a271b6d10f23d45bfb97175d0dd20beac9322bbbd"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8380634390651085,
+      "ece": 0.05921394854336228,
+      "binary_log_loss": 0.36138101915999504,
+      "brier": 0.10387226151989648,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9993569254875183
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9978772401809692
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9766666666666667,
+        "min_conf": 0.9884995818138123
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9398663697104677,
+        "min_conf": 0.8957815170288086
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8380634390651085,
+        "min_conf": 0.2202124148607254
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8380634390651085,
+      "ece": 0.05921394854336228,
+      "binary_log_loss": 0.36138101915999504,
+      "brier": 0.10387226151989648,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9993569254875183
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9978772401809692
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9766666666666667,
+        "min_conf": 0.9884995818138123
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9398663697104677,
+        "min_conf": 0.8957815170288086
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8380634390651085,
+        "min_conf": 0.2202124148607254
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 14,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.16913872519171383,
+   "gradient_norm": 2.2298707234121,
+   "seconds": 4.111884159035981,
+   "order_sha256": "2705dfa8195f1a2d62470ce945789d4ac85a685460de0c082de7d8bf12d9c0e9",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_014/validation.predictions.jsonl",
+     "sha256": "8b450ee85119662137be8e8eec97f26847fc7af2e49d2be48c8819ae6145b8b1"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_014/validation.scored.jsonl",
+     "sha256": "a9e6741a4db4ebcdd697a86ab0cdd971aa1cf00344860cc3184fca81af2eebaf"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8297161936560935,
+      "ece": 0.0694993964967027,
+      "binary_log_loss": 0.3430399227558648,
+      "brier": 0.09952106119460352,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9996565580368042
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9866666666666667,
+        "min_conf": 0.9983841180801392
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9901402592658997
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9398663697104677,
+        "min_conf": 0.8907406330108643
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8297161936560935,
+        "min_conf": 0.2464863508939743
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8297161936560935,
+      "ece": 0.0694993964967027,
+      "binary_log_loss": 0.3430399227558648,
+      "brier": 0.09952106119460352,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9996565580368042
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9866666666666667,
+        "min_conf": 0.9983841180801392
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9901402592658997
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9398663697104677,
+        "min_conf": 0.8907406330108643
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8297161936560935,
+        "min_conf": 0.2464863508939743
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 15,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.12776621197720608,
+   "gradient_norm": 2.036119305454524,
+   "seconds": 4.10981080122292,
+   "order_sha256": "9b2f1b7b7356c616e2e6355f5482831d0322fcfe732fbf444684ecf41092b7bf",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_015/validation.predictions.jsonl",
+     "sha256": "498fe63e32ad02c39708c3470d90a93531398992a248aafdaa87cdad1c961b3e"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_015/validation.scored.jsonl",
+     "sha256": "bdf711ffabbfda18b5f5b8ce127299c62cf2d413110fae4b5787efd2ad9cd662"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8363939899833055,
+      "ece": 0.08823531186938886,
+      "binary_log_loss": 0.46755439376023095,
+      "brier": 0.11585732316802307,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9998503923416138
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.999332845211029
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.96,
+        "min_conf": 0.9954321384429932
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9242761692650334,
+        "min_conf": 0.9349350929260254
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8363939899833055,
+        "min_conf": 0.17272992432117462
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8363939899833055,
+      "ece": 0.08823531186938886,
+      "binary_log_loss": 0.46755439376023095,
+      "brier": 0.11585732316802307,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9998503923416138
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.999332845211029
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.96,
+        "min_conf": 0.9954321384429932
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9242761692650334,
+        "min_conf": 0.9349350929260254
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8363939899833055,
+        "min_conf": 0.17272992432117462
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 16,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.0992117099146306,
+   "gradient_norm": 1.8238911039270131,
+   "seconds": 4.137564157135785,
+   "order_sha256": "cd0eb64cfef4c29febd4f02bb1b2c9543219862bb079ba87738cdbfdce6caa19",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_016/validation.predictions.jsonl",
+     "sha256": "be64e326da53b0f5d41bc6dc9083a517f18970d3a997c75515c3c535c31546da"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_016/validation.scored.jsonl",
+     "sha256": "710bb25f376130497409b280b1b790e7601591a9b134659c4cb26f1a5574bfee"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8363939899833055,
+      "ece": 0.08541103202432944,
+      "binary_log_loss": 0.4049074087737217,
+      "brier": 0.10776327807100679,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9998148083686829
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9866666666666667,
+        "min_conf": 0.9993376135826111
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9957316517829895
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9420935412026726,
+        "min_conf": 0.928318977355957
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8363939899833055,
+        "min_conf": 0.25795844197273254
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8363939899833055,
+      "ece": 0.08541103202432944,
+      "binary_log_loss": 0.4049074087737217,
+      "brier": 0.10776327807100679,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9998148083686829
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9866666666666667,
+        "min_conf": 0.9993376135826111
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9957316517829895
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9420935412026726,
+        "min_conf": 0.928318977355957
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8363939899833055,
+        "min_conf": 0.25795844197273254
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 17,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.08797994354002668,
+   "gradient_norm": 1.7182882515202582,
+   "seconds": 4.114277665503323,
+   "order_sha256": "529acfe329dc880828dd8060fa18665cc37be4dc32914864863092636402e43d",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_017/validation.predictions.jsonl",
+     "sha256": "cd7aa1200ce9aa9d07c05c2a170e5608543c25930c8adfbe24a8e30628239736"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_017/validation.scored.jsonl",
+     "sha256": "f32b8d15f42b3ba6e86f91a966741f0fae2c461cd2b20bc7f7b4601f32ee7e82"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8330550918196995,
+      "ece": 0.10011298006683444,
+      "binary_log_loss": 0.46900412546491094,
+      "brier": 0.1173359010604234,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999109506607056
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9995749592781067
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9971516728401184
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9309576837416481,
+        "min_conf": 0.9574730396270752
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8330550918196995,
+        "min_conf": 0.2248210906982422
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8330550918196995,
+      "ece": 0.10011298006683444,
+      "binary_log_loss": 0.46900412546491094,
+      "brier": 0.1173359010604234,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999109506607056
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9995749592781067
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9971516728401184
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9309576837416481,
+        "min_conf": 0.9574730396270752
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8330550918196995,
+        "min_conf": 0.2248210906982422
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 18,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.050959502196973455,
+   "gradient_norm": 1.378122443778325,
+   "seconds": 4.100407283753157,
+   "order_sha256": "0282be7661042ca593714e09c27e9da4bd85b244e34548963748d034b09fec95",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_018/validation.predictions.jsonl",
+     "sha256": "54923d48b6519dd8ec82d2efbac8bb002d65e9439516b88763577d79b19f3250"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_018/validation.scored.jsonl",
+     "sha256": "d4ff38c055fbd72d3e2773ecfbffda148012b6aee0be5e2a9b754a0c074fa6bd"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8514190317195326,
+      "ece": 0.09926767868669291,
+      "binary_log_loss": 0.4714963860422208,
+      "brier": 0.11299584358276936,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9999725818634033
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9866666666666667,
+        "min_conf": 0.9998867511749268
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9986608028411865
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9398663697104677,
+        "min_conf": 0.9719416499137878
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8514190317195326,
+        "min_conf": 0.2505818009376526
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8514190317195326,
+      "ece": 0.09926767868669291,
+      "binary_log_loss": 0.4714963860422208,
+      "brier": 0.11299584358276936,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9999725818634033
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9866666666666667,
+        "min_conf": 0.9998867511749268
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9986608028411865
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9398663697104677,
+        "min_conf": 0.9719416499137878
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8514190317195326,
+        "min_conf": 0.2505818009376526
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 19,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.033955746358027464,
+   "gradient_norm": 1.1380800449544877,
+   "seconds": 4.040192846208811,
+   "order_sha256": "b25f78057e0ee0aaf7fa7af9bad7aac739617f7d7d903516b43c5ecd3cc6d8e5",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_019/validation.predictions.jsonl",
+     "sha256": "0cc44b95084c39e8916e3c384d7d79ebf7c55b38701e6148a9ee21a5b33dd544"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_019/validation.scored.jsonl",
+     "sha256": "357c9998c55fc1fa7a83ebd9463dc41841f21d0b4f8d03a20e0b486db43b480a"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8430717863105175,
+      "ece": 0.10641599602014674,
+      "binary_log_loss": 0.5442258435549289,
+      "brier": 0.11765540121765465,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9999929666519165
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.96,
+        "min_conf": 0.9999545812606812
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9996125102043152
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9443207126948775,
+        "min_conf": 0.9828905463218689
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8430717863105175,
+        "min_conf": 0.2916271686553955
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8430717863105175,
+      "ece": 0.10641599602014674,
+      "binary_log_loss": 0.5442258435549289,
+      "brier": 0.11765540121765465,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9999929666519165
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.96,
+        "min_conf": 0.9999545812606812
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9996125102043152
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9443207126948775,
+        "min_conf": 0.9828905463218689
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8430717863105175,
+        "min_conf": 0.2916271686553955
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 20,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.028808437926095734,
+   "gradient_norm": 0.927280358384998,
+   "seconds": 4.030150814913213,
+   "order_sha256": "f8f1f9bf0c02796732acd773d4e8f4860a7b4e83ae1ea9452a2f4ca74bc1e76e",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_020/validation.predictions.jsonl",
+     "sha256": "ec86658ab749b0c2f6fb101d15ce295e73347577a3adc4754381e6d90c956025"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_020/validation.scored.jsonl",
+     "sha256": "970a1041f14f3f8a75704792461f8427f29d3ef7cabd95bace4b1a93362d0bbc"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8447412353923205,
+      "ece": 0.0966376995602514,
+      "binary_log_loss": 0.5050673441955383,
+      "brier": 0.11522256792805134,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9999868869781494
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9999382495880127
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9992443323135376
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9758495688438416
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8447412353923205,
+        "min_conf": 0.3774948716163635
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8447412353923205,
+      "ece": 0.0966376995602514,
+      "binary_log_loss": 0.5050673441955383,
+      "brier": 0.11522256792805134,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9999868869781494
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9999382495880127
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9992443323135376
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9758495688438416
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8447412353923205,
+        "min_conf": 0.3774948716163635
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 21,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.014747425216030886,
+   "gradient_norm": 0.5821540259747906,
+   "seconds": 4.113192627206445,
+   "order_sha256": "9bfa11c4b8cf953f0e21a599542c36c7351578cb1a4e8db0708fce82528ac06d",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_021/validation.predictions.jsonl",
+     "sha256": "8e4c8f67ec94925062a0ab79f29c992dc67bee40f743c988d8cc581695da22d4"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_021/validation.scored.jsonl",
+     "sha256": "1dacfb1a111daabe82284629a35fa09af5ccbcd28df18d7b3861f3e23fe81cc5"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8497495826377296,
+      "ece": 0.10034331206686309,
+      "binary_log_loss": 0.5229552216285909,
+      "brier": 0.10979723137064241,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999932050704956
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999723434448242
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9996962547302246
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9420935412026726,
+        "min_conf": 0.9841808080673218
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8497495826377296,
+        "min_conf": 0.32433027029037476
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8497495826377296,
+      "ece": 0.10034331206686309,
+      "binary_log_loss": 0.5229552216285909,
+      "brier": 0.10979723137064241,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999932050704956
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999723434448242
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9996962547302246
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9420935412026726,
+        "min_conf": 0.9841808080673218
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8497495826377296,
+        "min_conf": 0.32433027029037476
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 22,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.009799300251209585,
+   "gradient_norm": 0.3746248271472884,
+   "seconds": 4.129041411913931,
+   "order_sha256": "7aefe2b29f0ced25043f1e51263a48080c486f316aca4944cc5b2d286b7f90a0",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_022/validation.predictions.jsonl",
+     "sha256": "b996e4781a98d86967300456096046e3ed3e402332e069054f9e0bf72f1dfef2"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_022/validation.scored.jsonl",
+     "sha256": "4749641dbd9ca70b01a26f44284b44d7d118965e6280a2a95b261738bcf39e63"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8530884808013356,
+      "ece": 0.10196448158541192,
+      "binary_log_loss": 0.4997163239241145,
+      "brier": 0.10637489054952319,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9999949932098389
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9999808073043823
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.999754011631012
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9532293986636972,
+        "min_conf": 0.9869280457496643
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8530884808013356,
+        "min_conf": 0.343616247177124
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8530884808013356,
+      "ece": 0.10196448158541192,
+      "binary_log_loss": 0.4997163239241145,
+      "brier": 0.10637489054952319,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9999949932098389
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9999808073043823
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.999754011631012
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9532293986636972,
+        "min_conf": 0.9869280457496643
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8530884808013356,
+        "min_conf": 0.343616247177124
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 23,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.004483330730584893,
+   "gradient_norm": 0.15780545518717076,
+   "seconds": 4.072992570698261,
+   "order_sha256": "dc0f2d9e0bc34e2ee89803153fdc3a4c342f5edd9e06ad44ef1e4a8634a1e320",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_023/validation.predictions.jsonl",
+     "sha256": "64bd7affe6d2b36976877921c784c6f89c05644b618d3a1d711090b47f7d23ba"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_023/validation.scored.jsonl",
+     "sha256": "7876cd2d94c4d55bd09f86d682c0e90b7ee0d3a9e5bc65727988277ced735732"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8564273789649416,
+      "ece": 0.09988570850162161,
+      "binary_log_loss": 0.5366661793233931,
+      "brier": 0.10648454183438964,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9999972581863403
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999885559082031
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9998494386672974
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.955456570155902,
+        "min_conf": 0.9922177791595459
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8564273789649416,
+        "min_conf": 0.30514460802078247
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8564273789649416,
+      "ece": 0.09988570850162161,
+      "binary_log_loss": 0.5366661793233931,
+      "brier": 0.10648454183438964,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9999972581863403
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999885559082031
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9998494386672974
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.955456570155902,
+        "min_conf": 0.9922177791595459
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8564273789649416,
+        "min_conf": 0.30514460802078247
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 24,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.00029377687449720874,
+   "gradient_norm": 0.018233130935299317,
+   "seconds": 4.050987672060728,
+   "order_sha256": "1e4a94fdb33a4500c7563174a32e66073b8f9a4aafc8ee7492a3e124d7b2b927",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_024/validation.predictions.jsonl",
+     "sha256": "4958498f0a8fe7f3665091c05fda374d87c691008edaacfacceb80b5d10c4df9"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_024/validation.scored.jsonl",
+     "sha256": "6d1a1edf6e77696e5ee7d2cb0faeaaa6b30bacbfc1872d51f8fcc65db7716698"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8597662771285476,
+      "ece": 0.09781990917974798,
+      "binary_log_loss": 0.5337316693588031,
+      "brier": 0.10651007519433231,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9999982118606567
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999912977218628
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9998897314071655
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9576837416481069,
+        "min_conf": 0.9923600554466248
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8597662771285476,
+        "min_conf": 0.2896592915058136
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8597662771285476,
+      "ece": 0.09781990917974798,
+      "binary_log_loss": 0.5337316693588031,
+      "brier": 0.10651007519433231,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9999982118606567
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999912977218628
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9998897314071655
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9576837416481069,
+        "min_conf": 0.9923600554466248
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8597662771285476,
+        "min_conf": 0.2896592915058136
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 25,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.00015658851128384,
+   "gradient_norm": 0.006921914581258872,
+   "seconds": 4.209543667733669,
+   "order_sha256": "21453809f46e6adc3a94d28ad6427a4ac08f78bb9c90fd8886c88c475ddda560",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_025/validation.predictions.jsonl",
+     "sha256": "d55774f8d3905ff03afbcffa6225715d1312a3008274a5a74eb7a385c5e07764"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_025/validation.scored.jsonl",
+     "sha256": "8a66ad7bb307afb5e150565b7d8a7787aa7b3c378381b6d34041418cd3756d08"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8580968280467446,
+      "ece": 0.1003415774622426,
+      "binary_log_loss": 0.5424157314460583,
+      "brier": 0.10635014183536415,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999985694885254
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9999933242797852
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999111890792847
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9532293986636972,
+        "min_conf": 0.9937752485275269
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8580968280467446,
+        "min_conf": 0.3742337226867676
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8580968280467446,
+      "ece": 0.1003415774622426,
+      "binary_log_loss": 0.5424157314460583,
+      "brier": 0.10635014183536415,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999985694885254
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9999933242797852
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999111890792847
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9532293986636972,
+        "min_conf": 0.9937752485275269
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8580968280467446,
+        "min_conf": 0.3742337226867676
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 26,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.0001210991672162084,
+   "gradient_norm": 0.005028263155774798,
+   "seconds": 4.1467217626050115,
+   "order_sha256": "ea881aea3e570c7e7664f60ad47d5e4690c57bbef0204e7a555b93b180ec396b",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_026/validation.predictions.jsonl",
+     "sha256": "33afb96cdebd4923ee972f459864b9f94ab761522271e8b34434ac18fbe498ae"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_026/validation.scored.jsonl",
+     "sha256": "a9d54f11c1c2cf09dc0ecfaa962679338c56c80aa694ead4842cfc57065ebbad"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8580968280467446,
+      "ece": 0.10146992901131786,
+      "binary_log_loss": 0.5490836043615407,
+      "brier": 0.10703730726719966,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999988079071045
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999942779541016
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999208450317383
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9532293986636972,
+        "min_conf": 0.9939743876457214
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8580968280467446,
+        "min_conf": 0.39048171043395996
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8580968280467446,
+      "ece": 0.10146992901131786,
+      "binary_log_loss": 0.5490836043615407,
+      "brier": 0.10703730726719966,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999988079071045
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999942779541016
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999208450317383
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9532293986636972,
+        "min_conf": 0.9939743876457214
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8580968280467446,
+        "min_conf": 0.39048171043395996
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 27,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.0001036385796688289,
+   "gradient_norm": 0.0040693027667899045,
+   "seconds": 4.120286560617387,
+   "order_sha256": "9c0f16fb151e5d2186b6eb0a019746aaf7cd2729e54b50bf2146845cba39ed90",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_027/validation.predictions.jsonl",
+     "sha256": "44fdaec70dae6707b48cfda6f28fadbbae2742f9567d3acb694655f900ddec21"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_027/validation.scored.jsonl",
+     "sha256": "d7606cebdf5af0c0226a64573f732bc0c0e8c661e0a06e980d9f56df7cde709a"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8580968280467446,
+      "ece": 0.10399453976317521,
+      "binary_log_loss": 0.5538261285306045,
+      "brier": 0.10730769046827386,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.999998927116394
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999951124191284
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999299049377441
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9944188594818115
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8580968280467446,
+        "min_conf": 0.3873068690299988
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8580968280467446,
+      "ece": 0.10399453976317521,
+      "binary_log_loss": 0.5538261285306045,
+      "brier": 0.10730769046827386,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.999998927116394
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999951124191284
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999299049377441
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9944188594818115
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8580968280467446,
+        "min_conf": 0.3873068690299988
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 28,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 9.284352990873638e-05,
+   "gradient_norm": 0.0035371713245501823,
+   "seconds": 4.09374601021409,
+   "order_sha256": "78f0ccb379e048b39bcc03bd1abc7a5b1af2ec148b18443f8d595237a1e7d4fd",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_028/validation.predictions.jsonl",
+     "sha256": "ae0336a400aa7eec24c2678693f5d839a5171721e792c1c1c2e42f6b2a512548"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_028/validation.scored.jsonl",
+     "sha256": "054da58f0f714249b9ad7a8597cdd95388882187a35ae231554e35458f9904b5"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8580968280467446,
+      "ece": 0.10237610663515895,
+      "binary_log_loss": 0.5581226640583324,
+      "brier": 0.10754785954243386,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999990463256836
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999955892562866
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999353885650635
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9947443008422852
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8580968280467446,
+        "min_conf": 0.3837621212005615
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8580968280467446,
+      "ece": 0.10237610663515895,
+      "binary_log_loss": 0.5581226640583324,
+      "brier": 0.10754785954243386,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999990463256836
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999955892562866
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999353885650635
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9947443008422852
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8580968280467446,
+        "min_conf": 0.3837621212005615
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 29,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 8.507318882740113e-05,
+   "gradient_norm": 0.0033608285774089463,
+   "seconds": 4.067534042522311,
+   "order_sha256": "ba40457021b67ed4b343eb3c68ac011a612fbb6d5ac1bc2e6af19d7b6b5221fc",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_029/validation.predictions.jsonl",
+     "sha256": "9f400069b0bd7690f8539eed2e20772a5603d1752345c9c45968e2674f47c25a"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_029/validation.scored.jsonl",
+     "sha256": "d32af990d651b420f1e246dfee463eee2614231992ff8a083a502eb9d6297bca"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8564273789649416,
+      "ece": 0.10430567023750134,
+      "binary_log_loss": 0.5609613392023387,
+      "brier": 0.1076143611429744,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999991655349731
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999959468841553
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999399185180664
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9951024055480957
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8564273789649416,
+        "min_conf": 0.3814629912376404
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8564273789649416,
+      "ece": 0.10430567023750134,
+      "binary_log_loss": 0.5609613392023387,
+      "brier": 0.1076143611429744,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999991655349731
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999959468841553
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999399185180664
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9951024055480957
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8564273789649416,
+        "min_conf": 0.3814629912376404
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 30,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 7.908644982036617e-05,
+   "gradient_norm": 0.0030650063309678394,
+   "seconds": 4.050028693862259,
+   "order_sha256": "4a8e399ec3b24d392c5bb7720e340a97effea759604b53fece54c15896099d04",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_030/validation.predictions.jsonl",
+     "sha256": "035974e8ca20c300f56fdbee4a52f5d79ccec4225c0a0d2396d2c7aa2ff6319f"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_030/validation.scored.jsonl",
+     "sha256": "4b20f36b5bd1049f4c53cecc8a5ca4cf7c3aeda5ebe204aa6312ac74f064c873"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8580968280467446,
+      "ece": 0.10291714287162425,
+      "binary_log_loss": 0.5637871166953654,
+      "brier": 0.10775055206701468,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999992847442627
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999961853027344
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999427795410156
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9952243566513062
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8580968280467446,
+        "min_conf": 0.3810356557369232
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8580968280467446,
+      "ece": 0.10291714287162425,
+      "binary_log_loss": 0.5637871166953654,
+      "brier": 0.10775055206701468,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999992847442627
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999961853027344
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999427795410156
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9952243566513062
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8580968280467446,
+        "min_conf": 0.3810356557369232
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 31,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 7.451585236875525e-05,
+   "gradient_norm": 0.0029884549259595506,
+   "seconds": 4.032825616188347,
+   "order_sha256": "ad2c9647f915684e3a7bd2c8a2bbf99cb1cb145810ff490fa14d862a77b9d191",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_031/validation.predictions.jsonl",
+     "sha256": "3d3592ebc83dabd7bdc493738a0b0657a61c48323f18d1049e4796c9bcbe6893"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_031/validation.scored.jsonl",
+     "sha256": "1a47f12485a16ba11962114e9e648108c20bb57d0c55e0b1ff3e3ab972fca4df"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8580968280467446,
+      "ece": 0.10312186596986651,
+      "binary_log_loss": 0.5657923701957268,
+      "brier": 0.10783772922267458,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999992847442627
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999964237213135
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999449253082275
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9953849911689758
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8580968280467446,
+        "min_conf": 0.37945494055747986
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8580968280467446,
+      "ece": 0.10312186596986651,
+      "binary_log_loss": 0.5657923701957268,
+      "brier": 0.10783772922267458,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999992847442627
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999964237213135
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999449253082275
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9953849911689758
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8580968280467446,
+        "min_conf": 0.37945494055747986
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 32,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 7.084658770725749e-05,
+   "gradient_norm": 0.0027543220764841983,
+   "seconds": 4.043633291497827,
+   "order_sha256": "797339529a961e386c56c9be9dbfee3b406ab4a75e73d406c3d8db4c17841a08",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_032/validation.predictions.jsonl",
+     "sha256": "a1f4c61b9ce227f14bf26555a979d813f8dba66fe0a75dc34cfd9c51f1ebb83a"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_032/validation.scored.jsonl",
+     "sha256": "ba4c8cc82ba91aa6c86a1a0579f9319a33b5729492c4b939976fa80ace2b148f"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8597662771285476,
+      "ece": 0.10228028266577181,
+      "binary_log_loss": 0.5679302905264367,
+      "brier": 0.10797151526872786,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999992847442627
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.999996542930603
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999465942382812
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9955530762672424
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8597662771285476,
+        "min_conf": 0.37964898347854614
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8597662771285476,
+      "ece": 0.10228028266577181,
+      "binary_log_loss": 0.5679302905264367,
+      "brier": 0.10797151526872786,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999992847442627
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.999996542930603
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999465942382812
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9955530762672424
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8597662771285476,
+        "min_conf": 0.37964898347854614
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 33,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 6.810257251409381e-05,
+   "gradient_norm": 0.002709345398079274,
+   "seconds": 4.115397967398167,
+   "order_sha256": "ad98c60e191d5b3b95fc58e77d27b3993a9a23d1170f967c82c76daf9d601666",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_033/validation.predictions.jsonl",
+     "sha256": "e1b0a1d3737743291da6ceb6e25ca1144aa4a4fe9793caabaeca358908094a92"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_033/validation.scored.jsonl",
+     "sha256": "f692fa39ec7b196d154b986237ffa8a3a4a225f1de0a36bff8e92d96858bd41e"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8597662771285476,
+      "ece": 0.10183656922166855,
+      "binary_log_loss": 0.5692395931071804,
+      "brier": 0.10803470622892843,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999992847442627
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999966621398926
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999481439590454
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9956146478652954
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8597662771285476,
+        "min_conf": 0.380281001329422
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8597662771285476,
+      "ece": 0.10183656922166855,
+      "binary_log_loss": 0.5692395931071804,
+      "brier": 0.10803470622892843,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999992847442627
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999966621398926
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999481439590454
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9956146478652954
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8597662771285476,
+        "min_conf": 0.380281001329422
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 34,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 6.590232118101923e-05,
+   "gradient_norm": 0.002540888145269282,
+   "seconds": 4.126657041721046,
+   "order_sha256": "0970b76d1f52ccbd4909d171078fa977659286f1604f8f7c35460b1a5b13f697",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_034/validation.predictions.jsonl",
+     "sha256": "b447e2d638c12dc17827f6bba9c36543869a69836fa65d76cff6fde75c019a25"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_034/validation.scored.jsonl",
+     "sha256": "a99656c02bd931baaa9a0fb9d7341e2f4aa0831922d4342644b110c85ef2deba"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8597662771285476,
+      "ece": 0.1024727970610477,
+      "binary_log_loss": 0.5704063851534018,
+      "brier": 0.10807126995242955,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999994039535522
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999967813491821
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999492168426514
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9957370758056641
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8597662771285476,
+        "min_conf": 0.3778770864009857
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8597662771285476,
+      "ece": 0.1024727970610477,
+      "binary_log_loss": 0.5704063851534018,
+      "brier": 0.10807126995242955,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999994039535522
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999967813491821
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999492168426514
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9957370758056641
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8597662771285476,
+        "min_conf": 0.3778770864009857
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 35,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 6.427930987518164e-05,
+   "gradient_norm": 0.0024901841590963965,
+   "seconds": 4.114573147147894,
+   "order_sha256": "8b85f0717b4b6dcde5ee1fcdf2705ff0a6c469cacdadd0b66c3ec0dc2d76242f",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_035/validation.predictions.jsonl",
+     "sha256": "a446ad1fcbf99fdea8269369c1bf2d1fd29246da6699d3d7d813662abd93142b"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_035/validation.scored.jsonl",
+     "sha256": "3f56732fc79fa2f064ec5dc9692a6a876e17aec0212548c85a730422e1671392"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8597662771285476,
+      "ece": 0.10257551596439352,
+      "binary_log_loss": 0.57135875948248,
+      "brier": 0.10811598977318784,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999994039535522
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9999969005584717
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999504089355469
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9958090782165527
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8597662771285476,
+        "min_conf": 0.3778281807899475
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8597662771285476,
+      "ece": 0.10257551596439352,
+      "binary_log_loss": 0.57135875948248,
+      "brier": 0.10811598977318784,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999994039535522
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9999969005584717
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999504089355469
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9958090782165527
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8597662771285476,
+        "min_conf": 0.3778281807899475
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 36,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 6.311218319758532e-05,
+   "gradient_norm": 0.002447648444192369,
+   "seconds": 4.098383451811969,
+   "order_sha256": "706f8e4ec68ecd0d7a1c6a69f781fa8dcf515b365ef7604b555ac5ab7695284b",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_036/validation.predictions.jsonl",
+     "sha256": "3946b576bfdbad25f0aa0b683a6b33b6ac985625d8169549ff17a4f239b877a1"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_036/validation.scored.jsonl",
+     "sha256": "eebdc784ef0368326db33d5da2f045f0549bc1d048ffa7c36748c0231d228ece"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8597662771285476,
+      "ece": 0.10261550157615466,
+      "binary_log_loss": 0.5718251036454882,
+      "brier": 0.10814610049367787,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999994039535522
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9999969005584717
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999511241912842
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9958511590957642
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8597662771285476,
+        "min_conf": 0.3777133822441101
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8597662771285476,
+      "ece": 0.10261550157615466,
+      "binary_log_loss": 0.5718251036454882,
+      "brier": 0.10814610049367787,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999994039535522
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.9999969005584717
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999511241912842
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9958511590957642
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8597662771285476,
+        "min_conf": 0.3777133822441101
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 37,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 6.232191822210527e-05,
+   "gradient_norm": 0.0023944064139273117,
+   "seconds": 4.091887961141765,
+   "order_sha256": "f3858cc0eeadbb83102ee2e8d99edc969cd4da1e76083c305f261c6366c68294",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_037/validation.predictions.jsonl",
+     "sha256": "cdc8bc9b6b31fb600c37825f6613155e0e408d17c822c930346cc88bbd930888"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_037/validation.scored.jsonl",
+     "sha256": "b3ca5e79f00959aa44e68b54baf4dd6d43761ff9701ed60af73ca55bd83fecb9"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8597662771285476,
+      "ece": 0.1026433718721935,
+      "binary_log_loss": 0.5723410604986983,
+      "brier": 0.10815675820516038,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999994039535522
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999970197677612
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999513626098633
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9958582520484924
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8597662771285476,
+        "min_conf": 0.37734878063201904
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8597662771285476,
+      "ece": 0.1026433718721935,
+      "binary_log_loss": 0.5723410604986983,
+      "brier": 0.10815675820516038,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999994039535522
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999970197677612
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999513626098633
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9958582520484924
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8597662771285476,
+        "min_conf": 0.37734878063201904
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 38,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 6.184825748164996e-05,
+   "gradient_norm": 0.0023568535658357813,
+   "seconds": 4.038884150795639,
+   "order_sha256": "3cae0662c4ec275d132d3d9d6b279dbc9fc5f8ba5f2ddab437b4bcfefc838ce4",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_038/validation.predictions.jsonl",
+     "sha256": "2a97b0853b3dfb4d3cb9c6c498e1823036c47ac83f445d7b7cb3872889616f80"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_038/validation.scored.jsonl",
+     "sha256": "ecd1cf34b256369715575bfdc2b9b428e776759921e19693078ea64d4a302be7"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8597662771285476,
+      "ece": 0.10266222888121825,
+      "binary_log_loss": 0.5724852931192781,
+      "brier": 0.1081661276128343,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999994039535522
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999970197677612
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999514818191528
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9958708882331848
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8597662771285476,
+        "min_conf": 0.3768872916698456
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8597662771285476,
+      "ece": 0.10266222888121825,
+      "binary_log_loss": 0.5724852931192781,
+      "brier": 0.1081661276128343,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999994039535522
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999970197677612
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999514818191528
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9958708882331848
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8597662771285476,
+        "min_conf": 0.3768872916698456
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 39,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 6.160122381167856e-05,
+   "gradient_norm": 0.0024056420409104134,
+   "seconds": 4.009835666976869,
+   "order_sha256": "ecd393497a98b6516e4b1320523162fe4a9c1cd0988011822bf12ceec2a11e82",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_039/validation.predictions.jsonl",
+     "sha256": "fdf676a012f2fd6c0850f540da270313633c733c8369a8671aa0b92268148047"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_039/validation.scored.jsonl",
+     "sha256": "33d919ceebe26877f0091503a200584ddf3663c96b57531df62f1915c5883b2c"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8580968280467446,
+      "ece": 0.10374732780735173,
+      "binary_log_loss": 0.5724827253687089,
+      "brier": 0.1081406759472625,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999994039535522
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999970197677612
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999516010284424
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9958706498146057
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8580968280467446,
+        "min_conf": 0.3768855631351471
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8580968280467446,
+      "ece": 0.10374732780735173,
+      "binary_log_loss": 0.5724827253687089,
+      "brier": 0.1081406759472625,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999994039535522
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999970197677612
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999516010284424
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.9958706498146057
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8580968280467446,
+        "min_conf": 0.3768855631351471
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 40,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 6.152233689538664e-05,
+   "gradient_norm": 0.002388954657105218,
+   "seconds": 4.076405845582485,
+   "order_sha256": "22c3273e0144dad67381068df2cc18c9ffc0420262eef2863d398bdc9ab5273e",
+   "checkpoint": {
+    "path": "records/cub/qwen/controls/linear_head/checkpoints/epoch_040.pt",
+    "sha256": "255b0a7d9d5e66f07f65fdc6cc10420f2cfc549853064aeb87ba66c65b5d353e",
+    "epoch": 40,
+    "presentations": 215800
+   },
+   "validation": {
+    "predictions": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_040/validation.predictions.jsonl",
+     "sha256": "0ade7eb763b980f3cde99afccd58c671f873892cb1252f53455b74b4ce6bf736"
+    },
+    "scored": {
+     "path": "records/cub/qwen/controls/linear_head/epoch_040/validation.scored.jsonl",
+     "sha256": "45b51315035253a6b605c4ba0482cc2b1dafe5a5ea8783cb62fae1dd778ac02f"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.8597662771285476,
+      "ece": 0.10266903127374163,
+      "binary_log_loss": 0.5725475580004746,
+      "brier": 0.10816876464939021,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999994039535522
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999970197677612
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999516010284424
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.995872437953949
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8597662771285476,
+        "min_conf": 0.3769029676914215
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.8597662771285476,
+      "ece": 0.10266903127374163,
+      "binary_log_loss": 0.5725475580004746,
+      "brier": 0.10816876464939021,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 1.0,
+        "min_conf": 0.9999994039535522
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999970197677612
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9633333333333334,
+        "min_conf": 0.9999516010284424
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.9510022271714922,
+        "min_conf": 0.995872437953949
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.8597662771285476,
+        "min_conf": 0.3769029676914215
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  }
+ ],
+ "table_evidence": {},
+ "table_sha256": "bc225a2bde9714b856af5427fec9d0dbbd452586d3ff0b59d8729fca681159eb",
+ "feature_summary_sha256": "1499a05d5d948223790d20219fa2e8385b59602b47a02438b299a1b1cbd00af3",
+ "manifest_sha256": "8e69efcfdc652b6e3758003cd69fcfc218a2ffca0734a83e941cf6cf8e9608f9",
+ "trainable_parameters": 11815113,
+ "selection": "fixed final epoch 40, matching Table 1; development scores are diagnostics only",
+ "source_sha256": {
+  "scripts/train/cub/extra_controls.py": "28093619c08ed9909e2fd6e609f819310937e6fda755f946d9c45113b3c11ea6",
+  "scripts/controls/cub_frozen_reader.py": "ec9484c07de3c6bda00086106d749bde662aadd0bd3601eff72708ad05c4aae4"
+ },
+ "test": {
+  "predictions": {
+   "path": "records/cub/qwen/controls/linear_head/final/test.predictions.jsonl",
+   "sha256": "1e0e9d30f88f2a366abad593ea9cba3383268c6f6f41c44de05933215e2ae216"
+  },
+  "scored": {
+   "path": "records/cub/qwen/controls/linear_head/final/test.scored.jsonl",
+   "sha256": "16d6fee6ffb59b5beba8d31bd905d828d0dbf8aee5289e2b0ca07d4a03bd1324"
+  },
+  "metrics": {
+   "commit": {
+    "n": 5794,
+    "acc": 0.8488091128753883,
+    "ece": 0.10849913324123009,
+    "binary_log_loss": Infinity,
+    "brier": 0.1176184520404257,
+    "selective_accuracy": [
+     {
+      "coverage": 0.1,
+      "n": 579,
+      "acc": 0.9896373056994818,
+      "min_conf": 0.9999995231628418
+     },
+     {
+      "coverage": 0.25,
+      "n": 1448,
+      "acc": 0.9854972375690608,
+      "min_conf": 0.9999961853027344
+     },
+     {
+      "coverage": 0.5,
+      "n": 2897,
+      "acc": 0.9754918881601657,
+      "min_conf": 0.999908447265625
+     },
+     {
+      "coverage": 0.75,
+      "n": 4346,
+      "acc": 0.9440865163368615,
+      "min_conf": 0.992827832698822
+     },
+     {
+      "coverage": 1.0,
+      "n": 5794,
+      "acc": 0.8488091128753883,
+      "min_conf": 0.23291505873203278
+     }
+    ],
+    "truncated_rate": 0.0,
+    "valid_call_rate": 1.0
+   },
+   "soft": {
+    "n": 5794,
+    "acc": 0.8488091128753883,
+    "ece": 0.10849913324123009,
+    "binary_log_loss": Infinity,
+    "brier": 0.1176184520404257,
+    "selective_accuracy": [
+     {
+      "coverage": 0.1,
+      "n": 579,
+      "acc": 0.9896373056994818,
+      "min_conf": 0.9999995231628418
+     },
+     {
+      "coverage": 0.25,
+      "n": 1448,
+      "acc": 0.9854972375690608,
+      "min_conf": 0.9999961853027344
+     },
+     {
+      "coverage": 0.5,
+      "n": 2897,
+      "acc": 0.9754918881601657,
+      "min_conf": 0.999908447265625
+     },
+     {
+      "coverage": 0.75,
+      "n": 4346,
+      "acc": 0.9440865163368615,
+      "min_conf": 0.992827832698822
+     },
+     {
+      "coverage": 1.0,
+      "n": 5794,
+      "acc": 0.8488091128753883,
+      "min_conf": 0.23291505873203278
+     }
+    ],
+    "truncated_rate": 0.0,
+    "valid_call_rate": 1.0
+   }
+  }
+ },
+ "comparisons": {
+  "soft": {
+   "n": 5794,
+   "accuracy": 0.8488091128753883,
+   "reference_accuracy": 0.8598550224370038,
+   "accuracy_ci": {
+    "mean": 0.8488091128753883,
+    "low": 0.8396617190196756,
+    "high": 0.8577839143942009,
+    "excludes_zero": true,
+    "n": 5794,
+    "n_groups": 5794
+   },
+   "delta_vs_space_soft": {
+    "mean": -0.011045909561615464,
+    "low": -0.018467380048325856,
+    "high": -0.0034518467380048328,
+    "excludes_zero": true,
+    "n": 5794,
+    "n_groups": 5794
+   }
+  }
+ },
+ "seconds": 194.64215684495866
+}

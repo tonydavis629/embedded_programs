@@ -1,0 +1,11 @@
+{
+ "manifest": "data/shared/splits/gsm8k/manifest.json",
+ "cpu_threads": 4,
+ "batch_size": 128,
+ "output_dir": "data/gsm8k/common_pool",
+ "binding_policy": "reference_expression_canonical_value_bindings",
+ "extractor": "digits",
+ "max_ops": 10,
+ "max_operands": 16,
+ "freeze_pool": true
+}

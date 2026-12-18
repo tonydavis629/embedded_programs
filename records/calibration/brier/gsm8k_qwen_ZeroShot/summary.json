@@ -1,0 +1,199 @@
+{
+ "job": {
+  "key": "gsm8k_qwen_ZeroShot",
+  "task": "gsm8k",
+  "backbone": "qwen",
+  "method": "ZeroShot",
+  "source_summary": "runs/gsm8k/qwen/eval/zero_shot/summary.json",
+  "source_summary_sha256": "b77c2aa1046e52d1d7b6ec3fe7b6128e7809de6a0aeff4a1f56e0a81e6467feb",
+  "training_config": {
+   "task": "gsm8k",
+   "method": "GRPO",
+   "phase": "final",
+   "backbone": "qwen",
+   "device": "cuda:2",
+   "seed": 0,
+   "supervision": {
+    "answers": true,
+    "program": "none",
+    "program_sources": [],
+    "inherited": []
+   },
+   "manifest": "data/gsm8k/common_pool/manifest.json",
+   "output_dir": "runs/gsm8k/qwen/grpo_plain_text",
+   "cap_seconds": 345600,
+   "learning_rate": 1e-05,
+   "lora_rank": 16,
+   "lora_alpha": 32,
+   "response_prefix": "program = ",
+   "max_ops": 10,
+   "stop_strings": [
+    "]]"
+   ],
+   "protocol_version": "gsm8k_bounded_text_v1",
+   "base_identity": {
+    "path": "data/shared/base_identity/qwen.json",
+    "sha256": "04a77a0238ce9f00442c8cb9b3598be7456269d88c5d3b15d0c9578715665721"
+   },
+   "batch_size": 8,
+   "micro_batch": 16,
+   "eval_batch": 16,
+   "validation_limit": 128,
+   "data_marks": [
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768,
+    65536
+   ],
+   "evaluate_final": false,
+   "cpu_threads": 4,
+   "max_new": 2048,
+   "gen_batch": 16,
+   "max_gradient_tokens": 4096,
+   "upstream_seconds": 0,
+   "G": 8,
+   "temperature": 1.0,
+   "w_kl": 0.01,
+   "time_schedule": true,
+   "warmup_fraction": 0.02,
+   "step_reserve_seconds": 300,
+   "max_steps": 1024,
+   "equal_data_target": 8192,
+   "checkpoint_selection": "Use exact data_8192 checkpoint for paper evaluation; no development/test accuracy selection.",
+   "resume": true,
+   "config_path": "configs/gsm8k/qwen/train/grpo_plain_text.json",
+   "native_tool": {
+    "mode": "call",
+    "max_new": 256
+   }
+  },
+  "checkpoint": {
+   "step": 0,
+   "path": "runs/gsm8k/qwen/grpo_plain_text/checkpoints/step_0000000",
+   "seconds": 7.328394521027803,
+   "examples": 0,
+   "marks": [
+    "initial"
+   ]
+  },
+  "weights_sha256": "5e9528f8945a89f981397d238f252246383e57963cdb69ab598bf5742da04e35",
+  "inputs": {
+   "path": "records/calibration/brier/inputs/gsm8k.jsonl",
+   "sha256": "84124c271e31f1140b8c4eb7231fe65df8d6be9780489e6d0bbc728f345eebee"
+  },
+  "answers": "data/shared/splits/gsm8k/test.answers.jsonl",
+  "split": "test",
+  "generation_batch": 128,
+  "output_dir": "records/calibration/brier/gsm8k_qwen_ZeroShot"
+ },
+ "status": "complete",
+ "samples_per_question": 8,
+ "seed": 1046487097,
+ "seconds": 116.3607952548191,
+ "prompt_sha256": "a539ed75dd6774adda7122cfb2b1d7fdc644701d1e0e43591370e2ecaa37566a",
+ "attempted_batches": [
+  128
+ ],
+ "environment": {
+  "torch": "2.10.0+cu128",
+  "verified_base_identity": {
+   "status": "verified",
+   "root": "models/qwen35_4b",
+   "content_sha256": "7c242c273b01df106cf3dadb71e1c3529c06446e4b92c63dfe8f4b12cc2a20c8",
+   "manifest": {
+    "path": "data/shared/base_identity/qwen.json",
+    "sha256": "547ca9bf806462dee28e3046862290d22421d30addec091650af1e7aacf73a6e"
+   },
+   "observed_at": "2026-09-23T02:08:22.762981+00:00",
+   "checked_at": "2026-09-23T13:13:20.738726+00:00",
+   "verification": "snapshot SHA256 plus unchanged file set, resolved targets, sizes, inodes, mtime and ctime"
+  },
+  "generation_config": {
+   "max_length": null,
+   "max_new_tokens": null,
+   "min_length": null,
+   "min_new_tokens": null,
+   "early_stopping": null,
+   "max_time": null,
+   "stop_strings": null,
+   "do_sample": null,
+   "num_beams": null,
+   "use_cache": true,
+   "cache_implementation": null,
+   "cache_config": null,
+   "temperature": null,
+   "top_k": null,
+   "top_p": null,
+   "min_p": null,
+   "top_h": null,
+   "typical_p": null,
+   "epsilon_cutoff": null,
+   "eta_cutoff": null,
+   "repetition_penalty": null,
+   "encoder_repetition_penalty": null,
+   "length_penalty": null,
+   "no_repeat_ngram_size": null,
+   "bad_words_ids": null,
+   "renormalize_logits": null,
+   "forced_bos_token_id": null,
+   "forced_eos_token_id": null,
+   "remove_invalid_values": null,
+   "exponential_decay_length_penalty": null,
+   "suppress_tokens": null,
+   "begin_suppress_tokens": null,
+   "sequence_bias": null,
+   "token_healing": null,
+   "guidance_scale": null,
+   "watermarking_config": null,
+   "num_return_sequences": null,
+   "output_attentions": null,
+   "output_hidden_states": null,
+   "output_scores": null,
+   "output_logits": null,
+   "return_dict_in_generate": null,
+   "pad_token_id": null,
+   "bos_token_id": null,
+   "eos_token_id": 248044,
+   "encoder_no_repeat_ngram_size": null,
+   "decoder_start_token_id": null,
+   "is_assistant": null,
+   "num_assistant_tokens": null,
+   "num_assistant_tokens_schedule": null,
+   "assistant_confidence_threshold": null,
+   "prompt_lookup_num_tokens": null,
+   "max_matching_ngram_size": null,
+   "assistant_early_exit": null,
+   "assistant_lookbehind": null,
+   "target_lookbehind": null,
+   "compile_config": null,
+   "disable_compile": null,
+   "continuous_batching_config": null,
+   "low_memory": null,
+   "penalty_alpha": null,
+   "dola_layers": null,
+   "diversity_penalty": null,
+   "num_beam_groups": null,
+   "constraints": null,
+   "force_words_ids": null,
+   "prefill_chunk_size": null,
+   "_from_model_config": true,
+   "transformers_version": "5.6.2"
+  }
+ },
+ "calls": {
+  "path": "records/calibration/brier/gsm8k_qwen_ZeroShot/calls.jsonl",
+  "sha256": "14447549267316247f05effaa8d0db04096071079b27e4fb4a2c061d89378d6a"
+ },
+ "predictions": {
+  "path": "records/calibration/brier/gsm8k_qwen_ZeroShot/counts.predictions.jsonl",
+  "sha256": "405d659f12e281c4e9ddccba129853e41f0b83ff8d869a75dcb2d7dd4ff7d535"
+ },
+ "scored": {
+  "path": "records/calibration/brier/gsm8k_qwen_ZeroShot/counts.scored.jsonl",
+  "sha256": "63e7b2402298bf67f5f4ce25e9b30a2d3b2cbc984d0acfb98870c289971e32e5"
+ }
+}

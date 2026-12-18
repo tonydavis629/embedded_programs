@@ -1,0 +1,3392 @@
+{
+ "created_utc": "2026-09-22T19:42:06.635699+00:00",
+ "matrix_config": "configs/calibration/brier.json",
+ "source_figure_summary": {
+  "path": "runs/figures/main_results_accuracy/summary.json",
+  "sha256": "8e2d89e48cbba252148f7dc100753074bbd8a569fd3b363d5ceba9414aef0289"
+ },
+ "source_table": {
+  "path": "runs/paper/appendices/results_table.tex",
+  "sha256": "efe4ce195b34e1d8e7e42ac8ecdb487645a6efd2cfeffa1871943bd5201714e4"
+ },
+ "original_figure_summary": "records/figures/main_results/original_figure_summary.json",
+ "original_table": "records/figures/main_results/original_results_table.tex",
+ "output_dir": "records/figures/main_results",
+ "report": "reports/20260922_193040_brier_paper_expansion.md",
+ "figure_points": [
+  {
+   "id": "figure4:clutrr:qwen:Soft:512",
+   "panel": "CLUTRR OOD",
+   "series": "SPACE Soft (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 32,
+    "path": "runs/clutrr/qwen/space/checkpoints/step_0000032",
+    "seconds": 20.588410270400345,
+    "examples": 512,
+    "marks": [
+     "data_512"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/space/summary.json",
+    "sha256": "22a36f4c0b2218aaa92da0b8a7fa9e275f3bf15500afaf3f55b843e7f1bf32db"
+   },
+   "original_accuracy": {
+    "examples": 512,
+    "minutes": 0.3431401711733391,
+    "trajectory": "runs/clutrr/qwen/space",
+    "ood_accuracy": 0.12469733656174334,
+    "low": 0.10290556900726393,
+    "high": 0.14891041162227603,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.030490531940148474
+   },
+   "metric_key": "clutrr_qwen_SPACE_curve512_Soft",
+   "metric_path": "records/calibration/brier/clutrr_qwen_SPACE_curve512/soft.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:qwen:Soft:1024",
+   "panel": "CLUTRR OOD",
+   "series": "SPACE Soft (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 64,
+    "path": "runs/clutrr/qwen/space/checkpoints/step_0000064",
+    "seconds": 30.316564213484526,
+    "examples": 1024,
+    "marks": [
+     "data_1024"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/space/summary.json",
+    "sha256": "22a36f4c0b2218aaa92da0b8a7fa9e275f3bf15500afaf3f55b843e7f1bf32db"
+   },
+   "original_accuracy": {
+    "examples": 1024,
+    "minutes": 0.5052760702247421,
+    "trajectory": "runs/clutrr/qwen/space",
+    "ood_accuracy": 0.18159806295399517,
+    "low": 0.15617433414043583,
+    "high": 0.2106537530266344,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.09216588099665274
+   },
+   "metric_key": "clutrr_qwen_SPACE_curve1024_Soft",
+   "metric_path": "records/calibration/brier/clutrr_qwen_SPACE_curve1024/soft.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:qwen:Soft:2048",
+   "panel": "CLUTRR OOD",
+   "series": "SPACE Soft (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 128,
+    "path": "runs/clutrr/qwen/space/checkpoints/step_0000128",
+    "seconds": 47.514979938045144,
+    "examples": 2048,
+    "marks": [
+     "data_2048"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/space/summary.json",
+    "sha256": "22a36f4c0b2218aaa92da0b8a7fa9e275f3bf15500afaf3f55b843e7f1bf32db"
+   },
+   "original_accuracy": {
+    "examples": 2048,
+    "minutes": 0.7919163323007524,
+    "trajectory": "runs/clutrr/qwen/space",
+    "ood_accuracy": 0.463680387409201,
+    "low": 0.42857142857142855,
+    "high": 0.49878934624697335,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.04794131076869896
+   },
+   "metric_key": "clutrr_qwen_SPACE_curve2048_Soft",
+   "metric_path": "records/calibration/brier/clutrr_qwen_SPACE_curve2048/soft.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:qwen:Soft:4096",
+   "panel": "CLUTRR OOD",
+   "series": "SPACE Soft (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 256,
+    "path": "runs/clutrr/qwen/space/checkpoints/step_0000256",
+    "seconds": 81.88746294565499,
+    "examples": 4096,
+    "marks": [
+     "data_4096"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/space/summary.json",
+    "sha256": "22a36f4c0b2218aaa92da0b8a7fa9e275f3bf15500afaf3f55b843e7f1bf32db"
+   },
+   "original_accuracy": {
+    "examples": 4096,
+    "minutes": 1.3647910490942499,
+    "trajectory": "runs/clutrr/qwen/space",
+    "ood_accuracy": 0.7421307506053268,
+    "low": 0.7106537530266344,
+    "high": 0.7699757869249395,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.048436059970543996
+   },
+   "metric_key": "clutrr_qwen_SPACE_curve4096_Soft",
+   "metric_path": "records/calibration/brier/clutrr_qwen_SPACE_curve4096/soft.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:qwen:Soft:8192",
+   "panel": "CLUTRR OOD",
+   "series": "SPACE Soft (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 512,
+    "path": "runs/clutrr/qwen/space/checkpoints/step_0000512",
+    "seconds": 150.11384171899408,
+    "examples": 8192,
+    "marks": [
+     "data_8192"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/space/summary.json",
+    "sha256": "22a36f4c0b2218aaa92da0b8a7fa9e275f3bf15500afaf3f55b843e7f1bf32db"
+   },
+   "original_accuracy": {
+    "examples": 8192,
+    "minutes": 2.5018973619832345,
+    "trajectory": "runs/clutrr/qwen/space",
+    "ood_accuracy": 0.8268765133171913,
+    "low": 0.7990314769975787,
+    "high": 0.8523002421307506,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.10395336519142037
+   },
+   "metric_key": "clutrr_qwen_SPACE_curve8192_Soft",
+   "metric_path": "records/calibration/brier/clutrr_qwen_SPACE_curve8192/soft.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:qwen:Soft:16384",
+   "panel": "CLUTRR OOD",
+   "series": "SPACE Soft (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 1024,
+    "path": "runs/clutrr/qwen/space/checkpoints/step_0001024",
+    "seconds": 285.5476824147627,
+    "examples": 16384,
+    "marks": [
+     "data_16384"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/space/summary.json",
+    "sha256": "22a36f4c0b2218aaa92da0b8a7fa9e275f3bf15500afaf3f55b843e7f1bf32db"
+   },
+   "original_accuracy": {
+    "examples": 16384,
+    "minutes": 4.759128040246044,
+    "trajectory": "runs/clutrr/qwen/space",
+    "ood_accuracy": 0.8002421307506054,
+    "low": 0.7723970944309927,
+    "high": 0.8268765133171913,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.1490091129091115
+   },
+   "metric_key": "clutrr_qwen_SPACE_curve16384_Soft",
+   "metric_path": "records/calibration/brier/clutrr_qwen_SPACE_curve16384/soft.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:qwen:Soft:32768",
+   "panel": "CLUTRR OOD",
+   "series": "SPACE Soft (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 2048,
+    "path": "runs/clutrr/qwen/space/checkpoints/step_0002048",
+    "seconds": 556.1219025999308,
+    "examples": 32768,
+    "marks": [
+     "data_32768"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/space/summary.json",
+    "sha256": "22a36f4c0b2218aaa92da0b8a7fa9e275f3bf15500afaf3f55b843e7f1bf32db"
+   },
+   "original_accuracy": {
+    "examples": 32768,
+    "minutes": 9.268698376665514,
+    "trajectory": "runs/clutrr/qwen/space",
+    "ood_accuracy": 0.7808716707021792,
+    "low": 0.7530266343825666,
+    "high": 0.8087167070217918,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.1645008950487465
+   },
+   "metric_key": "clutrr_qwen_Soft",
+   "metric_path": "records/calibration/brier/clutrr_qwen_SPACE/soft.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:Soft:512",
+   "panel": "CLUTRR OOD",
+   "series": "SPACE Soft (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 32,
+    "path": "runs/clutrr/gemma/space/checkpoints/step_0000032",
+    "seconds": 17.812915353104472,
+    "examples": 512,
+    "marks": [
+     "data_512"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/space/summary.json",
+    "sha256": "db8cb1ef24d2583a3102d6e2c25089adcb0248601f99ab8d8c42f176c9dfd351"
+   },
+   "original_accuracy": {
+    "examples": 512,
+    "minutes": 0.29688192255174123,
+    "trajectory": "runs/clutrr/gemma/space",
+    "ood_accuracy": 0.08232445520581114,
+    "low": 0.06537530266343826,
+    "high": 0.1016949152542373,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.06266814684968883
+   },
+   "metric_key": "clutrr_gemma_SPACE_curve512_Soft",
+   "metric_path": "records/calibration/brier/clutrr_gemma_SPACE_curve512/soft.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:Soft:1024",
+   "panel": "CLUTRR OOD",
+   "series": "SPACE Soft (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 64,
+    "path": "runs/clutrr/gemma/space/checkpoints/step_0000064",
+    "seconds": 27.68139388039708,
+    "examples": 1024,
+    "marks": [
+     "data_1024"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/space/summary.json",
+    "sha256": "db8cb1ef24d2583a3102d6e2c25089adcb0248601f99ab8d8c42f176c9dfd351"
+   },
+   "original_accuracy": {
+    "examples": 1024,
+    "minutes": 0.4613565646732847,
+    "trajectory": "runs/clutrr/gemma/space",
+    "ood_accuracy": 0.08232445520581114,
+    "low": 0.06416464891041163,
+    "high": 0.1016949152542373,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.061911512409803665
+   },
+   "metric_key": "clutrr_gemma_SPACE_curve1024_Soft",
+   "metric_path": "records/calibration/brier/clutrr_gemma_SPACE_curve1024/soft.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:Soft:2048",
+   "panel": "CLUTRR OOD",
+   "series": "SPACE Soft (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 128,
+    "path": "runs/clutrr/gemma/space/checkpoints/step_0000128",
+    "seconds": 46.777197217568755,
+    "examples": 2048,
+    "marks": [
+     "data_2048"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/space/summary.json",
+    "sha256": "db8cb1ef24d2583a3102d6e2c25089adcb0248601f99ab8d8c42f176c9dfd351"
+   },
+   "original_accuracy": {
+    "examples": 2048,
+    "minutes": 0.7796199536261459,
+    "trajectory": "runs/clutrr/gemma/space",
+    "ood_accuracy": 0.1016949152542373,
+    "low": 0.08232445520581114,
+    "high": 0.1234866828087167,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.06650800855952084
+   },
+   "metric_key": "clutrr_gemma_SPACE_curve2048_Soft",
+   "metric_path": "records/calibration/brier/clutrr_gemma_SPACE_curve2048/soft.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:Soft:4096",
+   "panel": "CLUTRR OOD",
+   "series": "SPACE Soft (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 256,
+    "path": "runs/clutrr/gemma/space/checkpoints/step_0000256",
+    "seconds": 85.52450474072248,
+    "examples": 4096,
+    "marks": [
+     "data_4096"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/space/summary.json",
+    "sha256": "db8cb1ef24d2583a3102d6e2c25089adcb0248601f99ab8d8c42f176c9dfd351"
+   },
+   "original_accuracy": {
+    "examples": 4096,
+    "minutes": 1.4254084123453745,
+    "trajectory": "runs/clutrr/gemma/space",
+    "ood_accuracy": 0.13801452784503632,
+    "low": 0.11380145278450363,
+    "high": 0.162227602905569,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.1319111298598331
+   },
+   "metric_key": "clutrr_gemma_SPACE_curve4096_Soft",
+   "metric_path": "records/calibration/brier/clutrr_gemma_SPACE_curve4096/soft.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:Soft:8192",
+   "panel": "CLUTRR OOD",
+   "series": "SPACE Soft (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 512,
+    "path": "runs/clutrr/gemma/space/checkpoints/step_0000512",
+    "seconds": 162.9464280717075,
+    "examples": 8192,
+    "marks": [
+     "data_8192"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/space/summary.json",
+    "sha256": "db8cb1ef24d2583a3102d6e2c25089adcb0248601f99ab8d8c42f176c9dfd351"
+   },
+   "original_accuracy": {
+    "examples": 8192,
+    "minutes": 2.715773801195125,
+    "trajectory": "runs/clutrr/gemma/space",
+    "ood_accuracy": 0.5774818401937046,
+    "low": 0.5447941888619855,
+    "high": 0.612590799031477,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.1460860098101036
+   },
+   "metric_key": "clutrr_gemma_SPACE_curve8192_Soft",
+   "metric_path": "records/calibration/brier/clutrr_gemma_SPACE_curve8192/soft.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:Soft:16384",
+   "panel": "CLUTRR OOD",
+   "series": "SPACE Soft (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 1024,
+    "path": "runs/clutrr/gemma/space/checkpoints/step_0001024",
+    "seconds": 317.5305694937706,
+    "examples": 16384,
+    "marks": [
+     "data_16384"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/space/summary.json",
+    "sha256": "db8cb1ef24d2583a3102d6e2c25089adcb0248601f99ab8d8c42f176c9dfd351"
+   },
+   "original_accuracy": {
+    "examples": 16384,
+    "minutes": 5.29217615822951,
+    "trajectory": "runs/clutrr/gemma/space",
+    "ood_accuracy": 0.7421307506053268,
+    "low": 0.7130750605326877,
+    "high": 0.7687651331719129,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.1706118406164156
+   },
+   "metric_key": "clutrr_gemma_SPACE_curve16384_Soft",
+   "metric_path": "records/calibration/brier/clutrr_gemma_SPACE_curve16384/soft.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:Soft:32768",
+   "panel": "CLUTRR OOD",
+   "series": "SPACE Soft (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 2048,
+    "path": "runs/clutrr/gemma/space/checkpoints/step_0002048",
+    "seconds": 625.0164569858462,
+    "examples": 32768,
+    "marks": [
+     "data_32768"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/space/summary.json",
+    "sha256": "db8cb1ef24d2583a3102d6e2c25089adcb0248601f99ab8d8c42f176c9dfd351"
+   },
+   "original_accuracy": {
+    "examples": 32768,
+    "minutes": 10.416940949764102,
+    "trajectory": "runs/clutrr/gemma/space",
+    "ood_accuracy": 0.738498789346247,
+    "low": 0.7070217917675545,
+    "high": 0.7687651331719129,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.19915506629764892
+   },
+   "metric_key": "clutrr_gemma_Soft",
+   "metric_path": "records/calibration/brier/clutrr_gemma_SPACE/soft.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:qwen:SFT:512",
+   "panel": "CLUTRR OOD",
+   "series": "SFT (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "checkpoint": {
+    "step": 32,
+    "path": "runs/clutrr/qwen/sft/checkpoints/step_0000032",
+    "seconds": 40.56235312577337,
+    "examples": 512,
+    "marks": [
+     "data_512"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/curve/sft_512/summary.json",
+    "sha256": "2790b4987aad0b2f72beedea8884aae8363c322d9bd143fc057486b12bcbd742"
+   },
+   "original_accuracy": {
+    "examples": 512,
+    "minutes": 0.6760392187628895,
+    "trajectory": "runs/clutrr/qwen/sft",
+    "ood_accuracy": 0.46973365617433416,
+    "low": 0.4358353510895884,
+    "high": 0.5036319612590799,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.5011172166403574
+   },
+   "metric_key": "clutrr_qwen_SFT_curve512",
+   "metric_path": "records/calibration/brier/clutrr_qwen_SFT_curve512/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:qwen:SFT:1024",
+   "panel": "CLUTRR OOD",
+   "series": "SFT (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "checkpoint": {
+    "step": 64,
+    "path": "runs/clutrr/qwen/sft/checkpoints/step_0000064",
+    "seconds": 70.34359256457537,
+    "examples": 1024,
+    "marks": [
+     "data_1024"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/curve/sft_1024/summary.json",
+    "sha256": "6294c4a8d4c4d09f12a274c0516b9c8e33925c0d4e9d2323f1ad9c36c64c6e3e"
+   },
+   "original_accuracy": {
+    "examples": 1024,
+    "minutes": 1.1723932094095895,
+    "trajectory": "runs/clutrr/qwen/sft",
+    "ood_accuracy": 0.5665859564164649,
+    "low": 0.5338983050847458,
+    "high": 0.6004842615012107,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.4175796372596986
+   },
+   "metric_key": "clutrr_qwen_SFT_curve1024",
+   "metric_path": "records/calibration/brier/clutrr_qwen_SFT_curve1024/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:qwen:SFT:2048",
+   "panel": "CLUTRR OOD",
+   "series": "SFT (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "checkpoint": {
+    "step": 128,
+    "path": "runs/clutrr/qwen/sft/checkpoints/step_0000128",
+    "seconds": 129.81260602921247,
+    "examples": 2048,
+    "marks": [
+     "data_2048"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/curve/sft_2048/summary.json",
+    "sha256": "8c222f86c6f26600590e719dec21db62ade58a4c001af2e110fd8f8f9e3d46ef"
+   },
+   "original_accuracy": {
+    "examples": 2048,
+    "minutes": 2.163543433820208,
+    "trajectory": "runs/clutrr/qwen/sft",
+    "ood_accuracy": 0.639225181598063,
+    "low": 0.6077481840193705,
+    "high": 0.6719128329297821,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.3491043488296325
+   },
+   "metric_key": "clutrr_qwen_SFT_curve2048",
+   "metric_path": "records/calibration/brier/clutrr_qwen_SFT_curve2048/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:qwen:SFT:4096",
+   "panel": "CLUTRR OOD",
+   "series": "SFT (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "checkpoint": {
+    "step": 256,
+    "path": "runs/clutrr/qwen/sft/checkpoints/step_0000256",
+    "seconds": 248.57701880764216,
+    "examples": 4096,
+    "marks": [
+     "data_4096"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/curve/sft_4096/summary.json",
+    "sha256": "38d98e20bbd387d303dc61bdf9fc16e59974fde57334637e413a378c38875a3a"
+   },
+   "original_accuracy": {
+    "examples": 4096,
+    "minutes": 4.142950313460703,
+    "trajectory": "runs/clutrr/qwen/sft",
+    "ood_accuracy": 0.6368038740920097,
+    "low": 0.6029055690072639,
+    "high": 0.6694915254237288,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.35063634080827033
+   },
+   "metric_key": "clutrr_qwen_SFT_curve4096",
+   "metric_path": "records/calibration/brier/clutrr_qwen_SFT_curve4096/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:qwen:SFT:8192",
+   "panel": "CLUTRR OOD",
+   "series": "SFT (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "checkpoint": {
+    "step": 512,
+    "path": "runs/clutrr/qwen/sft/checkpoints/step_0000512",
+    "seconds": 486.47928156051785,
+    "examples": 8192,
+    "marks": [
+     "data_8192"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/curve/sft_8192/summary.json",
+    "sha256": "6ccd29c3ad41b0fbd175c6cd81f1a3530a3aa344a14c41e7eb57627a4fec5dbb"
+   },
+   "original_accuracy": {
+    "examples": 8192,
+    "minutes": 8.10798802600863,
+    "trajectory": "runs/clutrr/qwen/sft",
+    "ood_accuracy": 0.6707021791767555,
+    "low": 0.6368038740920097,
+    "high": 0.7009685230024213,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.3234500464495007
+   },
+   "metric_key": "clutrr_qwen_SFT_curve8192",
+   "metric_path": "records/calibration/brier/clutrr_qwen_SFT_curve8192/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:qwen:SFT:16384",
+   "panel": "CLUTRR OOD",
+   "series": "SFT (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "checkpoint": {
+    "step": 1024,
+    "path": "runs/clutrr/qwen/sft/checkpoints/step_0001024",
+    "seconds": 960.9338130159304,
+    "examples": 16384,
+    "marks": [
+     "data_16384"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/curve/sft_16384/summary.json",
+    "sha256": "1143cf4fa453395a49b185d666f829d1ff374c7df1f2c2beb15fa42361f48744"
+   },
+   "original_accuracy": {
+    "examples": 16384,
+    "minutes": 16.015563550265504,
+    "trajectory": "runs/clutrr/qwen/sft",
+    "ood_accuracy": 0.639225181598063,
+    "low": 0.6053268765133172,
+    "high": 0.6707021791767555,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.3574559167185969
+   },
+   "metric_key": "clutrr_qwen_SFT_curve16384",
+   "metric_path": "records/calibration/brier/clutrr_qwen_SFT_curve16384/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:qwen:SFT:32768",
+   "panel": "CLUTRR OOD",
+   "series": "SFT (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "checkpoint": {
+    "step": 2048,
+    "path": "runs/clutrr/qwen/sft/checkpoints/step_0002048",
+    "seconds": 1910.3488136371598,
+    "examples": 32768,
+    "marks": [
+     "data_32768",
+     "pilot_final"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/sft/summary.json",
+    "sha256": "7dcdcb6e5c7966b538dd85f8c04be5f2fc42fafedf2caf16bf4148c1ea29c84e"
+   },
+   "original_accuracy": {
+    "examples": 32768,
+    "minutes": 31.839146893952663,
+    "trajectory": "runs/clutrr/qwen/sft",
+    "ood_accuracy": 0.46973365617433416,
+    "low": 0.4358353510895884,
+    "high": 0.5048426150121066,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.5264949836532269
+   },
+   "metric_key": "clutrr_qwen_SFT",
+   "metric_path": "records/calibration/brier/clutrr_qwen_SFT/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:qwen:GRPO:512",
+   "panel": "CLUTRR OOD",
+   "series": "GRPO (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "checkpoint": {
+    "step": 64,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0000064",
+    "seconds": 671.2709657577798,
+    "examples": 512,
+    "marks": [
+     "data_512"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/curve/grpo_512/summary.json",
+    "sha256": "c8c32694033d6508800d55372a224513ef238c9aa7f4bd1f584d182b61938ca6"
+   },
+   "original_accuracy": {
+    "examples": 512,
+    "minutes": 11.18784942929633,
+    "trajectory": "runs/clutrr/qwen/grpo",
+    "ood_accuracy": 0.46731234866828086,
+    "low": 0.43341404358353514,
+    "high": 0.5012106537530266,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.5242337811558012
+   },
+   "metric_key": "clutrr_qwen_GRPO_curve512",
+   "metric_path": "records/calibration/brier/clutrr_qwen_GRPO_curve512/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:qwen:GRPO:1024",
+   "panel": "CLUTRR OOD",
+   "series": "GRPO (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "checkpoint": {
+    "step": 128,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0000128",
+    "seconds": 1174.708906026557,
+    "examples": 1024,
+    "marks": [
+     "data_1024"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/curve/grpo_1024/summary.json",
+    "sha256": "6589e0c8bc52fff0a27cabf41e993b5c7a457c1a02e1c49e5bc6288f864b7058"
+   },
+   "original_accuracy": {
+    "examples": 1024,
+    "minutes": 19.578481767109285,
+    "trajectory": "runs/clutrr/qwen/grpo",
+    "ood_accuracy": 0.5702179176755447,
+    "low": 0.5375302663438256,
+    "high": 0.6029055690072639,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.4243694316446168
+   },
+   "metric_key": "clutrr_qwen_GRPO_curve1024",
+   "metric_path": "records/calibration/brier/clutrr_qwen_GRPO_curve1024/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:qwen:GRPO:2048",
+   "panel": "CLUTRR OOD",
+   "series": "GRPO (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "checkpoint": {
+    "step": 256,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0000256",
+    "seconds": 2181.9400333026424,
+    "examples": 2048,
+    "marks": [
+     "data_2048"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/curve/grpo_2048/summary.json",
+    "sha256": "adc7324e9f461c0143d15c3f3d8c9aadeac305f5590b4c45cdd2c97f09b79463"
+   },
+   "original_accuracy": {
+    "examples": 2048,
+    "minutes": 36.36566722171071,
+    "trajectory": "runs/clutrr/qwen/grpo",
+    "ood_accuracy": 0.6101694915254238,
+    "low": 0.576271186440678,
+    "high": 0.6428571428571429,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.384926469027691
+   },
+   "metric_key": "clutrr_qwen_GRPO_curve2048",
+   "metric_path": "records/calibration/brier/clutrr_qwen_GRPO_curve2048/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:qwen:GRPO:4096",
+   "panel": "CLUTRR OOD",
+   "series": "GRPO (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "checkpoint": {
+    "step": 512,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0000512",
+    "seconds": 4201.34428649582,
+    "examples": 4096,
+    "marks": [
+     "data_4096"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/curve/grpo_4096/summary.json",
+    "sha256": "183742bdd8723530d1f609b82588880cf1218941e9a61911e65f664a25169ed9"
+   },
+   "original_accuracy": {
+    "examples": 4096,
+    "minutes": 70.02240477493032,
+    "trajectory": "runs/clutrr/qwen/grpo",
+    "ood_accuracy": 0.62590799031477,
+    "low": 0.5907990314769975,
+    "high": 0.6561743341404358,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.3692759551424464
+   },
+   "metric_key": "clutrr_qwen_GRPO_curve4096",
+   "metric_path": "records/calibration/brier/clutrr_qwen_GRPO_curve4096/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:qwen:GRPO:8192",
+   "panel": "CLUTRR OOD",
+   "series": "GRPO (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "checkpoint": {
+    "step": 1024,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0001024",
+    "seconds": 8318.179839793593,
+    "examples": 8192,
+    "marks": [
+     "data_8192"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/curve/grpo_8192/summary.json",
+    "sha256": "92f0788ae06f1cf6c5eed50d6bdf2b62637e761497efa407065d45c02838fb8e"
+   },
+   "original_accuracy": {
+    "examples": 8192,
+    "minutes": 138.63633066322654,
+    "trajectory": "runs/clutrr/qwen/grpo",
+    "ood_accuracy": 0.6840193704600485,
+    "low": 0.6513317191283293,
+    "high": 0.715496368038741,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.3108354583201931
+   },
+   "metric_key": "clutrr_qwen_GRPO_curve8192",
+   "metric_path": "records/calibration/brier/clutrr_qwen_GRPO_curve8192/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:qwen:GRPO:16384",
+   "panel": "CLUTRR OOD",
+   "series": "GRPO (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "checkpoint": {
+    "step": 2048,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0002048",
+    "seconds": 17151.76391542796,
+    "examples": 16384,
+    "marks": [
+     "data_16384"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/curve/grpo_16384/summary.json",
+    "sha256": "5fed86b2bf7d9085f492318e4ac4227542b710e2717fc1ffa0f10f75d965fb06"
+   },
+   "original_accuracy": {
+    "examples": 16384,
+    "minutes": 285.86273192379934,
+    "trajectory": "runs/clutrr/qwen/grpo",
+    "ood_accuracy": 0.7142857142857143,
+    "low": 0.6815980629539952,
+    "high": 0.7445520581113801,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.27950014102371756
+   },
+   "metric_key": "clutrr_qwen_GRPO_curve16384",
+   "metric_path": "records/calibration/brier/clutrr_qwen_GRPO_curve16384/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:qwen:GRPO:32768",
+   "panel": "CLUTRR OOD",
+   "series": "GRPO (Qwen3.5-4B)",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "checkpoint": {
+    "step": 4096,
+    "path": "runs/clutrr/qwen/grpo/checkpoints/step_0004096",
+    "seconds": 35800.436948959716,
+    "examples": 32768,
+    "marks": [
+     "data_32768",
+     "pilot_final"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/qwen/eval/grpo/summary.json",
+    "sha256": "776b98a5f0622b29a9c1d499e7825c6f4b47ebaf52e2126501a963f713d101bc"
+   },
+   "original_accuracy": {
+    "examples": 32768,
+    "minutes": 596.6739491493286,
+    "trajectory": "runs/clutrr/qwen/grpo",
+    "ood_accuracy": 0.7276029055690073,
+    "low": 0.6961259079903148,
+    "high": 0.7578692493946732,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.26522961775056353
+   },
+   "metric_key": "clutrr_qwen_GRPO",
+   "metric_path": "records/calibration/brier/clutrr_qwen_GRPO/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:SFT:512",
+   "panel": "CLUTRR OOD",
+   "series": "SFT (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "checkpoint": {
+    "step": 32,
+    "path": "runs/clutrr/gemma/sft/checkpoints/step_0000032",
+    "seconds": 36.14813653752208,
+    "examples": 512,
+    "marks": [
+     "data_512"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/curve/sft_512/summary.json",
+    "sha256": "2867096d6bd4e47d0471f1161ec906394d8de81be5a6e754364ffc32a60de7ac"
+   },
+   "original_accuracy": {
+    "examples": 512,
+    "minutes": 0.6024689422920346,
+    "trajectory": "runs/clutrr/gemma/sft",
+    "ood_accuracy": 0.5375302663438256,
+    "low": 0.5024213075060533,
+    "high": 0.5714285714285714,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.4481632894537442
+   },
+   "metric_key": "clutrr_gemma_SFT_curve512",
+   "metric_path": "records/calibration/brier/clutrr_gemma_SFT_curve512/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:SFT:1024",
+   "panel": "CLUTRR OOD",
+   "series": "SFT (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "checkpoint": {
+    "step": 64,
+    "path": "runs/clutrr/gemma/sft/checkpoints/step_0000064",
+    "seconds": 63.832166377454996,
+    "examples": 1024,
+    "marks": [
+     "data_1024"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/curve/sft_1024/summary.json",
+    "sha256": "3885f086a4ca1143ab5fcc6ed80d3a02f16ab0edcf4f554e155c62f6a5106641"
+   },
+   "original_accuracy": {
+    "examples": 1024,
+    "minutes": 1.0638694396242498,
+    "trajectory": "runs/clutrr/gemma/sft",
+    "ood_accuracy": 0.5956416464891041,
+    "low": 0.562953995157385,
+    "high": 0.6283292978208233,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.3839379781741207
+   },
+   "metric_key": "clutrr_gemma_SFT_curve1024",
+   "metric_path": "records/calibration/brier/clutrr_gemma_SFT_curve1024/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:SFT:2048",
+   "panel": "CLUTRR OOD",
+   "series": "SFT (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "checkpoint": {
+    "step": 128,
+    "path": "runs/clutrr/gemma/sft/checkpoints/step_0000128",
+    "seconds": 119.105224205181,
+    "examples": 2048,
+    "marks": [
+     "data_2048"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/curve/sft_2048/summary.json",
+    "sha256": "4b4a8db160c56cf41bdf14da1cd7c853ecf21e8179f64c8d8b772e48ecb3f954"
+   },
+   "original_accuracy": {
+    "examples": 2048,
+    "minutes": 1.98508707008635,
+    "trajectory": "runs/clutrr/gemma/sft",
+    "ood_accuracy": 0.6380145278450363,
+    "low": 0.6041162227602905,
+    "high": 0.6694915254237288,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.3461502724213229
+   },
+   "metric_key": "clutrr_gemma_SFT_curve2048",
+   "metric_path": "records/calibration/brier/clutrr_gemma_SFT_curve2048/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:SFT:4096",
+   "panel": "CLUTRR OOD",
+   "series": "SFT (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "checkpoint": {
+    "step": 256,
+    "path": "runs/clutrr/gemma/sft/checkpoints/step_0000256",
+    "seconds": 228.70107383467257,
+    "examples": 4096,
+    "marks": [
+     "data_4096"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/curve/sft_4096/summary.json",
+    "sha256": "e330f89fa1053de3e9eea12c79600472f0cfd70c54ffed3537e1bc68f3a1e676"
+   },
+   "original_accuracy": {
+    "examples": 4096,
+    "minutes": 3.8116845639112094,
+    "trajectory": "runs/clutrr/gemma/sft",
+    "ood_accuracy": 0.6840193704600485,
+    "low": 0.652542372881356,
+    "high": 0.7142857142857143,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.30063737752518227
+   },
+   "metric_key": "clutrr_gemma_SFT_curve4096",
+   "metric_path": "records/calibration/brier/clutrr_gemma_SFT_curve4096/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:SFT:8192",
+   "panel": "CLUTRR OOD",
+   "series": "SFT (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "checkpoint": {
+    "step": 512,
+    "path": "runs/clutrr/gemma/sft/checkpoints/step_0000512",
+    "seconds": 447.8395475866273,
+    "examples": 8192,
+    "marks": [
+     "data_8192"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/curve/sft_8192/summary.json",
+    "sha256": "c7096657c288cd02146735bf2536ffe7a23e8f361e45c6e3541233e6bf1ed65d"
+   },
+   "original_accuracy": {
+    "examples": 8192,
+    "minutes": 7.4639924597771214,
+    "trajectory": "runs/clutrr/gemma/sft",
+    "ood_accuracy": 0.7336561743341404,
+    "low": 0.7033898305084746,
+    "high": 0.7639225181598063,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.26049867383950986
+   },
+   "metric_key": "clutrr_gemma_SFT_curve8192",
+   "metric_path": "records/calibration/brier/clutrr_gemma_SFT_curve8192/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:SFT:16384",
+   "panel": "CLUTRR OOD",
+   "series": "SFT (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "checkpoint": {
+    "step": 1024,
+    "path": "runs/clutrr/gemma/sft/checkpoints/step_0001024",
+    "seconds": 886.0947088673711,
+    "examples": 16384,
+    "marks": [
+     "data_16384"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/curve/sft_16384/summary.json",
+    "sha256": "076541a7caee1eab0c98deae4dfe5bf3d5ae2dd5800102fc961dbd49fab7aa54"
+   },
+   "original_accuracy": {
+    "examples": 16384,
+    "minutes": 14.768245147789518,
+    "trajectory": "runs/clutrr/gemma/sft",
+    "ood_accuracy": 0.7481840193704601,
+    "low": 0.7167070217917676,
+    "high": 0.7772397094430993,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.24783598609177027
+   },
+   "metric_key": "clutrr_gemma_SFT_curve16384",
+   "metric_path": "records/calibration/brier/clutrr_gemma_SFT_curve16384/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:SFT:32768",
+   "panel": "CLUTRR OOD",
+   "series": "SFT (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "checkpoint": {
+    "step": 2048,
+    "path": "runs/clutrr/gemma/sft/checkpoints/step_0002048",
+    "seconds": 1759.0682114325464,
+    "examples": 32768,
+    "marks": [
+     "data_32768",
+     "pilot_final"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/sft/summary.json",
+    "sha256": "3de3b83ab7c533f371de4f2323a28f55e7c6af3a6f9760fc1d96a5239277439b"
+   },
+   "original_accuracy": {
+    "examples": 32768,
+    "minutes": 29.317803523875774,
+    "trajectory": "runs/clutrr/gemma/sft",
+    "ood_accuracy": 0.7288135593220338,
+    "low": 0.6973365617433414,
+    "high": 0.7590799031476998,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.2696351344581255
+   },
+   "metric_key": "clutrr_gemma_SFT",
+   "metric_path": "records/calibration/brier/clutrr_gemma_SFT/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:GRPO:512",
+   "panel": "CLUTRR OOD",
+   "series": "GRPO (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "checkpoint": {
+    "step": 64,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0000064",
+    "seconds": 547.1921228691936,
+    "examples": 512,
+    "marks": [
+     "data_512"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/curve/grpo_512/summary.json",
+    "sha256": "ede637c329bdb59cb98e6c300c105bb03052efbbfeb11983270ce4bd280a29cb"
+   },
+   "original_accuracy": {
+    "examples": 512,
+    "minutes": 9.11986871448656,
+    "trajectory": "runs/clutrr/gemma/grpo",
+    "ood_accuracy": 0.5835351089588378,
+    "low": 0.549636803874092,
+    "high": 0.6174334140435835,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.4066954782017884
+   },
+   "metric_key": "clutrr_gemma_GRPO_curve512",
+   "metric_path": "records/calibration/brier/clutrr_gemma_GRPO_curve512/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:GRPO:1024",
+   "panel": "CLUTRR OOD",
+   "series": "GRPO (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "checkpoint": {
+    "step": 128,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0000128",
+    "seconds": 1040.4058510465547,
+    "examples": 1024,
+    "marks": [
+     "data_1024"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/curve/grpo_1024/summary.json",
+    "sha256": "bece1fc745555a695eb9e40ac7b6f0e05bfee838f66eb101338a83315c52cb7e"
+   },
+   "original_accuracy": {
+    "examples": 1024,
+    "minutes": 17.34009751744258,
+    "trajectory": "runs/clutrr/gemma/grpo",
+    "ood_accuracy": 0.6113801452784504,
+    "low": 0.576271186440678,
+    "high": 0.6428571428571429,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.38267756304483935
+   },
+   "metric_key": "clutrr_gemma_GRPO_curve1024",
+   "metric_path": "records/calibration/brier/clutrr_gemma_GRPO_curve1024/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:GRPO:2048",
+   "panel": "CLUTRR OOD",
+   "series": "GRPO (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "checkpoint": {
+    "step": 256,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0000256",
+    "seconds": 2035.389758175239,
+    "examples": 2048,
+    "marks": [
+     "data_2048"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/curve/grpo_2048/summary.json",
+    "sha256": "87faf1be9a53f85bebb251d43351d727e3e7877f41048691fa395b87ba3a327c"
+   },
+   "original_accuracy": {
+    "examples": 2048,
+    "minutes": 33.923162636253984,
+    "trajectory": "runs/clutrr/gemma/grpo",
+    "ood_accuracy": 0.6053268765133172,
+    "low": 0.5714285714285714,
+    "high": 0.6380145278450363,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.3906647871735216
+   },
+   "metric_key": "clutrr_gemma_GRPO_curve2048",
+   "metric_path": "records/calibration/brier/clutrr_gemma_GRPO_curve2048/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:GRPO:4096",
+   "panel": "CLUTRR OOD",
+   "series": "GRPO (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "checkpoint": {
+    "step": 512,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0000512",
+    "seconds": 3990.00001309067,
+    "examples": 4096,
+    "marks": [
+     "data_4096"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/curve/grpo_4096/summary.json",
+    "sha256": "9a29aaade3b54a4aca5c527115e270b0020a26562c716e3e9fb38915d2194b33"
+   },
+   "original_accuracy": {
+    "examples": 4096,
+    "minutes": 66.50000021817783,
+    "trajectory": "runs/clutrr/gemma/grpo",
+    "ood_accuracy": 0.6077481840193705,
+    "low": 0.5738498789346247,
+    "high": 0.639225181598063,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.3893065940865006
+   },
+   "metric_key": "clutrr_gemma_GRPO_curve4096",
+   "metric_path": "records/calibration/brier/clutrr_gemma_GRPO_curve4096/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:GRPO:8192",
+   "panel": "CLUTRR OOD",
+   "series": "GRPO (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "checkpoint": {
+    "step": 1024,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0001024",
+    "seconds": 7962.0774587560445,
+    "examples": 8192,
+    "marks": [
+     "data_8192"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/curve/grpo_8192/summary.json",
+    "sha256": "8e92486544b56b44c4983fb74820122c7189d559f1f32205e57bce469472b912"
+   },
+   "original_accuracy": {
+    "examples": 8192,
+    "minutes": 132.7012909792674,
+    "trajectory": "runs/clutrr/gemma/grpo",
+    "ood_accuracy": 0.6670702179176755,
+    "low": 0.6331719128329297,
+    "high": 0.6997578692493946,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.3301208248500539
+   },
+   "metric_key": "clutrr_gemma_GRPO_curve8192",
+   "metric_path": "records/calibration/brier/clutrr_gemma_GRPO_curve8192/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:GRPO:16384",
+   "panel": "CLUTRR OOD",
+   "series": "GRPO (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "checkpoint": {
+    "step": 2048,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0002048",
+    "seconds": 15810.926750349812,
+    "examples": 16384,
+    "marks": [
+     "data_16384"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/curve/grpo_16384/summary.json",
+    "sha256": "ece1858be7d6afd2684d76cf6e42f84d836f171379d2bc19ae0ceb47abbb9a64"
+   },
+   "original_accuracy": {
+    "examples": 16384,
+    "minutes": 263.51544583916353,
+    "trajectory": "runs/clutrr/gemma/grpo",
+    "ood_accuracy": 0.6997578692493946,
+    "low": 0.6670702179176755,
+    "high": 0.7288135593220338,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.29765064652954343
+   },
+   "metric_key": "clutrr_gemma_GRPO_curve16384",
+   "metric_path": "records/calibration/brier/clutrr_gemma_GRPO_curve16384/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:clutrr:gemma:GRPO:32768",
+   "panel": "CLUTRR OOD",
+   "series": "GRPO (Gemma-4-E4B-it)",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "checkpoint": {
+    "step": 4096,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0004096",
+    "seconds": 31283.82639851421,
+    "examples": 32768,
+    "marks": [
+     "data_32768",
+     "pilot_final"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/clutrr/gemma/eval/grpo/summary.json",
+    "sha256": "31441abb8be4fefb77f22e0a0b94d88b1fc36f151eb3845257497a7e7b12e932"
+   },
+   "original_accuracy": {
+    "examples": 32768,
+    "minutes": 521.3971066419035,
+    "trajectory": "runs/clutrr/gemma/grpo",
+    "ood_accuracy": 0.6961259079903148,
+    "low": 0.6646489104116223,
+    "high": 0.7276029055690073,
+    "n": 826,
+    "n_groups": 826,
+    "ece": 0.30105957885676626
+   },
+   "metric_key": "clutrr_gemma_GRPO",
+   "metric_path": "records/calibration/brier/clutrr_gemma_GRPO/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:superclevr:qwen:Soft:512",
+   "panel": "Super-CLEVR OOD",
+   "series": "SPACE Soft (Qwen3.5-4B)",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 64,
+    "path": "runs/superclevr/qwen/space/checkpoints/step_0000064",
+    "seconds": 116.68685216736048,
+    "examples": 512,
+    "marks": [
+     "data_512"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/superclevr/qwen/eval/curve/space_512/summary.json",
+    "sha256": "205126db391ff5130bee55f78d3a98c2e7701eed4350451f1f299f8e44d05e3d"
+   },
+   "original_accuracy": {
+    "examples": 512,
+    "minutes": 1.944780869456008,
+    "trajectory": "runs/superclevr/qwen/space",
+    "ood_accuracy": 0.5931434089811685,
+    "low": 0.5823529411764706,
+    "high": 0.6041546451240624,
+    "n": 10355,
+    "n_groups": 1086,
+    "ece": 0.2811759341732703
+   },
+   "metric_key": "superclevr_qwen_SPACE_curve512_Soft",
+   "metric_path": "records/calibration/brier/superclevr_qwen_SPACE_curve512/soft.metrics.json"
+  },
+  {
+   "id": "figure4:superclevr:qwen:Soft:1024",
+   "panel": "Super-CLEVR OOD",
+   "series": "SPACE Soft (Qwen3.5-4B)",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 128,
+    "path": "runs/superclevr/qwen/space/checkpoints/step_0000128",
+    "seconds": 225.24020228534937,
+    "examples": 1024,
+    "marks": [
+     "data_1024"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/superclevr/qwen/eval/curve/space_1024/summary.json",
+    "sha256": "12567f63f24c37aef36627f42ea6f9995ee70399f9093f4d0c862af240ed7cea"
+   },
+   "original_accuracy": {
+    "examples": 1024,
+    "minutes": 3.7540033714224896,
+    "trajectory": "runs/superclevr/qwen/space",
+    "ood_accuracy": 0.5837759536455819,
+    "low": 0.5731056563500534,
+    "high": 0.5940642389924826,
+    "n": 10355,
+    "n_groups": 1086,
+    "ece": 0.22002330724528293
+   },
+   "metric_key": "superclevr_qwen_SPACE_curve1024_Soft",
+   "metric_path": "records/calibration/brier/superclevr_qwen_SPACE_curve1024/soft.metrics.json"
+  },
+  {
+   "id": "figure4:superclevr:qwen:Soft:2048",
+   "panel": "Super-CLEVR OOD",
+   "series": "SPACE Soft (Qwen3.5-4B)",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 256,
+    "path": "runs/superclevr/qwen/space/checkpoints/step_0000256",
+    "seconds": 449.11825421638787,
+    "examples": 2048,
+    "marks": [
+     "data_2048"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/superclevr/qwen/eval/curve/space_2048/summary.json",
+    "sha256": "da038aa974e1cf7835f372f9ba953cdb4ddf966b21ed9072996bd6e1a54a35ca"
+   },
+   "original_accuracy": {
+    "examples": 2048,
+    "minutes": 7.485304236939798,
+    "trajectory": "runs/superclevr/qwen/space",
+    "ood_accuracy": 0.6249154997585707,
+    "low": 0.6136164410246421,
+    "high": 0.6361970880339408,
+    "n": 10355,
+    "n_groups": 1086,
+    "ece": 0.19485804788683353
+   },
+   "metric_key": "superclevr_qwen_SPACE_curve2048_Soft",
+   "metric_path": "records/calibration/brier/superclevr_qwen_SPACE_curve2048/soft.metrics.json"
+  },
+  {
+   "id": "figure4:superclevr:qwen:Soft:4096",
+   "panel": "Super-CLEVR OOD",
+   "series": "SPACE Soft (Qwen3.5-4B)",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 512,
+    "path": "runs/superclevr/qwen/space/checkpoints/step_0000512",
+    "seconds": 899.4202850265428,
+    "examples": 4096,
+    "marks": [
+     "data_4096"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/superclevr/qwen/eval/curve/space_4096/summary.json",
+    "sha256": "d76a68b643e7da2cbd114daa949602ddbc12279ec7be082afc852a53d7607b30"
+   },
+   "original_accuracy": {
+    "examples": 4096,
+    "minutes": 14.990338083775715,
+    "trajectory": "runs/superclevr/qwen/space",
+    "ood_accuracy": 0.5718010622887494,
+    "low": 0.5611228204636903,
+    "high": 0.5825892857142857,
+    "n": 10355,
+    "n_groups": 1086,
+    "ece": 0.17821498389717724
+   },
+   "metric_key": "superclevr_qwen_SPACE_curve4096_Soft",
+   "metric_path": "records/calibration/brier/superclevr_qwen_SPACE_curve4096/soft.metrics.json"
+  },
+  {
+   "id": "figure4:superclevr:qwen:Soft:8192",
+   "panel": "Super-CLEVR OOD",
+   "series": "SPACE Soft (Qwen3.5-4B)",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 1024,
+    "path": "runs/superclevr/qwen/space/checkpoints/step_0001024",
+    "seconds": 1789.8345322115347,
+    "examples": 8192,
+    "marks": [
+     "data_8192"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/superclevr/qwen/eval/space/summary.json",
+    "sha256": "f8001bca75fe5c0239007dacb85a55a377e66019b168cb2eebd65597bd97d184"
+   },
+   "original_accuracy": {
+    "examples": 8192,
+    "minutes": 29.830575536858912,
+    "trajectory": "runs/superclevr/qwen/space",
+    "ood_accuracy": 0.6656687590535973,
+    "low": 0.6545560520691664,
+    "high": 0.6763997301724969,
+    "n": 10355,
+    "n_groups": 1086,
+    "ece": 0.10926355857845096
+   },
+   "metric_key": "superclevr_qwen_Soft",
+   "metric_path": "records/calibration/brier/superclevr_qwen_SPACE/soft.metrics.json"
+  },
+  {
+   "id": "figure4:superclevr:qwen:Soft:16384",
+   "panel": "Super-CLEVR OOD",
+   "series": "SPACE Soft (Qwen3.5-4B)",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 2048,
+    "path": "runs/superclevr/qwen/space/checkpoints/step_0002048",
+    "seconds": 3853.2684989357367,
+    "examples": 16384,
+    "marks": [
+     "data_16384"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/superclevr/qwen/eval/curve/space_16384/summary.json",
+    "sha256": "e197413b04ecaef5a275c678f086529a107692a0054082ab7cbf753d5b06e004"
+   },
+   "original_accuracy": {
+    "examples": 16384,
+    "minutes": 64.22114164892895,
+    "trajectory": "runs/superclevr/qwen/space",
+    "ood_accuracy": 0.6772573635924674,
+    "low": 0.6657681940700808,
+    "high": 0.6879822530864198,
+    "n": 10355,
+    "n_groups": 1086,
+    "ece": 0.10641839483778062
+   },
+   "metric_key": "superclevr_qwen_SPACE_curve16384_Soft",
+   "metric_path": "records/calibration/brier/superclevr_qwen_SPACE_curve16384/soft.metrics.json"
+  },
+  {
+   "id": "figure4:superclevr:qwen:Soft:32768",
+   "panel": "Super-CLEVR OOD",
+   "series": "SPACE Soft (Qwen3.5-4B)",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 4096,
+    "path": "runs/superclevr/qwen/space/checkpoints/step_0004096",
+    "seconds": 7222.198243258521,
+    "examples": 32768,
+    "marks": [
+     "data_32768",
+     "pilot_final"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/superclevr/qwen/eval/curve/space_32768/summary.json",
+    "sha256": "c571264457af40d0ad91d6e4e31b62168c2ec6132f126517fec44e114f1ecbbb"
+   },
+   "original_accuracy": {
+    "examples": 32768,
+    "minutes": 120.36997072097535,
+    "trajectory": "runs/superclevr/qwen/space",
+    "ood_accuracy": 0.6730082085948818,
+    "low": 0.6615682478218781,
+    "high": 0.6838398456343464,
+    "n": 10355,
+    "n_groups": 1086,
+    "ece": 0.11519729181308692
+   },
+   "metric_key": "superclevr_qwen_SPACE_curve32768_Soft",
+   "metric_path": "records/calibration/brier/superclevr_qwen_SPACE_curve32768/soft.metrics.json"
+  },
+  {
+   "id": "figure4:superclevr:qwen:SFT:512",
+   "panel": "Super-CLEVR OOD",
+   "series": "SFT (Qwen3.5-4B)",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "checkpoint": {
+    "step": 64,
+    "path": "runs/superclevr/qwen/sft/checkpoints/step_0000064",
+    "seconds": 519.3690673187375,
+    "examples": 512,
+    "marks": [
+     "data_512"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/superclevr/qwen/eval/curve/sft_512/summary.json",
+    "sha256": "512b3c6f73504f04bee9dc80b3a566fdd8f170a720cdb490d871fe4dba4941f7"
+   },
+   "original_accuracy": {
+    "examples": 512,
+    "minutes": 8.656151121978958,
+    "trajectory": "runs/superclevr/qwen/sft",
+    "ood_accuracy": 0.47900390625,
+    "low": 0.4578610152784623,
+    "high": 0.5014450867052023,
+    "n": 2048,
+    "n_groups": 949,
+    "ece": 0.4177810004636898
+   },
+   "metric_key": "superclevr_qwen_SFT_curve512",
+   "metric_path": "records/calibration/brier/superclevr_qwen_SFT_curve512/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:superclevr:qwen:SFT:1024",
+   "panel": "Super-CLEVR OOD",
+   "series": "SFT (Qwen3.5-4B)",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "checkpoint": {
+    "step": 128,
+    "path": "runs/superclevr/qwen/sft/checkpoints/step_0000128",
+    "seconds": 1023.8651932897046,
+    "examples": 1024,
+    "marks": [
+     "data_1024"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/superclevr/qwen/eval/curve/sft_1024/summary.json",
+    "sha256": "069153873cd9229f062571eb04f195c05f58d2111a35db470f182dba6e738b2f"
+   },
+   "original_accuracy": {
+    "examples": 1024,
+    "minutes": 17.064419888161744,
+    "trajectory": "runs/superclevr/qwen/sft",
+    "ood_accuracy": 0.62353515625,
+    "low": 0.6005902606984752,
+    "high": 0.6477495107632094,
+    "n": 2048,
+    "n_groups": 949,
+    "ece": 0.2964230062738552
+   },
+   "metric_key": "superclevr_qwen_SFT_curve1024",
+   "metric_path": "records/calibration/brier/superclevr_qwen_SFT_curve1024/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:superclevr:qwen:SFT:2048",
+   "panel": "Super-CLEVR OOD",
+   "series": "SFT (Qwen3.5-4B)",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "checkpoint": {
+    "step": 256,
+    "path": "runs/superclevr/qwen/sft/checkpoints/step_0000256",
+    "seconds": 2037.7757566394284,
+    "examples": 2048,
+    "marks": [
+     "data_2048"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/superclevr/qwen/eval/curve/sft_2048/summary.json",
+    "sha256": "01d84ce9d62338dc816a485043f27a724e38f3f54f7b27dd479a3b6cc887830c"
+   },
+   "original_accuracy": {
+    "examples": 2048,
+    "minutes": 33.96292927732381,
+    "trajectory": "runs/superclevr/qwen/sft",
+    "ood_accuracy": 0.64306640625,
+    "low": 0.6204878048780488,
+    "high": 0.6663428848955804,
+    "n": 2048,
+    "n_groups": 949,
+    "ece": 0.27489419480791233
+   },
+   "metric_key": "superclevr_qwen_SFT_curve2048",
+   "metric_path": "records/calibration/brier/superclevr_qwen_SFT_curve2048/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:superclevr:qwen:SFT:4096",
+   "panel": "Super-CLEVR OOD",
+   "series": "SFT (Qwen3.5-4B)",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "checkpoint": {
+    "step": 512,
+    "path": "runs/superclevr/qwen/sft/checkpoints/step_0000512",
+    "seconds": 4050.3832817878574,
+    "examples": 4096,
+    "marks": [
+     "data_4096"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/superclevr/qwen/eval/curve/sft_4096/summary.json",
+    "sha256": "3b64136b4a4b8531062dff774c41c0d1be009eb237acf3a39e92645b343eb571"
+   },
+   "original_accuracy": {
+    "examples": 4096,
+    "minutes": 67.50638802979762,
+    "trajectory": "runs/superclevr/qwen/sft",
+    "ood_accuracy": 0.66455078125,
+    "low": 0.6414821944177094,
+    "high": 0.6884930187770824,
+    "n": 2048,
+    "n_groups": 949,
+    "ece": 0.27093546623622067
+   },
+   "metric_key": "superclevr_qwen_SFT_curve4096",
+   "metric_path": "records/calibration/brier/superclevr_qwen_SFT_curve4096/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:superclevr:qwen:SFT:8192",
+   "panel": "Super-CLEVR OOD",
+   "series": "SFT (Qwen3.5-4B)",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "checkpoint": {
+    "step": 1024,
+    "path": "runs/superclevr/qwen/sft/checkpoints/step_0001024",
+    "seconds": 8049.152964308858,
+    "examples": 8192,
+    "marks": [
+     "data_8192",
+     "pilot_final"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/superclevr/qwen/eval/curve/sft_8192/summary.json",
+    "sha256": "5507be8a864159664b48da5dd7c7819ab12d3753bdabf52cba301017441033a0"
+   },
+   "original_accuracy": {
+    "examples": 8192,
+    "minutes": 134.15254940514762,
+    "trajectory": "runs/superclevr/qwen/sft",
+    "ood_accuracy": 0.6728515625,
+    "low": 0.6501204819277109,
+    "high": 0.6952288218111002,
+    "n": 2048,
+    "n_groups": 949,
+    "ece": 0.2700676512857493
+   },
+   "metric_key": "superclevr_qwen_SFT",
+   "metric_path": "records/calibration/brier/superclevr_qwen_SFT/k{samples}.metrics.json",
+   "full_pool_scored": "runs/superclevr/qwen/eval/sft/step_0001024/test_big.scored.jsonl"
+  },
+  {
+   "id": "figure4:superclevr:qwen:GRPO:512",
+   "panel": "Super-CLEVR OOD",
+   "series": "GRPO (Qwen3.5-4B)",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "checkpoint": {
+    "step": 64,
+    "path": "runs/superclevr/qwen/grpo/checkpoints/step_0000064",
+    "seconds": 7425.368399078958,
+    "examples": 512,
+    "marks": [
+     "data_512"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/superclevr/qwen/eval/curve/grpo_512/summary.json",
+    "sha256": "0ae19988309da8fc271a0e96076204ae3eef4967ce28d42a5558e9510a17e171"
+   },
+   "original_accuracy": {
+    "examples": 512,
+    "minutes": 123.7561399846493,
+    "trajectory": "runs/superclevr/qwen/grpo",
+    "ood_accuracy": 0.25,
+    "low": 0.23145843703334992,
+    "high": 0.2691013935607881,
+    "n": 2048,
+    "n_groups": 949,
+    "ece": 0.7248696898908037
+   },
+   "metric_key": "superclevr_qwen_GRPO_curve512",
+   "metric_path": "records/calibration/brier/superclevr_qwen_GRPO_curve512/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:superclevr:qwen:GRPO:1024",
+   "panel": "Super-CLEVR OOD",
+   "series": "GRPO (Qwen3.5-4B)",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "checkpoint": {
+    "step": 128,
+    "path": "runs/superclevr/qwen/grpo/checkpoints/step_0000128",
+    "seconds": 13528.356004364789,
+    "examples": 1024,
+    "marks": [
+     "data_1024"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/superclevr/qwen/eval/curve/grpo_1024/summary.json",
+    "sha256": "e132f4568fee594c08b613d1012cc707dfab20a5a58de77cd95988b2718719d7"
+   },
+   "original_accuracy": {
+    "examples": 1024,
+    "minutes": 225.47260007274647,
+    "trajectory": "runs/superclevr/qwen/grpo",
+    "ood_accuracy": 0.46728515625,
+    "low": 0.4442755825734549,
+    "high": 0.4888996138996139,
+    "n": 2048,
+    "n_groups": 949,
+    "ece": 0.5120234107234183
+   },
+   "metric_key": "superclevr_qwen_GRPO_curve1024",
+   "metric_path": "records/calibration/brier/superclevr_qwen_GRPO_curve1024/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:superclevr:qwen:GRPO:2048",
+   "panel": "Super-CLEVR OOD",
+   "series": "GRPO (Qwen3.5-4B)",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "checkpoint": {
+    "step": 256,
+    "path": "runs/superclevr/qwen/grpo/checkpoints/step_0000256",
+    "seconds": 25930.004978260957,
+    "examples": 2048,
+    "marks": [
+     "data_2048"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/superclevr/qwen/eval/curve/grpo_2048/summary.json",
+    "sha256": "847921984786598a1c128b073ad91101d50f9d8a22910b6ae401522e8e3dcfe8"
+   },
+   "original_accuracy": {
+    "examples": 2048,
+    "minutes": 432.1667496376826,
+    "trajectory": "runs/superclevr/qwen/grpo",
+    "ood_accuracy": 0.53515625,
+    "low": 0.5133301017935046,
+    "high": 0.5567567567567567,
+    "n": 2048,
+    "n_groups": 949,
+    "ece": 0.44537086785712215
+   },
+   "metric_key": "superclevr_qwen_GRPO_curve2048",
+   "metric_path": "records/calibration/brier/superclevr_qwen_GRPO_curve2048/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:superclevr:qwen:GRPO:4096",
+   "panel": "Super-CLEVR OOD",
+   "series": "GRPO (Qwen3.5-4B)",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "checkpoint": {
+    "step": 512,
+    "path": "runs/superclevr/qwen/grpo/checkpoints/step_0000512",
+    "seconds": 52573.706588693894,
+    "examples": 4096,
+    "marks": [
+     "data_4096"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/superclevr/qwen/eval/curve/grpo_4096/summary.json",
+    "sha256": "d4b74380d04e8ee8ce20a6f9b2da302e7d0a08d69bb2dfee3b8e71ade6fb1cc2"
+   },
+   "original_accuracy": {
+    "examples": 4096,
+    "minutes": 876.2284431448983,
+    "trajectory": "runs/superclevr/qwen/grpo",
+    "ood_accuracy": 0.54541015625,
+    "low": 0.523568170299037,
+    "high": 0.5679374389051809,
+    "n": 2048,
+    "n_groups": 949,
+    "ece": 0.44093456280832943
+   },
+   "metric_key": "superclevr_qwen_GRPO_curve4096",
+   "metric_path": "records/calibration/brier/superclevr_qwen_GRPO_curve4096/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:superclevr:qwen:GRPO:8192",
+   "panel": "Super-CLEVR OOD",
+   "series": "GRPO (Qwen3.5-4B)",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "checkpoint": {
+    "step": 1024,
+    "path": "runs/superclevr/qwen/grpo/checkpoints/step_0001024",
+    "seconds": 103158.991850717,
+    "examples": 8192,
+    "marks": [
+     "data_8192",
+     "pilot_final"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/superclevr/qwen/eval/curve/grpo_8192/summary.json",
+    "sha256": "b85babebde5534077dec5c82fee3947176fcc8fe1fa68a18d404d1f09ebdca4e"
+   },
+   "original_accuracy": {
+    "examples": 8192,
+    "minutes": 1719.3165308452833,
+    "trajectory": "runs/superclevr/qwen/grpo",
+    "ood_accuracy": 0.59326171875,
+    "low": 0.5710747894997523,
+    "high": 0.6141769743101808,
+    "n": 2048,
+    "n_groups": 949,
+    "ece": 0.39449349772634523
+   },
+   "metric_key": "superclevr_qwen_GRPO",
+   "metric_path": "records/calibration/brier/superclevr_qwen_GRPO/k{samples}.metrics.json",
+   "full_pool_scored": "runs/superclevr/qwen/eval/grpo/step_0001024/test_big.scored.jsonl"
+  },
+  {
+   "id": "figure4:superclevr:qwen:SFT:1800",
+   "panel": "Super-CLEVR OOD",
+   "series": "SFT (Qwen3.5-4B)",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "checkpoint": {
+    "step": 225,
+    "path": "runs/superclevr/qwen/sft/checkpoints/step_0000225",
+    "seconds": 1792.311504488811,
+    "examples": 1800,
+    "marks": [
+     "clock_1789.83s"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/superclevr/qwen/eval/sft_clock/summary.json",
+    "sha256": "3d828fb881ff4a84e1f12da1c4c54ab28945255dce21fa58521a79b7b52dad92"
+   },
+   "original_accuracy": {
+    "examples": 1800,
+    "minutes": 29.87185840814685,
+    "trajectory": "runs/superclevr/qwen/sft",
+    "ood_accuracy": 0.6058908739739256,
+    "low": 0.5942292944785276,
+    "high": 0.6171428571428571,
+    "n": 10355,
+    "n_groups": 1086,
+    "ece": 0.3160408026964155
+   },
+   "metric_key": "superclevr_qwen_SFT_curve1800",
+   "metric_path": "records/calibration/brier/superclevr_qwen_SFT_curve1800/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:superclevr:qwen:GRPO:88",
+   "panel": "Super-CLEVR OOD",
+   "series": "GRPO (Qwen3.5-4B)",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "checkpoint": {
+    "step": 11,
+    "path": "runs/superclevr/qwen/grpo/checkpoints/step_0000011",
+    "seconds": 1792.8187538255006,
+    "examples": 88,
+    "marks": [
+     "clock_1789.83s"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/superclevr/qwen/eval/grpo_clock/summary.json",
+    "sha256": "ebeced7739263b01ef09d797786e7880f6ad2586355a15aec3bf5df1176a6e07"
+   },
+   "original_accuracy": {
+    "examples": 88,
+    "minutes": 29.880312563758345,
+    "trajectory": "runs/superclevr/qwen/grpo",
+    "ood_accuracy": 0.09541284403669725,
+    "low": 0.08995897636257082,
+    "high": 0.10115942028985507,
+    "n": 10355,
+    "n_groups": 1086,
+    "ece": 0.8288559213943851
+   },
+   "metric_key": "superclevr_qwen_GRPO_curve88",
+   "metric_path": "records/calibration/brier/superclevr_qwen_GRPO_curve88/k{samples}.metrics.json"
+  },
+  {
+   "id": "figure4:superclevr:gemma:Soft:8192",
+   "panel": "Super-CLEVR OOD",
+   "series": "SPACE Soft (Gemma-4-E4B-it)",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 1024,
+    "path": "runs/superclevr/gemma/space/checkpoints/step_0001024",
+    "seconds": 1417.6218865108676,
+    "examples": 8192,
+    "marks": [
+     "data_8192",
+     "pilot_final"
+    ]
+   },
+   "source_summary": {
+    "path": "runs/superclevr/gemma/eval/space/summary.json",
+    "sha256": "a9228522f679cba3cabfdaad0dba1e74e3ba864de57119006ca74e24995cef77"
+   },
+   "original_accuracy": {
+    "examples": 8192,
+    "minutes": 23.627031441847794,
+    "trajectory": "runs/superclevr/gemma/space",
+    "ood_accuracy": 0.6453887011105746,
+    "low": 0.6342939481268012,
+    "high": 0.656271186440678,
+    "n": 10355,
+    "n_groups": 1086,
+    "ece": 0.12672279359480015
+   },
+   "metric_key": "superclevr_gemma_Soft",
+   "metric_path": "records/calibration/brier/superclevr_gemma_SPACE/soft.metrics.json"
+  },
+  {
+   "id": "figure4:superclevr:gemma:SFT:512",
+   "panel": "Super-CLEVR OOD",
+   "series": "SFT (Gemma-4-E4B-it)",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "checkpoint": {
+    "path": "runs/superclevr/gemma/sft/checkpoints/step_0000064",
+    "step": 64,
+    "examples": 512,
+    "seconds": 875.4978194744326,
+    "marks": [
+     "data_512"
+    ]
+   },
+   "trajectory": "runs/superclevr/gemma/sft",
+   "original_accuracy": {
+    "examples": 512,
+    "minutes": 14.591630324573877,
+    "trajectory": "runs/superclevr/gemma/sft",
+    "ood_accuracy": 0.4541015625,
+    "low": 0.4345445495271279,
+    "high": 0.47514619883040937,
+    "n": 2048,
+    "n_groups": 949,
+    "ece": 0.3967195261360844
+   },
+   "source_summary": {
+    "path": "runs/superclevr/gemma/eval/curve/sft_512/summary.json",
+    "sha256": "6682d80274c666e514e1a622d4899f6da07f4e0dff883b7feb039f0a92f0fb5a"
+   },
+   "metric_key": "superclevr_gemma_SFT_curve512",
+   "metric_path": "records/calibration/brier/superclevr_gemma_SFT_curve512/k{samples}.metrics.json",
+   "added_after_original_figure": true,
+   "expected_weights_utc": null,
+   "accuracy_status": "complete independent native checkpoint evaluation",
+   "accuracy_scored": {
+    "path": "runs/superclevr/gemma/eval/curve/sft_512/step_0000064/test_big.scored.jsonl",
+    "sha256": "d7364ae58b4f5aafb16afe54081978a3bba035c967f568e4b4d23cb449053055"
+   }
+  },
+  {
+   "id": "figure4:superclevr:gemma:SFT:840",
+   "panel": "Super-CLEVR OOD",
+   "series": "SFT (Gemma-4-E4B-it)",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "checkpoint": {
+    "path": "runs/superclevr/gemma/sft/checkpoints/step_0000105",
+    "step": 105,
+    "examples": 840,
+    "seconds": 1429.804013824556,
+    "marks": [
+     "clock_1417.62s"
+    ]
+   },
+   "trajectory": "runs/superclevr/gemma/sft",
+   "original_accuracy": {
+    "examples": 840,
+    "minutes": 23.830066897075934,
+    "trajectory": "runs/superclevr/gemma/sft",
+    "ood_accuracy": 0.513568324480927,
+    "low": 0.5025566811384466,
+    "high": 0.5247038428199943,
+    "n": 10355,
+    "n_groups": 1086,
+    "ece": 0.34119690983499257
+   },
+   "source_summary": {
+    "path": "runs/superclevr/gemma/eval/sft_clock/summary.json",
+    "sha256": "cfb12c1f28dd3ca65b01771e64fa4597c03d203541133f19bff336cf2243749e"
+   },
+   "metric_key": "superclevr_gemma_SFT_curve840",
+   "metric_path": "records/calibration/brier/superclevr_gemma_SFT_curve840/k{samples}.metrics.json",
+   "added_after_original_figure": true,
+   "expected_weights_utc": null,
+   "accuracy_status": "complete independent native checkpoint evaluation",
+   "accuracy_scored": {
+    "path": "runs/superclevr/gemma/eval/sft_clock/step_0000105/test_big.scored.jsonl",
+    "sha256": "700b57cb686f499d7874ad17bebc2758b21e16ae6d20478d54b84fe5ecbee521"
+   }
+  },
+  {
+   "id": "figure4:superclevr:gemma:SFT:1024",
+   "panel": "Super-CLEVR OOD",
+   "series": "SFT (Gemma-4-E4B-it)",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "checkpoint": {
+    "path": "runs/superclevr/gemma/sft/checkpoints/step_0000128",
+    "step": 128,
+    "examples": 1024,
+    "seconds": 1735.5072472030297,
+    "marks": [
+     "data_1024"
+    ]
+   },
+   "trajectory": "runs/superclevr/gemma/sft",
+   "original_accuracy": {
+    "examples": 1024,
+    "minutes": 28.925120786717162,
+    "trajectory": "runs/superclevr/gemma/sft",
+    "ood_accuracy": 0.53955078125,
+    "low": 0.518096182449182,
+    "high": 0.5615716339242932,
+    "n": 2048,
+    "n_groups": 949,
+    "ece": 0.3222597554059623
+   },
+   "source_summary": {
+    "path": "runs/superclevr/gemma/eval/curve/sft_1024/summary.json",
+    "sha256": "850062fc756a830920982aba6c5c32daf936602386b4a86f32d4c0e1983842cd"
+   },
+   "metric_key": "superclevr_gemma_SFT_curve1024",
+   "metric_path": "records/calibration/brier/superclevr_gemma_SFT_curve1024/k{samples}.metrics.json",
+   "added_after_original_figure": true,
+   "expected_weights_utc": null,
+   "accuracy_status": "complete independent native checkpoint evaluation",
+   "accuracy_scored": {
+    "path": "runs/superclevr/gemma/eval/curve/sft_1024/step_0000128/test_big.scored.jsonl",
+    "sha256": "7b13c3d72cd027d59e1500b8fc160937539f9074757840a3935c2e6765216cee"
+   }
+  },
+  {
+   "id": "figure4:superclevr:gemma:SFT:2048",
+   "panel": "Super-CLEVR OOD",
+   "series": "SFT (Gemma-4-E4B-it)",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "checkpoint": {
+    "path": "runs/superclevr/gemma/sft/checkpoints/step_0000256",
+    "step": 256,
+    "examples": 2048,
+    "seconds": 3480.1837786417454,
+    "marks": [
+     "data_2048"
+    ]
+   },
+   "trajectory": "runs/superclevr/gemma/sft",
+   "original_accuracy": {
+    "examples": 2048,
+    "minutes": 58.003062977362426,
+    "trajectory": "runs/superclevr/gemma/sft",
+    "ood_accuracy": 0.5849609375,
+    "low": 0.5626865671641791,
+    "high": 0.6073679108095007,
+    "n": 2048,
+    "n_groups": 949,
+    "ece": 0.2819567808914632
+   },
+   "source_summary": {
+    "path": "runs/superclevr/gemma/eval/curve/sft_2048/summary.json",
+    "sha256": "ba5156e6649fbd039a59040c38126edee31725042f46bff4bd7b761a2a98c8fb"
+   },
+   "metric_key": "superclevr_gemma_SFT_curve2048",
+   "metric_path": "records/calibration/brier/superclevr_gemma_SFT_curve2048/k{samples}.metrics.json",
+   "added_after_original_figure": true,
+   "expected_weights_utc": null,
+   "accuracy_status": "complete independent native checkpoint evaluation",
+   "accuracy_scored": {
+    "path": "runs/superclevr/gemma/eval/curve/sft_2048/step_0000256/test_big.scored.jsonl",
+    "sha256": "e7af149ba9c84fbccc7a19b93a3b3556824fbb8f1bbc4c79d2dac539269d5250"
+   }
+  },
+  {
+   "id": "figure4:superclevr:gemma:SFT:4096",
+   "panel": "Super-CLEVR OOD",
+   "series": "SFT (Gemma-4-E4B-it)",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "checkpoint": {
+    "path": "runs/superclevr/gemma/sft/checkpoints/step_0000512",
+    "step": 512,
+    "examples": 4096,
+    "seconds": 6951.350152122788,
+    "marks": [
+     "data_4096"
+    ]
+   },
+   "trajectory": "runs/superclevr/gemma/sft",
+   "original_accuracy": {
+    "examples": 4096,
+    "minutes": 115.85583586871313,
+    "trajectory": "runs/superclevr/gemma/sft",
+    "ood_accuracy": 0.58935546875,
+    "low": 0.566925315227934,
+    "high": 0.611969111969112,
+    "n": 2048,
+    "n_groups": 949,
+    "ece": 0.3103486084122404
+   },
+   "source_summary": {
+    "path": "runs/superclevr/gemma/eval/curve/sft_4096/summary.json",
+    "sha256": "089702e000fd51a1bbc891e0a11b8ff668b10f1fe59f5f1b5b60da48b308e299"
+   },
+   "metric_key": "superclevr_gemma_SFT_curve4096",
+   "metric_path": "records/calibration/brier/superclevr_gemma_SFT_curve4096/k{samples}.metrics.json",
+   "added_after_original_figure": true,
+   "expected_weights_utc": null,
+   "accuracy_status": "complete independent native checkpoint evaluation",
+   "accuracy_scored": {
+    "path": "runs/superclevr/gemma/eval/curve/sft_4096/step_0000512/test_big.scored.jsonl",
+    "sha256": "0695ef4874bf407a0e8fd6279048ef7b8d6dcc4d9b0db88b0e4a822de71e0d50"
+   }
+  },
+  {
+   "id": "figure4:superclevr:gemma:SFT:8192",
+   "panel": "Super-CLEVR OOD",
+   "series": "SFT (Gemma-4-E4B-it)",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "checkpoint": {
+    "path": "runs/superclevr/gemma/sft/checkpoints/step_0001024",
+    "step": 1024,
+    "examples": 8192,
+    "seconds": 13860.476981463376,
+    "marks": [
+     "data_8192",
+     "pilot_final"
+    ]
+   },
+   "trajectory": "runs/superclevr/gemma/sft",
+   "original_accuracy": {
+    "examples": 8192,
+    "minutes": 231.00794969105627,
+    "trajectory": "runs/superclevr/gemma/sft",
+    "ood_accuracy": 0.6270400772573635,
+    "low": 0.6148126689841638,
+    "high": 0.6390182382615445,
+    "n": 10355,
+    "n_groups": 1086,
+    "ece": 0.28063001590996517
+   },
+   "source_summary": {
+    "path": "runs/superclevr/gemma/eval/sft/summary.json",
+    "sha256": "25b8654300eacb01a8367e9397b8fae5ba5380ad982f1a8cf23f2348bb5de423"
+   },
+   "metric_key": "superclevr_gemma_SFT",
+   "metric_path": "records/calibration/brier/superclevr_gemma_SFT/k{samples}.metrics.json",
+   "added_after_original_figure": true,
+   "expected_weights_utc": null,
+   "accuracy_status": "complete independent native checkpoint evaluation",
+   "accuracy_scored": {
+    "path": "runs/superclevr/gemma/eval/sft/step_0001024/test_big.scored.jsonl",
+    "sha256": "ea36f9112a529df5b4d91d53fa5b76629824fb81f8caf5b3b70e7791b37bc9b1"
+   }
+  },
+  {
+   "id": "figure4:superclevr:gemma:GRPO:64",
+   "panel": "Super-CLEVR OOD",
+   "series": "GRPO (Gemma-4-E4B-it)",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "checkpoint": {
+    "path": "runs/superclevr/gemma/grpo/checkpoints/step_0000008",
+    "step": 8,
+    "examples": 64,
+    "seconds": 1516.6882439530455,
+    "marks": [
+     "clock_1417.62s"
+    ]
+   },
+   "trajectory": "runs/superclevr/gemma/grpo",
+   "original_accuracy": {
+    "examples": 64,
+    "minutes": 25.278137399217425,
+    "trajectory": "runs/superclevr/gemma/grpo",
+    "ood_accuracy": 0.007242877836793819,
+    "low": 0.005575850797923477,
+    "high": 0.00900641946919613,
+    "n": 10355,
+    "n_groups": 1086,
+    "ece": 0.9288662756892306
+   },
+   "source_summary": {
+    "path": "runs/superclevr/gemma/eval/grpo_clock/summary.json",
+    "sha256": "73053e95b4c8e5a8e199715e2243a2b2090b1262c8caf8dde5b0c9a5179ad366"
+   },
+   "metric_key": "superclevr_gemma_GRPO_curve64",
+   "metric_path": "records/calibration/brier/superclevr_gemma_GRPO_curve64/k{samples}.metrics.json",
+   "added_after_original_figure": true,
+   "expected_weights_utc": null,
+   "accuracy_status": "complete independent native checkpoint evaluation",
+   "accuracy_scored": {
+    "path": "runs/superclevr/gemma/eval/grpo_clock/step_0000008/test_big.scored.jsonl",
+    "sha256": "d5165d254e02aa94d5d4cab9394c838fe4c8a85b7f75a96f3621f492066ff4ca"
+   }
+  },
+  {
+   "id": "figure4:superclevr:gemma:GRPO:512",
+   "panel": "Super-CLEVR OOD",
+   "series": "GRPO (Gemma-4-E4B-it)",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "checkpoint": {
+    "path": "runs/superclevr/gemma/grpo/checkpoints/step_0000064",
+    "step": 64,
+    "examples": 512,
+    "seconds": 11203.259445580188,
+    "marks": [
+     "data_512"
+    ]
+   },
+   "trajectory": "runs/superclevr/gemma/grpo",
+   "original_accuracy": {
+    "examples": 512,
+    "minutes": 186.7209907596698,
+    "trajectory": "runs/superclevr/gemma/grpo",
+    "ood_accuracy": 0.087890625,
+    "low": 0.07557557557557558,
+    "high": 0.10073349633251834,
+    "n": 2048,
+    "n_groups": 949,
+    "ece": 0.8677878369299111
+   },
+   "source_summary": {
+    "path": "runs/superclevr/gemma/eval/curve/grpo_512/summary.json",
+    "sha256": "38c22b44c97382169304dd585ee131e25f260048f536bf9d4858ea5cb01b91ed"
+   },
+   "metric_key": "superclevr_gemma_GRPO_curve512",
+   "metric_path": "records/calibration/brier/superclevr_gemma_GRPO_curve512/k{samples}.metrics.json",
+   "added_after_original_figure": true,
+   "expected_weights_utc": null,
+   "accuracy_status": "complete independent native checkpoint evaluation",
+   "accuracy_scored": {
+    "path": "runs/superclevr/gemma/eval/curve/grpo_512/step_0000064/test_big.scored.jsonl",
+    "sha256": "cbd1e5381f3b00da062a5927b7fec35657aad01d88ab167f0dbc28babe26e396"
+   }
+  },
+  {
+   "id": "figure4:superclevr:gemma:GRPO:1024",
+   "panel": "Super-CLEVR OOD",
+   "series": "GRPO (Gemma-4-E4B-it)",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "checkpoint": {
+    "path": "runs/superclevr/gemma/grpo/checkpoints/step_0000128",
+    "step": 128,
+    "examples": 1024,
+    "seconds": 21389.065030702855,
+    "marks": [
+     "data_1024"
+    ]
+   },
+   "trajectory": "runs/superclevr/gemma/grpo",
+   "original_accuracy": {
+    "examples": 1024,
+    "minutes": 356.4844171783809,
+    "trajectory": "runs/superclevr/gemma/grpo",
+    "ood_accuracy": 0.1669921875,
+    "low": 0.15049019607843137,
+    "high": 0.18412079883097907,
+    "n": 2048,
+    "n_groups": 949,
+    "ece": 0.7932390518439154
+   },
+   "source_summary": {
+    "path": "runs/superclevr/gemma/eval/curve/grpo_1024/summary.json",
+    "sha256": "24744405cb521c680122ad93c7746f82e74dc12201001eb8296f57b1bfc50f61"
+   },
+   "metric_key": "superclevr_gemma_GRPO_curve1024",
+   "metric_path": "records/calibration/brier/superclevr_gemma_GRPO_curve1024/k{samples}.metrics.json",
+   "added_after_original_figure": true,
+   "expected_weights_utc": null,
+   "accuracy_status": "complete independent native checkpoint evaluation",
+   "accuracy_scored": {
+    "path": "runs/superclevr/gemma/eval/curve/grpo_1024/step_0000128/test_big.scored.jsonl",
+    "sha256": "4c81526cba25b7aad6f7ebaa6d20c5cf00800a079eebbf6a4e2916d63a951197"
+   }
+  },
+  {
+   "id": "figure4:superclevr:gemma:GRPO:2048",
+   "panel": "Super-CLEVR OOD",
+   "series": "GRPO (Gemma-4-E4B-it)",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "checkpoint": {
+    "path": "runs/superclevr/gemma/grpo/checkpoints/step_0000256",
+    "step": 256,
+    "examples": 2048,
+    "seconds": 37576.73577137897,
+    "marks": [
+     "data_2048"
+    ]
+   },
+   "trajectory": "runs/superclevr/gemma/grpo",
+   "original_accuracy": {
+    "examples": 2048,
+    "minutes": 626.2789295229828,
+    "trajectory": "runs/superclevr/gemma/grpo",
+    "ood_accuracy": 0.27587890625,
+    "low": 0.25675675675675674,
+    "high": 0.2955209347614411,
+    "n": 2048,
+    "n_groups": 949,
+    "ece": 0.6948114749695271
+   },
+   "source_summary": {
+    "path": "runs/superclevr/gemma/eval/curve/grpo_2048/summary.json",
+    "sha256": "a1c01d301e1f1e58970bf115640825088f56f3f0be936b924f3f1cc76deeea6f"
+   },
+   "metric_key": "superclevr_gemma_GRPO_curve2048",
+   "metric_path": "records/calibration/brier/superclevr_gemma_GRPO_curve2048/k{samples}.metrics.json",
+   "added_after_original_figure": true,
+   "expected_weights_utc": "2026-09-22T20:00:00+00:00",
+   "accuracy_status": "complete independent native checkpoint evaluation",
+   "accuracy_scored": {
+    "path": "runs/superclevr/gemma/eval/curve/grpo_2048/step_0000256/test_big.scored.jsonl",
+    "sha256": "7ff99c43242d26eb7c4cd99624a13b50b8a290011dcefecadc0b299cb508f50a"
+   }
+  },
+  {
+   "id": "figure4:superclevr:gemma:GRPO:4096",
+   "panel": "Super-CLEVR OOD",
+   "series": "GRPO (Gemma-4-E4B-it)",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "checkpoint": {
+    "path": "runs/superclevr/gemma/grpo/checkpoints/step_0000512",
+    "step": 512,
+    "examples": 4096,
+    "seconds": 69335.08263501199,
+    "marks": [
+     "data_4096"
+    ]
+   },
+   "trajectory": "runs/superclevr/gemma/grpo",
+   "original_accuracy": {
+    "examples": 4096,
+    "minutes": 1155.5847105835333,
+    "trajectory": "runs/superclevr/gemma/grpo",
+    "ood_accuracy": 0.40966796875,
+    "low": 0.38979692917285785,
+    "high": 0.4304668304668305,
+    "n": 2048,
+    "n_groups": 949,
+    "ece": 0.569327199204562
+   },
+   "source_summary": {
+    "path": "runs/superclevr/gemma/eval/curve/grpo_4096/summary.json",
+    "sha256": "298e2d163c830b3b63b472208d951b1785e04c3881452018d5e5b1256179e6d5"
+   },
+   "metric_key": "superclevr_gemma_GRPO_curve4096",
+   "metric_path": "records/calibration/brier/superclevr_gemma_GRPO_curve4096/k{samples}.metrics.json",
+   "added_after_original_figure": true,
+   "expected_weights_utc": "2026-09-23T06:00:00+00:00",
+   "accuracy_status": "complete independent native checkpoint evaluation",
+   "accuracy_scored": {
+    "path": "runs/superclevr/gemma/eval/curve/grpo_4096/step_0000512/test_big.scored.jsonl",
+    "sha256": "a81a122a38e2992cf7a1d035cd08c883b767e1029892770f54510228af36fada"
+   }
+  },
+  {
+   "id": "figure4:superclevr:gemma:GRPO:8192",
+   "panel": "Super-CLEVR OOD",
+   "series": "GRPO (Gemma-4-E4B-it)",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "checkpoint": {
+    "path": "runs/superclevr/gemma/grpo/checkpoints/step_0001024",
+    "step": 1024,
+    "examples": 8192,
+    "seconds": 130562.13832607027,
+    "marks": [
+     "data_8192",
+     "pilot_final"
+    ]
+   },
+   "trajectory": "runs/superclevr/gemma/grpo",
+   "original_accuracy": null,
+   "source_summary": {
+    "path": "runs/superclevr/gemma/grpo/run.json",
+    "sha256": "76a9f9793c85b59d75deda94bad8b7582fa9db5af39629896781e1f80769d21b"
+   },
+   "metric_key": "superclevr_gemma_GRPO",
+   "metric_path": "records/calibration/brier/superclevr_gemma_GRPO/k{samples}.metrics.json",
+   "added_after_original_figure": true,
+   "expected_weights_utc": "2026-09-23T21:45:00+00:00",
+   "accuracy_status": "pending matching native curve evaluation; never replaced with Brier-subset accuracy"
+  },
+  {
+   "id": "figure4:superclevr:gemma:Soft:512",
+   "panel": "Super-CLEVR OOD",
+   "series": "SPACE Soft (Gemma-4-E4B-it)",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 64,
+    "path": "runs/superclevr/gemma/space/checkpoints/step_0000064",
+    "seconds": 98.935662899632,
+    "examples": 512,
+    "marks": [
+     "data_512"
+    ]
+   },
+   "trajectory": "runs/superclevr/gemma/space",
+   "original_accuracy": {
+    "examples": 512,
+    "minutes": 1.6489277149938668,
+    "trajectory": "runs/superclevr/gemma/space",
+    "ood_accuracy": 0.5334620956059875,
+    "low": 0.5229055690072639,
+    "high": 0.5444647846613354,
+    "n": 10355,
+    "n_groups": 1086,
+    "ece": 0.2594729699758391
+   },
+   "source_summary": {
+    "path": "runs/superclevr/gemma/eval/curve/space_512/summary.json",
+    "sha256": "154b38980598f2927fdc93d2d7176750e3b9df91396a169a983cfd4aa8bdb496"
+   },
+   "metric_key": "superclevr_gemma_SPACE_curve512_Soft",
+   "metric_path": "records/calibration/brier/superclevr_gemma_SPACE_curve512/soft.metrics.json",
+   "added_after_original_figure": true,
+   "accuracy_summary": "runs/superclevr/gemma/eval/curve/space_512/summary.json",
+   "accuracy_status": "complete independent native checkpoint evaluation",
+   "accuracy_scored": {
+    "path": "runs/superclevr/gemma/eval/curve/space_512/step_0000064/test_big.scored.jsonl",
+    "sha256": "71cfcb77beaa1595c2678b8a6ebb3826f614e0b6ae48684a8664e48ca0aad868"
+   }
+  },
+  {
+   "id": "figure4:superclevr:gemma:Soft:1024",
+   "panel": "Super-CLEVR OOD",
+   "series": "SPACE Soft (Gemma-4-E4B-it)",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 128,
+    "path": "runs/superclevr/gemma/space/checkpoints/step_0000128",
+    "seconds": 185.84983567381278,
+    "examples": 1024,
+    "marks": [
+     "data_1024"
+    ]
+   },
+   "trajectory": "runs/superclevr/gemma/space",
+   "original_accuracy": {
+    "examples": 1024,
+    "minutes": 3.0974972612302127,
+    "trajectory": "runs/superclevr/gemma/space",
+    "ood_accuracy": 0.6049251569290198,
+    "low": 0.5941233140655106,
+    "high": 0.6159860990443093,
+    "n": 10355,
+    "n_groups": 1086,
+    "ece": 0.31586687814755465
+   },
+   "source_summary": {
+    "path": "runs/superclevr/gemma/eval/curve/space_1024/summary.json",
+    "sha256": "45448409ec92324eb619869f84824603d3154a51edd1853bee82936cd7128d9d"
+   },
+   "metric_key": "superclevr_gemma_SPACE_curve1024_Soft",
+   "metric_path": "records/calibration/brier/superclevr_gemma_SPACE_curve1024/soft.metrics.json",
+   "added_after_original_figure": true,
+   "accuracy_summary": "runs/superclevr/gemma/eval/curve/space_1024/summary.json",
+   "accuracy_status": "complete independent native checkpoint evaluation",
+   "accuracy_scored": {
+    "path": "runs/superclevr/gemma/eval/curve/space_1024/step_0000128/test_big.scored.jsonl",
+    "sha256": "401ed185b3bd15e0ed8a5334dce42421d0e5ba833713735619b4391602967b9e"
+   }
+  },
+  {
+   "id": "figure4:superclevr:gemma:Soft:2048",
+   "panel": "Super-CLEVR OOD",
+   "series": "SPACE Soft (Gemma-4-E4B-it)",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 256,
+    "path": "runs/superclevr/gemma/space/checkpoints/step_0000256",
+    "seconds": 358.9887002040632,
+    "examples": 2048,
+    "marks": [
+     "data_2048"
+    ]
+   },
+   "trajectory": "runs/superclevr/gemma/space",
+   "original_accuracy": {
+    "examples": 2048,
+    "minutes": 5.983145003401053,
+    "trajectory": "runs/superclevr/gemma/space",
+    "ood_accuracy": 0.6012554321583776,
+    "low": 0.5898958434731821,
+    "high": 0.6120581720119426,
+    "n": 10355,
+    "n_groups": 1086,
+    "ece": 0.1911142247475016
+   },
+   "source_summary": {
+    "path": "runs/superclevr/gemma/eval/curve/space_2048/summary.json",
+    "sha256": "54d430f7ac2a4aa7acd8843a52b17dbb9f2c56ec55c993f0d300f33fe1bccf77"
+   },
+   "metric_key": "superclevr_gemma_SPACE_curve2048_Soft",
+   "metric_path": "records/calibration/brier/superclevr_gemma_SPACE_curve2048/soft.metrics.json",
+   "added_after_original_figure": true,
+   "accuracy_summary": "runs/superclevr/gemma/eval/curve/space_2048/summary.json",
+   "accuracy_status": "complete independent native checkpoint evaluation",
+   "accuracy_scored": {
+    "path": "runs/superclevr/gemma/eval/curve/space_2048/step_0000256/test_big.scored.jsonl",
+    "sha256": "c7b35678fd4089c4927df9000633772b65d8ad8fa3a4587c9d57e2ab281b5351"
+   }
+  },
+  {
+   "id": "figure4:superclevr:gemma:Soft:4096",
+   "panel": "Super-CLEVR OOD",
+   "series": "SPACE Soft (Gemma-4-E4B-it)",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "checkpoint": {
+    "step": 512,
+    "path": "runs/superclevr/gemma/space/checkpoints/step_0000512",
+    "seconds": 708.6480114124715,
+    "examples": 4096,
+    "marks": [
+     "data_4096"
+    ]
+   },
+   "trajectory": "runs/superclevr/gemma/space",
+   "original_accuracy": {
+    "examples": 4096,
+    "minutes": 11.810800190207859,
+    "trajectory": "runs/superclevr/gemma/space",
+    "ood_accuracy": 0.6053114437469821,
+    "low": 0.5942918371322813,
+    "high": 0.6159688412852969,
+    "n": 10355,
+    "n_groups": 1086,
+    "ece": 0.1297998185220525
+   },
+   "source_summary": {
+    "path": "runs/superclevr/gemma/eval/curve/space_4096/summary.json",
+    "sha256": "484c72f146b9a264599d909318cc6223a385625370774508ec1a5b369ec1c466"
+   },
+   "metric_key": "superclevr_gemma_SPACE_curve4096_Soft",
+   "metric_path": "records/calibration/brier/superclevr_gemma_SPACE_curve4096/soft.metrics.json",
+   "added_after_original_figure": true,
+   "accuracy_summary": "runs/superclevr/gemma/eval/curve/space_4096/summary.json",
+   "accuracy_status": "complete independent native checkpoint evaluation",
+   "accuracy_scored": {
+    "path": "runs/superclevr/gemma/eval/curve/space_4096/step_0000512/test_big.scored.jsonl",
+    "sha256": "b475302c7f494ba98af7bed2c1641eebc85c91c8324490c09d927884429c9870"
+   }
+  }
+ ],
+ "table_cells": [
+  {
+   "id": "table1:clutrr:qwen:SFT",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "metric_key": "clutrr_qwen_SFT"
+  },
+  {
+   "id": "table1:clutrr:qwen:GRPO",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "metric_key": "clutrr_qwen_GRPO"
+  },
+  {
+   "id": "table1:clutrr:qwen:Soft",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "metric_key": "clutrr_qwen_Soft"
+  },
+  {
+   "id": "table1:clutrr:qwen:Commit",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "Commit",
+   "metric_key": "clutrr_qwen_Commit"
+  },
+  {
+   "id": "table1:clutrr:qwen:ZeroShot",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "ZeroShot",
+   "metric_key": "clutrr_qwen_ZeroShot"
+  },
+  {
+   "id": "table1:clutrr:gemma:SFT",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "metric_key": "clutrr_gemma_SFT"
+  },
+  {
+   "id": "table1:clutrr:gemma:GRPO",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "metric_key": "clutrr_gemma_GRPO"
+  },
+  {
+   "id": "table1:clutrr:gemma:Soft",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "metric_key": "clutrr_gemma_Soft"
+  },
+  {
+   "id": "table1:clutrr:gemma:Commit",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "Commit",
+   "metric_key": "clutrr_gemma_Commit"
+  },
+  {
+   "id": "table1:clutrr:gemma:ZeroShot",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "ZeroShot",
+   "metric_key": "clutrr_gemma_ZeroShot"
+  },
+  {
+   "id": "table1:cub:qwen:SFT",
+   "task": "cub",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "metric_key": "cub_qwen_SFT"
+  },
+  {
+   "id": "table1:cub:qwen:GRPO",
+   "task": "cub",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "metric_key": "cub_qwen_GRPO"
+  },
+  {
+   "id": "table1:cub:qwen:Soft",
+   "task": "cub",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "metric_key": "cub_qwen_Soft"
+  },
+  {
+   "id": "table1:cub:qwen:Commit",
+   "task": "cub",
+   "backbone": "qwen",
+   "arm": "Commit",
+   "metric_key": "cub_qwen_Commit"
+  },
+  {
+   "id": "table1:cub:qwen:ZeroShot",
+   "task": "cub",
+   "backbone": "qwen",
+   "arm": "ZeroShot",
+   "metric_key": "cub_qwen_ZeroShot"
+  },
+  {
+   "id": "table1:cub:gemma:SFT",
+   "task": "cub",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "metric_key": "cub_gemma_SFT"
+  },
+  {
+   "id": "table1:cub:gemma:GRPO",
+   "task": "cub",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "metric_key": "cub_gemma_GRPO"
+  },
+  {
+   "id": "table1:cub:gemma:Soft",
+   "task": "cub",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "metric_key": "cub_gemma_Soft"
+  },
+  {
+   "id": "table1:cub:gemma:Commit",
+   "task": "cub",
+   "backbone": "gemma",
+   "arm": "Commit",
+   "metric_key": "cub_gemma_Commit"
+  },
+  {
+   "id": "table1:cub:gemma:ZeroShot",
+   "task": "cub",
+   "backbone": "gemma",
+   "arm": "ZeroShot",
+   "metric_key": "cub_gemma_ZeroShot"
+  },
+  {
+   "id": "table1:superclevr:qwen:SFT",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "metric_key": "superclevr_qwen_SFT"
+  },
+  {
+   "id": "table1:superclevr:qwen:GRPO",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "metric_key": "superclevr_qwen_GRPO"
+  },
+  {
+   "id": "table1:superclevr:qwen:Soft",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "metric_key": "superclevr_qwen_Soft"
+  },
+  {
+   "id": "table1:superclevr:qwen:Commit",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "Commit",
+   "metric_key": "superclevr_qwen_Commit"
+  },
+  {
+   "id": "table1:superclevr:qwen:ZeroShot",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "ZeroShot",
+   "metric_key": "superclevr_qwen_ZeroShot"
+  },
+  {
+   "id": "table1:superclevr:gemma:SFT",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "metric_key": "superclevr_gemma_SFT"
+  },
+  {
+   "id": "table1:superclevr:gemma:GRPO",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "metric_key": "superclevr_gemma_GRPO"
+  },
+  {
+   "id": "table1:superclevr:gemma:Soft",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "metric_key": "superclevr_gemma_Soft"
+  },
+  {
+   "id": "table1:superclevr:gemma:Commit",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "Commit",
+   "metric_key": "superclevr_gemma_Commit"
+  },
+  {
+   "id": "table1:superclevr:gemma:ZeroShot",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "ZeroShot",
+   "metric_key": "superclevr_gemma_ZeroShot"
+  },
+  {
+   "id": "table1:gsm8k:qwen:SFT",
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "metric_key": "gsm8k_qwen_SFT"
+  },
+  {
+   "id": "table1:gsm8k:qwen:GRPO",
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "metric_key": "gsm8k_qwen_GRPO"
+  },
+  {
+   "id": "table1:gsm8k:qwen:Soft",
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "metric_key": "gsm8k_qwen_Soft"
+  },
+  {
+   "id": "table1:gsm8k:qwen:Commit",
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "arm": "Commit",
+   "metric_key": "gsm8k_qwen_Commit"
+  },
+  {
+   "id": "table1:gsm8k:qwen:ZeroShot",
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "arm": "ZeroShot",
+   "metric_key": "gsm8k_qwen_ZeroShot"
+  },
+  {
+   "id": "table1:gsm8k:gemma:SFT",
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "metric_key": "gsm8k_gemma_SFT"
+  },
+  {
+   "id": "table1:gsm8k:gemma:GRPO",
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "metric_key": "gsm8k_gemma_GRPO"
+  },
+  {
+   "id": "table1:gsm8k:gemma:Soft",
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "metric_key": "gsm8k_gemma_Soft"
+  },
+  {
+   "id": "table1:gsm8k:gemma:Commit",
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "arm": "Commit",
+   "metric_key": "gsm8k_gemma_Commit"
+  },
+  {
+   "id": "table1:gsm8k:gemma:ZeroShot",
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "arm": "ZeroShot",
+   "metric_key": "gsm8k_gemma_ZeroShot"
+  },
+  {
+   "id": "table1:sat:qwen:SFT",
+   "task": "sat",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "metric_key": "sat_qwen_SFT"
+  },
+  {
+   "id": "table1:sat:qwen:GRPO",
+   "task": "sat",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "metric_key": "sat_qwen_GRPO"
+  },
+  {
+   "id": "table1:sat:qwen:Soft",
+   "task": "sat",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "metric_key": "sat_qwen_Soft"
+  },
+  {
+   "id": "table1:sat:qwen:Commit",
+   "task": "sat",
+   "backbone": "qwen",
+   "arm": "Commit",
+   "metric_key": "sat_qwen_Commit"
+  },
+  {
+   "id": "table1:sat:qwen:ZeroShot",
+   "task": "sat",
+   "backbone": "qwen",
+   "arm": "ZeroShot",
+   "metric_key": "sat_qwen_ZeroShot"
+  },
+  {
+   "id": "table1:sat:gemma:SFT",
+   "task": "sat",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "metric_key": "sat_gemma_SFT"
+  },
+  {
+   "id": "table1:sat:gemma:GRPO",
+   "task": "sat",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "metric_key": "sat_gemma_GRPO"
+  },
+  {
+   "id": "table1:sat:gemma:Soft",
+   "task": "sat",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "metric_key": "sat_gemma_Soft"
+  },
+  {
+   "id": "table1:sat:gemma:Commit",
+   "task": "sat",
+   "backbone": "gemma",
+   "arm": "Commit",
+   "metric_key": "sat_gemma_Commit"
+  },
+  {
+   "id": "table1:sat:gemma:ZeroShot",
+   "task": "sat",
+   "backbone": "gemma",
+   "arm": "ZeroShot",
+   "metric_key": "sat_gemma_ZeroShot"
+  }
+ ],
+ "zero_shot_policies": [
+  {
+   "key": "clutrr_qwen_ZeroShot",
+   "mode": "call",
+   "accuracy_n": 826,
+   "accuracy": 0.288135593220339,
+   "source": {
+    "path": "runs/clutrr/qwen/eval/zero_shot/summary.json",
+    "sha256": "b77c262f5c82835863af6b4543f109cd99e0ca6f6b88b21c5d0da577ad008496"
+   }
+  },
+  {
+   "key": "clutrr_gemma_ZeroShot",
+   "mode": "call",
+   "accuracy_n": 826,
+   "accuracy": 0.4915254237288136,
+   "source": {
+    "path": "runs/clutrr/gemma/eval/zero_shot/summary.json",
+    "sha256": "ac374410b0ad2984ebd0ce5d4e1b0c26a03b383e6f93f63d313fee75e1b93d92"
+   }
+  },
+  {
+   "key": "superclevr_qwen_ZeroShot",
+   "mode": "call",
+   "accuracy_n": 10355,
+   "accuracy": 0.027812650893288268,
+   "source": {
+    "path": "runs/superclevr/qwen/eval/zero_shot/summary.json",
+    "sha256": "8f2560dfd5f0300ab3c8a66c0d92f91737bbe70f0f0b03a3e3d046fd11e6555e"
+   }
+  },
+  {
+   "key": "superclevr_gemma_ZeroShot",
+   "mode": "think",
+   "accuracy_n": 128,
+   "accuracy": 0.0859375,
+   "source": {
+    "path": "runs/superclevr/gemma/eval/zero_shot_sample_thinking/summary.json",
+    "sha256": "9e0eb4fd97db5ed5d47a96c21ab50d369510c3a403aad39dea1e13a669e8bf71"
+   }
+  },
+  {
+   "key": "cub_qwen_ZeroShot",
+   "mode": "call",
+   "accuracy_n": 5794,
+   "accuracy": 0.22747670003451848,
+   "source": {
+    "path": "runs/cub/qwen/eval/zero_shot/summary.json",
+    "sha256": "eb4ea1565b36ed6eba7a3578fea4e6e8c26495e244808c9e99c067dacf036b49"
+   }
+  },
+  {
+   "key": "cub_gemma_ZeroShot",
+   "mode": "call",
+   "accuracy_n": 5794,
+   "accuracy": 0.11460131170176044,
+   "source": {
+    "path": "runs/cub/gemma/eval/zero_shot/summary.json",
+    "sha256": "3224fdab28436aab8b488eea7a3ff31798ab26c83c69b081e13a06a24f6cbd97"
+   }
+  },
+  {
+   "key": "sat_qwen_ZeroShot",
+   "mode": "call",
+   "accuracy_n": 2100,
+   "accuracy": 0.7866666666666666,
+   "source": {
+    "path": "runs/sat/qwen/eval/zero_shot/summary.json",
+    "sha256": "8d22d38f4ec50b1193dbb0033d1438a85187aa3a84f8d6c0407a219f776b8c6b"
+   }
+  },
+  {
+   "key": "sat_gemma_ZeroShot",
+   "mode": "call",
+   "accuracy_n": 2100,
+   "accuracy": 0.6195238095238095,
+   "source": {
+    "path": "runs/sat/gemma/eval/zero_shot/summary.json",
+    "sha256": "8ccf7e2e0860d1fef6350e193db592757c6f08ff2be1d61a4512492cd28740d7"
+   }
+  },
+  {
+   "key": "gsm8k_qwen_ZeroShot",
+   "mode": "call",
+   "accuracy_n": 1319,
+   "accuracy": 0.6974981046247157,
+   "source": {
+    "path": "runs/gsm8k/qwen/eval/zero_shot/summary.json",
+    "sha256": "b77c2aa1046e52d1d7b6ec3fe7b6128e7809de6a0aeff4a1f56e0a81e6467feb"
+   }
+  },
+  {
+   "key": "gsm8k_gemma_ZeroShot",
+   "mode": "call",
+   "accuracy_n": 1319,
+   "accuracy": 0.1197877179681577,
+   "source": {
+    "path": "runs/gsm8k/gemma/eval/zero_shot/summary.json",
+    "sha256": "1ea04dc316b9c3ec610e12bcdf0693c109cb76be30e45e32b9965c3063812782"
+   }
+  }
+ ],
+ "curve_job_keys": [
+  "clutrr_qwen_SFT_curve512",
+  "clutrr_qwen_SFT_curve1024",
+  "clutrr_qwen_SFT_curve2048",
+  "clutrr_qwen_SFT_curve4096",
+  "clutrr_qwen_SFT_curve8192",
+  "clutrr_qwen_SFT_curve16384",
+  "clutrr_qwen_GRPO_curve512",
+  "clutrr_qwen_GRPO_curve1024",
+  "clutrr_qwen_GRPO_curve2048",
+  "clutrr_qwen_GRPO_curve4096",
+  "clutrr_qwen_GRPO_curve8192",
+  "clutrr_qwen_GRPO_curve16384",
+  "clutrr_gemma_SFT_curve512",
+  "clutrr_gemma_SFT_curve1024",
+  "clutrr_gemma_SFT_curve2048",
+  "clutrr_gemma_SFT_curve4096",
+  "clutrr_gemma_SFT_curve8192",
+  "clutrr_gemma_SFT_curve16384",
+  "clutrr_gemma_GRPO_curve512",
+  "clutrr_gemma_GRPO_curve1024",
+  "clutrr_gemma_GRPO_curve2048",
+  "clutrr_gemma_GRPO_curve4096",
+  "clutrr_gemma_GRPO_curve8192",
+  "clutrr_gemma_GRPO_curve16384",
+  "superclevr_qwen_SFT_curve512",
+  "superclevr_qwen_SFT_curve1024",
+  "superclevr_qwen_SFT_curve2048",
+  "superclevr_qwen_SFT_curve4096",
+  "superclevr_qwen_GRPO_curve512",
+  "superclevr_qwen_GRPO_curve1024",
+  "superclevr_qwen_GRPO_curve2048",
+  "superclevr_qwen_GRPO_curve4096",
+  "superclevr_qwen_SFT_curve1800",
+  "superclevr_qwen_GRPO_curve88"
+ ],
+ "checkpoint_watches": [
+  {
+   "key": "superclevr_gemma_SFT_curve512",
+   "checkpoint_path": "runs/superclevr/gemma/sft/checkpoints/step_0000064",
+   "available": true,
+   "expected_weights_utc": null
+  },
+  {
+   "key": "superclevr_gemma_SFT_curve840",
+   "checkpoint_path": "runs/superclevr/gemma/sft/checkpoints/step_0000105",
+   "available": true,
+   "expected_weights_utc": null
+  },
+  {
+   "key": "superclevr_gemma_SFT_curve1024",
+   "checkpoint_path": "runs/superclevr/gemma/sft/checkpoints/step_0000128",
+   "available": true,
+   "expected_weights_utc": null
+  },
+  {
+   "key": "superclevr_gemma_SFT_curve2048",
+   "checkpoint_path": "runs/superclevr/gemma/sft/checkpoints/step_0000256",
+   "available": true,
+   "expected_weights_utc": null
+  },
+  {
+   "key": "superclevr_gemma_SFT_curve4096",
+   "checkpoint_path": "runs/superclevr/gemma/sft/checkpoints/step_0000512",
+   "available": true,
+   "expected_weights_utc": null
+  },
+  {
+   "key": "superclevr_gemma_SFT",
+   "checkpoint_path": "runs/superclevr/gemma/sft/checkpoints/step_0001024",
+   "available": true,
+   "expected_weights_utc": null
+  },
+  {
+   "key": "superclevr_gemma_GRPO_curve64",
+   "checkpoint_path": "runs/superclevr/gemma/grpo/checkpoints/step_0000008",
+   "available": true,
+   "expected_weights_utc": null
+  },
+  {
+   "key": "superclevr_gemma_GRPO_curve512",
+   "checkpoint_path": "runs/superclevr/gemma/grpo/checkpoints/step_0000064",
+   "available": true,
+   "expected_weights_utc": null
+  },
+  {
+   "key": "superclevr_gemma_GRPO_curve1024",
+   "checkpoint_path": "runs/superclevr/gemma/grpo/checkpoints/step_0000128",
+   "available": true,
+   "expected_weights_utc": null
+  },
+  {
+   "key": "superclevr_gemma_GRPO_curve2048",
+   "checkpoint_path": "runs/superclevr/gemma/grpo/checkpoints/step_0000256",
+   "available": true,
+   "expected_weights_utc": "2026-09-22T20:00:00+00:00"
+  },
+  {
+   "key": "superclevr_gemma_GRPO_curve4096",
+   "checkpoint_path": "runs/superclevr/gemma/grpo/checkpoints/step_0000512",
+   "available": true,
+   "expected_weights_utc": "2026-09-23T06:00:00+00:00"
+  },
+  {
+   "key": "superclevr_gemma_GRPO",
+   "checkpoint_path": "runs/superclevr/gemma/grpo/checkpoints/step_0001024",
+   "available": true,
+   "expected_weights_utc": "2026-09-23T21:45:00+00:00"
+  }
+ ],
+ "updated_utc": "2026-09-23T21:49:26.699114+00:00",
+ "training_records_unchanged": true,
+ "space_checkpoint_inventory": {
+  "superclevr_gemma": {
+   "run": "runs/superclevr/gemma/space",
+   "available_steps": [
+    64,
+    128,
+    256,
+    512,
+    1024
+   ],
+   "available_presentations": [
+    512,
+    1024,
+    2048,
+    4096,
+    8192
+   ],
+   "intermediate_steps_present_locally": true,
+   "checked_utc": "2026-09-23T01:53:49.213084+00:00",
+   "weight_available_steps": [
+    64,
+    128,
+    256,
+    512
+   ],
+   "weights_absent_but_archived_results_complete_steps": [
+    1024
+   ]
+  }
+ }
+}

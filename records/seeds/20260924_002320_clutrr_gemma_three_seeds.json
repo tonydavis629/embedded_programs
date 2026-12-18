@@ -1,0 +1,170 @@
+{
+ "status": "complete",
+ "config": "configs/seeds/aggregation.json",
+ "cell_config": {
+  "task": "clutrr",
+  "backbone": "gemma",
+  "presentations": 32768,
+  "source_training_config": "configs/clutrr/gemma/train/space.json",
+  "source_training_sha256": "487635aeb82e05a06d14dfaa02349852accdf905ae50acd6e5316e59774eeb2c",
+  "source_evaluation_config": "configs/clutrr/gemma/eval/space.json",
+  "source_evaluation_sha256": "7a772d4235e1ce6d08836a8becd45d6b80b0f33a562135f74fb66350fe7377c8",
+  "seeds": [
+   {
+    "seed": 0,
+    "evaluation_summary": "runs/clutrr/gemma/eval/space/summary.json",
+    "original": true
+   },
+   {
+    "seed": 1,
+    "training_config": "configs/clutrr/gemma/train/space_s1.json",
+    "training_config_sha256": "0015760ef0b97aeba305d75be6227129a3c9ba158185dbe6dd08b9dc897fa75f",
+    "training_dir": "runs/clutrr/gemma/space_s1",
+    "evaluation_config": "configs/clutrr/gemma/eval/space_s1.json",
+    "evaluation_summary": "runs/clutrr/gemma/eval/space_s1/summary.json",
+    "config_changes": {
+     "output_dir": {
+      "original": "runs/clutrr/gemma/space",
+      "new": "runs/clutrr/gemma/space_s1"
+     },
+     "seed": {
+      "original": 0,
+      "new": 1
+     },
+     "stop_after_presentations": {
+      "original": null,
+      "new": 32768
+     },
+     "device": {
+      "original": "cuda:3",
+      "new": "cuda:2"
+     }
+    }
+   },
+   {
+    "seed": 2,
+    "training_config": "configs/clutrr/gemma/train/space_s2.json",
+    "training_config_sha256": "c35d5914d055fbe038c14058e66e18ba303e4ea2cf9c7712bd5c047c9c43f757",
+    "training_dir": "runs/clutrr/gemma/space_s2",
+    "evaluation_config": "configs/clutrr/gemma/eval/space_s2.json",
+    "evaluation_summary": "runs/clutrr/gemma/eval/space_s2/summary.json",
+    "config_changes": {
+     "output_dir": {
+      "original": "runs/clutrr/gemma/space",
+      "new": "runs/clutrr/gemma/space_s2"
+     },
+     "seed": {
+      "original": 0,
+      "new": 2
+     },
+     "stop_after_presentations": {
+      "original": null,
+      "new": 32768
+     }
+    }
+   }
+  ],
+  "published_reference": {
+   "path": "records/seeds/20260923_234600_equal_data_results.tex",
+   "sha256": "73021ea17e0afb78478090921dc72c31c721edde9f627946cd69ff7c138c3ee2",
+   "source_path": "runs/paper/equal_data_results.tex",
+   "macros": {
+    "ID": {
+     "soft": "equalClutrrGemmaSoftIDRawAcc",
+     "commit": "equalClutrrGemmaCommitIDRawAcc"
+    },
+    "OOD": {
+     "soft": "equalClutrrGemmaSoftOODRawAcc",
+     "commit": "equalClutrrGemmaCommitOODRawAcc"
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "presentations": 32768,
+   "subset": "ID",
+   "readout": "soft",
+   "n": 222,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.8918918918918919,
+    0.8738738738738738,
+    0.918918918918919
+   ],
+   "mean": 0.8948948948948949,
+   "std": 0.02267217548129359
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "presentations": 32768,
+   "subset": "ID",
+   "readout": "commit",
+   "n": 222,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.7072072072072072,
+    0.7522522522522522,
+    0.8423423423423423
+   ],
+   "mean": 0.7672672672672672,
+   "std": 0.06880744286720478
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "presentations": 32768,
+   "subset": "OOD",
+   "readout": "soft",
+   "n": 826,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.738498789346247,
+    0.7554479418886199,
+    0.7506053268765133
+   ],
+   "mean": 0.7481840193704601,
+   "std": 0.008730148366740862
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "presentations": 32768,
+   "subset": "OOD",
+   "readout": "commit",
+   "n": 826,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.5072639225181598,
+    0.5,
+    0.5883777239709443
+   ],
+   "mean": 0.5318805488297014,
+   "std": 0.04906260533025809
+  }
+ ],
+ "verified_at_utc": "2026-09-24T00:23:20.661403+00:00"
+}

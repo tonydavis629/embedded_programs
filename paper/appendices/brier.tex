@@ -1,0 +1,39 @@
+\section{Brier score}
+\label{app:brier}
+We evaluate the multiclass Brier score $\sum_c(p_c-\mathbf{1}[c=y])^2$
+\citep{brier_verification_1950}, including a single failure category with zero
+reference probability. This scores the full answer distribution and remains
+finite when the correct answer has zero probability; an all-failure forecast
+scores 2. Lower is better. It measures overall probabilistic prediction quality,
+including calibration and discrimination \citep{murphy_new_1973}, rather than
+calibration alone. Because the rule is strictly proper, a forecaster obtains its
+best expected score only by reporting its actual answer distribution
+\citep{gneiting_strictly_2007}. The score needs no separate confidence value, so
+one rule applies to SPACE's exact distribution and to the sampled text methods alike.
+For each dataset we select 128 shared Test questions by a fixed hash of public
+IDs. SPACE supplies its complete declared answer distribution; each text baseline supplies
+8 independent native tool-call samples at temperature 1, without top-$k$ or
+top-$p$ truncation. We retain failed calls and repeated samples. With $n_c$ samples
+in category $c$ and $K=8$, we use the fair multicategory Brier estimator
+\citep{ferro_fair_2014}
+\[
+  1-\frac{2n_y}{K}+\sum_c\frac{n_c(n_c-1)}{K(K-1)}.
+\]
+For $K$ independent draws, $\mathbb{E}[n_y]=Kp_y$ and
+$\mathbb{E}[n_c(n_c-1)]=K(K-1)p_c^2$, so the estimator's expectation is the Brier
+score of the sampling distribution. Scoring the empirical frequencies $n_c/K$
+directly would overstate it by $(1-\sum_c p_c^2)/K$, up to $1/K$, and so would
+penalize the most uncertain text forecasts most.
+Zero-shot samples use thinking off, except Gemma on Super-CLEVR, which uses thinking
+on. No calibrator is fitted to these scores; Appendix~\ref{app:calibration} fits one to each method's top-label confidence only as a diagnostic.
+Paired 95\% bootstrap intervals resample public question
+groups and condition on the fitted checkpoints; they are descriptive and are
+not adjusted for multiple comparisons. Accuracy retains the full original pools.
+SPACE's answer distribution retains its executor's conditioning convention: CLUTRR conditions on
+legal derivations, SAT Soft on its retained formula hypotheses, and CUB uses its
+score softmax. SAT Commit is a point mass at its hard verdict, not its formula
+confidence. GSM8K uses exact numeric answer classes and a disclosed full-distribution
+replay that differs from some archived predictions.
+
+\input{appendices/brier_intervals}
+\input{appendices/calibration}

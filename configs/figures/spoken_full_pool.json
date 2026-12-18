@@ -1,0 +1,23 @@
+{
+ "timestamp": "20260925_154556",
+ "output_dir": "runs/figures/spoken_full_pool",
+ "summary": "records/result_tokens/spoken_full_pool/summary.json",
+ "matrix_config": "configs/calibration/brier.json",
+ "expansion_config": "configs/figures/main_results.json",
+ "domain_config": "configs/figures/domains.json",
+ "config_path": "configs/figures/spoken_full_pool.json",
+ "complete_missing_baselines": [
+  {
+   "id": "figure4:superclevr:gemma:GRPO:8192",
+   "source_arm": {
+    "label": "text GRPO",
+    "kind": "summary",
+    "path": "runs/superclevr/gemma/eval/grpo/summary.json",
+    "readout": "text",
+    "split": "test_big",
+    "examples": 8192
+   },
+   "expected_n": 10355
+  }
+ ]
+}

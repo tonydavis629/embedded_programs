@@ -1,0 +1,110 @@
+{
+ "config": {
+  "task": "clutrr",
+  "backbone": "gemma",
+  "reader_artifact": {
+   "path": "runs/clutrr/gemma/space/checkpoints/step_0002048/trainable.pt",
+   "sha256": "dc8c17185ffb8ab4d237cbf2c551ac0fa9009ada83df5eb3fd268c12799c54b3"
+  },
+  "base_identity": {
+   "path": "data/shared/base_identity/gemma.json",
+   "sha256": "913a151e5487a1c4cb2ca01fbc35a4050fb5d5e43114df8471a21f2a24e1a7dd"
+  },
+  "base_content_sha256": "0ff049d84f71ac3fba4c17cadd0ab9b1602a2df7f859848b145b7afbbf9e1448",
+  "selection": {
+   "run": "runs/clutrr/gemma/result_tokens/readback_r2",
+   "validation_adherence": 0.998046875,
+   "validation_n": 512,
+   "validation_artifact": "records/clutrr/gemma/result_tokens/readback_validation/summary.json",
+   "validation_sha256": "5ea500f88e891c56438b4b1c6e3553a720cc7dc98ba8be19e3ffd5737f7c9503",
+   "speaker_sha256": "94dd3ff9798ea2dd4636e16b8fe0352420eef88aac05f5af9569a13565543bed",
+   "frozen_at_utc": "2026-09-24T16:38:49.684739+00:00"
+  },
+  "device": "cuda:1",
+  "cpu_threads": 4,
+  "batch_size": 2,
+  "n_boot": 10000,
+  "bootstrap_seed": 0,
+  "data_config": "configs/shared/language_retention.json",
+  "baseline_summary": "records/shared/language_baseline_gemma/summary.json",
+  "output_dir": "records/clutrr/gemma/result_tokens/perplexity",
+  "config_path": "configs/clutrr/gemma/result_tokens/perplexity.json"
+ },
+ "status": "complete",
+ "selection": {
+  "run": "runs/clutrr/gemma/result_tokens/readback_r2",
+  "validation_adherence": 0.998046875,
+  "validation_n": 512,
+  "validation_artifact": "records/clutrr/gemma/result_tokens/readback_validation/summary.json",
+  "validation_sha256": "5ea500f88e891c56438b4b1c6e3553a720cc7dc98ba8be19e3ffd5737f7c9503",
+  "speaker_sha256": "94dd3ff9798ea2dd4636e16b8fe0352420eef88aac05f5af9569a13565543bed",
+  "frozen_at_utc": "2026-09-24T16:38:49.684739+00:00"
+ },
+ "reader_artifact": {
+  "path": "runs/clutrr/gemma/space/checkpoints/step_0002048/trainable.pt",
+  "sha256": "dc8c17185ffb8ab4d237cbf2c551ac0fa9009ada83df5eb3fd268c12799c54b3"
+ },
+ "base_identity": {
+  "status": "verified",
+  "root": "models/gemma4_e4b_it",
+  "content_sha256": "0ff049d84f71ac3fba4c17cadd0ab9b1602a2df7f859848b145b7afbbf9e1448",
+  "manifest": {
+   "path": "data/shared/base_identity/gemma.json",
+   "sha256": "913a151e5487a1c4cb2ca01fbc35a4050fb5d5e43114df8471a21f2a24e1a7dd"
+  },
+  "observed_at": "2026-09-15T00:51:11.430805+00:00",
+  "checked_at": "2026-09-24T16:45:24.958306+00:00",
+  "verification": "snapshot SHA256 plus unchanged file set, resolved targets, sizes, inodes, mtime and ctime"
+ },
+ "data_config": {
+  "dataset": "WikiText-103 raw v1",
+  "arrow_root": "data/hf/datasets/wikitext/wikitext-103-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3",
+  "selection": "first nonempty paragraphs with at least 200 stripped characters, in source order",
+  "min_characters": 200,
+  "validation_paragraphs": 128,
+  "test_paragraphs": 128,
+  "train_paragraphs": 4096,
+  "max_length": 512,
+  "sequence_format": "Native special tokens plus explicit BOS when bos_token_id is defined but absent; fresh paragraph context; right padding excluded",
+  "threshold_split": "validation",
+  "final_split": "test"
+ },
+ "splits": {
+  "validation": {
+   "perplexity": 11.064034426724799,
+   "ci95": [
+    10.20954741238532,
+    12.059132531460026
+   ],
+   "total_nll": 49939.26509094238,
+   "scored_tokens": 20776,
+   "n_paragraphs": 128,
+   "paragraphs": {
+    "path": "records/clutrr/gemma/result_tokens/perplexity/validation.paragraph_nll.jsonl",
+    "sha256": "c6d0e2916a3d7cc5b1dd40db030936d6b4c5c905c38144c83d6d94389f4ea7ba"
+   },
+   "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+  },
+  "test": {
+   "perplexity": 13.018128331888494,
+   "ci95": [
+    11.66838816686255,
+    14.567073691402252
+   ],
+   "total_nll": 61304.7985534668,
+   "scored_tokens": 23888,
+   "n_paragraphs": 128,
+   "paragraphs": {
+    "path": "records/clutrr/gemma/result_tokens/perplexity/test.paragraph_nll.jsonl",
+    "sha256": "f32ec3c490737f3717088f71e1ef081d2f1791e38280b7f89aefdc4bc059c716"
+   },
+   "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+  }
+ },
+ "seconds": 21.81074672844261,
+ "source_sha256": {
+  "scripts/eval/result_tokens/end_to_end_perplexity.py": "b9bf90c2f43ad58da4937d1c68afbbd114e2d9acf2cc2834f7ecf4701945ddb8",
+  "embedded_programs/evaluation/language_retention.py": "09c606c9f742a59b29d36c64f78204c11de091d431e10cdd415adcea30729e41",
+  "embedded_programs/result_tokens/checkpoints.py": "619e02b387b02f840bc58a975e4834132546c4e9564b003a415897a77642b875"
+ }
+}

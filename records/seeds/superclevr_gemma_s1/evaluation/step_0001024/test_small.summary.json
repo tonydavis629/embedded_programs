@@ -1,0 +1,101 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 16042,
+   "acc": 0.6717366911856377,
+   "ece": 0.24803640443834932,
+   "binary_log_loss": Infinity,
+   "brier": 0.24803640443834934,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 1604,
+     "acc": 0.7250623441396509,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.25,
+     "n": 4010,
+     "acc": 0.7356608478802993,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.5,
+     "n": 8021,
+     "acc": 0.7297095125296098,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 12032,
+     "acc": 0.7286402925531915,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 16042,
+     "acc": 0.6717366911856377,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.919773095623987
+  },
+  "soft": {
+   "n": 16042,
+   "acc": 0.7081411295349707,
+   "ece": 0.09138424834458582,
+   "binary_log_loss": 0.6614151887423262,
+   "brier": 0.17858662397800001,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 1604,
+     "acc": 0.9544887780548629,
+     "min_conf": 0.9599476456642151
+    },
+    {
+     "coverage": 0.25,
+     "n": 4010,
+     "acc": 0.9423940149625936,
+     "min_conf": 0.8817319273948669
+    },
+    {
+     "coverage": 0.5,
+     "n": 8021,
+     "acc": 0.9076175040518638,
+     "min_conf": 0.6958969235420227
+    },
+    {
+     "coverage": 0.75,
+     "n": 12032,
+     "acc": 0.7810837765957447,
+     "min_conf": 0.5321574807167053
+    },
+    {
+     "coverage": 1.0,
+     "n": 16042,
+     "acc": 0.7081411295349707,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.9718862984665254
+  }
+ },
+ "seconds": 2011.5726272575557,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (answer-only; no program supervision)",
+  "answer_supervised": true,
+  "program_supervised": false,
+  "direct_program_supervision": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "runs/superclevr/gemma/eval/space_s1/step_0001024/test_small.predictions.jsonl",
+  "sha256": "6aa07619af2b91fecf21b1186148978878c6d8fdbe023253683e1a5bdda573f2"
+ },
+ "split": "test_small"
+}

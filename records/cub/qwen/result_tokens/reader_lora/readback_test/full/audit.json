@@ -1,0 +1,80 @@
+{
+ "metric_version": "emitted_result_v2",
+ "n": 5794,
+ "n_with_token": 5794,
+ "no_token_count": 0,
+ "groups": 5794,
+ "bootstrap_replicates": 2000,
+ "adherence_bootstrap_valid_replicates": 2000,
+ "adherence": {
+  "estimate": 0.9970659302726959,
+  "ci95": [
+   0.9955125992405938,
+   0.9982740766309975
+  ]
+ },
+ "direct_accuracy": {
+  "estimate": 0.8652053848809113,
+  "ci95": [
+   0.8560579910251985,
+   0.8736624093890232
+  ]
+ },
+ "audit": {
+  "published_task_accuracy": 0.865723161891612,
+  "strict_adherence": {
+   "estimate": 0.9970659302726959,
+   "ci95": [
+    0.9955125992405938,
+    0.9982740766309975
+   ]
+  },
+  "accuracy_product": {
+   "estimate": 0.8631830697700799,
+   "ci95": [
+    0.8618383151175041,
+    0.8642289900554166
+   ]
+  },
+  "product_minus_direct": {
+   "estimate": -0.0020223151108313964,
+   "ci95": [
+    -0.010457582379925081,
+    0.006919204147363446
+   ]
+  },
+  "product_definition": "published task accuracy times historical strict adherence",
+  "product_direct_disagreement": false
+ },
+ "program_accuracy": {
+  "estimate": 0.8653779772178115,
+  "ci95": [
+   0.8563988608905764,
+   0.8738350017259233
+  ]
+ },
+ "frozen_generations": {
+  "path": "records/cub/qwen/result_tokens/reader_lora/readback_test/full/generations.jsonl",
+  "sha256": "025111a51c8bd2345ea4fe54d5e3a70966b7bf6e053df5e184c3fd59932b76d3"
+ },
+ "reference_artifact": {
+  "path": "data/cub/training_pool/cub/test.answers.jsonl",
+  "sha256": "b8c815d16081f3c44e2b13b8afa42aacd267cde13c7152fdf806b9ae6f54c3ed"
+ },
+ "reference_diagnostics": {
+  "subset_program_accuracy": 0.8653779772178115,
+  "speaker_corrects_program_error": 3,
+  "speaker_harms_correct_program": 4,
+  "adherence_when_program_correct": 0.9992022337455125,
+  "adherence_when_program_wrong": 0.9833333333333333
+ },
+ "program_agreement_with_published": 0.9989644459785986,
+ "program_disagreement_ids": [
+  "772",
+  "4132",
+  "5047",
+  "2909",
+  "4896",
+  "3576"
+ ]
+}

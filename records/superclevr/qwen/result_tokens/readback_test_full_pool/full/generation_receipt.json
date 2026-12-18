@@ -1,0 +1,39 @@
+{
+ "artifact": {
+  "path": "records/superclevr/qwen/result_tokens/readback_test_full_pool/full/generations.jsonl",
+  "sha256": "dd1360552d2f99c8387bf7c7845e68dff10035a3268d9202fe83666492e45151"
+ },
+ "selection": {
+  "run": "runs/superclevr/qwen/result_tokens/readback_r3",
+  "validation_adherence": 0.955078125,
+  "validation_n": 512,
+  "validation_artifact": "records/superclevr/qwen/result_tokens/readback_validation/summary.json",
+  "validation_sha256": "1f295ae1cd63672ec522dbdea6375b3970f2ce5ee99b3d27d4d75b67bf2190cc",
+  "speaker_sha256": "70d98163d87ba2b74c67383b614cb4cc3a9d1d1f1a116226992b743f9b63d10a",
+  "frozen_at_utc": "2026-09-24T16:59:44.095657+00:00"
+ },
+ "metrics": {
+  "n": 10355,
+  "n_with_token": 9887,
+  "no_token_count": 468,
+  "agreement": 0.9930211388692222,
+  "metric_version": "emitted_result_v2"
+ },
+ "seconds": 4284.078571585007,
+ "reuse": {
+  "checked_n": 50,
+  "difference_ids": [],
+  "comparison": "exact generated text, program answer, emitted-result state",
+  "reused_n": 2000,
+  "source_summary": {
+   "path": "records/superclevr/qwen/result_tokens/readback_test/summary.json",
+   "sha256": "d92ca7283bc17e2958f49b2f837cf7ae4b99ce8e4e48d3763f3c127d9f7c08fb"
+  },
+  "source_generations": {
+   "path": "records/superclevr/qwen/result_tokens/readback_test/generations.jsonl",
+   "sha256": "2ef33750b1578f1dc357096a462ba8f2189ce6d21aeda8be1bfdf94822af3948"
+  },
+  "policy": "If any replay differs, regenerate the entire pool; never patch by reference answers."
+ },
+ "completed_at_utc": "2026-09-25T17:01:38.153357+00:00"
+}

@@ -1,0 +1,15 @@
+{
+ "run_dir": "runs/cub/qwen/sft",
+ "device": "cuda:0",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "base_identity": {
+  "path": "data/shared/base_identity/qwen.json",
+  "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+ },
+ "eval_batch": 64,
+ "inference_gen_batch": 64,
+ "clock_mark": 272.49478616192937,
+ "output_dir": "runs/cub/qwen/eval/sft_clock",
+ "dispatch_note": "Runs on GPU 0 while SFT trains on GPU 1. Reads the clock mark checkpoint, which exists minutes into the SFT run, so it does not wait for training to finish. Batching, checkpoint selection and pools are unchanged."
+}

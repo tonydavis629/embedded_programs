@@ -1,0 +1,29 @@
+\FloatBarrier
+\subsection{Spread beliefs and training on the best legal reading}
+\label{app:clutrr_spread}
+On CLUTRR, Soft and Legal MAP agree because answer training makes the edge beliefs nearly one-hot: the median probability of the top edge label is \rbLmClutrrQwenMedianTopProb{} on Qwen, and wrong edges are just as confident. We ran two controls (Table~\ref{tab:rb_clutrr}).
+First, we spread the beliefs during training with a lower bound on each label's probability or an entropy bonus. A training-time lower bound makes the beliefs sharper rather than flatter, and an entropy bonus of 0.1 spreads them (median top probability 0.764) without opening an accuracy gap between Soft and Legal MAP; it gives Soft a small Brier advantage (\rbSpreadEntropyPointOneBrierSoft{} against \rbSpreadEntropyPointOneBrierMaxLaw, one run).
+Second, arm B trains with the best legal reading instead of the sum: the loss uses the max-product chart, with the same recipe, seeds and data. Over three seeds, arm B scores \rbArmBQwenSoftAcc{} against \rbArmBQwenSumLossSoftAcc{} for the sum loss on Qwen, higher in each of the three runs, and \rbArmBGemmaSoftAcc{} against \rbArmBGemmaSumLossSoftAcc{} on Gemma, so summing adds nothing on CLUTRR in training either.
+
+\begin{table}[ht]
+\centering\scriptsize
+\caption{CLUTRR OOD readouts of SPACE under changed training ($n=826$). Top: one Qwen run with a training-time lower bound on label probabilities or an entropy bonus on the edge beliefs. Bottom: arm A (sum over legal readings, the paper recipe) and arm B (best legal reading, max-product chart loss), mean (with sample SD for Soft) over three seeds. The Legal MAP Brier scores each answer by its best legal reading, normalized. The paper-recipe row is a separate evaluation of the run plotted in Figure~\ref{fig:main_results}; its Soft accuracy (644 of 826 stories) is one story below the 645 plotted there. The arm A rows are also separate evaluations, of the three SPACE seeds in Table~\ref{tab:rb_baseline_seeds}, and differ from it by at most one story per seed.}
+\label{tab:rb_clutrr}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccc}
+\toprule
+Backbone & Training & Median top prob. & Commit & Legal MAP & Soft & Brier Soft & Brier Legal MAP \\
+\midrule
+Qwen & paper recipe & 0.9998 & 0.598 & 0.783 & 0.780 & 0.390 & 0.391 \\
+Qwen & lower bound 0.05 & 0.9999 & 0.614 & \rbSpreadFloorPointZeroFiveLegalMapAcc & \rbSpreadFloorPointZeroFiveSoftAcc & \rbSpreadFloorPointZeroFiveBrierSoft & \rbSpreadFloorPointZeroFiveBrierMaxLaw \\
+Qwen & lower bound 0.2 & 1.0000 & 0.661 & \rbSpreadFloorPointTwoLegalMapAcc & \rbSpreadFloorPointTwoSoftAcc & \rbSpreadFloorPointTwoBrierSoft & \rbSpreadFloorPointTwoBrierMaxLaw \\
+Qwen & entropy bonus 0.03 & 0.9994 & 0.592 & \rbSpreadEntropyPointZeroThreeLegalMapAcc & \rbSpreadEntropyPointZeroThreeSoftAcc & \rbSpreadEntropyPointZeroThreeBrierSoft & \rbSpreadEntropyPointZeroThreeBrierMaxLaw \\
+Qwen & entropy bonus 0.1 & 0.764 & 0.364 & \rbSpreadEntropyPointOneLegalMapAcc & \rbSpreadEntropyPointOneSoftAcc & \rbSpreadEntropyPointOneBrierSoft & \rbSpreadEntropyPointOneBrierMaxLaw \\
+\midrule
+Qwen & A, sum & & \rbLmClutrrQwenCommitAcc & \rbLmClutrrQwenLegalMapAcc & $\rbArmBQwenSumLossSoftAcc\pm\rbArmBQwenSumLossSoftSd$ & \rbLmClutrrQwenBrierSoft & \rbLmClutrrQwenBrierMaxLaw \\
+Qwen & B, best reading & & 0.652 & 0.824 & $\rbArmBQwenSoftAcc\pm\rbArmBQwenSoftSd$ & 0.329 & 0.328 \\
+Gemma & A, sum & & \rbLmClutrrGemmaCommitAcc & \rbLmClutrrGemmaLegalMapAcc & $\rbArmBGemmaSumLossSoftAcc\pm\rbArmBGemmaSumLossSoftSd$ & \rbLmClutrrGemmaBrierSoft & \rbLmClutrrGemmaBrierMaxLaw \\
+Gemma & B, best reading & & 0.570 & 0.762 & $\rbArmBGemmaSoftAcc\pm\rbArmBGemmaSoftSd$ & 0.442 & 0.427 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,1355 @@
+{
+ "config": "configs/calibration/failure_mass.json",
+ "config_sha256": "29107946590edf293c94095c84094b2955150c3b6112943e6b74026a81258d99",
+ "gold_control": "records/calibration/failure_mass/gold_control.json",
+ "gold_control_sha256": "442e3128f70f82d20520992495ce75fd6daa32f28ea37f9b58094a8a86572db7",
+ "records": [
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "n": 128,
+   "readout": "Soft",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 0.7009986695525403,
+    "low": 0.5490908576339304,
+    "high": 0.8565245051818415,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.3454255684443363,
+     "low": 0.2688524257078092,
+     "high": 0.42614391590871215
+    },
+    "mcb": {
+     "mean": 0.11843245820811585,
+     "low": 0.07288574666751638,
+     "high": 0.1822938657175188
+    },
+    "dsc": {
+     "mean": 0.003231499138779542,
+     "low": 0.0,
+     "high": 0.013995666882275475
+    },
+    "unc": {
+     "mean": 0.230224609375,
+     "low": 0.2021484375,
+     "high": 0.24700927734375
+    },
+    "accuracy": {
+     "mean": 0.640625,
+     "low": 0.5546875,
+     "high": 0.71875
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.21686874483994106,
+     "low": 0.15088216968535678,
+     "high": 0.2872943066684422
+    },
+    "mcb": {
+     "mean": 0.09689557564802187,
+     "low": 0.05569250870431711,
+     "high": 0.16454244126560416
+    },
+    "dsc": {
+     "mean": 0.04189206518308081,
+     "low": 0.021692977846349572,
+     "high": 0.08290398318921215
+    },
+    "unc": {
+     "mean": 0.161865234375,
+     "low": 0.120849609375,
+     "high": 0.2021484375
+    },
+    "accuracy": {
+     "mean": 0.796875,
+     "low": 0.71875,
+     "high": 0.859375
+    }
+   },
+   "mean_failure_mass": 0.3159405715696683,
+   "median_failure_mass": 0.012550015657299518,
+   "abstain_dominates_answer_count": 37,
+   "accuracy": 0.796875,
+   "full_law_top_label_accuracy": 0.640625,
+   "source": {
+    "beliefs": {
+     "path": "runs/clutrr/qwen/controls/belief_export/beliefs.jsonl",
+     "sha256": "3c730b5b4c4bd01a1953c99191ef6741f5ea1e8aa67ca4687dfe3bebcfae1130"
+    },
+    "probabilities": {
+     "path": "records/calibration/failure_mass/qwen.legal_probabilities.jsonl",
+     "sha256": "d28d8aa342154eaa66c142c3d1b9445ab0581b2966fef2e60cd2b9f4bf7dfae6"
+    },
+    "belief_summary": {
+     "path": "runs/clutrr/qwen/controls/belief_export/summary.json",
+     "sha256": "acf0cc229afb2a58362964d34b6a38f646331c3548e6c42c660d03b0f68b018a"
+    },
+    "conditional_scored": {
+     "path": "runs/clutrr/qwen/controls/law_export/scored.jsonl",
+     "sha256": "809b412e95d88efc1f39174858cf764ce0b82284199318d70c96aadffe3c753d"
+    },
+    "corrected_predictions": {
+     "path": "records/calibration/failure_mass/qwen.corrected_predictions.jsonl",
+     "sha256": "c3c5a47d26202d4c749cd362aab05b9804d4ef315d608c62c6acc7a5e513d535"
+    },
+    "corrected_scored": {
+     "path": "records/calibration/failure_mass/qwen.corrected_scored.jsonl",
+     "sha256": "5fb0daa58a0a8020963eaef779c0fd8ec3f14123d5ba632e156a4b9d0fdb8a3c"
+    },
+    "answers_sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d",
+    "numerical_probability_tolerance": 1e-07,
+    "answer_law_convention": "For each legal edge assignment, sample uniformly among its legal derivations; then condition the factored edge law on at least one legal derivation."
+   },
+   "conditional_baseline": {
+    "brier": {
+     "mean": 0.35699139131078966,
+     "low": 0.23412172455153793,
+     "high": 0.4864965065673226,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    },
+    "corp": {
+     "brier": {
+      "mean": 0.1619222713748765,
+      "low": 0.10778579521978679,
+      "high": 0.2257675181308274
+     },
+     "mcb": {
+      "mean": 0.04242258703144214,
+      "low": 0.023038033873690078,
+      "high": 0.08902809629189865
+     },
+     "dsc": {
+      "mean": 0.04236555003156564,
+      "low": 0.02297203366077105,
+      "high": 0.08162012567617186
+     },
+     "unc": {
+      "mean": 0.161865234375,
+      "low": 0.120849609375,
+      "high": 0.2021484375
+     },
+     "accuracy": {
+      "mean": 0.796875,
+      "low": 0.71875,
+      "high": 0.859375
+     }
+    }
+   },
+   "unconditional_minus_conditional": {
+    "brier": {
+     "mean": 0.3440072782417507,
+     "low": 0.22837289756955614,
+     "high": 0.463461921783533,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    },
+    "mcb": {
+     "mean": 0.07600987117667371,
+     "low": 0.02591628950303036,
+     "high": 0.12308265648952026,
+     "n": 128,
+     "n_groups": 128
+    }
+   },
+   "failure_mass_interval": {
+    "mean": 0.31594057156966837,
+    "low": 0.24325406199315353,
+    "high": 0.3897716923406044,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   }
+  },
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "n": 512,
+   "readout": "Soft",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 0.7367114135888234,
+    "low": 0.6581390256854001,
+    "high": 0.8174416488572445,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 512
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.3601663881182837,
+     "low": 0.32012540010682594,
+     "high": 0.4005063076626007
+    },
+    "mcb": {
+     "mean": 0.1253229525046016,
+     "low": 0.09867511024708145,
+     "high": 0.1582124402676635
+    },
+    "dsc": {
+     "mean": 0.0009620758609272528,
+     "low": 0.0,
+     "high": 0.005894049745962098
+    },
+    "unc": {
+     "mean": 0.23580551147460938,
+     "low": 0.2243499755859375,
+     "high": 0.24419784545898438
+    },
+    "accuracy": {
+     "mean": 0.619140625,
+     "low": 0.576171875,
+     "high": 0.66015625
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.2432082255453627,
+     "low": 0.20861152271282798,
+     "high": 0.27949685033658667
+    },
+    "mcb": {
+     "mean": 0.11307206465037659,
+     "low": 0.08673783934091116,
+     "high": 0.14857457267921922
+    },
+    "dsc": {
+     "mean": 0.02821573729837326,
+     "low": 0.01959587853774392,
+     "high": 0.044563289738478125
+    },
+    "unc": {
+     "mean": 0.15835189819335938,
+     "low": 0.13582992553710938,
+     "high": 0.17737913131713853
+    },
+    "accuracy": {
+     "mean": 0.802734375,
+     "low": 0.769482421875,
+     "high": 0.837890625
+    }
+   },
+   "mean_failure_mass": 0.3286762608052165,
+   "median_failure_mass": 0.016093906213738185,
+   "abstain_dominates_answer_count": 158,
+   "accuracy": 0.802734375,
+   "full_law_top_label_accuracy": 0.619140625,
+   "source": {
+    "beliefs": {
+     "path": "runs/clutrr/qwen/controls/belief_export/beliefs.jsonl",
+     "sha256": "3c730b5b4c4bd01a1953c99191ef6741f5ea1e8aa67ca4687dfe3bebcfae1130"
+    },
+    "probabilities": {
+     "path": "records/calibration/failure_mass/qwen.legal_probabilities.jsonl",
+     "sha256": "d28d8aa342154eaa66c142c3d1b9445ab0581b2966fef2e60cd2b9f4bf7dfae6"
+    },
+    "belief_summary": {
+     "path": "runs/clutrr/qwen/controls/belief_export/summary.json",
+     "sha256": "acf0cc229afb2a58362964d34b6a38f646331c3548e6c42c660d03b0f68b018a"
+    },
+    "conditional_scored": {
+     "path": "runs/clutrr/qwen/controls/law_export/scored.jsonl",
+     "sha256": "809b412e95d88efc1f39174858cf764ce0b82284199318d70c96aadffe3c753d"
+    },
+    "corrected_predictions": {
+     "path": "records/calibration/failure_mass/qwen.corrected_predictions.jsonl",
+     "sha256": "c3c5a47d26202d4c749cd362aab05b9804d4ef315d608c62c6acc7a5e513d535"
+    },
+    "corrected_scored": {
+     "path": "records/calibration/failure_mass/qwen.corrected_scored.jsonl",
+     "sha256": "5fb0daa58a0a8020963eaef779c0fd8ec3f14123d5ba632e156a4b9d0fdb8a3c"
+    },
+    "answers_sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d",
+    "numerical_probability_tolerance": 1e-07,
+    "answer_law_convention": "For each legal edge assignment, sample uniformly among its legal derivations; then condition the factored edge law on at least one legal derivation."
+   },
+   "conditional_baseline": {
+    "brier": {
+     "mean": 0.3535212967135404,
+     "low": 0.2940979993373997,
+     "high": 0.4165476265366951,
+     "excludes_zero": true,
+     "n": 512,
+     "n_groups": 512
+    },
+    "corp": {
+     "brier": {
+      "mean": 0.16077909268799617,
+      "low": 0.1315862168289403,
+      "high": 0.19074899296798528
+     },
+     "mcb": {
+      "mean": 0.03422788695673168,
+      "low": 0.023982580153946744,
+      "high": 0.05025977708534964
+     },
+     "dsc": {
+      "mean": 0.03180069246209488,
+      "low": 0.02152231863926197,
+      "high": 0.04651535530622014
+     },
+     "unc": {
+      "mean": 0.15835189819335938,
+      "low": 0.13582992553710938,
+      "high": 0.17737913131713853
+     },
+     "accuracy": {
+      "mean": 0.802734375,
+      "low": 0.769482421875,
+      "high": 0.837890625
+     }
+    }
+   },
+   "unconditional_minus_conditional": {
+    "brier": {
+     "mean": 0.38319011687528315,
+     "low": 0.3177660807631294,
+     "high": 0.45089877683711205,
+     "excludes_zero": true,
+     "n": 512,
+     "n_groups": 512
+    },
+    "mcb": {
+     "mean": 0.09109506554786992,
+     "low": 0.06433646610619322,
+     "high": 0.11755901736277545,
+     "n": 512,
+     "n_groups": 512
+    }
+   },
+   "failure_mass_interval": {
+    "mean": 0.3286762608052165,
+    "low": 0.2913647871167211,
+    "high": 0.3676457335591599,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 512
+   }
+  },
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "n": 128,
+   "readout": "Commit",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 0.71875,
+    "low": 0.5625,
+    "high": 0.875,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.359375,
+     "low": 0.28125,
+     "high": 0.4453125
+    },
+    "mcb": {
+     "mean": 0.129150390625,
+     "low": 0.0791015625,
+     "high": 0.19830322265625
+    },
+    "dsc": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "unc": {
+     "mean": 0.230224609375,
+     "low": 0.2021484375,
+     "high": 0.24700927734375
+    },
+    "accuracy": {
+     "mean": 0.640625,
+     "low": 0.5546875,
+     "high": 0.71875
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.0703125,
+     "low": 0.03125,
+     "high": 0.1171875
+    },
+    "mcb": {
+     "mean": 0.0069539835164835195,
+     "low": 0.0013586956521739156,
+     "high": 0.01890120967741936
+    },
+    "dsc": {
+     "mean": 0.16686609289148352,
+     "low": 0.1308918405086436,
+     "high": 0.19953990332408295
+    },
+    "unc": {
+     "mean": 0.230224609375,
+     "low": 0.2021484375,
+     "high": 0.24700927734375
+    },
+    "accuracy": {
+     "mean": 0.640625,
+     "low": 0.5546875,
+     "high": 0.71875
+    }
+   },
+   "mean_failure_mass": 0.2890625,
+   "median_failure_mass": 0.0,
+   "abstain_dominates_answer_count": 37,
+   "accuracy": 0.640625,
+   "full_law_top_label_accuracy": 0.640625,
+   "source": {
+    "beliefs": {
+     "path": "runs/clutrr/qwen/controls/belief_export/beliefs.jsonl",
+     "sha256": "3c730b5b4c4bd01a1953c99191ef6741f5ea1e8aa67ca4687dfe3bebcfae1130"
+    },
+    "probabilities": {
+     "path": "records/calibration/failure_mass/qwen.legal_probabilities.jsonl",
+     "sha256": "d28d8aa342154eaa66c142c3d1b9445ab0581b2966fef2e60cd2b9f4bf7dfae6"
+    },
+    "belief_summary": {
+     "path": "runs/clutrr/qwen/controls/belief_export/summary.json",
+     "sha256": "acf0cc229afb2a58362964d34b6a38f646331c3548e6c42c660d03b0f68b018a"
+    },
+    "conditional_scored": {
+     "path": "runs/clutrr/qwen/controls/law_export/scored.jsonl",
+     "sha256": "809b412e95d88efc1f39174858cf764ce0b82284199318d70c96aadffe3c753d"
+    },
+    "corrected_predictions": {
+     "path": "records/calibration/failure_mass/qwen.corrected_predictions.jsonl",
+     "sha256": "c3c5a47d26202d4c749cd362aab05b9804d4ef315d608c62c6acc7a5e513d535"
+    },
+    "corrected_scored": {
+     "path": "records/calibration/failure_mass/qwen.corrected_scored.jsonl",
+     "sha256": "5fb0daa58a0a8020963eaef779c0fd8ec3f14123d5ba632e156a4b9d0fdb8a3c"
+    },
+    "answers_sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d",
+    "numerical_probability_tolerance": 1e-07,
+    "answer_law_convention": "For each legal edge assignment, sample uniformly among its legal derivations; then condition the factored edge law on at least one legal derivation."
+   },
+   "conditional_baseline": {
+    "brier": {
+     "mean": 0.4296875,
+     "low": 0.328125,
+     "high": 0.5390625,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    },
+    "corp": {
+     "brier": {
+      "mean": 0.0703125,
+      "low": 0.03125,
+      "high": 0.1171875
+     },
+     "mcb": {
+      "mean": 0.0069539835164835195,
+      "low": 0.0013586956521739156,
+      "high": 0.01890120967741936
+     },
+     "dsc": {
+      "mean": 0.16686609289148352,
+      "low": 0.1308918405086436,
+      "high": 0.19953990332408295
+     },
+     "unc": {
+      "mean": 0.230224609375,
+      "low": 0.2021484375,
+      "high": 0.24700927734375
+     },
+     "accuracy": {
+      "mean": 0.640625,
+      "low": 0.5546875,
+      "high": 0.71875
+     }
+    }
+   },
+   "unconditional_minus_conditional": {
+    "brier": {
+     "mean": 0.2890625,
+     "low": 0.2109375,
+     "high": 0.3671875,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    },
+    "mcb": {
+     "mean": 0.12219640710851648,
+     "low": 0.0728360922029703,
+     "high": 0.18865816092785495,
+     "n": 128,
+     "n_groups": 128
+    }
+   },
+   "failure_mass_interval": {
+    "mean": 0.2890625,
+    "low": 0.2109375,
+    "high": 0.3671875,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   }
+  },
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "n": 512,
+   "readout": "Commit",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 0.7639484470810587,
+    "low": 0.6793115009427163,
+    "high": 0.8490360297864632,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 512
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.3819742234717616,
+     "low": 0.34088367768089906,
+     "high": 0.42478928288665296
+    },
+    "mcb": {
+     "mean": 0.1461687119971522,
+     "low": 0.11653370209496156,
+     "high": 0.1805914374276686
+    },
+    "dsc": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "unc": {
+     "mean": 0.23580551147460938,
+     "low": 0.2243499755859375,
+     "high": 0.24419784545898438
+    },
+    "accuracy": {
+     "mean": 0.619140625,
+     "low": 0.576171875,
+     "high": 0.66015625
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.07533359847176155,
+     "low": 0.05375442716314398,
+     "high": 0.09961394414895657
+    },
+    "mcb": {
+     "mean": 0.009059390725282668,
+     "low": 0.004969287079571832,
+     "high": 0.014915281752279594
+    },
+    "dsc": {
+     "mean": 0.1695313037281305,
+     "low": 0.1512547374800067,
+     "high": 0.1866510279038373
+    },
+    "unc": {
+     "mean": 0.23580551147460938,
+     "low": 0.2243499755859375,
+     "high": 0.24419784545898438
+    },
+    "accuracy": {
+     "mean": 0.619140625,
+     "low": 0.576171875,
+     "high": 0.66015625
+    }
+   },
+   "mean_failure_mass": 0.306640625,
+   "median_failure_mass": 0.0,
+   "abstain_dominates_answer_count": 157,
+   "accuracy": 0.619140625,
+   "full_law_top_label_accuracy": 0.619140625,
+   "source": {
+    "beliefs": {
+     "path": "runs/clutrr/qwen/controls/belief_export/beliefs.jsonl",
+     "sha256": "3c730b5b4c4bd01a1953c99191ef6741f5ea1e8aa67ca4687dfe3bebcfae1130"
+    },
+    "probabilities": {
+     "path": "records/calibration/failure_mass/qwen.legal_probabilities.jsonl",
+     "sha256": "d28d8aa342154eaa66c142c3d1b9445ab0581b2966fef2e60cd2b9f4bf7dfae6"
+    },
+    "belief_summary": {
+     "path": "runs/clutrr/qwen/controls/belief_export/summary.json",
+     "sha256": "acf0cc229afb2a58362964d34b6a38f646331c3548e6c42c660d03b0f68b018a"
+    },
+    "conditional_scored": {
+     "path": "runs/clutrr/qwen/controls/law_export/scored.jsonl",
+     "sha256": "809b412e95d88efc1f39174858cf764ce0b82284199318d70c96aadffe3c753d"
+    },
+    "corrected_predictions": {
+     "path": "records/calibration/failure_mass/qwen.corrected_predictions.jsonl",
+     "sha256": "c3c5a47d26202d4c749cd362aab05b9804d4ef315d608c62c6acc7a5e513d535"
+    },
+    "corrected_scored": {
+     "path": "records/calibration/failure_mass/qwen.corrected_scored.jsonl",
+     "sha256": "5fb0daa58a0a8020963eaef779c0fd8ec3f14123d5ba632e156a4b9d0fdb8a3c"
+    },
+    "answers_sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d",
+    "numerical_probability_tolerance": 1e-07,
+    "answer_law_convention": "For each legal edge assignment, sample uniformly among its legal derivations; then condition the factored edge law on at least one legal derivation."
+   },
+   "conditional_baseline": {
+    "brier": {
+     "mean": 0.45730782208105863,
+     "low": 0.40354946530045965,
+     "high": 0.5113330167487541,
+     "excludes_zero": true,
+     "n": 512,
+     "n_groups": 512
+    },
+    "corp": {
+     "brier": {
+      "mean": 0.07533359847176155,
+      "low": 0.05375442716314398,
+      "high": 0.09961394414895657
+     },
+     "mcb": {
+      "mean": 0.009059390725282668,
+      "low": 0.004969287079571832,
+      "high": 0.014915281752279594
+     },
+     "dsc": {
+      "mean": 0.1695313037281305,
+      "low": 0.1512547374800067,
+      "high": 0.1866510279038373
+     },
+     "unc": {
+      "mean": 0.23580551147460938,
+      "low": 0.2243499755859375,
+      "high": 0.24419784545898438
+     },
+     "accuracy": {
+      "mean": 0.619140625,
+      "low": 0.576171875,
+      "high": 0.66015625
+     }
+    }
+   },
+   "unconditional_minus_conditional": {
+    "brier": {
+     "mean": 0.306640625,
+     "low": 0.267578125,
+     "high": 0.349609375,
+     "excludes_zero": true,
+     "n": 512,
+     "n_groups": 512
+    },
+    "mcb": {
+     "mean": 0.13710932127186953,
+     "low": 0.10953100391268561,
+     "high": 0.16989440545527887,
+     "n": 512,
+     "n_groups": 512
+    }
+   },
+   "failure_mass_interval": {
+    "mean": 0.306640625,
+    "low": 0.267578125,
+    "high": 0.349609375,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 512
+   }
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "n": 128,
+   "readout": "Soft",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 0.8653451570386109,
+    "low": 0.7100646670701659,
+    "high": 1.0156650630901862,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.4131876715194548,
+     "low": 0.3390296649580982,
+     "high": 0.49471319860251894
+    },
+    "mcb": {
+     "mean": 0.17334392151945474,
+     "low": 0.1178039693540056,
+     "high": 0.25411857987231834
+    },
+    "dsc": {
+     "mean": 0.00917968749999995,
+     "low": 0.0022880974717028315,
+     "high": 0.023443776205810427
+    },
+    "unc": {
+     "mean": 0.2490234375,
+     "low": 0.238037109375,
+     "high": 0.25
+    },
+    "accuracy": {
+     "mean": 0.53125,
+     "low": 0.4453125,
+     "high": 0.609375
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.31949516341608064,
+     "low": 0.2529622297613852,
+     "high": 0.39470797517168676
+    },
+    "mcb": {
+     "mean": 0.15877430314309213,
+     "low": 0.10384717512147147,
+     "high": 0.23535264107707865
+    },
+    "dsc": {
+     "mean": 0.022811854570761486,
+     "low": 0.01310310282416814,
+     "high": 0.04751279956866128
+    },
+    "unc": {
+     "mean": 0.18353271484375,
+     "low": 0.142333984375,
+     "high": 0.21771240234375
+    },
+    "accuracy": {
+     "mean": 0.7578125,
+     "low": 0.6796875,
+     "high": 0.828125
+    }
+   },
+   "mean_failure_mass": 0.37182286346424803,
+   "median_failure_mass": 0.10509493639988982,
+   "abstain_dominates_answer_count": 44,
+   "accuracy": 0.7578125,
+   "full_law_top_label_accuracy": 0.53125,
+   "source": {
+    "beliefs": {
+     "path": "runs/clutrr/gemma/controls/belief_export/beliefs.jsonl",
+     "sha256": "99ecc2dc69283a6e4c8059312e353ba8a1795fd4b77ea1302e5dc7d767023467"
+    },
+    "probabilities": {
+     "path": "records/calibration/failure_mass/gemma.legal_probabilities.jsonl",
+     "sha256": "ad9ca2565531a5427e11547c3f76da3c708ae6a2f1bdb7a8e5635ca20761596f"
+    },
+    "belief_summary": {
+     "path": "runs/clutrr/gemma/controls/belief_export/summary.json",
+     "sha256": "9d4bb9d37ef462e0ae73a15bb8d022b5adcb9ede8a61b07960ebc409747a60c6"
+    },
+    "conditional_scored": {
+     "path": "runs/clutrr/gemma/controls/law_export/scored.jsonl",
+     "sha256": "c858bd010de7fc12eece91547ad6775bc502083376e5585e515593858ba52313"
+    },
+    "corrected_predictions": {
+     "path": "records/calibration/failure_mass/gemma.corrected_predictions.jsonl",
+     "sha256": "d8cfa4703e4d886da989fdbd8368b81a2ff8148b05bd2397a8d12029df874150"
+    },
+    "corrected_scored": {
+     "path": "records/calibration/failure_mass/gemma.corrected_scored.jsonl",
+     "sha256": "167f03014d1358d9653ace94faf738c7922e76b5a91348830cf6c2c2615778bf"
+    },
+    "answers_sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d",
+    "numerical_probability_tolerance": 1e-07,
+    "answer_law_convention": "For each legal edge assignment, sample uniformly among its legal derivations; then condition the factored edge law on at least one legal derivation."
+   },
+   "conditional_baseline": {
+    "brier": {
+     "mean": 0.40516256917762916,
+     "low": 0.2850539338568734,
+     "high": 0.5235090600436343,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    },
+    "corp": {
+     "brier": {
+      "mean": 0.1903555488213129,
+      "low": 0.13431777586079047,
+      "high": 0.2510489757483544
+     },
+     "mcb": {
+      "mean": 0.047140921546705766,
+      "low": 0.027900222279563104,
+      "high": 0.09491433934372481
+     },
+     "dsc": {
+      "mean": 0.040318087569142874,
+      "low": 0.023447293488413515,
+      "high": 0.07805215219350961
+     },
+     "unc": {
+      "mean": 0.18353271484375,
+      "low": 0.142333984375,
+      "high": 0.21771240234375
+     },
+     "accuracy": {
+      "mean": 0.7578125,
+      "low": 0.6796875,
+      "high": 0.828125
+     }
+    }
+   },
+   "unconditional_minus_conditional": {
+    "brier": {
+     "mean": 0.46018258786098176,
+     "low": 0.32860171813176714,
+     "high": 0.5985059752463395,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    },
+    "mcb": {
+     "mean": 0.12620299997274897,
+     "low": 0.06424160999385103,
+     "high": 0.18963770341893169,
+     "n": 128,
+     "n_groups": 128
+    }
+   },
+   "failure_mass_interval": {
+    "mean": 0.37182286346424803,
+    "low": 0.29817219210509993,
+    "high": 0.4466456344073998,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   }
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "n": 512,
+   "readout": "Soft",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 0.8948798764600542,
+    "low": 0.813538351667597,
+    "high": 0.9774689936293943,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 512
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.4274665561705821,
+     "low": 0.38859464368925295,
+     "high": 0.4651617296236151
+    },
+    "mcb": {
+     "mean": 0.18195626151168065,
+     "low": 0.1484928756758664,
+     "high": 0.22036206164324568
+    },
+    "dsc": {
+     "mean": 0.004302785175082924,
+     "low": 0.001932742094031311,
+     "high": 0.010377621883840229
+    },
+    "unc": {
+     "mean": 0.24981307983398438,
+     "low": 0.2465667724609375,
+     "high": 0.25
+    },
+    "accuracy": {
+     "mean": 0.513671875,
+     "low": 0.470703125,
+     "high": 0.55859375
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.31496753406451417,
+     "low": 0.27746185238249865,
+     "high": 0.3507769021224668
+    },
+    "mcb": {
+     "mean": 0.14167485179084394,
+     "low": 0.11275389008124012,
+     "high": 0.17915059346621173
+    },
+    "dsc": {
+     "mean": 0.01805253257007977,
+     "low": 0.011821106529421175,
+     "high": 0.030678310365726623
+    },
+    "unc": {
+     "mean": 0.19134521484375,
+     "low": 0.17199325561523438,
+     "high": 0.208740234375
+    },
+    "accuracy": {
+     "mean": 0.7421875,
+     "low": 0.703125,
+     "high": 0.779296875
+    }
+   },
+   "mean_failure_mass": 0.37851100980504643,
+   "median_failure_mass": 0.08979003384899192,
+   "abstain_dominates_answer_count": 184,
+   "accuracy": 0.7421875,
+   "full_law_top_label_accuracy": 0.513671875,
+   "source": {
+    "beliefs": {
+     "path": "runs/clutrr/gemma/controls/belief_export/beliefs.jsonl",
+     "sha256": "99ecc2dc69283a6e4c8059312e353ba8a1795fd4b77ea1302e5dc7d767023467"
+    },
+    "probabilities": {
+     "path": "records/calibration/failure_mass/gemma.legal_probabilities.jsonl",
+     "sha256": "ad9ca2565531a5427e11547c3f76da3c708ae6a2f1bdb7a8e5635ca20761596f"
+    },
+    "belief_summary": {
+     "path": "runs/clutrr/gemma/controls/belief_export/summary.json",
+     "sha256": "9d4bb9d37ef462e0ae73a15bb8d022b5adcb9ede8a61b07960ebc409747a60c6"
+    },
+    "conditional_scored": {
+     "path": "runs/clutrr/gemma/controls/law_export/scored.jsonl",
+     "sha256": "c858bd010de7fc12eece91547ad6775bc502083376e5585e515593858ba52313"
+    },
+    "corrected_predictions": {
+     "path": "records/calibration/failure_mass/gemma.corrected_predictions.jsonl",
+     "sha256": "d8cfa4703e4d886da989fdbd8368b81a2ff8148b05bd2397a8d12029df874150"
+    },
+    "corrected_scored": {
+     "path": "records/calibration/failure_mass/gemma.corrected_scored.jsonl",
+     "sha256": "167f03014d1358d9653ace94faf738c7922e76b5a91348830cf6c2c2615778bf"
+    },
+    "answers_sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d",
+    "numerical_probability_tolerance": 1e-07,
+    "answer_law_convention": "For each legal edge assignment, sample uniformly among its legal derivations; then condition the factored edge law on at least one legal derivation."
+   },
+   "conditional_baseline": {
+    "brier": {
+     "mean": 0.44911552014826905,
+     "low": 0.3860691436330974,
+     "high": 0.5185978383767483,
+     "excludes_zero": true,
+     "n": 512,
+     "n_groups": 512
+    },
+    "corp": {
+     "brier": {
+      "mean": 0.2107904023557874,
+      "low": 0.18023793428142917,
+      "high": 0.2427997975578086
+     },
+     "mcb": {
+      "mean": 0.04796042389860533,
+      "low": 0.03524152929844717,
+      "high": 0.06998352774817213
+     },
+     "dsc": {
+      "mean": 0.028515236386567944,
+      "low": 0.02055962238848311,
+      "high": 0.044921069783036456
+     },
+     "unc": {
+      "mean": 0.19134521484375,
+      "low": 0.17199325561523438,
+      "high": 0.208740234375
+     },
+     "accuracy": {
+      "mean": 0.7421875,
+      "low": 0.703125,
+      "high": 0.779296875
+     }
+    }
+   },
+   "unconditional_minus_conditional": {
+    "brier": {
+     "mean": 0.44576435631178507,
+     "low": 0.379203291641656,
+     "high": 0.514669281911861,
+     "excludes_zero": true,
+     "n": 512,
+     "n_groups": 512
+    },
+    "mcb": {
+     "mean": 0.13399583761307532,
+     "low": 0.09792250293096637,
+     "high": 0.16676643203748726,
+     "n": 512,
+     "n_groups": 512
+    }
+   },
+   "failure_mass_interval": {
+    "mean": 0.37851100980504643,
+    "low": 0.34119018427791004,
+    "high": 0.4171880087288118,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 512
+   }
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "n": 128,
+   "readout": "Commit",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 0.9375,
+    "low": 0.78125,
+    "high": 1.09375,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.46875,
+     "low": 0.390625,
+     "high": 0.5546875
+    },
+    "mcb": {
+     "mean": 0.2197265625,
+     "low": 0.152587890625,
+     "high": 0.30767822265625
+    },
+    "dsc": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "unc": {
+     "mean": 0.2490234375,
+     "low": 0.238037109375,
+     "high": 0.25
+    },
+    "accuracy": {
+     "mean": 0.53125,
+     "low": 0.4453125,
+     "high": 0.609375
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.140625,
+     "low": 0.0859375,
+     "high": 0.203125
+    },
+    "mcb": {
+     "mean": 0.029433139534883745,
+     "low": 0.01125139508928571,
+     "high": 0.06059132065449986
+    },
+    "dsc": {
+     "mean": 0.13783157703488375,
+     "low": 0.10376118504723836,
+     "high": 0.17080716165523258
+    },
+    "unc": {
+     "mean": 0.2490234375,
+     "low": 0.238037109375,
+     "high": 0.25
+    },
+    "accuracy": {
+     "mean": 0.53125,
+     "low": 0.4453125,
+     "high": 0.609375
+    }
+   },
+   "mean_failure_mass": 0.328125,
+   "median_failure_mass": 0.0,
+   "abstain_dominates_answer_count": 42,
+   "accuracy": 0.53125,
+   "full_law_top_label_accuracy": 0.53125,
+   "source": {
+    "beliefs": {
+     "path": "runs/clutrr/gemma/controls/belief_export/beliefs.jsonl",
+     "sha256": "99ecc2dc69283a6e4c8059312e353ba8a1795fd4b77ea1302e5dc7d767023467"
+    },
+    "probabilities": {
+     "path": "records/calibration/failure_mass/gemma.legal_probabilities.jsonl",
+     "sha256": "ad9ca2565531a5427e11547c3f76da3c708ae6a2f1bdb7a8e5635ca20761596f"
+    },
+    "belief_summary": {
+     "path": "runs/clutrr/gemma/controls/belief_export/summary.json",
+     "sha256": "9d4bb9d37ef462e0ae73a15bb8d022b5adcb9ede8a61b07960ebc409747a60c6"
+    },
+    "conditional_scored": {
+     "path": "runs/clutrr/gemma/controls/law_export/scored.jsonl",
+     "sha256": "c858bd010de7fc12eece91547ad6775bc502083376e5585e515593858ba52313"
+    },
+    "corrected_predictions": {
+     "path": "records/calibration/failure_mass/gemma.corrected_predictions.jsonl",
+     "sha256": "d8cfa4703e4d886da989fdbd8368b81a2ff8148b05bd2397a8d12029df874150"
+    },
+    "corrected_scored": {
+     "path": "records/calibration/failure_mass/gemma.corrected_scored.jsonl",
+     "sha256": "167f03014d1358d9653ace94faf738c7922e76b5a91348830cf6c2c2615778bf"
+    },
+    "answers_sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d",
+    "numerical_probability_tolerance": 1e-07,
+    "answer_law_convention": "For each legal edge assignment, sample uniformly among its legal derivations; then condition the factored edge law on at least one legal derivation."
+   },
+   "conditional_baseline": {
+    "brier": {
+     "mean": 0.609375,
+     "low": 0.4921875,
+     "high": 0.7265625,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    },
+    "corp": {
+     "brier": {
+      "mean": 0.140625,
+      "low": 0.0859375,
+      "high": 0.203125
+     },
+     "mcb": {
+      "mean": 0.029433139534883745,
+      "low": 0.01125139508928571,
+      "high": 0.06059132065449986
+     },
+     "dsc": {
+      "mean": 0.13783157703488375,
+      "low": 0.10376118504723836,
+      "high": 0.17080716165523258
+     },
+     "unc": {
+      "mean": 0.2490234375,
+      "low": 0.238037109375,
+      "high": 0.25
+     },
+     "accuracy": {
+      "mean": 0.53125,
+      "low": 0.4453125,
+      "high": 0.609375
+     }
+    }
+   },
+   "unconditional_minus_conditional": {
+    "brier": {
+     "mean": 0.328125,
+     "low": 0.25,
+     "high": 0.40625,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    },
+    "mcb": {
+     "mean": 0.19029342296511625,
+     "low": 0.12879703910460263,
+     "high": 0.2689680989583333,
+     "n": 128,
+     "n_groups": 128
+    }
+   },
+   "failure_mass_interval": {
+    "mean": 0.328125,
+    "low": 0.25,
+    "high": 0.40625,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   }
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "n": 512,
+   "readout": "Commit",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 0.9574267174452081,
+    "low": 0.875,
+    "high": 1.05078125,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 512
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.47871335872260407,
+     "low": 0.4355128769041953,
+     "high": 0.519728983722604
+    },
+    "mcb": {
+     "mean": 0.2291749370917447,
+     "low": 0.18967347184438085,
+     "high": 0.2701104534491665
+    },
+    "dsc": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "unc": {
+     "mean": 0.24953842163085938,
+     "low": 0.24583940505981444,
+     "high": 0.25
+    },
+    "accuracy": {
+     "mean": 0.521484375,
+     "low": 0.48046875,
+     "high": 0.5645019531249997
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.13105710872260407,
+     "low": 0.1034865702472604,
+     "high": 0.16230710872260407
+    },
+    "mcb": {
+     "mean": 0.026447967629789695,
+     "low": 0.01648440622819934,
+     "high": 0.03976166296773893
+    },
+    "dsc": {
+     "mean": 0.144929280538045,
+     "low": 0.12681676970486258,
+     "high": 0.16277113424608408
+    },
+    "unc": {
+     "mean": 0.24953842163085938,
+     "low": 0.24583940505981444,
+     "high": 0.25
+    },
+    "accuracy": {
+     "mean": 0.521484375,
+     "low": 0.48046875,
+     "high": 0.5645019531249997
+    }
+   },
+   "mean_failure_mass": 0.34765625,
+   "median_failure_mass": 0.0,
+   "abstain_dominates_answer_count": 178,
+   "accuracy": 0.521484375,
+   "full_law_top_label_accuracy": 0.521484375,
+   "source": {
+    "beliefs": {
+     "path": "runs/clutrr/gemma/controls/belief_export/beliefs.jsonl",
+     "sha256": "99ecc2dc69283a6e4c8059312e353ba8a1795fd4b77ea1302e5dc7d767023467"
+    },
+    "probabilities": {
+     "path": "records/calibration/failure_mass/gemma.legal_probabilities.jsonl",
+     "sha256": "ad9ca2565531a5427e11547c3f76da3c708ae6a2f1bdb7a8e5635ca20761596f"
+    },
+    "belief_summary": {
+     "path": "runs/clutrr/gemma/controls/belief_export/summary.json",
+     "sha256": "9d4bb9d37ef462e0ae73a15bb8d022b5adcb9ede8a61b07960ebc409747a60c6"
+    },
+    "conditional_scored": {
+     "path": "runs/clutrr/gemma/controls/law_export/scored.jsonl",
+     "sha256": "c858bd010de7fc12eece91547ad6775bc502083376e5585e515593858ba52313"
+    },
+    "corrected_predictions": {
+     "path": "records/calibration/failure_mass/gemma.corrected_predictions.jsonl",
+     "sha256": "d8cfa4703e4d886da989fdbd8368b81a2ff8148b05bd2397a8d12029df874150"
+    },
+    "corrected_scored": {
+     "path": "records/calibration/failure_mass/gemma.corrected_scored.jsonl",
+     "sha256": "167f03014d1358d9653ace94faf738c7922e76b5a91348830cf6c2c2615778bf"
+    },
+    "answers_sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d",
+    "numerical_probability_tolerance": 1e-07,
+    "answer_law_convention": "For each legal edge assignment, sample uniformly among its legal derivations; then condition the factored edge law on at least one legal derivation."
+   },
+   "conditional_baseline": {
+    "brier": {
+     "mean": 0.6097704674452081,
+     "low": 0.55078125,
+     "high": 0.6746190598904163,
+     "excludes_zero": true,
+     "n": 512,
+     "n_groups": 512
+    },
+    "corp": {
+     "brier": {
+      "mean": 0.13105710872260407,
+      "low": 0.1034865702472604,
+      "high": 0.16230710872260407
+     },
+     "mcb": {
+      "mean": 0.026447967629789695,
+      "low": 0.01648440622819934,
+      "high": 0.03976166296773893
+     },
+     "dsc": {
+      "mean": 0.144929280538045,
+      "low": 0.12681676970486258,
+      "high": 0.16277113424608408
+     },
+     "unc": {
+      "mean": 0.24953842163085938,
+      "low": 0.24583940505981444,
+      "high": 0.25
+     },
+     "accuracy": {
+      "mean": 0.521484375,
+      "low": 0.48046875,
+      "high": 0.5645019531249997
+     }
+    }
+   },
+   "unconditional_minus_conditional": {
+    "brier": {
+     "mean": 0.34765625,
+     "low": 0.306640625,
+     "high": 0.390625,
+     "excludes_zero": true,
+     "n": 512,
+     "n_groups": 512
+    },
+    "mcb": {
+     "mean": 0.202726969461955,
+     "low": 0.1663816555730049,
+     "high": 0.2399687212577998,
+     "n": 512,
+     "n_groups": 512
+    }
+   },
+   "failure_mass_interval": {
+    "mean": 0.34765625,
+    "low": 0.306640625,
+    "high": 0.390625,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 512
+   }
+  }
+ ],
+ "audits": [
+  {
+   "backbone": "qwen",
+   "n": 512,
+   "mean_legal_event_lower": 0.6713236899436221,
+   "mean_legal_event_upper": 0.6713237894192889,
+   "max_unresolved_mass": 9.999813399552693e-08,
+   "assignments_median": 353.5,
+   "assignments_max": 8929,
+   "max_answer_law_total_variation_bound": 1.0,
+   "mode_assignment_illegal_count": 157,
+   "commit_illegal_count": 157
+  },
+  {
+   "backbone": "gemma",
+   "n": 512,
+   "mean_legal_event_lower": 0.6214889404727708,
+   "mean_legal_event_upper": 0.6214890403074181,
+   "max_unresolved_mass": 9.999997907517155e-08,
+   "assignments_median": 1621.5,
+   "assignments_max": 65029,
+   "max_answer_law_total_variation_bound": 1.0,
+   "mode_assignment_illegal_count": 178,
+   "commit_illegal_count": 178
+  }
+ ],
+ "superclevr_status": "unaffected"
+}

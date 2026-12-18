@@ -1,0 +1,33 @@
+{
+ "entry": {
+  "name": "gsm8k_qwen_data8192",
+  "task": "gsm8k",
+  "family": "qwen",
+  "base": "models/qwen35_4b",
+  "checkpoint": "runs/gsm8k/qwen/space/checkpoints/step_0000512/trainable.pt",
+  "read_layer": 18,
+  "lora_rank": 16,
+  "lora_alpha": 32
+ },
+ "data_config": "configs/shared/language_retention.json",
+ "device": "cuda:0",
+ "cpu_threads": 4,
+ "seed": 0,
+ "task_train_examples": 2048,
+ "task_eval_examples": 128,
+ "task_batch": 8,
+ "language_batch": 4,
+ "bridge_steps": 1536,
+ "bridge_lr": 0.001,
+ "speaker_lr": 0.0001,
+ "speaker_rank": 16,
+ "speaker_alpha": 32,
+ "threshold": 30.0,
+ "recovery_steps": 200,
+ "max_recovery_rounds": 0,
+ "log_every": 64,
+ "output_dir": "runs/gsm8k/qwen/result_tokens/numeric",
+ "resume_from": "runs/gsm8k/qwen/result_tokens/data8192",
+ "result_replay_fraction": 1.0,
+ "normalize_result": false
+}

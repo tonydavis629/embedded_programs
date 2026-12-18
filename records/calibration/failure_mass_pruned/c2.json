@@ -1,0 +1,1888 @@
+{
+ "config": "configs/calibration/failure_mass_pruned.json",
+ "config_sha256": "bb6259c525ee26e9b36789485bb74ff71466b4db5672883b20093d0e066bd8b4",
+ "records": [
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "n": 128,
+   "readout": "Soft",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 1.581545127549405,
+    "low": 1.4805344197186938,
+    "high": 1.6686039775624226,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.7824329200076607,
+     "low": 0.7359019364842906,
+     "high": 0.827910792038669
+    },
+    "mcb": {
+     "mean": 0.7307836144521052,
+     "low": 0.6572501372866679,
+     "high": 0.7999439663321528
+    },
+    "dsc": {
+     "mean": 4.747178819444753e-05,
+     "low": 0.0,
+     "high": 0.0021419336888697077
+    },
+    "unc": {
+     "mean": 0.05169677734375,
+     "low": 0.015380859375,
+     "high": 0.09124755859375
+    },
+    "accuracy": {
+     "mean": 0.0546875,
+     "low": 0.015625,
+     "high": 0.1015625
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.5968126349186519,
+     "low": 0.5277238930103503,
+     "high": 0.66263083134489
+    },
+    "mcb": {
+     "mean": 0.48229843817789264,
+     "low": 0.40370330156389256,
+     "high": 0.5751982522970774
+    },
+    "dsc": {
+     "mean": 0.047351037634240756,
+     "low": 0.024648551742972237,
+     "high": 0.08976211631149542
+    },
+    "unc": {
+     "mean": 0.161865234375,
+     "low": 0.120849609375,
+     "high": 0.2021484375
+    },
+    "accuracy": {
+     "mean": 0.796875,
+     "low": 0.71875,
+     "high": 0.859375
+    }
+   },
+   "mean_failure_mass": 0.8583992198903522,
+   "median_failure_mass": 0.93541544303298,
+   "abstain_dominates_answer_count": 121,
+   "accuracy": 0.796875,
+   "full_law_top_label_accuracy": 0.0546875,
+   "source": {
+    "predictions": {
+     "path": "runs/clutrr/qwen/controls/law_export/predictions.jsonl",
+     "sha256": "59dc16c1dbb2dc79aa447f7d829607fb939a9e37948036862bcecb69e367a34a"
+    },
+    "scored": {
+     "path": "runs/clutrr/qwen/controls/law_export/scored.jsonl",
+     "sha256": "809b412e95d88efc1f39174858cf764ce0b82284199318d70c96aadffe3c753d"
+    },
+    "source_summary": "runs/clutrr/qwen/eval/space/summary.json",
+    "answers_sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d",
+    "archived_law": {
+     "path": "records/calibration/brier/clutrr_qwen_SPACE/full.scored.jsonl",
+     "sha256": "0ad4e0b04e1b2940c8b0189a32703ca52023496dc0e9a498f906c089a40da170"
+    },
+    "replay_drift_vs_archived": {
+     "soft": {
+      "changed_answers": 1,
+      "max_absolute_confidence_change": 0.08810538053512573,
+      "n": 512
+     },
+     "commit": {
+      "changed_answers": 2,
+      "max_absolute_confidence_change": 0.0,
+      "n": 512
+     }
+    }
+   },
+   "conditional_baseline": {
+    "brier": {
+     "mean": 0.3672810675504946,
+     "low": 0.24619123988177324,
+     "high": 0.49105452991777,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    },
+    "corp": {
+     "brier": {
+      "mean": 0.17031625927097419,
+      "low": 0.11485386253657671,
+      "high": 0.23136262271651434
+     },
+     "mcb": {
+      "mean": 0.054108563560598844,
+      "low": 0.02943001150225166,
+      "high": 0.10529965720977832
+     },
+     "dsc": {
+      "mean": 0.04565753866462466,
+      "low": 0.024400188976224913,
+      "high": 0.08940717374554209
+     },
+     "unc": {
+      "mean": 0.161865234375,
+      "low": 0.120849609375,
+      "high": 0.2021484375
+     },
+     "accuracy": {
+      "mean": 0.796875,
+      "low": 0.71875,
+      "high": 0.859375
+     }
+    }
+   },
+   "unconditional_minus_conditional": {
+    "brier": {
+     "mean": 1.2142640599989103,
+     "low": 1.084864384219242,
+     "high": 1.3445495077499232,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    },
+    "mcb": {
+     "mean": 0.6766750508915063,
+     "low": 0.5881583263219454,
+     "high": 0.7426280845791567,
+     "n": 128,
+     "n_groups": 128
+    }
+   }
+  },
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "n": 512,
+   "readout": "Soft",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 1.6193875143914722,
+    "low": 1.5744093687946377,
+    "high": 1.6657138281836144,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 512
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.7979055488714095,
+     "low": 0.7743507169160093,
+     "high": 0.8205633269882079
+    },
+    "mcb": {
+     "mean": 0.7393719872971682,
+     "low": 0.6998024755420937,
+     "high": 0.77749161069725
+    },
+    "dsc": {
+     "mean": 6.018842575866712e-05,
+     "low": 1.442803776401727e-05,
+     "high": 0.0006563257118853779
+    },
+    "unc": {
+     "mean": 0.05859375,
+     "low": 0.0411224365234375,
+     "high": 0.07697153091430642
+    },
+    "accuracy": {
+     "mean": 0.0625,
+     "low": 0.04296875,
+     "high": 0.08403320312499973
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.6263950604868944,
+     "low": 0.5919263807952114,
+     "high": 0.6605273541951676
+    },
+    "mcb": {
+     "mean": 0.4886290494350156,
+     "low": 0.4457989135785311,
+     "high": 0.5396816693308396
+    },
+    "dsc": {
+     "mean": 0.020585887141480574,
+     "low": 0.013487420924299725,
+     "high": 0.036146152602625395
+    },
+    "unc": {
+     "mean": 0.15835189819335938,
+     "low": 0.13714599609375,
+     "high": 0.1773529052734375
+    },
+    "accuracy": {
+     "mean": 0.802734375,
+     "low": 0.76953125,
+     "high": 0.8359375
+    }
+   },
+   "mean_failure_mass": 0.8649116087829958,
+   "median_failure_mass": 0.9579354636371136,
+   "abstain_dominates_answer_count": 477,
+   "accuracy": 0.802734375,
+   "full_law_top_label_accuracy": 0.0625,
+   "source": {
+    "predictions": {
+     "path": "runs/clutrr/qwen/controls/law_export/predictions.jsonl",
+     "sha256": "59dc16c1dbb2dc79aa447f7d829607fb939a9e37948036862bcecb69e367a34a"
+    },
+    "scored": {
+     "path": "runs/clutrr/qwen/controls/law_export/scored.jsonl",
+     "sha256": "809b412e95d88efc1f39174858cf764ce0b82284199318d70c96aadffe3c753d"
+    },
+    "source_summary": "runs/clutrr/qwen/eval/space/summary.json",
+    "answers_sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d",
+    "archived_law": {
+     "path": "records/calibration/brier/clutrr_qwen_SPACE/full.scored.jsonl",
+     "sha256": "0ad4e0b04e1b2940c8b0189a32703ca52023496dc0e9a498f906c089a40da170"
+    },
+    "replay_drift_vs_archived": {
+     "soft": {
+      "changed_answers": 1,
+      "max_absolute_confidence_change": 0.08810538053512573,
+      "n": 512
+     },
+     "commit": {
+      "changed_answers": 2,
+      "max_absolute_confidence_change": 0.0,
+      "n": 512
+     }
+    }
+   },
+   "conditional_baseline": {
+    "brier": {
+     "mean": 0.3592048584949551,
+     "low": 0.29929803720838283,
+     "high": 0.4236900167545048,
+     "excludes_zero": true,
+     "n": 512,
+     "n_groups": 512
+    },
+    "corp": {
+     "brier": {
+      "mean": 0.16745600541206085,
+      "low": 0.13917809812648504,
+      "high": 0.19679813828424908
+     },
+     "mcb": {
+      "mean": 0.032734425417881685,
+      "low": 0.0236457404913882,
+      "high": 0.04963506635554472
+     },
+     "dsc": {
+      "mean": 0.02363031819918021,
+      "low": 0.015301394003970004,
+      "high": 0.03836140526104722
+     },
+     "unc": {
+      "mean": 0.15835189819335938,
+      "low": 0.13714599609375,
+      "high": 0.1773529052734375
+     },
+     "accuracy": {
+      "mean": 0.802734375,
+      "low": 0.76953125,
+      "high": 0.8359375
+     }
+    }
+   },
+   "unconditional_minus_conditional": {
+    "brier": {
+     "mean": 1.2601826558965175,
+     "low": 1.1957940832504304,
+     "high": 1.324331400141443,
+     "excludes_zero": true,
+     "n": 512,
+     "n_groups": 512
+    },
+    "mcb": {
+     "mean": 0.7066375618792866,
+     "low": 0.6634348669196191,
+     "high": 0.7424764689070541,
+     "n": 512,
+     "n_groups": 512
+    }
+   }
+  },
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "n": 128,
+   "readout": "Commit",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 1.573981781153901,
+    "low": 1.4702886728299656,
+    "high": 1.6651041553865538,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.7786788746517657,
+     "low": 0.7308630412798122,
+     "high": 0.8260204051411596
+    },
+    "mcb": {
+     "mean": 0.7068354137602602,
+     "low": 0.6282861810479331,
+     "high": 0.785182277210356
+    },
+    "dsc": {
+     "mean": 0.00017802348349452157,
+     "low": 0.0,
+     "high": 0.0046836979304732
+    },
+    "unc": {
+     "mean": 0.072021484375,
+     "low": 0.03753662109375,
+     "high": 0.109375
+    },
+    "accuracy": {
+     "mean": 0.078125,
+     "low": 0.0390625,
+     "high": 0.125
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.43592790650213536,
+     "low": 0.3665608668401688,
+     "high": 0.5028188866451576
+    },
+    "mcb": {
+     "mean": 0.3783736347934519,
+     "low": 0.30302771173165705,
+     "high": 0.462662983961295
+    },
+    "dsc": {
+     "mean": 0.17267033766631654,
+     "low": 0.1412875953298299,
+     "high": 0.20637698086825282
+    },
+    "unc": {
+     "mean": 0.230224609375,
+     "low": 0.2021484375,
+     "high": 0.24700927734375
+    },
+    "accuracy": {
+     "mean": 0.640625,
+     "low": 0.5546875,
+     "high": 0.71875
+    }
+   },
+   "mean_failure_mass": 0.852887588480371,
+   "median_failure_mass": 0.9372960366308689,
+   "abstain_dominates_answer_count": 118,
+   "accuracy": 0.640625,
+   "full_law_top_label_accuracy": 0.078125,
+   "source": {
+    "predictions": {
+     "path": "runs/clutrr/qwen/controls/law_export/predictions.jsonl",
+     "sha256": "59dc16c1dbb2dc79aa447f7d829607fb939a9e37948036862bcecb69e367a34a"
+    },
+    "scored": {
+     "path": "runs/clutrr/qwen/controls/law_export/scored.jsonl",
+     "sha256": "809b412e95d88efc1f39174858cf764ce0b82284199318d70c96aadffe3c753d"
+    },
+    "source_summary": "runs/clutrr/qwen/eval/space/summary.json",
+    "answers_sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d",
+    "archived_law": {
+     "path": "records/calibration/brier/clutrr_qwen_SPACE/full.scored.jsonl",
+     "sha256": "0ad4e0b04e1b2940c8b0189a32703ca52023496dc0e9a498f906c089a40da170"
+    },
+    "replay_drift_vs_archived": {
+     "soft": {
+      "changed_answers": 1,
+      "max_absolute_confidence_change": 0.08810538053512573,
+      "n": 512
+     },
+     "commit": {
+      "changed_answers": 2,
+      "max_absolute_confidence_change": 0.0,
+      "n": 512
+     }
+    }
+   },
+   "conditional_baseline": {
+    "brier": {
+     "mean": 0.4296875,
+     "low": 0.328125,
+     "high": 0.5390625,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    },
+    "corp": {
+     "brier": {
+      "mean": 0.0703125,
+      "low": 0.03125,
+      "high": 0.1171875
+     },
+     "mcb": {
+      "mean": 0.0069539835164835195,
+      "low": 0.0013888888888888978,
+      "high": 0.01870013297872339
+     },
+     "dsc": {
+      "mean": 0.16686609289148352,
+      "low": 0.12935302734374998,
+      "high": 0.19955219763061915
+     },
+     "unc": {
+      "mean": 0.230224609375,
+      "low": 0.2021484375,
+      "high": 0.24700927734375
+     },
+     "accuracy": {
+      "mean": 0.640625,
+      "low": 0.5546875,
+      "high": 0.71875
+     }
+    }
+   },
+   "unconditional_minus_conditional": {
+    "brier": {
+     "mean": 1.144294281153901,
+     "low": 1.0342930434975055,
+     "high": 1.247925157655343,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    },
+    "mcb": {
+     "mean": 0.6998814302437766,
+     "low": 0.6203219428773671,
+     "high": 0.7780590385072449,
+     "n": 128,
+     "n_groups": 128
+    }
+   }
+  },
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "n": 512,
+   "readout": "Commit",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 1.6185307819371313,
+    "low": 1.5724919383649447,
+    "high": 1.6644829826323364,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 512
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.7991794188038663,
+     "low": 0.7744546689082367,
+     "high": 0.8225093560117671
+    },
+    "mcb": {
+     "mean": 0.7323447581434746,
+     "low": 0.6898205880579433,
+     "high": 0.7722370318025672
+    },
+    "dsc": {
+     "mean": 0.0002086437829675325,
+     "low": 0.0,
+     "high": 0.0015520858281365209
+    },
+    "unc": {
+     "mean": 0.06704330444335938,
+     "low": 0.0482025146484375,
+     "high": 0.0881195068359375
+    },
+    "accuracy": {
+     "mean": 0.072265625,
+     "low": 0.05078125,
+     "high": 0.09765625
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.4411903251084576,
+     "low": 0.4063354607205308,
+     "high": 0.47541983571499424
+    },
+    "mcb": {
+     "mean": 0.37847248592906646,
+     "low": 0.3379910109719498,
+     "high": 0.4218496330361417
+    },
+    "dsc": {
+     "mean": 0.17308767229521824,
+     "low": 0.15737912425738226,
+     "high": 0.19036562316806566
+    },
+    "unc": {
+     "mean": 0.23580551147460938,
+     "low": 0.2243499755859375,
+     "high": 0.243896484375
+    },
+    "accuracy": {
+     "mean": 0.619140625,
+     "low": 0.578125,
+     "high": 0.66015625
+    }
+   },
+   "mean_failure_mass": 0.8621600199733166,
+   "median_failure_mass": 0.9691142179071903,
+   "abstain_dominates_answer_count": 472,
+   "accuracy": 0.619140625,
+   "full_law_top_label_accuracy": 0.072265625,
+   "source": {
+    "predictions": {
+     "path": "runs/clutrr/qwen/controls/law_export/predictions.jsonl",
+     "sha256": "59dc16c1dbb2dc79aa447f7d829607fb939a9e37948036862bcecb69e367a34a"
+    },
+    "scored": {
+     "path": "runs/clutrr/qwen/controls/law_export/scored.jsonl",
+     "sha256": "809b412e95d88efc1f39174858cf764ce0b82284199318d70c96aadffe3c753d"
+    },
+    "source_summary": "runs/clutrr/qwen/eval/space/summary.json",
+    "answers_sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d",
+    "archived_law": {
+     "path": "records/calibration/brier/clutrr_qwen_SPACE/full.scored.jsonl",
+     "sha256": "0ad4e0b04e1b2940c8b0189a32703ca52023496dc0e9a498f906c089a40da170"
+    },
+    "replay_drift_vs_archived": {
+     "soft": {
+      "changed_answers": 1,
+      "max_absolute_confidence_change": 0.08810538053512573,
+      "n": 512
+     },
+     "commit": {
+      "changed_answers": 2,
+      "max_absolute_confidence_change": 0.0,
+      "n": 512
+     }
+    }
+   },
+   "conditional_baseline": {
+    "brier": {
+     "mean": 0.45730782208105863,
+     "low": 0.40189903434457486,
+     "high": 0.5136816091939622,
+     "excludes_zero": true,
+     "n": 512,
+     "n_groups": 512
+    },
+    "corp": {
+     "brier": {
+      "mean": 0.07533359847176155,
+      "low": 0.0536514420836003,
+      "high": 0.09962661971878307
+     },
+     "mcb": {
+      "mean": 0.009059390725282668,
+      "low": 0.005073921237801151,
+      "high": 0.01504157205628888
+     },
+     "dsc": {
+      "mean": 0.1695313037281305,
+      "low": 0.15138521449369668,
+      "high": 0.18549303337666587
+     },
+     "unc": {
+      "mean": 0.23580551147460938,
+      "low": 0.2243499755859375,
+      "high": 0.243896484375
+     },
+     "accuracy": {
+      "mean": 0.619140625,
+      "low": 0.578125,
+      "high": 0.66015625
+     }
+    }
+   },
+   "unconditional_minus_conditional": {
+    "brier": {
+     "mean": 1.1612229598560728,
+     "low": 1.1068382767008176,
+     "high": 1.2160494296615436,
+     "excludes_zero": true,
+     "n": 512,
+     "n_groups": 512
+    },
+    "mcb": {
+     "mean": 0.7232853674181918,
+     "low": 0.6821213299774723,
+     "high": 0.7628139677066005,
+     "n": 512,
+     "n_groups": 512
+    }
+   }
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "n": 128,
+   "readout": "Soft",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 0.692576644679181,
+    "low": 0.5705079122779199,
+    "high": 0.8069272131578149,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 120
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.29452212187186744,
+     "low": 0.23698979818430915,
+     "high": 0.3511344625777209
+    },
+    "mcb": {
+     "mean": 0.07508852812186745,
+     "low": 0.048987117431729774,
+     "high": 0.12257781364544529
+    },
+    "dsc": {
+     "mean": 0.02757568359375001,
+     "low": 0.011507778667285345,
+     "high": 0.06329853520387754
+    },
+    "unc": {
+     "mean": 0.24700927734375,
+     "low": 0.23064552207586636,
+     "high": 0.24998497686437113
+    },
+    "accuracy": {
+     "mean": 0.5546875,
+     "low": 0.4728682170542636,
+     "high": 0.6391203007518796
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.20882585254876712,
+     "low": 0.16292956401103975,
+     "high": 0.2545959548732914
+    },
+    "mcb": {
+     "mean": 0.03955782871000324,
+     "low": 0.027890436835462395,
+     "high": 0.07444261595965286
+    },
+    "dsc": {
+     "mean": 0.05869828475498612,
+     "low": 0.03675462513837037,
+     "high": 0.09909073291469654
+    },
+    "unc": {
+     "mean": 0.22796630859375,
+     "low": 0.1970269589317208,
+     "high": 0.24579434452227064
+    },
+    "accuracy": {
+     "mean": 0.6484375,
+     "low": 0.5648506603659276,
+     "high": 0.7301587301587301
+    }
+   },
+   "mean_failure_mass": 0.2344145902849011,
+   "median_failure_mass": 0.06814047886896901,
+   "abstain_dominates_answer_count": 27,
+   "accuracy": 0.6484375,
+   "full_law_top_label_accuracy": 0.5546875,
+   "source": {
+    "path": "records/calibration/brier/superclevr_qwen_SPACE/full.scored.jsonl",
+    "sha256": "eadfe41499debb36504c06874b2b668737271247180b655672c2a2a6e699764e",
+    "status": "already unnormalized; residual mass retained as failure in frozen law"
+   }
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "n": 512,
+   "readout": "Soft",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 0.6529555978474697,
+    "low": 0.5907491236259296,
+    "high": 0.7136629149578719,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 420
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.27993051085965076,
+     "low": 0.25209560638119277,
+     "high": 0.3086633855295175
+    },
+    "mcb": {
+     "mean": 0.05456905245269372,
+     "low": 0.0400416081284196,
+     "high": 0.07831520419653705
+    },
+    "dsc": {
+     "mean": 0.018836387052027337,
+     "low": 0.011131762084434269,
+     "high": 0.033819312687002404
+    },
+    "unc": {
+     "mean": 0.24419784545898438,
+     "low": 0.23543400713436385,
+     "high": 0.24893124413236262
+    },
+    "accuracy": {
+     "mean": 0.576171875,
+     "low": 0.5326918316831684,
+     "high": 0.6206896551724138
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.21886088684975485,
+     "low": 0.19481168380482247,
+     "high": 0.24352545608596493
+    },
+    "mcb": {
+     "mean": 0.04185100754502208,
+     "low": 0.029844092946703864,
+     "high": 0.062174636062702245
+    },
+    "dsc": {
+     "mean": 0.0427739036542516,
+     "low": 0.03275617173063517,
+     "high": 0.06013130546576953
+    },
+    "unc": {
+     "mean": 0.21978378295898438,
+     "low": 0.20336416902602614,
+     "high": 0.23229893474643445
+    },
+    "accuracy": {
+     "mean": 0.673828125,
+     "low": 0.6330452962219154,
+     "high": 0.7159533073929961
+    }
+   },
+   "mean_failure_mass": 0.2128091767324474,
+   "median_failure_mass": 0.06763129183792671,
+   "abstain_dominates_answer_count": 95,
+   "accuracy": 0.673828125,
+   "full_law_top_label_accuracy": 0.576171875,
+   "source": {
+    "path": "records/calibration/brier/superclevr_qwen_SPACE/full.scored.jsonl",
+    "sha256": "eadfe41499debb36504c06874b2b668737271247180b655672c2a2a6e699764e",
+    "status": "already unnormalized; residual mass retained as failure in frozen law"
+   }
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "n": 128,
+   "readout": "Commit",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 0.875,
+    "low": 0.7022900763358778,
+    "high": 1.0476190476190477,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 120
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.4375,
+     "low": 0.3511450381679389,
+     "high": 0.5238095238095238
+    },
+    "mcb": {
+     "mean": 0.19140625,
+     "low": 0.12330283782996329,
+     "high": 0.2743764172335601
+    },
+    "dsc": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "unc": {
+     "mean": 0.24609375,
+     "low": 0.22784220033797561,
+     "high": 0.24998401249922506
+    },
+    "accuracy": {
+     "mean": 0.5625,
+     "low": 0.47619047619047616,
+     "high": 0.648854961832061
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.28125,
+     "low": 0.20930232558139536,
+     "high": 0.3600163934426229
+    },
+    "mcb": {
+     "mean": 0.09375,
+     "low": 0.0530300356506239,
+     "high": 0.15073737026862016
+    },
+    "dsc": {
+     "mean": 0.05859375,
+     "low": 0.034756295889659006,
+     "high": 0.08368831407326392
+    },
+    "unc": {
+     "mean": 0.24609375,
+     "low": 0.22784220033797561,
+     "high": 0.24998401249922506
+    },
+    "accuracy": {
+     "mean": 0.5625,
+     "low": 0.47619047619047616,
+     "high": 0.648854961832061
+    }
+   },
+   "mean_failure_mass": 0.15625,
+   "median_failure_mass": 0.0,
+   "abstain_dominates_answer_count": 20,
+   "accuracy": 0.5625,
+   "full_law_top_label_accuracy": 0.5625,
+   "source": {
+    "path": "records/calibration/brier/superclevr_qwen_SPACE/full.scored.jsonl",
+    "sha256": "eadfe41499debb36504c06874b2b668737271247180b655672c2a2a6e699764e",
+    "status": "already unnormalized; residual mass retained as failure in frozen law"
+   }
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "n": 512,
+   "readout": "Commit",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 0.8046875,
+    "low": 0.7162426614481409,
+    "high": 0.890625,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 420
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.40234375,
+     "low": 0.35812133072407043,
+     "high": 0.4451148484281437
+    },
+    "mcb": {
+     "mean": 0.1618804931640625,
+     "low": 0.12825088751957903,
+     "high": 0.19812722929290535
+    },
+    "dsc": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "unc": {
+     "mean": 0.2404632568359375,
+     "low": 0.22987044320449143,
+     "high": 0.24698761913523834
+    },
+    "accuracy": {
+     "mean": 0.59765625,
+     "low": 0.5548851515718562,
+     "high": 0.6418786692759295
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.259765625,
+     "low": 0.2228523146833286,
+     "high": 0.29645193927845925
+    },
+    "mcb": {
+     "mean": 0.0786989251138952,
+     "low": 0.05846421059970986,
+     "high": 0.10278400975667429
+    },
+    "dsc": {
+     "mean": 0.0593965569498327,
+     "low": 0.04638427799052001,
+     "high": 0.07272847988955065
+    },
+    "unc": {
+     "mean": 0.2404632568359375,
+     "low": 0.22987044320449143,
+     "high": 0.24698761913523834
+    },
+    "accuracy": {
+     "mean": 0.59765625,
+     "low": 0.5548851515718562,
+     "high": 0.6418786692759295
+    }
+   },
+   "mean_failure_mass": 0.142578125,
+   "median_failure_mass": 0.0,
+   "abstain_dominates_answer_count": 73,
+   "accuracy": 0.59765625,
+   "full_law_top_label_accuracy": 0.59765625,
+   "source": {
+    "path": "records/calibration/brier/superclevr_qwen_SPACE/full.scored.jsonl",
+    "sha256": "eadfe41499debb36504c06874b2b668737271247180b655672c2a2a6e699764e",
+    "status": "already unnormalized; residual mass retained as failure in frozen law"
+   }
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "n": 128,
+   "readout": "Soft",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 1.6673333546709352,
+    "low": 1.5729326805710722,
+    "high": 1.7530107139615714,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.821524429348085,
+     "low": 0.7775103961839278,
+     "high": 0.8629837916131128
+    },
+    "mcb": {
+     "mean": 0.769899429348085,
+     "low": 0.6967404781294199,
+     "high": 0.8394252080288008
+    },
+    "dsc": {
+     "mean": 7.177734374999578e-05,
+     "low": 0.0,
+     "high": 0.0005567265433277105
+    },
+    "unc": {
+     "mean": 0.05169677734375,
+     "low": 0.02288818359375,
+     "high": 0.0849609375
+    },
+    "accuracy": {
+     "mean": 0.0546875,
+     "low": 0.0234375,
+     "high": 0.09375
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.6049406231815815,
+     "low": 0.5313248297168102,
+     "high": 0.6797876377027553
+    },
+    "mcb": {
+     "mean": 0.43961146519239325,
+     "low": 0.3473815453517431,
+     "high": 0.5524620897346758
+    },
+    "dsc": {
+     "mean": 0.018203556854561764,
+     "low": 0.008009409375562389,
+     "high": 0.04313334728422619
+    },
+    "unc": {
+     "mean": 0.18353271484375,
+     "low": 0.142333984375,
+     "high": 0.21771240234375
+    },
+    "accuracy": {
+     "mean": 0.7578125,
+     "low": 0.6796875,
+     "high": 0.828125
+    }
+   },
+   "mean_failure_mass": 0.8844831938202505,
+   "median_failure_mass": 0.9709528116509318,
+   "abstain_dominates_answer_count": 121,
+   "accuracy": 0.7578125,
+   "full_law_top_label_accuracy": 0.0546875,
+   "source": {
+    "predictions": {
+     "path": "runs/clutrr/gemma/controls/law_export/predictions.jsonl",
+     "sha256": "0e361110d61d031942a3d6b63c900914c988f4f396957a60cc0525fac41cc9ef"
+    },
+    "scored": {
+     "path": "runs/clutrr/gemma/controls/law_export/scored.jsonl",
+     "sha256": "c858bd010de7fc12eece91547ad6775bc502083376e5585e515593858ba52313"
+    },
+    "source_summary": "runs/clutrr/gemma/eval/space/summary.json",
+    "answers_sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d",
+    "archived_law": {
+     "path": "records/calibration/brier/clutrr_gemma_SPACE/full.scored.jsonl",
+     "sha256": "b1911b2aa54e2ec733ffa06b68c8a0113984f5ea689baa6e8143d49f5a03b953"
+    },
+    "replay_drift_vs_archived": {
+     "soft": {
+      "changed_answers": 3,
+      "max_absolute_confidence_change": 0.14734339714050293,
+      "n": 512
+     },
+     "commit": {
+      "changed_answers": 3,
+      "max_absolute_confidence_change": 1.0,
+      "n": 512
+     }
+    }
+   },
+   "conditional_baseline": {
+    "brier": {
+     "mean": 0.426647442795717,
+     "low": 0.30107112963412874,
+     "high": 0.5616438796135323,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    },
+    "corp": {
+     "brier": {
+      "mean": 0.20784206442903763,
+      "low": 0.14637821724296665,
+      "high": 0.2722680851423903
+     },
+     "mcb": {
+      "mean": 0.06087819102858938,
+      "low": 0.03528845120494702,
+      "high": 0.11130363075491681
+     },
+     "dsc": {
+      "mean": 0.03656884144330175,
+      "low": 0.01948719394898859,
+      "high": 0.07104623087064235
+     },
+     "unc": {
+      "mean": 0.18353271484375,
+      "low": 0.142333984375,
+      "high": 0.21771240234375
+     },
+     "accuracy": {
+      "mean": 0.7578125,
+      "low": 0.6796875,
+      "high": 0.828125
+     }
+    }
+   },
+   "unconditional_minus_conditional": {
+    "brier": {
+     "mean": 1.2406859118752185,
+     "low": 1.1051090547617899,
+     "high": 1.377965262356383,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    },
+    "mcb": {
+     "mean": 0.7090212383194956,
+     "low": 0.621214567330587,
+     "high": 0.7748954115231282,
+     "n": 128,
+     "n_groups": 128
+    }
+   }
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "n": 512,
+   "readout": "Soft",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 1.675864384573552,
+    "low": 1.6319271709975278,
+    "high": 1.7210042093907068,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 512
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.8231549180248829,
+     "low": 0.8000674888380322,
+     "high": 0.8445175344993662
+    },
+    "mcb": {
+     "mean": 0.7663028326410246,
+     "low": 0.7257341459462249,
+     "high": 0.8034361097788104
+    },
+    "dsc": {
+     "mean": 2.8865543876099853e-05,
+     "low": 5.058474851246057e-06,
+     "high": 8.894633084488254e-05
+    },
+    "unc": {
+     "mean": 0.056880950927734375,
+     "low": 0.039333343505859375,
+     "high": 0.0753021240234375
+    },
+    "accuracy": {
+     "mean": 0.060546875,
+     "low": 0.041015625,
+     "high": 0.08203125
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.6072513652958039,
+     "low": 0.5705280528035765,
+     "high": 0.642701398646349
+    },
+    "mcb": {
+     "mean": 0.4236205999343571,
+     "low": 0.3761184850663893,
+     "high": 0.4756728605023525
+    },
+    "dsc": {
+     "mean": 0.008656679706912529,
+     "low": 0.004736993398658086,
+     "high": 0.01952066900170575
+    },
+    "unc": {
+     "mean": 0.19228744506835938,
+     "low": 0.1730804443359375,
+     "high": 0.20952987670898438
+    },
+    "accuracy": {
+     "mean": 0.740234375,
+     "low": 0.701171875,
+     "high": 0.77734375
+    }
+   },
+   "mean_failure_mass": 0.8700986844761806,
+   "median_failure_mass": 0.9697982473298907,
+   "abstain_dominates_answer_count": 474,
+   "accuracy": 0.740234375,
+   "full_law_top_label_accuracy": 0.060546875,
+   "source": {
+    "predictions": {
+     "path": "runs/clutrr/gemma/controls/law_export/predictions.jsonl",
+     "sha256": "0e361110d61d031942a3d6b63c900914c988f4f396957a60cc0525fac41cc9ef"
+    },
+    "scored": {
+     "path": "runs/clutrr/gemma/controls/law_export/scored.jsonl",
+     "sha256": "c858bd010de7fc12eece91547ad6775bc502083376e5585e515593858ba52313"
+    },
+    "source_summary": "runs/clutrr/gemma/eval/space/summary.json",
+    "answers_sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d",
+    "archived_law": {
+     "path": "records/calibration/brier/clutrr_gemma_SPACE/full.scored.jsonl",
+     "sha256": "b1911b2aa54e2ec733ffa06b68c8a0113984f5ea689baa6e8143d49f5a03b953"
+    },
+    "replay_drift_vs_archived": {
+     "soft": {
+      "changed_answers": 3,
+      "max_absolute_confidence_change": 0.14734339714050293,
+      "n": 512
+     },
+     "commit": {
+      "changed_answers": 3,
+      "max_absolute_confidence_change": 1.0,
+      "n": 512
+     }
+    }
+   },
+   "conditional_baseline": {
+    "brier": {
+     "mean": 0.46122430937907044,
+     "low": 0.3909094652880559,
+     "high": 0.5285190125241817,
+     "excludes_zero": true,
+     "n": 512,
+     "n_groups": 512
+    },
+    "corp": {
+     "brier": {
+      "mean": 0.21877770425365617,
+      "low": 0.1890769872582604,
+      "high": 0.25248499492816284
+     },
+     "mcb": {
+      "mean": 0.04634541357093258,
+      "low": 0.03570184370291663,
+      "high": 0.06928529922453211
+     },
+     "dsc": {
+      "mean": 0.019855154385635787,
+      "low": 0.014040695467944533,
+      "high": 0.036080191902425014
+     },
+     "unc": {
+      "mean": 0.19228744506835938,
+      "low": 0.1730804443359375,
+      "high": 0.20952987670898438
+     },
+     "accuracy": {
+      "mean": 0.740234375,
+      "low": 0.701171875,
+      "high": 0.77734375
+     }
+    }
+   },
+   "unconditional_minus_conditional": {
+    "brier": {
+     "mean": 1.2146400751944815,
+     "low": 1.1460771519085755,
+     "high": 1.288509811456116,
+     "excludes_zero": true,
+     "n": 512,
+     "n_groups": 512
+    },
+    "mcb": {
+     "mean": 0.719957419070092,
+     "low": 0.6731512676550098,
+     "high": 0.754808048448187,
+     "n": 512,
+     "n_groups": 512
+    }
+   }
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "n": 128,
+   "readout": "Commit",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 1.6495988312948469,
+    "low": 1.5473774961204763,
+    "high": 1.73974745200245,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.8101874494815929,
+     "low": 0.7622482477440053,
+     "high": 0.8548627860150072
+    },
+    "mcb": {
+     "mean": 0.7382097188347212,
+     "low": 0.6589161153787019,
+     "high": 0.8165971392220548
+    },
+    "dsc": {
+     "mean": 4.375372812830125e-05,
+     "low": 0.0,
+     "high": 0.0034575409778860246
+    },
+    "unc": {
+     "mean": 0.072021484375,
+     "low": 0.0302734375,
+     "high": 0.109375
+    },
+    "accuracy": {
+     "mean": 0.078125,
+     "low": 0.03125,
+     "high": 0.125
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.3706613818132537,
+     "low": 0.29910495462021586,
+     "high": 0.44531351177794726
+    },
+    "mcb": {
+     "mean": 0.26631283683970874,
+     "low": 0.191965777822922,
+     "high": 0.3551974924567002
+    },
+    "dsc": {
+     "mean": 0.14467489252645505,
+     "low": 0.1180634141353478,
+     "high": 0.17910597517683696
+    },
+    "unc": {
+     "mean": 0.2490234375,
+     "low": 0.23626708984375,
+     "high": 0.25
+    },
+    "accuracy": {
+     "mean": 0.53125,
+     "low": 0.4453125,
+     "high": 0.6171875
+    }
+   },
+   "mean_failure_mass": 0.8717190333245526,
+   "median_failure_mass": 0.9701631693169475,
+   "abstain_dominates_answer_count": 118,
+   "accuracy": 0.53125,
+   "full_law_top_label_accuracy": 0.078125,
+   "source": {
+    "predictions": {
+     "path": "runs/clutrr/gemma/controls/law_export/predictions.jsonl",
+     "sha256": "0e361110d61d031942a3d6b63c900914c988f4f396957a60cc0525fac41cc9ef"
+    },
+    "scored": {
+     "path": "runs/clutrr/gemma/controls/law_export/scored.jsonl",
+     "sha256": "c858bd010de7fc12eece91547ad6775bc502083376e5585e515593858ba52313"
+    },
+    "source_summary": "runs/clutrr/gemma/eval/space/summary.json",
+    "answers_sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d",
+    "archived_law": {
+     "path": "records/calibration/brier/clutrr_gemma_SPACE/full.scored.jsonl",
+     "sha256": "b1911b2aa54e2ec733ffa06b68c8a0113984f5ea689baa6e8143d49f5a03b953"
+    },
+    "replay_drift_vs_archived": {
+     "soft": {
+      "changed_answers": 3,
+      "max_absolute_confidence_change": 0.14734339714050293,
+      "n": 512
+     },
+     "commit": {
+      "changed_answers": 3,
+      "max_absolute_confidence_change": 1.0,
+      "n": 512
+     }
+    }
+   },
+   "conditional_baseline": {
+    "brier": {
+     "mean": 0.609375,
+     "low": 0.4921875,
+     "high": 0.734375,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    },
+    "corp": {
+     "brier": {
+      "mean": 0.140625,
+      "low": 0.078125,
+      "high": 0.203125
+     },
+     "mcb": {
+      "mean": 0.029433139534883745,
+      "low": 0.010388049450549455,
+      "high": 0.05744485294117646
+     },
+     "dsc": {
+      "mean": 0.13783157703488375,
+      "low": 0.10510643492353727,
+      "high": 0.17435302734375
+     },
+     "unc": {
+      "mean": 0.2490234375,
+      "low": 0.23626708984375,
+      "high": 0.25
+     },
+     "accuracy": {
+      "mean": 0.53125,
+      "low": 0.4453125,
+      "high": 0.6171875
+     }
+    }
+   },
+   "unconditional_minus_conditional": {
+    "brier": {
+     "mean": 1.0402238312948466,
+     "low": 0.9227388987433844,
+     "high": 1.157758637001875,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    },
+    "mcb": {
+     "mean": 0.7087765792998375,
+     "low": 0.6276697021754678,
+     "high": 0.7873556994979919,
+     "n": 128,
+     "n_groups": 128
+    }
+   }
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "n": 512,
+   "readout": "Commit",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 1.6684648932092838,
+    "low": 1.623639125525131,
+    "high": 1.7139493941714166,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 512
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.8202294703829237,
+     "low": 0.7950400505813225,
+     "high": 0.8425972483787103
+    },
+    "mcb": {
+     "mean": 0.7550822102317927,
+     "low": 0.712622604681394,
+     "high": 0.7953687487546697
+    },
+    "dsc": {
+     "mean": 0.00022139219261890775,
+     "low": 0.0,
+     "high": 0.0014110113317827963
+    },
+    "unc": {
+     "mean": 0.06536865234375,
+     "low": 0.046443939208984375,
+     "high": 0.08500051498413064
+    },
+    "accuracy": {
+     "mean": 0.0703125,
+     "low": 0.048828125,
+     "high": 0.09379882812499973
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.3833916728263601,
+     "low": 0.34927107810057484,
+     "high": 0.4187723882549437
+    },
+    "mcb": {
+     "mean": 0.28074624743057386,
+     "low": 0.24157086497345592,
+     "high": 0.3231674531129282
+    },
+    "dsc": {
+     "mean": 0.14689299623507315,
+     "low": 0.13017467814350459,
+     "high": 0.16408577159959442
+    },
+    "unc": {
+     "mean": 0.24953842163085938,
+     "low": 0.2455902099609375,
+     "high": 0.24999618530273438
+    },
+    "accuracy": {
+     "mean": 0.521484375,
+     "low": 0.478515625,
+     "high": 0.56640625
+    }
+   },
+   "mean_failure_mass": 0.862936633631989,
+   "median_failure_mass": 0.9728506784886122,
+   "abstain_dominates_answer_count": 469,
+   "accuracy": 0.521484375,
+   "full_law_top_label_accuracy": 0.0703125,
+   "source": {
+    "predictions": {
+     "path": "runs/clutrr/gemma/controls/law_export/predictions.jsonl",
+     "sha256": "0e361110d61d031942a3d6b63c900914c988f4f396957a60cc0525fac41cc9ef"
+    },
+    "scored": {
+     "path": "runs/clutrr/gemma/controls/law_export/scored.jsonl",
+     "sha256": "c858bd010de7fc12eece91547ad6775bc502083376e5585e515593858ba52313"
+    },
+    "source_summary": "runs/clutrr/gemma/eval/space/summary.json",
+    "answers_sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d",
+    "archived_law": {
+     "path": "records/calibration/brier/clutrr_gemma_SPACE/full.scored.jsonl",
+     "sha256": "b1911b2aa54e2ec733ffa06b68c8a0113984f5ea689baa6e8143d49f5a03b953"
+    },
+    "replay_drift_vs_archived": {
+     "soft": {
+      "changed_answers": 3,
+      "max_absolute_confidence_change": 0.14734339714050293,
+      "n": 512
+     },
+     "commit": {
+      "changed_answers": 3,
+      "max_absolute_confidence_change": 1.0,
+      "n": 512
+     }
+    }
+   },
+   "conditional_baseline": {
+    "brier": {
+     "mean": 0.6097704674452081,
+     "low": 0.5465037447808325,
+     "high": 0.671875,
+     "excludes_zero": true,
+     "n": 512,
+     "n_groups": 512
+    },
+    "corp": {
+     "brier": {
+      "mean": 0.13105710872260407,
+      "low": 0.103515625,
+      "high": 0.16055171744520813
+     },
+     "mcb": {
+      "mean": 0.026447967629789695,
+      "low": 0.016827815271960412,
+      "high": 0.03900591161348077
+     },
+     "dsc": {
+      "mean": 0.144929280538045,
+      "low": 0.12755277309011906,
+      "high": 0.16183585553416172
+     },
+     "unc": {
+      "mean": 0.24953842163085938,
+      "low": 0.2455902099609375,
+      "high": 0.24999618530273438
+     },
+     "accuracy": {
+      "mean": 0.521484375,
+      "low": 0.478515625,
+      "high": 0.56640625
+     }
+    }
+   },
+   "unconditional_minus_conditional": {
+    "brier": {
+     "mean": 1.0586944257640756,
+     "low": 1.0017308146730082,
+     "high": 1.1208248583436768,
+     "excludes_zero": true,
+     "n": 512,
+     "n_groups": 512
+    },
+    "mcb": {
+     "mean": 0.7286342426020029,
+     "low": 0.6837460762491925,
+     "high": 0.76678457197228,
+     "n": 512,
+     "n_groups": 512
+    }
+   }
+  },
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "n": 128,
+   "readout": "Soft",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 0.7539156000808223,
+    "low": 0.63355928820403,
+    "high": 0.8780337427991978,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 120
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.32717195288995204,
+     "low": 0.26876956246316536,
+     "high": 0.3856981130345177
+    },
+    "mcb": {
+     "mean": 0.09356288426250103,
+     "low": 0.05893796008099217,
+     "high": 0.1486675052896182
+    },
+    "dsc": {
+     "mean": 0.014193665747548989,
+     "low": 0.004589031951272043,
+     "high": 0.0410048613831028
+    },
+    "unc": {
+     "mean": 0.247802734375,
+     "low": 0.23311493979200987,
+     "high": 0.24998497686437113
+    },
+    "accuracy": {
+     "mean": 0.546875,
+     "low": 0.4677287149656266,
+     "high": 0.6299424591156874
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.2142654417420127,
+     "low": 0.16966201962162752,
+     "high": 0.2617350074264371
+    },
+    "mcb": {
+     "mean": 0.05051662545413391,
+     "low": 0.03151390672506494,
+     "high": 0.09198266512483602
+    },
+    "dsc": {
+     "mean": 0.0642174923058712,
+     "low": 0.042826495876162066,
+     "high": 0.10174270684567038
+    },
+    "unc": {
+     "mean": 0.22796630859375,
+     "low": 0.19866943359375,
+     "high": 0.24552049104098206
+    },
+    "accuracy": {
+     "mean": 0.6484375,
+     "low": 0.5669291338582677,
+     "high": 0.7265625
+    }
+   },
+   "mean_failure_mass": 0.2908874069221146,
+   "median_failure_mass": 0.13667348652097644,
+   "abstain_dominates_answer_count": 31,
+   "accuracy": 0.6484375,
+   "full_law_top_label_accuracy": 0.546875,
+   "source": {
+    "path": "records/calibration/brier/superclevr_gemma_SPACE/full.scored.jsonl",
+    "sha256": "aa4fa20728c14c981988e529e5db232cf9efd51cd1c3c183f292ad67caa6e66f",
+    "status": "already unnormalized; residual mass retained as failure in frozen law"
+   }
+  },
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "n": 512,
+   "readout": "Soft",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 0.7222745643682305,
+    "low": 0.6588164279961597,
+    "high": 0.785449317712663,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 420
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.3103049351033671,
+     "low": 0.2794981326178172,
+     "high": 0.3416770900969651
+    },
+    "mcb": {
+     "mean": 0.07708574441274679,
+     "low": 0.05852998139809908,
+     "high": 0.10323627936759526
+    },
+    "dsc": {
+     "mean": 0.014583543684379696,
+     "low": 0.00816065301372024,
+     "high": 0.02799170713053021
+    },
+    "unc": {
+     "mean": 0.247802734375,
+     "low": 0.2418166425527636,
+     "high": 0.24994276196737567
+    },
+    "accuracy": {
+     "mean": 0.546875,
+     "low": 0.5049890318373155,
+     "high": 0.5904619069210468
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.21656134112171987,
+     "low": 0.19164075244991247,
+     "high": 0.24075000269541239
+    },
+    "mcb": {
+     "mean": 0.04490884309033871,
+     "low": 0.031883519224788784,
+     "high": 0.06532661455641317
+    },
+    "dsc": {
+     "mean": 0.05513888380455634,
+     "low": 0.044016844783142293,
+     "high": 0.07238697473749303
+    },
+    "unc": {
+     "mean": 0.2267913818359375,
+     "low": 0.21244139428489137,
+     "high": 0.23755972134690273
+    },
+    "accuracy": {
+     "mean": 0.65234375,
+     "low": 0.6115359960552269,
+     "high": 0.6938004271476033
+    }
+   },
+   "mean_failure_mass": 0.2750122198095253,
+   "median_failure_mass": 0.1304174784777946,
+   "abstain_dominates_answer_count": 122,
+   "accuracy": 0.65234375,
+   "full_law_top_label_accuracy": 0.546875,
+   "source": {
+    "path": "records/calibration/brier/superclevr_gemma_SPACE/full.scored.jsonl",
+    "sha256": "aa4fa20728c14c981988e529e5db232cf9efd51cd1c3c183f292ad67caa6e66f",
+    "status": "already unnormalized; residual mass retained as failure in frozen law"
+   }
+  },
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "n": 128,
+   "readout": "Commit",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 0.921875,
+    "low": 0.7559055118110236,
+    "high": 1.0793650793650793,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 120
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.4609375,
+     "low": 0.37792701393095096,
+     "high": 0.5390780009920634
+    },
+    "mcb": {
+     "mean": 0.21246337890625,
+     "low": 0.14282885370208606,
+     "high": 0.2906051005245486
+    },
+    "dsc": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "unc": {
+     "mean": 0.24847412109375,
+     "low": 0.23509816022886484,
+     "high": 0.24998544295534172
+    },
+    "accuracy": {
+     "mean": 0.5390625,
+     "low": 0.4609219990079365,
+     "high": 0.6220729860690489
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.2734375,
+     "low": 0.2029726534077128,
+     "high": 0.3524710703953712
+    },
+    "mcb": {
+     "mean": 0.09202223557692307,
+     "low": 0.05108362580360659,
+     "high": 0.14918368114913605
+    },
+    "dsc": {
+     "mean": 0.06705885667067307,
+     "low": 0.04196194485501126,
+     "high": 0.09431470386796884
+    },
+    "unc": {
+     "mean": 0.24847412109375,
+     "low": 0.23509816022886484,
+     "high": 0.24998544295534172
+    },
+    "accuracy": {
+     "mean": 0.5390625,
+     "low": 0.4609219990079365,
+     "high": 0.6220729860690489
+    }
+   },
+   "mean_failure_mass": 0.1875,
+   "median_failure_mass": 0.0,
+   "abstain_dominates_answer_count": 24,
+   "accuracy": 0.5390625,
+   "full_law_top_label_accuracy": 0.5390625,
+   "source": {
+    "path": "records/calibration/brier/superclevr_gemma_SPACE/full.scored.jsonl",
+    "sha256": "aa4fa20728c14c981988e529e5db232cf9efd51cd1c3c183f292ad67caa6e66f",
+    "status": "already unnormalized; residual mass retained as failure in frozen law"
+   }
+  },
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "n": 512,
+   "readout": "Commit",
+   "prediction_convention": "full-law top label including failure; abstention is always incorrect",
+   "brier": {
+    "mean": 0.8828125,
+    "low": 0.7992202729044834,
+    "high": 0.9631067961165048,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 420
+   },
+   "corp": {
+    "brier": {
+     "mean": 0.44140625,
+     "low": 0.39960994268308275,
+     "high": 0.4815533980582524
+    },
+    "mcb": {
+     "mean": 0.1948394775390625,
+     "low": 0.15968810629264105,
+     "high": 0.23189367518144974
+    },
+    "dsc": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "unc": {
+     "mean": 0.2465667724609375,
+     "low": 0.23992183639044173,
+     "high": 0.2496597228768027
+    },
+    "accuracy": {
+     "mean": 0.55859375,
+     "low": 0.5184466019417475,
+     "high": 0.6003900573169172
+    }
+   },
+   "fixed_answer_corp": {
+    "brier": {
+     "mean": 0.267578125,
+     "low": 0.22957120777899453,
+     "high": 0.30502591632728615
+    },
+    "mcb": {
+     "mean": 0.08666241873522457,
+     "low": 0.06405856607629551,
+     "high": 0.11098116313278004
+    },
+    "dsc": {
+     "mean": 0.06565106619616207,
+     "low": 0.053058684545539685,
+     "high": 0.0788691782999289
+    },
+    "unc": {
+     "mean": 0.2465667724609375,
+     "low": 0.23992183639044173,
+     "high": 0.2496597228768027
+    },
+    "accuracy": {
+     "mean": 0.55859375,
+     "low": 0.5184466019417475,
+     "high": 0.6003900573169172
+    }
+   },
+   "mean_failure_mass": 0.173828125,
+   "median_failure_mass": 0.0,
+   "abstain_dominates_answer_count": 89,
+   "accuracy": 0.55859375,
+   "full_law_top_label_accuracy": 0.55859375,
+   "source": {
+    "path": "records/calibration/brier/superclevr_gemma_SPACE/full.scored.jsonl",
+    "sha256": "aa4fa20728c14c981988e529e5db232cf9efd51cd1c3c183f292ad67caa6e66f",
+    "status": "already unnormalized; residual mass retained as failure in frozen law"
+   }
+  }
+ ],
+ "missing": [],
+ "note": "CUB has no legal/pruned-mass normalizer; no C2 CUB row is defined."
+}

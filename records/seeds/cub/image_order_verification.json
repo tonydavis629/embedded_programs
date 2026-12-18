@@ -1,0 +1,182 @@
+{
+ "config_path": "configs/seeds/aggregation_cub.json",
+ "config": {
+  "device": "cpu",
+  "output_dir": "records/seeds/cub",
+  "cells": [
+   {
+    "task": "cub",
+    "backbone": "qwen",
+    "presentations": 215800,
+    "source_training_config": "configs/cub/qwen/train/space.json",
+    "source_training_sha256": "5b1c4182b6327fed0a5a175f9a628faccc93be4531a906c211f469d11b2ab270",
+    "seeds": [
+     {
+      "seed": 0,
+      "original": true,
+      "training_config": "configs/cub/qwen/train/space.json",
+      "training_config_sha256": "5b1c4182b6327fed0a5a175f9a628faccc93be4531a906c211f469d11b2ab270",
+      "training_dir": "runs/cub/qwen/space",
+      "source_root": "runs/20260925_143000_cub_lora/source"
+     },
+     {
+      "seed": 1,
+      "original": false,
+      "training_config": "configs/cub/qwen/train/space_s1.json",
+      "training_config_sha256": "cd96e6696d34a5886ee4c34e2c2d1894d5342e3da2d14a25316d7b71cb6024d5",
+      "training_dir": "runs/cub/qwen/space_s1",
+      "source_root": "runs/20260925_170500_cub_adopt/source"
+     },
+     {
+      "seed": 2,
+      "original": false,
+      "training_config": "configs/cub/qwen/train/space_s2.json",
+      "training_config_sha256": "918b91bf8138240e6c68b9ad953c77fe0a53f3c7c97cd76abd85b4c4dbb1e06b",
+      "training_dir": "runs/cub/qwen/space_s2",
+      "source_root": "runs/20260925_170500_cub_adopt/source"
+     }
+    ]
+   },
+   {
+    "task": "cub",
+    "backbone": "gemma",
+    "presentations": 215800,
+    "source_training_config": "configs/cub/gemma/train/space.json",
+    "source_training_sha256": "e422d9f3cd7e6be25ab1a2f96e201d6ba259f360ec997dec40cc34f52251e910",
+    "seeds": [
+     {
+      "seed": 0,
+      "original": true,
+      "training_config": "configs/cub/gemma/train/space.json",
+      "training_config_sha256": "e422d9f3cd7e6be25ab1a2f96e201d6ba259f360ec997dec40cc34f52251e910",
+      "training_dir": "runs/cub/gemma/space",
+      "source_root": "runs/20260925_143000_cub_lora/source"
+     },
+     {
+      "seed": 1,
+      "original": false,
+      "training_config": "configs/cub/gemma/train/space_s1.json",
+      "training_config_sha256": "7e535757b43594cb4ab687aca5185eefd9648de496d99e7d4d1e7f0c36da1819",
+      "training_dir": "runs/cub/gemma/space_s1",
+      "source_root": "runs/20260925_170500_cub_adopt/source",
+      "evaluation_summary": "runs/cub/gemma/eval/space_s1/summary.json"
+     },
+     {
+      "seed": 2,
+      "original": false,
+      "training_config": "configs/cub/gemma/train/space_s2.json",
+      "training_config_sha256": "4095a2c3a3947b73f34a3f614422f9ac6aed666bf171cb4cd374c8e663a5af2e",
+      "training_dir": "runs/cub/gemma/space_s2",
+      "source_root": "runs/20260925_170500_cub_adopt/source",
+      "evaluation_summary": "runs/cub/gemma/eval/space_s2/summary.json"
+     }
+    ]
+   }
+  ]
+ },
+ "verified_at": "2026-09-25T20:04:53.880952+00:00",
+ "records": [
+  {
+   "backbone": "qwen",
+   "seed": 0,
+   "epochs_checked": 40,
+   "presentations": 215800,
+   "updates": 4520,
+   "all_match": true,
+   "live_training": {
+    "path": "runs/cub/qwen/space/run.json",
+    "sha256": "b71924e6ea05a337f39f4890028692cb1e41c18e66d73ef9051ec649cbe02b50"
+   },
+   "frozen_training": {
+    "path": "runs/cub/qwen/controls/frozen_reader/run.json",
+    "sha256": "d3c71d82d4f63c7802436d5c430fb640305e85ccd1aee86a219ea5d7abba03c0"
+   },
+   "training_config": "configs/cub/qwen/train/space.json"
+  },
+  {
+   "backbone": "qwen",
+   "seed": 1,
+   "epochs_checked": 40,
+   "presentations": 215800,
+   "updates": 4520,
+   "all_match": true,
+   "live_training": {
+    "path": "runs/cub/qwen/space_s1/run.json",
+    "sha256": "18150ca84c9e07479f3146cb0add22505b49766214e4b4cc077deedb1f9b0394"
+   },
+   "frozen_training": {
+    "path": "runs/cub/qwen/controls/frozen_reader_s1/run.json",
+    "sha256": "5c652e5f1624dc6b597aad786d6d22d9137b8db8822c9a73aec5121ea01373cb"
+   },
+   "training_config": "configs/cub/qwen/train/space_s1.json"
+  },
+  {
+   "backbone": "qwen",
+   "seed": 2,
+   "epochs_checked": 40,
+   "presentations": 215800,
+   "updates": 4520,
+   "all_match": true,
+   "live_training": {
+    "path": "runs/cub/qwen/space_s2/run.json",
+    "sha256": "93514f8b85dc1d862b48d1ed8f607c5ba88eb2a06e148da39a68f5235f47f15d"
+   },
+   "frozen_training": {
+    "path": "runs/cub/qwen/controls/frozen_reader_s2/run.json",
+    "sha256": "0cb5352ddad38167f7362c03dfca95f02a6e22e30db9df085faeacadb96f9afe"
+   },
+   "training_config": "configs/cub/qwen/train/space_s2.json"
+  },
+  {
+   "backbone": "gemma",
+   "seed": 0,
+   "epochs_checked": 40,
+   "presentations": 215800,
+   "updates": 4520,
+   "all_match": true,
+   "live_training": {
+    "path": "runs/cub/gemma/space/run.json",
+    "sha256": "886bcda374b0f8a6762ea7659ea811ac5f882450715c2d6c6bfa4b09239b2a03"
+   },
+   "frozen_training": {
+    "path": "runs/cub/gemma/controls/frozen_reader/run.json",
+    "sha256": "c8643155cd0e7e56712b99d6ef96a5fffca75630c46ba25521776cb85f99686d"
+   },
+   "training_config": "configs/cub/gemma/train/space.json"
+  },
+  {
+   "backbone": "gemma",
+   "seed": 1,
+   "epochs_checked": 40,
+   "presentations": 215800,
+   "updates": 4520,
+   "all_match": true,
+   "live_training": {
+    "path": "runs/cub/gemma/eval/space_s1/training_snapshot.json",
+    "sha256": "6e95c09bf1d7641e870b9f9b219dcd9fce687aad913eaeca2c8343d2fd83f14c"
+   },
+   "frozen_training": {
+    "path": "runs/cub/gemma/controls/frozen_reader_s1/run.json",
+    "sha256": "167abb68a9d80eedc5db250ae6b2d513c8cac6fb2c2b6f32d68000da130ba6a8"
+   },
+   "training_config": "configs/cub/gemma/train/space_s1.json"
+  },
+  {
+   "backbone": "gemma",
+   "seed": 2,
+   "epochs_checked": 40,
+   "presentations": 215800,
+   "updates": 4520,
+   "all_match": true,
+   "live_training": {
+    "path": "runs/cub/gemma/eval/space_s2/training_snapshot.json",
+    "sha256": "12b6f36206db25bbb438c10244d11c339f64c8131e304e31a2199bd14fae6b17"
+   },
+   "frozen_training": {
+    "path": "runs/cub/gemma/controls/frozen_reader_s2/run.json",
+    "sha256": "bc00267211425ac629369cddf10e8beef8f8846be751ede0c17e2945a39cbac5"
+   },
+   "training_config": "configs/cub/gemma/train/space_s2.json"
+  }
+ ]
+}

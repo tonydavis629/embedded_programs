@@ -1,0 +1,96 @@
+{
+ "key": "superclevr_qwen_GRPO_n512",
+ "task": "superclevr",
+ "backbone": "qwen",
+ "method": "GRPO",
+ "source": {
+  "key": "superclevr_qwen_GRPO_n512",
+  "task": "superclevr",
+  "backbone": "qwen",
+  "method": "GRPO",
+  "calls": "records/calibration/corp/superclevr_qwen_GRPO/calls.jsonl",
+  "inputs": {
+   "path": "records/calibration/corp/superclevr_qwen_GRPO/inputs.jsonl",
+   "sha256": "86f43eb76371cdb3a6ce1ca6fdf40e60adc35d727e6da6c97f471fb0975bdabc"
+  },
+  "answers": "data/shared/splits/superclevr/test_big.answers.jsonl",
+  "base": "models/qwen35_4b",
+  "space_scored": "records/calibration/brier/superclevr_qwen_SPACE/full.scored.jsonl",
+  "source_matrix_config": "configs/calibration/brier_512.json",
+  "checkpoint": {
+   "step": 1024,
+   "path": "runs/superclevr/qwen/grpo/checkpoints/step_0001024",
+   "seconds": 103158.991850717,
+   "examples": 8192,
+   "marks": [
+    "data_8192",
+    "pilot_final"
+   ]
+  },
+  "public_grammar": "data/superclevr/public_grammar/manifest.json"
+ },
+ "calls_sha256": "7c2ec185f195c226e8b026144bc82e7d30ead4669ae5936c57f9f7f8a600d95e",
+ "predictions": {
+  "path": "records/controls/vote/superclevr_qwen_GRPO_n512/predictions.jsonl",
+  "sha256": "0caeb01acd20297db204783ef0d06e014084cdc0d882e1fb2b01c11bf0c773b2"
+ },
+ "scored": {
+  "path": "records/controls/vote/superclevr_qwen_GRPO_n512/scored.jsonl",
+  "sha256": "4bab126dc7fc6535095e40320109501b41c3c8e65b70d88f8f24b546e1cde29d"
+ },
+ "legal_draw_fraction": 0.962890625,
+ "all_draws_illegal": 0,
+ "readouts": {
+  "vote8": {
+   "n": 512,
+   "accuracy": 0.591796875,
+   "reference_accuracy": 0.673828125,
+   "accuracy_ci": {
+    "mean": 0.591796875,
+    "low": 0.5483234714003945,
+    "high": 0.6326923076923077,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 420
+   },
+   "delta_vs_space_soft": {
+    "mean": -0.08203125,
+    "low": -0.12359550561797752,
+    "high": -0.040776699029126215,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 420
+   }
+  },
+  "legal_vote8": {
+   "n": 512,
+   "accuracy": 0.59375,
+   "reference_accuracy": 0.673828125,
+   "accuracy_ci": {
+    "mean": 0.59375,
+    "low": 0.5502958579881657,
+    "high": 0.634469696969697,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 420
+   },
+   "delta_vs_space_soft": {
+    "mean": -0.080078125,
+    "low": -0.12195121951219512,
+    "high": -0.038910505836575876,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 420
+   }
+  }
+ },
+ "legal_minus_unfiltered": {
+  "mean": 0.001953125,
+  "low": 0.0,
+  "high": 0.006012024048096192,
+  "excludes_zero": false,
+  "n": 512,
+  "n_groups": 420
+ },
+ "status": "complete"
+}

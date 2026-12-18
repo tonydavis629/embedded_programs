@@ -1,0 +1,15 @@
+{
+ "run_dir": "runs/superclevr/gemma/space",
+ "data_presentations": 1024,
+ "output_dir": "runs/superclevr/gemma/eval/curve/space_1024",
+ "device": "cuda:1",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "base_identity": {
+  "path": "data/shared/base_identity/gemma.json",
+  "sha256": "ebd5c4db03e7fe87c41d0a45f6ff329a99bdf4e49459ea075c7402306073cf5f"
+ },
+ "test_splits": [
+  "test_big"
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "status": "complete",
+ "config": {
+  "item": "R1_R2_INDEPENDENCE",
+  "device": "cpu",
+  "cpu_threads": 4,
+  "n_boot": 10000,
+  "bootstrap_seed": 0,
+  "output_dir": "records/controls/r1_r2_independence",
+  "result_log": "runs/controls/results.md",
+  "sources": [
+   {
+    "path": "data/20260923_223507_control_r1_qwen_mlp/summary.json",
+    "sha256": "cff08892c6949de3d9c780e664133ac2fa4dac0970bcbaeb49781ad4878acdd7"
+   },
+   {
+    "path": "records/cub/qwen/controls/shuffled_table/summary.json",
+    "sha256": "1103c1e73406cc6631d57f947061fb7dd530de746bb4a8b81d51145bd803addb"
+   }
+  ],
+  "config_path": "configs/controls/r1_r2_independence.json"
+ },
+ "evidence": [
+  {
+   "source": {
+    "path": "data/20260923_223507_control_r1_qwen_mlp/summary.json",
+    "sha256": "cff08892c6949de3d9c780e664133ac2fa4dac0970bcbaeb49781ad4878acdd7"
+   },
+   "config": "configs/cub/qwen/controls/mlp_head.json",
+   "output_dir": "data/20260923_223507_control_r1_qwen_mlp",
+   "kind": "direct",
+   "variant": "mlp",
+   "parameters": 16390857,
+   "checkpoint": {
+    "path": "data/20260923_223507_control_r1_qwen_mlp/checkpoints/epoch_040.pt",
+    "sha256": "9b7c51b32d7cddd485c5542546c353695683fbea042fb59d0f4240bcdcfed6c3",
+    "epoch": 40,
+    "presentations": 215800
+   },
+   "scored": {
+    "path": "data/20260923_223507_control_r1_qwen_mlp/final/test.scored.jsonl",
+    "sha256": "2419cff871ef7f12063efc0df1c60b173ec9ddf5662868f45308059e819f292c"
+   },
+   "head_output_shapes": {
+    "classifier.0.weight": [
+     512,
+     14336
+    ],
+    "classifier.0.bias": [
+     512
+    ],
+    "classifier.2.weight": [
+     200,
+     512
+    ],
+    "classifier.2.bias": [
+     200
+    ]
+   },
+   "correct": 4847,
+   "n": 5794,
+   "comparison": {
+    "n": 5794,
+    "accuracy": 0.8365550569554712,
+    "reference_accuracy": 0.8598550224370038,
+    "accuracy_ci": {
+     "mean": 0.8365550569554712,
+     "low": 0.8270624784259579,
+     "high": 0.8458750431480843,
+     "excludes_zero": true,
+     "n": 5794,
+     "n_groups": 5794
+    },
+    "delta_vs_space_soft": {
+     "mean": -0.02329996548153262,
+     "low": -0.031066620642043494,
+     "high": -0.015533310321021747,
+     "excludes_zero": true,
+     "n": 5794,
+     "n_groups": 5794
+    }
+   }
+  },
+  {
+   "source": {
+    "path": "records/cub/qwen/controls/shuffled_table/summary.json",
+    "sha256": "1103c1e73406cc6631d57f947061fb7dd530de746bb4a8b81d51145bd803addb"
+   },
+   "config": "configs/cub/qwen/controls/shuffled_table.json",
+   "output_dir": "records/cub/qwen/controls/shuffled_table",
+   "kind": "table",
+   "variant": "row_shuffle",
+   "parameters": 9163173,
+   "checkpoint": {
+    "path": "records/cub/qwen/controls/shuffled_table/checkpoints/epoch_040.pt",
+    "sha256": "6cbf95f674c8ffab306706cf81d873615fe7c54663e10df946a8bd8f5028b599",
+    "epoch": 40,
+    "presentations": 215800
+   },
+   "scored": {
+    "path": "records/cub/qwen/controls/shuffled_table/final/test.scored.jsonl",
+    "sha256": "255abea9c070fb8f1c99737f3f27ff7611f7aee81901f8a1dfb0b77433753195"
+   },
+   "head_output_shapes": {
+    "out": [
+     28,
+     512,
+     15
+    ],
+    "out_bias": [
+     28,
+     15
+    ]
+   },
+   "correct": 4847,
+   "n": 5794,
+   "comparison": {
+    "n": 5794,
+    "accuracy": 0.8365550569554712,
+    "reference_accuracy": 0.8598550224370038,
+    "accuracy_ci": {
+     "mean": 0.8365550569554712,
+     "low": 0.8270624784259579,
+     "high": 0.845702450811184,
+     "excludes_zero": true,
+     "n": 5794,
+     "n_groups": 5794
+    },
+    "delta_vs_space_soft": {
+     "mean": -0.02329996548153262,
+     "low": -0.031066620642043494,
+     "high": -0.015360717984121504,
+     "excludes_zero": true,
+     "n": 5794,
+     "n_groups": 5794
+    }
+   }
+  }
+ ],
+ "distinct": {
+  "config": true,
+  "output_dir": true,
+  "kind": true,
+  "variant": true,
+  "parameters": true,
+  "checkpoint": true,
+  "scored": true
+ },
+ "comparison": {
+  "different_predictions": 803,
+  "different_correctness": 554,
+  "R1_only_correct": 277,
+  "R2_only_correct": 277
+ },
+ "conclusion": "Coincident aggregate accuracy, not shared output or an equivalent config."
+}

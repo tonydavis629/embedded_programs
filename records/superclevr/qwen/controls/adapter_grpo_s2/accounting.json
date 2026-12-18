@@ -1,0 +1,74 @@
+{
+ "step": 1024,
+ "active_operation": null,
+ "evaluation_seconds": 15.6489191763103,
+ "checkpoint_seconds": 3.1284220796078444,
+ "checkpoints": [
+  {
+   "step": 0,
+   "path": "runs/superclevr/qwen/controls/adapter_grpo_s2/checkpoints/step_0000000",
+   "seconds": 22.521157125011086,
+   "examples": 0,
+   "marks": [
+    "initial"
+   ]
+  },
+  {
+   "step": 64,
+   "path": "runs/superclevr/qwen/controls/adapter_grpo_s2/checkpoints/step_0000064",
+   "seconds": 47.80159781128168,
+   "examples": 512,
+   "marks": [
+    "data_512"
+   ]
+  },
+  {
+   "step": 128,
+   "path": "runs/superclevr/qwen/controls/adapter_grpo_s2/checkpoints/step_0000128",
+   "seconds": 69.83981269598007,
+   "examples": 1024,
+   "marks": [
+    "data_1024"
+   ]
+  },
+  {
+   "step": 256,
+   "path": "runs/superclevr/qwen/controls/adapter_grpo_s2/checkpoints/step_0000256",
+   "seconds": 113.3443612754345,
+   "examples": 2048,
+   "marks": [
+    "data_2048"
+   ]
+  },
+  {
+   "step": 512,
+   "path": "runs/superclevr/qwen/controls/adapter_grpo_s2/checkpoints/step_0000512",
+   "seconds": 198.650942819193,
+   "examples": 4096,
+   "marks": [
+    "data_4096"
+   ]
+  },
+  {
+   "step": 1024,
+   "path": "runs/superclevr/qwen/controls/adapter_grpo_s2/checkpoints/step_0001024",
+   "seconds": 368.23161257244647,
+   "examples": 8192,
+   "marks": [
+    "data_8192",
+    "pilot_final"
+   ]
+  }
+ ],
+ "selection": [
+  {
+   "mark": "pilot_final",
+   "path": "runs/superclevr/qwen/controls/adapter_grpo_s2/checkpoints/step_0001024",
+   "step": 1024,
+   "seconds": 368.23161257244647,
+   "validation_acc": 0.671875
+  }
+ ],
+ "max_step_seconds": 2.222395222634077,
+ "operation_started_at": null
+}

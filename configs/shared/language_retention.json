@@ -1,0 +1,13 @@
+{
+ "dataset": "WikiText-103 raw v1",
+ "arrow_root": "data/hf/datasets/wikitext/wikitext-103-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3",
+ "selection": "first nonempty paragraphs with at least 200 stripped characters, in source order",
+ "min_characters": 200,
+ "validation_paragraphs": 128,
+ "test_paragraphs": 128,
+ "train_paragraphs": 4096,
+ "max_length": 512,
+ "sequence_format": "Native special tokens plus explicit BOS when bos_token_id is defined but absent; fresh paragraph context; right padding excluded",
+ "threshold_split": "validation",
+ "final_split": "test"
+}

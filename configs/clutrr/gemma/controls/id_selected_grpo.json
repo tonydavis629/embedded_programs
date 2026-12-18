@@ -1,0 +1,229 @@
+{
+ "item": "R4 gemma_GRPO",
+ "device": "cuda:3",
+ "cpu_threads": 4,
+ "n_boot": 10000,
+ "bootstrap_seed": 0,
+ "eval_batch": 16,
+ "max_presentations": 32768,
+ "validation_limit": 128,
+ "training_summary": "runs/clutrr/gemma/grpo/summary.json",
+ "candidates": [
+  {
+   "checkpoint": {
+    "step": 0,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0000000",
+    "seconds": 6.75207759719342,
+    "examples": 0,
+    "marks": [
+     "initial"
+    ]
+   },
+   "weights_sha256": "2f031ba68a3543cacdc0a5de48ffa21ba41f479060c82026dba4301deb453a01"
+  },
+  {
+   "checkpoint": {
+    "step": 64,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0000064",
+    "seconds": 547.1921228691936,
+    "examples": 512,
+    "marks": [
+     "data_512"
+    ]
+   },
+   "weights_sha256": "fe9064aa6658f13558ecd2e158b3c4c38b1be50f81902f79e9c3d8ba156b99ff",
+   "development_scored": {
+    "path": "runs/clutrr/gemma/eval/curve/grpo_512/step_0000064/validation.scored.jsonl",
+    "sha256": "c3765cbd8e26603003874a309d86f0dcab4581ae4c2c2ba29d95f6c2453d62fc"
+   },
+   "test_scored": {
+    "path": "runs/clutrr/gemma/eval/curve/grpo_512/step_0000064/test.scored.jsonl",
+    "sha256": "040148edd4d67e5cef5fc44b4a0eb46ddf30d664d59cc2b80734f55c6ef86e07"
+   }
+  },
+  {
+   "checkpoint": {
+    "step": 75,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0000075",
+    "seconds": 635.7243923405185,
+    "examples": 600,
+    "marks": [
+     "clock_625.016s"
+    ]
+   },
+   "weights_sha256": "bf28036fd0ff2fe93869b567e6eca4a9de33aa32d9af9e09fa21025f9559da34",
+   "development_scored": {
+    "path": "runs/clutrr/gemma/eval/grpo_clock/step_0000075/validation.scored.jsonl",
+    "sha256": "d0498df4cee635be10ab7e6e21a7153cf1ee30ea405c5565deb978c622f822de"
+   },
+   "test_scored": {
+    "path": "runs/clutrr/gemma/eval/grpo_clock/step_0000075/test.scored.jsonl",
+    "sha256": "71b21055a71483a018c656382b8fced1c1cb57473e882af355d10fae72e6659d"
+   }
+  },
+  {
+   "checkpoint": {
+    "step": 128,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0000128",
+    "seconds": 1040.4058510465547,
+    "examples": 1024,
+    "marks": [
+     "data_1024"
+    ]
+   },
+   "weights_sha256": "8775f564aefce539bc0dde6feddee0b8a135e1b0f122de6bdcb979e2c52e398c",
+   "development_scored": {
+    "path": "runs/clutrr/gemma/eval/curve/grpo_1024/step_0000128/validation.scored.jsonl",
+    "sha256": "a23d329c0eee0225f596e735c792cf30adcc3d02c64bc875e597f7d9f85a270b"
+   },
+   "test_scored": {
+    "path": "runs/clutrr/gemma/eval/curve/grpo_1024/step_0000128/test.scored.jsonl",
+    "sha256": "5fff05f3a490ceba9fa1bb9933ab1b7ad48520015bc4b16d3784ec3fc3a0bcdf"
+   }
+  },
+  {
+   "checkpoint": {
+    "step": 256,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0000256",
+    "seconds": 2035.389758175239,
+    "examples": 2048,
+    "marks": [
+     "data_2048"
+    ]
+   },
+   "weights_sha256": "e64eaf5ee2e1f890e6dd31e7a194faf3e259ff35a89d73a8042b9f22ebf70efe",
+   "development_scored": {
+    "path": "runs/clutrr/gemma/eval/curve/grpo_2048/step_0000256/validation.scored.jsonl",
+    "sha256": "53cd6995dbc1fb771e9c5e1e4f1452ef06e635c8029c1320d9d900068cd4d1d0"
+   },
+   "test_scored": {
+    "path": "runs/clutrr/gemma/eval/curve/grpo_2048/step_0000256/test.scored.jsonl",
+    "sha256": "7e7ff554d8e2781a8c3eb4670b99bad87b664eb2b2253dcf6eaf2a40e7b67a1c"
+   }
+  },
+  {
+   "checkpoint": {
+    "step": 512,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0000512",
+    "seconds": 3990.00001309067,
+    "examples": 4096,
+    "marks": [
+     "data_4096"
+    ]
+   },
+   "weights_sha256": "8410e44a6884881448ce3852697381477e8124bffbb282227e79c2f235c96d3d",
+   "development_scored": {
+    "path": "runs/clutrr/gemma/eval/curve/grpo_4096/step_0000512/validation.scored.jsonl",
+    "sha256": "c32c9e0d653c465aa48c90c86c653d59217690d6f4420b0527f06f620100bece"
+   },
+   "test_scored": {
+    "path": "runs/clutrr/gemma/eval/curve/grpo_4096/step_0000512/test.scored.jsonl",
+    "sha256": "9804f2c05979b05bdabefc74e31ed055bf1a92a3f17a6aa479410345d84eb0f4"
+   }
+  },
+  {
+   "checkpoint": {
+    "step": 1024,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0001024",
+    "seconds": 7962.0774587560445,
+    "examples": 8192,
+    "marks": [
+     "data_8192"
+    ]
+   },
+   "weights_sha256": "0604126979af86171ec0b3c62b8e8f1487ac76d09ee3ac5204f2e3553321536f",
+   "development_scored": {
+    "path": "runs/clutrr/gemma/eval/curve/grpo_8192/step_0001024/validation.scored.jsonl",
+    "sha256": "9ef00b8ab7bb7c13b9f0711446abc36765c4ba5b082314db0be6878137306f54"
+   },
+   "test_scored": {
+    "path": "runs/clutrr/gemma/eval/curve/grpo_8192/step_0001024/test.scored.jsonl",
+    "sha256": "f1f8686c13a2e484226eb62111b2a2267726fcdf1675cb232fdaee4e79c0dee2"
+   }
+  },
+  {
+   "checkpoint": {
+    "step": 1390,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0001390",
+    "seconds": 10779.709819009528,
+    "examples": 11120,
+    "marks": [
+     "compute_25"
+    ]
+   },
+   "weights_sha256": "f1fc84ffc6bb2db730dcd22343d0031d7616e25a9b66875ca896780eeca78b06",
+   "development_scored": {
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0001390/validation.scored.jsonl",
+    "sha256": "168df7307d8cc546d05fefb347ca3a42c3c6c6ccf5f27562126d7c574363ead5"
+   }
+  },
+  {
+   "checkpoint": {
+    "step": 2048,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0002048",
+    "seconds": 15810.926750349812,
+    "examples": 16384,
+    "marks": [
+     "data_16384"
+    ]
+   },
+   "weights_sha256": "58723735d8f4d1cc8f8e610fc24539735e9bcfe54c0ed9464fef0fe889bdca4f",
+   "development_scored": {
+    "path": "runs/clutrr/gemma/eval/curve/grpo_16384/step_0002048/validation.scored.jsonl",
+    "sha256": "917f595bca54a460835317e3f1ff64fb53805c548f30b20015e8437f18a032fc"
+   },
+   "test_scored": {
+    "path": "runs/clutrr/gemma/eval/curve/grpo_16384/step_0002048/test.scored.jsonl",
+    "sha256": "c699ac4b4cd5f9808dc893a3510905ae8a7afe66886386e53b6a33e1ae8a47d5"
+   }
+  },
+  {
+   "checkpoint": {
+    "step": 2811,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0002811",
+    "seconds": 21579.107749256305,
+    "examples": 22488,
+    "marks": [
+     "compute_50"
+    ]
+   },
+   "weights_sha256": "f334a6d8c731d1845da532928a19bed077eae6af4f31b67f4dfc8cd30867b9da",
+   "development_scored": {
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0002811/validation.scored.jsonl",
+    "sha256": "a967fca4df62b90d8d2ad72ff8713cf68d760ec1c593a485f46e1eec79545745"
+   }
+  },
+  {
+   "checkpoint": {
+    "step": 4096,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0004096",
+    "seconds": 31283.82639851421,
+    "examples": 32768,
+    "marks": [
+     "data_32768",
+     "pilot_final"
+    ]
+   },
+   "weights_sha256": "a232504c6c6b646cb342db77e05375939f2f1723ec6c9cf2c3c2fa6138a2e6f4",
+   "development_scored": {
+    "path": "runs/clutrr/gemma/eval/grpo/step_0004096/validation.scored.jsonl",
+    "sha256": "3ab151c904504046e1f2ee6950a580bbcb3ca3f1a7f8a67eaef2972d4b0cc63e"
+   },
+   "test_scored": {
+    "path": "runs/clutrr/gemma/eval/grpo/step_0004096/test.scored.jsonl",
+    "sha256": "1db1756f5962b9f8cdd69cc2001dd88765a9eda5d5b793250e48be5b8362c5f1"
+   }
+  }
+ ],
+ "fixed_final_test_scored": {
+  "path": "runs/clutrr/gemma/eval/grpo/step_0004096/test.scored.jsonl",
+  "sha256": "1db1756f5962b9f8cdd69cc2001dd88765a9eda5d5b793250e48be5b8362c5f1"
+ },
+ "fixed_space_test_scored": {
+  "path": "runs/clutrr/gemma/eval/space/step_0002048/test.scored.jsonl",
+  "sha256": "a902cbc4c15e5da383e4e704e08fc54af34647eee05e70b31496938a802d7348"
+ },
+ "output_dir": "records/clutrr/gemma/controls/id_selected_grpo",
+ "result_log": "runs/controls/results.md",
+ "inventory_source": "records/clutrr/controls/checkpoint_inventory/inventory.json"
+}

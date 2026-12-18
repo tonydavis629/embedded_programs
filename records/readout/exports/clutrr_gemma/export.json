@@ -1,0 +1,27 @@
+{
+ "checkpoint": "runs/clutrr/gemma/space/checkpoints/step_0002048",
+ "weights_sha256": "dc8c17185ffb8ab4d237cbf2c551ac0fa9009ada83df5eb3fd268c12799c54b3",
+ "replay": {
+  "n": 2096,
+  "changed_answers": 0,
+  "max_absolute_confidence_change": 0.0
+ },
+ "rows": 1048,
+ "archived_predictions": {
+  "path": "runs/clutrr/gemma/eval/space/step_0002048/test.predictions.jsonl",
+  "sha256": "95ff926b017a091358e71e10a0567931c1a63a521a4334bcb2d0378a570d4b4e"
+ },
+ "source": {
+  "name": "clutrr_gemma",
+  "task": "clutrr",
+  "backbone": "gemma",
+  "view": "data_32768",
+  "summary": "runs/clutrr/gemma/eval/space/summary.json",
+  "overrides": {
+   "record_drift": true
+  }
+ },
+ "config": "configs/readout/export.json",
+ "config_sha256": "9407d42f7e87de7ecb2423c2a5519d92612998e2701144a87a5ff8c2342a2589",
+ "seconds": 64.7116917502135
+}

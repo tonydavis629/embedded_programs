@@ -1,0 +1,19 @@
+{
+ "item": "R5 qwen",
+ "entry": {
+  "name": "qwen",
+  "base": "models/qwen35_4b",
+  "task": "base",
+  "family": "qwen",
+  "checkpoint": null
+ },
+ "device": "cuda:0",
+ "cpu_threads": 4,
+ "seed": 0,
+ "batch_size": 2,
+ "n_boot": 10000,
+ "bootstrap_seed": 0,
+ "data_config": "configs/shared/language_retention.json",
+ "output_dir": "records/shared/language_baseline_qwen",
+ "result_log": "runs/controls/results.md"
+}

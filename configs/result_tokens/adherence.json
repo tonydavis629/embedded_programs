@@ -1,0 +1,71 @@
+{
+ "device": "cuda:0",
+ "cpu_threads": 4,
+ "examples": 128,
+ "max_new_tokens": 24,
+ "pool": 1024,
+ "seed": 0,
+ "runs": [
+  "runs/clutrr/qwen/result_tokens/balanced",
+  "runs/clutrr/gemma/result_tokens/data32768",
+  "runs/cub/gemma/result_tokens/e4b_balanced",
+  "runs/cub/gemma/result_tokens/e2b_balanced",
+  "runs/superclevr/qwen/result_tokens/faithful",
+  "runs/gsm8k/qwen/result_tokens/numeric",
+  "runs/gsm8k/gemma/result_tokens/numeric",
+  "runs/sat/qwen/result_tokens/speaker",
+  "runs/sat/gemma/result_tokens/verdict"
+ ],
+ "sources": [
+  {
+   "artifact": "data/20260922_145453_clutrr_qwen_balanced/summary.json",
+   "run": "runs/clutrr/qwen/result_tokens/balanced",
+   "sha256": "08671ede661e5ac6990e0889fb0f3a79b6314ad8a76b20318c8d77e681d067eb"
+  },
+  {
+   "artifact": "data/20260922_150000_paper_speak_fidelity/summary.json",
+   "run": "runs/clutrr/gemma/result_tokens/data32768",
+   "sha256": "753820401854aa99b056d9e63121996b93fd913866d2da0c5b69ad5df947562d"
+  },
+  {
+   "artifact": "data/20260922_145453_cub_gemma_e4b_balanced/summary.json",
+   "run": "runs/cub/gemma/result_tokens/e4b_balanced",
+   "sha256": "652d7b0e7db525df4ddac0683a0f49e64e124061cfefc4e83f383c4e02550b5e"
+  },
+  {
+   "artifact": "data/20260922_145453_cub_gemma_e2b_balanced/summary.json",
+   "run": "runs/cub/gemma/result_tokens/e2b_balanced",
+   "sha256": "fac01a272735a67c12684e5f08be1091d5ad33f25d7bd1571ad0f51dd862a2dc"
+  },
+  {
+   "artifact": "data/20260922_153207_superclevr_qwen_faithful/summary.json",
+   "run": "runs/superclevr/qwen/result_tokens/faithful",
+   "sha256": "a59ad15499de1586da13ca48ba67248502ec9be592231952c9b0881b02ec0da1"
+  },
+  {
+   "artifact": "data/20260922_180124_gsm8k_qwen_numeric_adherence/summary.json",
+   "run": "runs/gsm8k/qwen/result_tokens/numeric",
+   "sha256": "b8bf45bf931cb6e32ddbe97ffb2928e582c1091caf17175a0e692a6c9213cd17"
+  },
+  {
+   "artifact": "data/20260922_180124_gsm8k_gemma_numeric_adherence/summary.json",
+   "run": "runs/gsm8k/gemma/result_tokens/numeric",
+   "sha256": "cbb4d2ebbffed5efc8538025a8cd27cd556d304f7a0827570ba1ab8a5f06be54"
+  },
+  {
+   "artifact": "data/20260922_175452_gsm_sat_adherence/summary.json",
+   "run": "runs/sat/qwen/result_tokens/speaker",
+   "sha256": "56572550a99e0dfe444785bfc7c997a3799574d56d86237f2e76331a9c92d071"
+  },
+  {
+   "artifact": "data/20260922_184500_sat_gemma_verdict_adherence/summary.json",
+   "run": "runs/sat/gemma/result_tokens/verdict",
+   "sha256": "26f2cfb87e6115c447e864dd73e96647f1284da4c9ec66889d8b5da1462ddb98"
+  }
+ ],
+ "artifact": "records/result_tokens/adherence/summary.json",
+ "report": "reports/20260922_190500_paper_speaker_adherence.md",
+ "output_tex": "runs/paper/speak_results.tex",
+ "output_table": "runs/paper/speak_table.tex",
+ "selection_note": "Nine dataset/backbone pairings, one selected speaker each. The five passing rows keep the sources of 20260922_172215_paper_speaker_adherence.json, whose initial Super-CLEVR row (20260915_134256_superclevr_qwen_frozen) is dropped. SATBench Qwen keeps its existing speaker; GSM8K Qwen, GSM8K Gemma and SATBench Gemma are the new result-replay fits."
+}

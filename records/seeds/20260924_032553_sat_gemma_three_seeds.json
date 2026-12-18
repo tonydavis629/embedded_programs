@@ -1,0 +1,158 @@
+{
+ "status": "complete",
+ "config": "configs/seeds/aggregation.json",
+ "cell_config": {
+  "task": "sat",
+  "backbone": "gemma",
+  "presentations": 3200,
+  "source_training_config": "configs/sat/gemma/train/space.json",
+  "source_training_sha256": "d15b303b9cac417f4764b0a7de7394bfb64e22565af1a882ce4f9f8dc44668fe",
+  "source_evaluation_config": "configs/sat/gemma/eval/space.json",
+  "source_evaluation_sha256": "582172c1a684e02fac9df443b7fa8b4ab9e18dff99dc3abc4011e4f30b0ada25",
+  "seeds": [
+   {
+    "seed": 20260601,
+    "evaluation_summary": "runs/sat/gemma/eval/space/summary.json",
+    "original": true
+   },
+   {
+    "seed": 20260602,
+    "training_config": "configs/sat/gemma/train/space_s1.json",
+    "training_config_sha256": "239232bbc28cfce3539a496ca63edc73d22093268a31aa42ed65c56e05d03a23",
+    "training_dir": "runs/sat/gemma/space_s1",
+    "evaluation_config": "configs/sat/gemma/eval/space_s1.json",
+    "evaluation_summary": "runs/sat/gemma/eval/space_s1/summary.json",
+    "config_changes": {
+     "seed": {
+      "original": 20260601,
+      "new": 20260602
+     },
+     "output_dir": {
+      "original": "runs/sat/gemma/space",
+      "new": "runs/sat/gemma/space_s1"
+     }
+    }
+   },
+   {
+    "seed": 20260603,
+    "training_config": "configs/sat/gemma/train/space_s2.json",
+    "training_config_sha256": "e551add4e46e3c19afc702acb5ba212eaf996b75f83c3440d61faf6721f06838",
+    "training_dir": "runs/sat/gemma/space_s2",
+    "evaluation_config": "configs/sat/gemma/eval/space_s2.json",
+    "evaluation_summary": "runs/sat/gemma/eval/space_s2/summary.json",
+    "config_changes": {
+     "seed": {
+      "original": 20260601,
+      "new": 20260603
+     },
+     "output_dir": {
+      "original": "runs/sat/gemma/space",
+      "new": "runs/sat/gemma/space_s2"
+     }
+    }
+   }
+  ],
+  "published_reference": {
+   "path": "records/seeds/20260923_234600_one_pass_results.tex",
+   "sha256": "c7c99a988fe61cfd39f0bcf6e924678e634ed1079c0c2663782e098173dc3235",
+   "source_path": "runs/paper/one_pass_results.tex",
+   "macros": {
+    "ID": {
+     "soft": "onePassSatGemmaSoftIDAcc",
+     "commit": "onePassSatGemmaCommitIDAcc"
+    },
+    "Test": {
+     "soft": "onePassSatGemmaSoftAcc",
+     "commit": "onePassSatGemmaCommitAcc"
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "task": "sat",
+   "backbone": "gemma",
+   "presentations": 3200,
+   "subset": "ID",
+   "readout": "soft",
+   "n": 128,
+   "n_seeds": 3,
+   "seeds": [
+    20260601,
+    20260602,
+    20260603
+   ],
+   "values": [
+    0.421875,
+    0.421875,
+    0.421875
+   ],
+   "mean": 0.421875,
+   "std": 0.0
+  },
+  {
+   "task": "sat",
+   "backbone": "gemma",
+   "presentations": 3200,
+   "subset": "ID",
+   "readout": "commit",
+   "n": 128,
+   "n_seeds": 3,
+   "seeds": [
+    20260601,
+    20260602,
+    20260603
+   ],
+   "values": [
+    0.421875,
+    0.421875,
+    0.4140625
+   ],
+   "mean": 0.4192708333333333,
+   "std": 0.004510548978043951
+  },
+  {
+   "task": "sat",
+   "backbone": "gemma",
+   "presentations": 3200,
+   "subset": "Test",
+   "readout": "soft",
+   "n": 2100,
+   "n_seeds": 3,
+   "seeds": [
+    20260601,
+    20260602,
+    20260603
+   ],
+   "values": [
+    0.4980952380952381,
+    0.4980952380952381,
+    0.4980952380952381
+   ],
+   "mean": 0.4980952380952381,
+   "std": 0.0
+  },
+  {
+   "task": "sat",
+   "backbone": "gemma",
+   "presentations": 3200,
+   "subset": "Test",
+   "readout": "commit",
+   "n": 2100,
+   "n_seeds": 3,
+   "seeds": [
+    20260601,
+    20260602,
+    20260603
+   ],
+   "values": [
+    0.4980952380952381,
+    0.4980952380952381,
+    0.49857142857142855
+   ],
+   "mean": 0.4982539682539682,
+   "std": 0.0002749286996141001
+  }
+ ],
+ "verified_at_utc": "2026-09-24T03:25:53.354820+00:00"
+}

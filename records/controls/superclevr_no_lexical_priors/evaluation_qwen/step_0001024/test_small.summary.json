@@ -1,0 +1,101 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 3000,
+   "acc": 0.17666666666666667,
+   "ece": 0.2636666666666667,
+   "binary_log_loss": Infinity,
+   "brier": 0.26366666666666666,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 300,
+     "acc": 0.42333333333333334,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.25,
+     "n": 750,
+     "acc": 0.4146666666666667,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.5,
+     "n": 1500,
+     "acc": 0.35333333333333333,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 2250,
+     "acc": 0.23555555555555555,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 3000,
+     "acc": 0.17666666666666667,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.44033333333333335
+  },
+  "soft": {
+   "n": 3000,
+   "acc": 0.17266666666666666,
+   "ece": 0.09083101161321004,
+   "binary_log_loss": 0.35384892748863794,
+   "brier": 0.12131650740680841,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 300,
+     "acc": 0.49,
+     "min_conf": 0.6905388832092285
+    },
+    {
+     "coverage": 0.25,
+     "n": 750,
+     "acc": 0.4693333333333333,
+     "min_conf": 0.5873305797576904
+    },
+    {
+     "coverage": 0.5,
+     "n": 1500,
+     "acc": 0.3453333333333333,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 2250,
+     "acc": 0.23022222222222222,
+     "min_conf": 0.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 3000,
+     "acc": 0.17266666666666666,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.44033333333333335
+  }
+ },
+ "seconds": 1121.9339848663658,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (answer-only; no program supervision)",
+  "answer_supervised": true,
+  "program_supervised": false,
+  "direct_program_supervision": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "runs/superclevr/qwen/controls/no_lexical_prior_8192_eval/step_0001024/test_small.predictions.jsonl",
+  "sha256": "b6b90846b588da9e6e4d83ced44fde307a036262c8e204b1f4926887bc743d84"
+ },
+ "split": "test_small"
+}

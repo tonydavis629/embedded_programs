@@ -1,0 +1,45 @@
+\begin{tikzpicture}[x=1cm, y=1cm, font=\scriptsize\sffamily,
+  tiny/.style={font=\tiny\sffamily, inner sep=1pt},
+  box/.style={blk, font=\scriptsize\sffamily, align=center, inner sep=3pt, minimum height=8mm},
+  every node/.style={inner sep=2pt}]
+
+  \newcommand{\bars}[2]{%
+    \begin{scope}[shift={#1}]
+      \draw[cDatab, line width=0.4pt] (0,0.05) -- (0,-0.8);
+      \foreach [count=\i] \n/\v/\c in {#2} {%
+        \fill[\c] (0.02,{-0.26*\i+0.2}) rectangle ({0.02+1.2*\v},{-0.26*\i+0.02});
+        \node[tiny, anchor=east] at (-0.05,{-0.26*\i+0.11}) {\n};
+        \node[tiny, anchor=west] at ({0.06+1.2*\v},{-0.26*\i+0.11}) {\v};}
+    \end{scope}}
+
+  \node[anchor=north west, inner sep=0] (img) at (0,-1.2) {\includegraphics[width=36mm]{figures/scene_27322.png}};
+  \node[anchor=north west, text width=36mm, align=left] at (0,-4.0)
+    {\textbf{How many red things are left of the minivan?}\\ reference answer: 2};
+  \node[llm, font=\scriptsize\sffamily, text width=20mm] (backbone) at (5.1,-2.55) {VLM backbone};
+  \draw[arr] (3.65,-2.55) -- (backbone.west);
+
+  \node[font=\small\sffamily\bfseries, text=cExtb, anchor=west] at (9.75,0.3) {Tool call: the decoder commits to one reading};
+  \node[llm, box, text width=25mm] (argmax) at (10.9,-0.7) {tool call:\\ {\tiny\ttfamily count\_objects('red')}};
+  \node[ext, box, text width=21mm] (call) at (13.95,-0.7) {Python interpreter\\ runs the count program};
+  \node[box, fill=white, draw=cDatab, text width=11mm] (out1) at (16.2,-0.7) {answer 2\\ loss};
+  \draw[arr] (backbone.north) -- (5.1,-0.7) -- (argmax.west);
+  \draw[arr] (argmax) -- (call);
+  \draw[arr] (call) -- (out1);
+  \draw[dashed, cExtb, line width=1pt] (out1.south) -- (16.2,-1.75) -- node[lbl, text=cExtb, font=\scriptsize\sffamily\bfseries, above=1pt, pos=0.45] {gradient stops at tool call} (11.2,-1.75);
+  \draw[cExtb, line width=1.6pt] (10.73,-1.92) -- (11.07,-1.58) (10.73,-1.58) -- (11.07,-1.92);
+
+  \node[font=\small\sffamily\bfseries, text=cSolverb, anchor=west] at (9.75,-3.3) {SPACE: the program runs on the whole belief};
+  \node[head, font=\scriptsize\sffamily, text width=20mm] (adapter) at (5.1,-4.4) {input adapter};
+  \draw[arr] (backbone.south) -- (adapter.north);
+  \node[tiny, text=cHeadb, anchor=south west] at (6.9,-3.75) {belief $q$: $P$(object is red)};
+  \bars{(7.55,-3.95)}{bus/0.54/cHeadb!60, fighter/0.99/cHeadb, biplane/0.00/cHeadb!40}
+  \node[solver, box, text width=21mm] (filter) at (10.9,-4.4) {differentiable\\ count program};
+  \node[tiny, text=cSolverb, anchor=south west] at (12.6,-3.75) {answer belief};
+  \bars{(13,-3.95)}{1/0.46/cSolverb!60, 2/0.53/cSolverb, 3/0.00/cSolverb!40}
+  \node[box, fill=white, draw=cDatab, text width=11mm] (loss) at (16.2,-4.4) {answer 2\\ loss};
+  \draw[arr] (adapter.east) -- (6.75,-4.4);
+  \draw[arr] (9.45,-4.4) -- (filter.west);
+  \draw[arr] (filter.east) -- (12.75,-4.4);
+  \draw[arr] (14.35,-4.4) -- (loss.west);
+  \draw[arrd, cHeadb, line width=1pt] (loss.south) -- (16.2,-5.45) -- node[lbl, text=cHeadb, font=\scriptsize\sffamily\bfseries, above=1pt, pos=0.5] {exact gradient} (5.1,-5.45) -- (adapter.south);
+\end{tikzpicture}

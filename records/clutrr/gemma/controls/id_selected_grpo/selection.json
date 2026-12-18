@@ -1,0 +1,159 @@
+{
+ "rule": "Highest accuracy on the same 128 ID-development examples; earliest saved step breaks ties; 32768-presentation ceiling.",
+ "selected": {
+  "checkpoint": {
+   "step": 1024,
+   "path": "runs/clutrr/gemma/grpo/checkpoints/step_0001024",
+   "seconds": 7962.0774587560445,
+   "examples": 8192,
+   "marks": [
+    "data_8192"
+   ]
+  },
+  "weights_sha256": "0604126979af86171ec0b3c62b8e8f1487ac76d09ee3ac5204f2e3553321536f",
+  "development_scored": {
+   "path": "runs/clutrr/gemma/eval/curve/grpo_8192/step_0001024/validation.scored.jsonl",
+   "sha256": "9ef00b8ab7bb7c13b9f0711446abc36765c4ba5b082314db0be6878137306f54"
+  },
+  "test_scored": {
+   "path": "runs/clutrr/gemma/eval/curve/grpo_8192/step_0001024/test.scored.jsonl",
+   "sha256": "f1f8686c13a2e484226eb62111b2a2267726fcdf1675cb232fdaee4e79c0dee2"
+  },
+  "dev_accuracy": 0.9296875
+ },
+ "candidates": [
+  {
+   "checkpoint": {
+    "step": 0,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0000000",
+    "seconds": 6.75207759719342,
+    "examples": 0,
+    "marks": [
+     "initial"
+    ]
+   },
+   "dev_accuracy": 0.7734375
+  },
+  {
+   "checkpoint": {
+    "step": 64,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0000064",
+    "seconds": 547.1921228691936,
+    "examples": 512,
+    "marks": [
+     "data_512"
+    ]
+   },
+   "dev_accuracy": 0.828125
+  },
+  {
+   "checkpoint": {
+    "step": 75,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0000075",
+    "seconds": 635.7243923405185,
+    "examples": 600,
+    "marks": [
+     "clock_625.016s"
+    ]
+   },
+   "dev_accuracy": 0.859375
+  },
+  {
+   "checkpoint": {
+    "step": 128,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0000128",
+    "seconds": 1040.4058510465547,
+    "examples": 1024,
+    "marks": [
+     "data_1024"
+    ]
+   },
+   "dev_accuracy": 0.8671875
+  },
+  {
+   "checkpoint": {
+    "step": 256,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0000256",
+    "seconds": 2035.389758175239,
+    "examples": 2048,
+    "marks": [
+     "data_2048"
+    ]
+   },
+   "dev_accuracy": 0.8984375
+  },
+  {
+   "checkpoint": {
+    "step": 512,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0000512",
+    "seconds": 3990.00001309067,
+    "examples": 4096,
+    "marks": [
+     "data_4096"
+    ]
+   },
+   "dev_accuracy": 0.90625
+  },
+  {
+   "checkpoint": {
+    "step": 1024,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0001024",
+    "seconds": 7962.0774587560445,
+    "examples": 8192,
+    "marks": [
+     "data_8192"
+    ]
+   },
+   "dev_accuracy": 0.9296875
+  },
+  {
+   "checkpoint": {
+    "step": 1390,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0001390",
+    "seconds": 10779.709819009528,
+    "examples": 11120,
+    "marks": [
+     "compute_25"
+    ]
+   },
+   "dev_accuracy": 0.9140625
+  },
+  {
+   "checkpoint": {
+    "step": 2048,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0002048",
+    "seconds": 15810.926750349812,
+    "examples": 16384,
+    "marks": [
+     "data_16384"
+    ]
+   },
+   "dev_accuracy": 0.9296875
+  },
+  {
+   "checkpoint": {
+    "step": 2811,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0002811",
+    "seconds": 21579.107749256305,
+    "examples": 22488,
+    "marks": [
+     "compute_50"
+    ]
+   },
+   "dev_accuracy": 0.9140625
+  },
+  {
+   "checkpoint": {
+    "step": 4096,
+    "path": "runs/clutrr/gemma/grpo/checkpoints/step_0004096",
+    "seconds": 31283.82639851421,
+    "examples": 32768,
+    "marks": [
+     "data_32768",
+     "pilot_final"
+    ]
+   },
+   "dev_accuracy": 0.921875
+  }
+ ]
+}

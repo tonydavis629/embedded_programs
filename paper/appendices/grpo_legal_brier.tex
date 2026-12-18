@@ -1,0 +1,21 @@
+\FloatBarrier
+\subsection{Calibration of text GRPO with legal sampling}
+\label{app:grpo_legal_brier}
+The protocol above scores GRPO from eight sampled calls per question, with an invalid call counted as a failure outcome. Here the eight draws are also run under the CLUTRR legality rule of Appendix~\ref{app:constrained_decoding}, on all 1,048 test stories, with the unbiased eight-draw estimator (Table~\ref{tab:rb_grpo_brier}).
+With legal sampling, GRPO's OOD Brier score is lower than SPACE's on both backbones (GRPO minus SPACE: \rbBrierQwenLegalMinusSpace{} points on Qwen and \rbBrierGemmaLegalMinusSpace{} on Gemma); in distribution it is comparable on Qwen and still higher on Gemma. A lower Brier score than GRPO therefore holds only against unconstrained GRPO. SPACE reaches a comparable Brier score from one pass, while GRPO needs eight sampled calls and a legality checker.
+
+\begin{table}[ht]
+\centering\scriptsize
+\caption{CLUTRR Brier score of text GRPO from eight sampled calls, minus SPACE (the run plotted in Figure~\ref{fig:main_results}), in points (positive: GRPO is worse). ID: lengths 2 to 4 ($n=222$); OOD: lengths 5 to 10 ($n=826$). SPACE scores \rbBrierQwenUnconstrainedIDSpace{} / \rbBrierQwenUnconstrainedSpace{} (Qwen) and \rbBrierGemmaUnconstrainedIDSpace{} / \rbBrierGemmaUnconstrainedSpace{} (Gemma), ID / OOD.}
+\label{tab:rb_grpo_brier}
+\begin{tabular}{llcccc}
+\toprule
+Backbone & Sampling & GRPO Brier ID & GRPO Brier OOD & $\Delta$ ID & $\Delta$ OOD \\
+\midrule
+Qwen & unconstrained & \rbBrierQwenUnconstrainedIDGrpo & \rbBrierQwenUnconstrainedGrpo & \rbBrierQwenUnconstrainedIDMinusSpace{}\,\rbBrierQwenUnconstrainedIDMinusSpaceCi & \rbBrierQwenUnconstrainedMinusSpace{}\,\rbBrierQwenUnconstrainedMinusSpaceCi \\
+Qwen & legal & \rbBrierQwenLegalIDGrpo & \rbBrierQwenLegalGrpo & \rbBrierQwenLegalIDMinusSpace{}\,\rbBrierQwenLegalIDMinusSpaceCi & \rbBrierQwenLegalMinusSpace{}\,\rbBrierQwenLegalMinusSpaceCi \\
+Gemma & unconstrained & \rbBrierGemmaUnconstrainedIDGrpo & \rbBrierGemmaUnconstrainedGrpo & \rbBrierGemmaUnconstrainedIDMinusSpace{}\,\rbBrierGemmaUnconstrainedIDMinusSpaceCi & \rbBrierGemmaUnconstrainedMinusSpace{}\,\rbBrierGemmaUnconstrainedMinusSpaceCi \\
+Gemma & legal & \rbBrierGemmaLegalIDGrpo & \rbBrierGemmaLegalGrpo & \rbBrierGemmaLegalIDMinusSpace{}\,\rbBrierGemmaLegalIDMinusSpaceCi & \rbBrierGemmaLegalMinusSpace{}\,\rbBrierGemmaLegalMinusSpaceCi \\
+\bottomrule
+\end{tabular}
+\end{table}

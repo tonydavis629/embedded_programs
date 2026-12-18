@@ -1,0 +1,59 @@
+{
+ "timestamp": "20260925_154556",
+ "source_summary": {
+  "path": "records/superclevr/gemma/result_tokens/readback_test/summary.json",
+  "sha256": "5e23fc68b9add5866ec7e93dde8e3e05b24c415ee40247439ef950bf7926a7bf"
+ },
+ "evaluation": {
+  "task": "superclevr",
+  "backbone": "gemma",
+  "reader_artifact": {
+   "path": "runs/superclevr/gemma/space/checkpoints/step_0001024/trainable.pt",
+   "sha256": "43f8b891c1608ec9e1b4c356f59b6229abc38bcf2bf14b9483794960f5746c14"
+  },
+  "base_identity": {
+   "path": "data/shared/base_identity/gemma.json",
+   "sha256": "913a151e5487a1c4cb2ca01fbc35a4050fb5d5e43114df8471a21f2a24e1a7dd"
+  },
+  "base_content_sha256": "0ff049d84f71ac3fba4c17cadd0ab9b1602a2df7f859848b145b7afbbf9e1448",
+  "manifest": "data/superclevr/fresh_arguments/manifest.json",
+  "evaluation_split": "test_big",
+  "minimum_length": 0,
+  "published_accuracy": 0.6453887011105746,
+  "published_predictions": {
+   "path": "runs/superclevr/gemma/eval/space/step_0001024/test_big.scored.jsonl",
+   "sha256": "a2a6d1d58e8b22067ca9beedb4ec9444d43f0754f7f389359a071e0b422a89cd"
+  },
+  "sample_artifact": {
+   "path": "records/result_tokens/end_to_end/superclevr_gemma/test_sample.json",
+   "sha256": "3d2180102a09f773240c34c8a63f8473d4488340176b50f906a12549622e2c69"
+  },
+  "device": "cuda:0",
+  "cpu_threads": 4,
+  "selection": {
+   "run": "runs/superclevr/gemma/result_tokens/readback_r4",
+   "validation_adherence": 0.9959677419354839,
+   "validation_n": 512,
+   "validation_result_n": 496,
+   "validation_no_token_count": 16,
+   "metric_version": "emitted_result_v2",
+   "validation_artifact": "records/superclevr/gemma/result_tokens/readback_validation/summary.json",
+   "validation_sha256": "3d6f8c47d2da72800aae6c568837ba228e2fb3759931ba24e00a331a4480215e",
+   "speaker_sha256": "fdbdff71626eee993de8155d6b1423bb93369a8c3ce007feaa05d3b2dbccbbfd",
+   "frozen_at_utc": "2026-09-24T17:52:04.353381+00:00"
+  },
+  "examples": 2000,
+  "pool": 1000000,
+  "hash_sample": true,
+  "seed": "43f8b891c1608ec9e1b4c356f59b6229abc38bcf2bf14b9483794960f5746c14",
+  "bootstrap_seed": 1140373649,
+  "bootstrap_replicates": 2000,
+  "max_new_tokens": 32,
+  "output_dir": "records/superclevr/gemma/result_tokens/readback_test",
+  "config_path": "configs/superclevr/gemma/result_tokens/readback_test.json"
+ },
+ "expected_n": 10355,
+ "output_dir": "runs/superclevr/gemma/result_tokens/readback_test_full_pool",
+ "config_dir": "scripts/data/configs",
+ "reuse_policy": "50-row exact generated-text/program-result replay; all rows regenerated on any mismatch"
+}

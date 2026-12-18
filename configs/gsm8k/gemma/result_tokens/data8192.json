@@ -1,0 +1,30 @@
+{
+ "entry": {
+  "name": "gsm8k_gemma_data8192",
+  "task": "gsm8k",
+  "family": "gemma",
+  "base": "models/gemma4_e4b_it",
+  "checkpoint": "runs/gsm8k/gemma/space/checkpoints/step_0000512/trainable.pt",
+  "read_layer": 18,
+  "lora_rank": 16,
+  "lora_alpha": 32
+ },
+ "data_config": "configs/shared/language_retention.json",
+ "device": "cuda:0",
+ "cpu_threads": 4,
+ "seed": 0,
+ "task_train_examples": 2048,
+ "task_eval_examples": 128,
+ "task_batch": 2,
+ "language_batch": 4,
+ "bridge_steps": 128,
+ "bridge_lr": 0.001,
+ "speaker_lr": 0.0001,
+ "speaker_rank": 16,
+ "speaker_alpha": 32,
+ "threshold": 30.0,
+ "recovery_steps": 200,
+ "max_recovery_rounds": 2,
+ "log_every": 25,
+ "output_dir": "runs/gsm8k/gemma/result_tokens/data8192"
+}

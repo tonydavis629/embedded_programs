@@ -1,0 +1,42 @@
+{
+ "entry": {
+  "name": "sat_qwen_table1",
+  "task": "sat",
+  "family": "qwen",
+  "base": "models/qwen35_4b",
+  "checkpoint": "runs/sat/qwen/space/checkpoints/step_0000400/trainable.pt",
+  "reader_artifact": {
+   "path": "runs/sat/qwen/space/checkpoints/step_0000400/trainable.pt",
+   "sha256": "023fba2f40446a4ab315ab58731795ce0bd8409769f6c540806925017f262ae4"
+  },
+  "task_config": "configs/sat/qwen/train/space.json",
+  "read_layer": 16,
+  "lora_rank": 16,
+  "lora_alpha": 32
+ },
+ "data_config": "configs/shared/language_retention.json",
+ "device": "cuda:1",
+ "cpu_threads": 4,
+ "seed": 0,
+ "task_train_examples": 3200,
+ "task_eval_examples": 128,
+ "task_batch": 4,
+ "task_micro_batch": 1,
+ "language_batch": 1,
+ "bridge_steps": 1024,
+ "bridge_lr": 0.0005,
+ "speaker_lr": 5e-05,
+ "speaker_rank": 16,
+ "speaker_alpha": 32,
+ "threshold": 30.0,
+ "recovery_steps": 200,
+ "max_recovery_rounds": 8,
+ "minimum_recovery_rounds": 0,
+ "log_every": 50,
+ "output_dir": "runs/sat/qwen/result_tokens/readback_r1",
+ "balance_answers": true,
+ "result_replay_fraction": 1.0,
+ "result_replay_smoothing": 0.3,
+ "normalize_result": true,
+ "ambiguous_replay": true
+}

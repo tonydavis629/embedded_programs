@@ -1,0 +1,96 @@
+{
+ "key": "superclevr_qwen_SFT_n512",
+ "task": "superclevr",
+ "backbone": "qwen",
+ "method": "SFT",
+ "source": {
+  "key": "superclevr_qwen_SFT_n512",
+  "task": "superclevr",
+  "backbone": "qwen",
+  "method": "SFT",
+  "calls": "records/calibration/corp/superclevr_qwen_SFT/calls.jsonl",
+  "inputs": {
+   "path": "records/calibration/corp/superclevr_qwen_SFT/inputs.jsonl",
+   "sha256": "86f43eb76371cdb3a6ce1ca6fdf40e60adc35d727e6da6c97f471fb0975bdabc"
+  },
+  "answers": "data/shared/splits/superclevr/test_big.answers.jsonl",
+  "base": "models/qwen35_4b",
+  "space_scored": "records/calibration/brier/superclevr_qwen_SPACE/full.scored.jsonl",
+  "source_matrix_config": "configs/calibration/brier_512.json",
+  "checkpoint": {
+   "step": 1024,
+   "path": "runs/superclevr/qwen/sft/checkpoints/step_0001024",
+   "seconds": 8049.152964308858,
+   "examples": 8192,
+   "marks": [
+    "data_8192",
+    "pilot_final"
+   ]
+  },
+  "public_grammar": "data/superclevr/public_grammar/manifest.json"
+ },
+ "calls_sha256": "285ee77d559a1c4d629dcae83267c92c37d8b0415b59006dd4a6259098e16c83",
+ "predictions": {
+  "path": "records/controls/vote/superclevr_qwen_SFT_n512/predictions.jsonl",
+  "sha256": "d556b691a434239e2d0a2490374bd64c071c22d5ad685cb507f7607db5662d8f"
+ },
+ "scored": {
+  "path": "records/controls/vote/superclevr_qwen_SFT_n512/scored.jsonl",
+  "sha256": "06db635290bd67e860cd8c110488ed385b1d73133e4945e754e894cb8b5029e9"
+ },
+ "legal_draw_fraction": 0.988525390625,
+ "all_draws_illegal": 0,
+ "readouts": {
+  "vote8": {
+   "n": 512,
+   "accuracy": 0.642578125,
+   "reference_accuracy": 0.673828125,
+   "accuracy_ci": {
+    "mean": 0.642578125,
+    "low": 0.5996131528046421,
+    "high": 0.6850094876660342,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 420
+   },
+   "delta_vs_space_soft": {
+    "mean": -0.03125,
+    "low": -0.07677543186180422,
+    "high": 0.01532567049808429,
+    "excludes_zero": false,
+    "n": 512,
+    "n_groups": 420
+   }
+  },
+  "legal_vote8": {
+   "n": 512,
+   "accuracy": 0.64453125,
+   "reference_accuracy": 0.673828125,
+   "accuracy_ci": {
+    "mean": 0.64453125,
+    "low": 0.601980198019802,
+    "high": 0.6866267465069861,
+    "excludes_zero": true,
+    "n": 512,
+    "n_groups": 420
+   },
+   "delta_vs_space_soft": {
+    "mean": -0.029296875,
+    "low": -0.075,
+    "high": 0.01730769230769231,
+    "excludes_zero": false,
+    "n": 512,
+    "n_groups": 420
+   }
+  }
+ },
+ "legal_minus_unfiltered": {
+  "mean": 0.001953125,
+  "low": 0.0,
+  "high": 0.005964214711729622,
+  "excludes_zero": false,
+  "n": 512,
+  "n_groups": 420
+ },
+ "status": "complete"
+}

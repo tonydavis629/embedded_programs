@@ -1,0 +1,200 @@
+{
+ "job": {
+  "key": "superclevr_qwen_GRPO_curve1024",
+  "task": "superclevr",
+  "backbone": "qwen",
+  "method": "GRPO",
+  "source_summary": "runs/superclevr/qwen/eval/curve/grpo_1024/summary.json",
+  "source_summary_sha256": "e132f4568fee594c08b613d1012cc707dfab20a5a58de77cd95988b2718719d7",
+  "training_config": {
+   "task": "superclevr",
+   "method": "GRPO",
+   "phase": "final",
+   "backbone": "qwen",
+   "seed": 0,
+   "device": "cuda:0",
+   "supervision": {
+    "answers": true,
+    "program": "none",
+    "program_sources": [],
+    "inherited": []
+   },
+   "manifest": "data/superclevr/fresh_arguments/manifest.json",
+   "public_grammar": "data/superclevr/public_grammar/manifest.json",
+   "input_audit": "data/superclevr/frozen_inputs/input_audit.json",
+   "output_dir": "runs/superclevr/qwen/grpo",
+   "cap_seconds": 345600,
+   "learning_rate": 1e-05,
+   "lora_rank": 16,
+   "lora_alpha": 32,
+   "image_scale": 2,
+   "gradient_checkpointing": true,
+   "protocol_version": "superclevr_multimodal_text_public_grammar_v2",
+   "base_identity": {
+    "path": "data/shared/base_identity/qwen.json",
+    "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+   },
+   "max_steps": 1024,
+   "batch_size": 8,
+   "micro_batch": 1,
+   "eval_batch": 8,
+   "validation_limit": 128,
+   "data_marks": [
+    512,
+    1024,
+    2048,
+    4096,
+    8192
+   ],
+   "evaluate_final": false,
+   "upstream_seconds": 0,
+   "accounting_note": "This pilot records only its own load/train/evaluation work. Shared preprocessing has already run and is reported separately; each final standalone system must charge its full required construction cost.",
+   "standalone_upstream_seconds_for_final": 22378.300459533,
+   "max_new": 1024,
+   "gen_batch": 16,
+   "G": 8,
+   "temperature": 1.0,
+   "w_kl": 0.01,
+   "equal_data_target": 8192,
+   "time_schedule": false,
+   "checkpoint_selection": "Exact data_8192 checkpoint, independent of development/test accuracy.",
+   "native_tool": {
+    "mode": "call",
+    "max_new": 1024
+   },
+   "clock_marks": [
+    1789.8345322115347
+   ],
+   "native_rerun": {
+    "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count"
+   },
+   "stop_after_presentations": 8192,
+   "config_path": "configs/superclevr/qwen/train/grpo.json",
+   "resume": false
+  },
+  "checkpoint": {
+   "step": 128,
+   "path": "runs/superclevr/qwen/grpo/checkpoints/step_0000128",
+   "seconds": 13528.356004364789,
+   "examples": 1024,
+   "marks": [
+    "data_1024"
+   ]
+  },
+  "weights_sha256": "f059bdb7f5cd995427f9433d0d6d6eca3a3468b3adac9d4d7e3d052c8ed5baf3",
+  "inputs": {
+   "path": "records/calibration/brier/inputs/superclevr.jsonl",
+   "sha256": "1096fa5f5256482145957409faa9710b3fa7946c8bb5729dd5eabd08d6ffb3da"
+  },
+  "answers": "data/shared/splits/superclevr/test_big.answers.jsonl",
+  "split": "test_big",
+  "generation_batch": 16,
+  "output_dir": "records/calibration/brier/superclevr_qwen_GRPO_curve1024"
+ },
+ "status": "complete",
+ "samples_per_question": 8,
+ "seed": 2032307774,
+ "seconds": 762.3509894385934,
+ "prompt_sha256": "166484cd945adad907f2553e5cdadfd1a85eefb4b26f927e7670be3f5c0f8c62",
+ "attempted_batches": [
+  32
+ ],
+ "environment": {
+  "torch": "2.10.0+cu128",
+  "verified_base_identity": {
+   "status": "verified",
+   "root": "models/qwen35_4b",
+   "content_sha256": "7c242c273b01df106cf3dadb71e1c3529c06446e4b92c63dfe8f4b12cc2a20c8",
+   "manifest": {
+    "path": "data/shared/base_identity/qwen.json",
+    "sha256": "547ca9bf806462dee28e3046862290d22421d30addec091650af1e7aacf73a6e"
+   },
+   "observed_at": "2026-09-23T02:08:22.762981+00:00",
+   "checked_at": "2026-09-23T12:47:52.563715+00:00",
+   "verification": "snapshot SHA256 plus unchanged file set, resolved targets, sizes, inodes, mtime and ctime"
+  },
+  "generation_config": {
+   "max_length": null,
+   "max_new_tokens": null,
+   "min_length": null,
+   "min_new_tokens": null,
+   "early_stopping": null,
+   "max_time": null,
+   "stop_strings": null,
+   "do_sample": null,
+   "num_beams": null,
+   "use_cache": true,
+   "cache_implementation": null,
+   "cache_config": null,
+   "temperature": null,
+   "top_k": null,
+   "top_p": null,
+   "min_p": null,
+   "top_h": null,
+   "typical_p": null,
+   "epsilon_cutoff": null,
+   "eta_cutoff": null,
+   "repetition_penalty": null,
+   "encoder_repetition_penalty": null,
+   "length_penalty": null,
+   "no_repeat_ngram_size": null,
+   "bad_words_ids": null,
+   "renormalize_logits": null,
+   "forced_bos_token_id": null,
+   "forced_eos_token_id": null,
+   "remove_invalid_values": null,
+   "exponential_decay_length_penalty": null,
+   "suppress_tokens": null,
+   "begin_suppress_tokens": null,
+   "sequence_bias": null,
+   "token_healing": null,
+   "guidance_scale": null,
+   "watermarking_config": null,
+   "num_return_sequences": null,
+   "output_attentions": null,
+   "output_hidden_states": null,
+   "output_scores": null,
+   "output_logits": null,
+   "return_dict_in_generate": null,
+   "pad_token_id": null,
+   "bos_token_id": null,
+   "eos_token_id": 248044,
+   "encoder_no_repeat_ngram_size": null,
+   "decoder_start_token_id": null,
+   "is_assistant": null,
+   "num_assistant_tokens": null,
+   "num_assistant_tokens_schedule": null,
+   "assistant_confidence_threshold": null,
+   "prompt_lookup_num_tokens": null,
+   "max_matching_ngram_size": null,
+   "assistant_early_exit": null,
+   "assistant_lookbehind": null,
+   "target_lookbehind": null,
+   "compile_config": null,
+   "disable_compile": null,
+   "continuous_batching_config": null,
+   "low_memory": null,
+   "penalty_alpha": null,
+   "dola_layers": null,
+   "diversity_penalty": null,
+   "num_beam_groups": null,
+   "constraints": null,
+   "force_words_ids": null,
+   "prefill_chunk_size": null,
+   "_from_model_config": true,
+   "transformers_version": "5.6.2"
+  }
+ },
+ "calls": {
+  "path": "records/calibration/brier/superclevr_qwen_GRPO_curve1024/calls.jsonl",
+  "sha256": "a41cc096355d0e76bad4dc0a3c14d34b3ce2b208bcd4f5670154fcce868941c2"
+ },
+ "predictions": {
+  "path": "records/calibration/brier/superclevr_qwen_GRPO_curve1024/counts.predictions.jsonl",
+  "sha256": "ea68c7077b7f2643861b1b4758aa429600875f220af375c1fb83d9df605ba8ba"
+ },
+ "scored": {
+  "path": "records/calibration/brier/superclevr_qwen_GRPO_curve1024/counts.scored.jsonl",
+  "sha256": "c92d4174e6995004408a8bbfba61fa7576088c8dced9882c71c044b218dd4b30"
+ }
+}

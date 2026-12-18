@@ -1,0 +1,21 @@
+{
+ "config": {
+  "mode": "standalone",
+  "device": "cuda:0",
+  "cpu_threads": 4,
+  "matmul_allow_tf32": false,
+  "reader_config": "configs/cub/gemma/train/space.json",
+  "reader_artifact": {
+   "path": "runs/cub/gemma/space/checkpoints/epoch_040.pt",
+   "sha256": "14f89585afb8d1642f8c6b4a0fb0cd06e5e00e4cf0f69f4e26dc1cd29bcd7ca7"
+  },
+  "output_dir": "records/cub/gemma/result_tokens/reader_lora/precision_batch1",
+  "config_path": "configs/cub/gemma/result_tokens/reader_lora/precision_batch1.json"
+ },
+ "torch": "2.10.0+cu128",
+ "cuda": "12.8",
+ "inherited_matmul_allow_tf32": true,
+ "diagnostic_matmul_allow_tf32": false,
+ "cudnn_allow_tf32": true,
+ "float32_matmul_precision": "highest"
+}

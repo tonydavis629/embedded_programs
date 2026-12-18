@@ -1,0 +1,16 @@
+{
+ "run_dir": "runs/clutrr/gemma/grpo_plain_text",
+ "data_presentations": 0,
+ "output_dir": "runs/clutrr/gemma/eval/zero_shot_thinking",
+ "device": "cuda:0",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "native_tool": {
+  "mode": "think",
+  "max_new": 512,
+  "thinking_budget": 1024
+ },
+ "base_identity": null,
+ "eval_batch": 64,
+ "inference_gen_batch": 64
+}

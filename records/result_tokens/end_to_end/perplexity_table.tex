@@ -1,0 +1,33 @@
+% Generated WikiText-103 perplexities; brackets are 95% paragraph-bootstrap CIs.
+% Config: configs/result_tokens/perplexity_results.json SHA256 1c9b76c89363914c77c0bf80719a02cdd4991578c4851ad9264a8d88de75d178
+% Zero-shot qwen: records/shared/language_baseline_qwen/summary.json SHA256 cd2e48da943ae958ae87c438917edff278770547826980446e4be27504be2f42
+% Zero-shot gemma: records/shared/language_baseline_gemma/summary.json SHA256 b5a7039a276db20cf05b68979fb390704ba0937e4d56023ae76c8c7f7742aaeb
+% SPACE clutrr/qwen: records/clutrr/qwen/result_tokens/perplexity/summary.json SHA256 97185eeb339bbf776edf88573d45ae7dd465d46384c591d505c088650ca9168d; speaker SHA256 50cdecaff0d1fa876765497303033aa8af0e4dcce670330c018f5ea6f71711ab
+% SPACE clutrr/gemma: records/clutrr/gemma/result_tokens/perplexity/summary.json SHA256 5aabecd12d9c213629652ec0672b6d3cbc610e3ae2b23b32d2dcc42af20d87d5; speaker SHA256 94dd3ff9798ea2dd4636e16b8fe0352420eef88aac05f5af9569a13565543bed
+% SPACE cub/qwen: records/cub/qwen/result_tokens/perplexity/summary.json SHA256 88fd7589e10f70ae81c320cafee5cdd24bea5539769fb628ab37f3f6f2a5898a; speaker SHA256 bf0f29001c28f90d774402b4f399c638cbc87acec8eae2b7c83417b164d26f73
+% SPACE cub/gemma: records/cub/gemma/result_tokens/perplexity/summary.json SHA256 3dd096649ca2ed561666dd311b4aa6f195ab868f6300cd7e1563322fc016103b; speaker SHA256 91d42811816421f45b9bb71cb2dada244072b87ac1a7667744366e18ac890059
+% SPACE superclevr/qwen: records/superclevr/qwen/result_tokens/perplexity/summary.json SHA256 224a8ecefe5fafd66216d9b3667d8a6cd116cfa9c3d43a4e0f42f99ce471ffbf; speaker SHA256 70d98163d87ba2b74c67383b614cb4cc3a9d1d1f1a116226992b743f9b63d10a
+% SPACE superclevr/gemma: records/superclevr/gemma/result_tokens/perplexity/summary.json SHA256 f46b0de2642fe8bc3c5ee0188cc90fe8df3b346c66aecd78fabf0422081fdb38; speaker SHA256 fdbdff71626eee993de8155d6b1423bb93369a8c3ce007feaa05d3b2dbccbbfd
+% SPACE gsm8k/qwen: records/gsm8k/qwen/result_tokens/perplexity/summary.json SHA256 8eccef8f46e03e755d592112a5f27d8907a99f6dbfa2302c49728753591843ae; speaker SHA256 0aa398ff5fbf6ac0ece9380e8d0e81c2bf086c92180a178856003c0d451d8837
+% SPACE gsm8k/gemma: records/gsm8k/gemma/result_tokens/perplexity/summary.json SHA256 01c3a7dca9c829402309ed43ebee80e31d9a7292fe38d3f87f332fa606891a62; speaker SHA256 351deb8eb16a13d45bdabba2f6e3d08b92238b1c0a30be55b76d02e16fadfca9
+% SPACE sat/qwen: records/sat/qwen/result_tokens/perplexity/summary.json SHA256 ba0de6a38a5ccb679ce8227594d1dd5cc33c7bcc53a61e28224a2087d907d01d; speaker SHA256 59567efc0f0a5ac57069d46c2854cf890b9625c93e0af3f108a8e75b261d327b
+% SPACE sat/gemma: records/sat/gemma/result_tokens/perplexity/summary.json SHA256 0bd5248760a1b8f0f5bafc151567914f41fdecd4059f0438414782b68d056093; speaker SHA256 093cab71a694012221e1e9b0febb5c9dd626580681a5ad1554562a3d6b011f7b
+% First 128 source-order paragraphs >=200 stripped characters per split; fresh BOS context; at most 512 tokens.
+% Token-weighted PPL, 10,000 paragraph bootstrap replicates; no task result requested during ordinary text continuation.
+% Zero-shot rows repeat the same R5 base result per backbone; SPACE keeps the published reader and selected speaker LoRAs.
+\begin{tabular}{llrrrr}
+\toprule
+Dataset & Model & Zero-shot dev & SPACE dev & Zero-shot test & SPACE test \\
+\midrule
+CLUTRR & Qwen & 10.96 [10.13, 11.90] & 11.16 [10.32, 12.11] & 12.75 [11.53, 14.11] & 13.02 [11.78, 14.39] \\
+CLUTRR & Gemma-E4B & 83.55 [74.25, 94.50] & 11.06 [10.21, 12.06] & 102.12 [88.07, 119.21] & 13.02 [11.67, 14.57] \\
+CUB-200 & Qwen & 10.96 [10.13, 11.90] & 11.14 [10.28, 12.09] & 12.75 [11.53, 14.11] & 13.01 [11.78, 14.39] \\
+CUB-200 & Gemma-E4B & 83.55 [74.25, 94.50] & 11.55 [10.66, 12.60] & 102.12 [88.07, 119.21] & 13.73 [12.29, 15.36] \\
+Super-CLEVR & Qwen & 10.96 [10.13, 11.90] & 12.70 [11.69, 13.84] & 12.75 [11.53, 14.11] & 15.01 [13.56, 16.63] \\
+Super-CLEVR & Gemma-E4B & 83.55 [74.25, 94.50] & 13.14 [12.10, 14.34] & 102.12 [88.07, 119.21] & 15.92 [14.35, 17.72] \\
+GSM8K & Qwen & 10.96 [10.13, 11.90] & 12.53 [11.57, 13.62] & 12.75 [11.53, 14.11] & 15.06 [13.63, 16.62] \\
+GSM8K & Gemma-E4B & 83.55 [74.25, 94.50] & 11.81 [10.89, 12.87] & 102.12 [88.07, 119.21] & 13.86 [12.43, 15.51] \\
+SATBench & Qwen & 10.96 [10.13, 11.90] & 11.00 [10.17, 11.94] & 12.75 [11.53, 14.11] & 12.80 [11.58, 14.17] \\
+SATBench & Gemma-E4B & 83.55 [74.25, 94.50] & 11.33 [10.45, 12.35] & 102.12 [88.07, 119.21] & 13.36 [12.01, 14.93] \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,47 @@
+\subsection{Zero-shot native tool calls}
+\label{app:zero_shot_native}
+
+Table~\ref{tab:zero_shot_native} gives the backbones without fine-tuning when the compiled program is offered as the
+tool of Table~\ref{tab:tools} through each model's own chat template. The model writes exactly one call, with thinking
+off or after at most 1,024 thinking tokens, and the compiled result of that call is the answer. A missing, malformed or
+truncated call and a failed execution count as errors. Every row uses the full declared pool.
+
+\begin{table}[h]
+\centering\small
+\caption{Zero-shot native tool call. ID and OOD follow Table~\ref{tab:results}.}
+\label{tab:zero_shot_native}
+\begin{tabular}{lllrrr}
+\toprule
+Dataset & Backbone & Thinking & $n$ & Accuracy & Valid calls \\
+\midrule
+CLUTRR ID & Qwen & off & 222 & 0.320 & 0.52 \\
+CLUTRR OOD & Qwen & off & 826 & 0.288 & 0.51 \\
+CLUTRR ID & Qwen & on & 222 & 0.680 & 0.76 \\
+CLUTRR OOD & Qwen & on & 826 & 0.568 & 0.64 \\
+CLUTRR ID & Gemma & off & 222 & 0.730 & 0.85 \\
+CLUTRR OOD & Gemma & off & 826 & 0.492 & 0.66 \\
+CLUTRR ID & Gemma & on & 222 & 0.608 & 0.66 \\
+CLUTRR OOD & Gemma & on & 826 & 0.517 & 0.58 \\
+CUB-200 ID & Qwen & off & 599 & 0.264 & 0.89 \\
+CUB-200 Test & Qwen & off & 5794 & 0.227 & 0.89 \\
+CUB-200 ID & Gemma & off & 599 & 0.119 & 0.38 \\
+CUB-200 Test & Gemma & off & 5794 & 0.115 & 0.37 \\
+Super-CLEVR ID & Qwen & off & 16042 & 0.019 & 0.06 \\
+Super-CLEVR OOD & Qwen & off & 10355 & 0.028 & 0.10 \\
+Super-CLEVR ID & Gemma & off & 16042 & 0.009 & 0.04 \\
+Super-CLEVR OOD & Gemma & off & 10355 & 0.005 & 0.03 \\
+GSM8K ID & Qwen & off & 128 & 0.688 & 0.98 \\
+GSM8K Test & Qwen & off & 1319 & 0.697 & 0.98 \\
+GSM8K ID & Qwen & on & 128 & 0.883 & 0.99 \\
+GSM8K Test & Qwen & on & 1319 & 0.864 & 0.98 \\
+GSM8K ID & Gemma & off & 128 & 0.141 & 0.16 \\
+GSM8K Test & Gemma & off & 1319 & 0.120 & 0.14 \\
+GSM8K ID & Gemma & on & 128 & 0.805 & 0.88 \\
+GSM8K Test & Gemma & on & 1319 & 0.804 & 0.87 \\
+SATBench ID & Qwen & off & 128 & 0.734 & 0.84 \\
+SATBench Test & Qwen & off & 2100 & 0.787 & 0.84 \\
+SATBench ID & Gemma & off & 128 & 0.516 & 0.55 \\
+SATBench Test & Gemma & off & 2100 & 0.620 & 0.64 \\
+\bottomrule
+\end{tabular}
+\end{table}

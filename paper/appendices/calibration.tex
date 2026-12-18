@@ -1,0 +1,43 @@
+\subsection{Calibration analysis}
+\label{app:calibration}
+\input{calibration_analysis}
+\input{cub_calibration_appendix}
+For the trained CUB readers, the paired MCB comparisons against empirical eight-call
+confidence are not resolved on either backbone, although their multiclass Brier scores are lower than SFT's.
+Multiclass Brier mixes calibration with discrimination, so we also decompose each method's
+own top-label confidence with CORP \citep{dimitriadis_stable_2021}: top-label Brier is MCB minus
+DSC plus UNC, where MCB is the reduction from isotonic recalibration on the test pool. SPACE
+reports the probability of its answer; the text baselines report the geometric-mean probability
+of the generated call. Table~\ref{tab:corp} gives MCB for raw confidence, after failed calls are
+set to zero confidence, and after the evaluator's development-fitted map, which also zeroes failed
+calls. SPACE's raw confidence needs almost no recalibration: MCB moves from
+\calSuperCLEVRQwenSoftMcbRaw{} to \calSuperCLEVRQwenSoftMcbDev{} on Super-CLEVR Qwen and from
+\calCLUTRRGemmaSoftMcbRaw{} to \calCLUTRRGemmaSoftMcbDev{} on CLUTRR Gemma. The raw sequence
+confidence of the text baselines is near 1 even on failed calls (mean \calCLUTRRGemmaSFTFailConf{}
+on the \calCLUTRRGemmaSFTFailN{} failed CLUTRR Gemma SFT calls); after the failure gate and the
+development map they are as well or better calibrated, with SFT moving from
+\calSuperCLEVRQwenSFTMcbRaw{} to \calSuperCLEVRQwenSFTMcbDev{} on Super-CLEVR Qwen and from
+\calCLUTRRGemmaSFTMcbRaw{} to \calCLUTRRGemmaSFTMcbDev{} on CLUTRR Gemma.
+The comparison at equal accuracy therefore depends on the confidence readout. Across the
+\calCloseMatches{} pairs of Figure~\ref{fig:main_results} checkpoints within \calCloseGap{} accuracy,
+SPACE has lower, higher and unresolved MCB in
+\calMatchedRawLower/\calMatchedRawHigher/\calMatchedRawUnresolved{} pairs for raw confidence,
+\calMatchedGatedLower/\calMatchedGatedHigher/\calMatchedGatedUnresolved{} after the failure gate and
+\calMatchedDevLower/\calMatchedDevHigher/\calMatchedDevUnresolved{} after the development map.
+SATBench Soft confidence is near 1 on \calSatSoftNearOne{} of \calSatSoftN{} questions at accuracy
+\calSatSoftAcc{}, so we exclude it from comparative claims. Figure~\ref{fig:corp} shows reliability
+diagrams. Table~\ref{tab:brier_512} extends the comparisons that Table~\ref{tab:brier_intervals}
+leaves unresolved to 512 questions: SPACE is lower than GRPO on CLUTRR for both backbones, and
+SFT is lower on Super-CLEVR for both backbones.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/calibration/corp_reliability_clutrr_qwen.png}\\
+\includegraphics[width=\linewidth]{figures/calibration/corp_reliability_clutrr_gemma.png}\\
+\includegraphics[width=\linewidth]{figures/calibration/corp_reliability_superclevr_qwen.png}\\
+\includegraphics[width=\linewidth]{figures/calibration/corp_reliability_superclevr_gemma.png}
+\caption{CORP reliability diagrams of raw top-label confidence on CLUTRR (lengths 5--10) and large
+Super-CLEVR scenes. Grey bands are 95\% consistency bands under each method's calibrated null, not
+confidence bands; the histogram shows where forecasts occur.}
+\label{fig:corp}
+\end{figure}

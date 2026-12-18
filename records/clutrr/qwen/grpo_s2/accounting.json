@@ -1,0 +1,149 @@
+{
+ "step": 4096,
+ "active_operation": null,
+ "evaluation_seconds": 383.38017169199884,
+ "checkpoint_seconds": 5.6379167549312115,
+ "checkpoints": [
+  {
+   "step": 0,
+   "path": "runs/clutrr/qwen/grpo_s2/checkpoints/step_0000000",
+   "seconds": 97.50966584589332,
+   "examples": 0,
+   "marks": [
+    "initial"
+   ]
+  },
+  {
+   "step": 52,
+   "path": "runs/clutrr/qwen/grpo_s2/checkpoints/step_0000052",
+   "seconds": 556.366168496199,
+   "examples": 416,
+   "marks": [
+    "clock_556.122s"
+   ]
+  },
+  {
+   "step": 64,
+   "path": "runs/clutrr/qwen/grpo_s2/checkpoints/step_0000064",
+   "seconds": 650.3461417080835,
+   "examples": 512,
+   "marks": [
+    "data_512"
+   ]
+  },
+  {
+   "step": 128,
+   "path": "runs/clutrr/qwen/grpo_s2/checkpoints/step_0000128",
+   "seconds": 1164.635203759186,
+   "examples": 1024,
+   "marks": [
+    "data_1024"
+   ]
+  },
+  {
+   "step": 256,
+   "path": "runs/clutrr/qwen/grpo_s2/checkpoints/step_0000256",
+   "seconds": 2165.0352272028103,
+   "examples": 2048,
+   "marks": [
+    "data_2048"
+   ]
+  },
+  {
+   "step": 512,
+   "path": "runs/clutrr/qwen/grpo_s2/checkpoints/step_0000512",
+   "seconds": 4159.908659809269,
+   "examples": 4096,
+   "marks": [
+    "data_4096"
+   ]
+  },
+  {
+   "step": 1024,
+   "path": "runs/clutrr/qwen/grpo_s2/checkpoints/step_0001024",
+   "seconds": 8185.623851790093,
+   "examples": 8192,
+   "marks": [
+    "data_8192"
+   ]
+  },
+  {
+   "step": 1349,
+   "path": "runs/clutrr/qwen/grpo_s2/checkpoints/step_0001349",
+   "seconds": 10779.52669300232,
+   "examples": 10792,
+   "marks": [
+    "compute_25"
+   ]
+  },
+  {
+   "step": 2048,
+   "path": "runs/clutrr/qwen/grpo_s2/checkpoints/step_0002048",
+   "seconds": 16497.96544287633,
+   "examples": 16384,
+   "marks": [
+    "data_16384"
+   ]
+  },
+  {
+   "step": 2634,
+   "path": "runs/clutrr/qwen/grpo_s2/checkpoints/step_0002634",
+   "seconds": 21581.879502986558,
+   "examples": 21072,
+   "marks": [
+    "compute_50"
+   ]
+  },
+  {
+   "step": 3886,
+   "path": "runs/clutrr/qwen/grpo_s2/checkpoints/step_0003886",
+   "seconds": 32380.238395546563,
+   "examples": 31088,
+   "marks": [
+    "compute_75"
+   ]
+  },
+  {
+   "step": 4096,
+   "path": "runs/clutrr/qwen/grpo_s2/checkpoints/step_0004096",
+   "seconds": 34256.857395085506,
+   "examples": 32768,
+   "marks": [
+    "data_32768",
+    "pilot_final"
+   ]
+  }
+ ],
+ "selection": [
+  {
+   "mark": "compute_25",
+   "path": "runs/clutrr/qwen/grpo_s2/checkpoints/step_0001349",
+   "step": 1349,
+   "seconds": 10779.52669300232,
+   "validation_acc": 0.921875
+  },
+  {
+   "mark": "compute_50",
+   "path": "runs/clutrr/qwen/grpo_s2/checkpoints/step_0002634",
+   "step": 2634,
+   "seconds": 21581.879502986558,
+   "validation_acc": 0.9453125
+  },
+  {
+   "mark": "compute_75",
+   "path": "runs/clutrr/qwen/grpo_s2/checkpoints/step_0003886",
+   "step": 3886,
+   "seconds": 32380.238395546563,
+   "validation_acc": 0.96875
+  },
+  {
+   "mark": "pilot_final",
+   "path": "runs/clutrr/qwen/grpo_s2/checkpoints/step_0004096",
+   "step": 4096,
+   "seconds": 34256.857395085506,
+   "validation_acc": 0.96875
+  }
+ ],
+ "max_step_seconds": 20,
+ "operation_started_at": null
+}

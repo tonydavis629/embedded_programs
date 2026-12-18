@@ -1,0 +1,101 @@
+{
+ "step": 2048,
+ "active_operation": null,
+ "evaluation_seconds": 300.8585519287735,
+ "checkpoint_seconds": 4.186004538089037,
+ "checkpoints": [
+  {
+   "step": 0,
+   "path": "runs/clutrr/qwen/sft_s1/checkpoints/step_0000000",
+   "seconds": 21.512665996327996,
+   "examples": 0,
+   "marks": [
+    "initial"
+   ]
+  },
+  {
+   "step": 32,
+   "path": "runs/clutrr/qwen/sft_s1/checkpoints/step_0000032",
+   "seconds": 52.20560943894088,
+   "examples": 512,
+   "marks": [
+    "data_512"
+   ]
+  },
+  {
+   "step": 64,
+   "path": "runs/clutrr/qwen/sft_s1/checkpoints/step_0000064",
+   "seconds": 78.80350677482784,
+   "examples": 1024,
+   "marks": [
+    "data_1024"
+   ]
+  },
+  {
+   "step": 128,
+   "path": "runs/clutrr/qwen/sft_s1/checkpoints/step_0000128",
+   "seconds": 132.23560331203043,
+   "examples": 2048,
+   "marks": [
+    "data_2048"
+   ]
+  },
+  {
+   "step": 256,
+   "path": "runs/clutrr/qwen/sft_s1/checkpoints/step_0000256",
+   "seconds": 238.79065604135394,
+   "examples": 4096,
+   "marks": [
+    "data_4096"
+   ]
+  },
+  {
+   "step": 512,
+   "path": "runs/clutrr/qwen/sft_s1/checkpoints/step_0000512",
+   "seconds": 453.15051811002195,
+   "examples": 8192,
+   "marks": [
+    "data_8192"
+   ]
+  },
+  {
+   "step": 637,
+   "path": "runs/clutrr/qwen/sft_s1/checkpoints/step_0000637",
+   "seconds": 556.5760334953666,
+   "examples": 10192,
+   "marks": [
+    "clock_556.122s"
+   ]
+  },
+  {
+   "step": 1024,
+   "path": "runs/clutrr/qwen/sft_s1/checkpoints/step_0001024",
+   "seconds": 878.8379792831838,
+   "examples": 16384,
+   "marks": [
+    "data_16384"
+   ]
+  },
+  {
+   "step": 2048,
+   "path": "runs/clutrr/qwen/sft_s1/checkpoints/step_0002048",
+   "seconds": 1718.2157370857894,
+   "examples": 32768,
+   "marks": [
+    "data_32768",
+    "pilot_final"
+   ]
+  }
+ ],
+ "selection": [
+  {
+   "mark": "pilot_final",
+   "path": "runs/clutrr/qwen/sft_s1/checkpoints/step_0002048",
+   "step": 2048,
+   "seconds": 1718.2157370857894,
+   "validation_acc": 0.9921875
+  }
+ ],
+ "max_step_seconds": 5,
+ "operation_started_at": null
+}

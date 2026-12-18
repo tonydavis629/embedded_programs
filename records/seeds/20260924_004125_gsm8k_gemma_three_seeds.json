@@ -1,0 +1,174 @@
+{
+ "status": "complete",
+ "config": "configs/seeds/aggregation.json",
+ "cell_config": {
+  "task": "gsm8k",
+  "backbone": "gemma",
+  "presentations": 8192,
+  "source_training_config": "configs/gsm8k/gemma/train/space.json",
+  "source_training_sha256": "0ed39d6b8c029e07454c3a5f7102f0f3e1a0a7b54e627c30935632ec57a67fd5",
+  "source_evaluation_config": "configs/gsm8k/gemma/eval/space.json",
+  "source_evaluation_sha256": "e441620c4e5162f403c8f35f70293e962e811e3ab198c99390960ddfadc3e2d8",
+  "seeds": [
+   {
+    "seed": 0,
+    "evaluation_summary": "runs/gsm8k/gemma/eval/space/summary.json",
+    "original": true
+   },
+   {
+    "seed": 1,
+    "training_config": "configs/gsm8k/gemma/train/space_s1.json",
+    "training_config_sha256": "e6f85d59f109c06dae6e781d559cb84edbcdcc809132a8e1a95ccdb44f4fb327",
+    "training_dir": "runs/gsm8k/gemma/space_s1",
+    "evaluation_config": "configs/gsm8k/gemma/eval/space_s1.json",
+    "evaluation_summary": "runs/gsm8k/gemma/eval/space_s1/summary.json",
+    "config_changes": {
+     "output_dir": {
+      "original": "runs/gsm8k/gemma/space",
+      "new": "runs/gsm8k/gemma/space_s1"
+     },
+     "seed": {
+      "original": 0,
+      "new": 1
+     },
+     "stop_after_presentations": {
+      "original": null,
+      "new": 8192
+     },
+     "device": {
+      "original": "cuda:3",
+      "new": "cuda:3"
+     }
+    }
+   },
+   {
+    "seed": 2,
+    "training_config": "configs/gsm8k/gemma/train/space_s2.json",
+    "training_config_sha256": "6d80ea4013c5bce5f58304919484dc048fd8063e112c249019669d97b5e38ac9",
+    "training_dir": "runs/gsm8k/gemma/space_s2",
+    "evaluation_config": "configs/gsm8k/gemma/eval/space_s2.json",
+    "evaluation_summary": "runs/gsm8k/gemma/eval/space_s2/summary.json",
+    "config_changes": {
+     "output_dir": {
+      "original": "runs/gsm8k/gemma/space",
+      "new": "runs/gsm8k/gemma/space_s2"
+     },
+     "seed": {
+      "original": 0,
+      "new": 2
+     },
+     "stop_after_presentations": {
+      "original": null,
+      "new": 8192
+     },
+     "device": {
+      "original": "cuda:3",
+      "new": "cuda:3"
+     }
+    }
+   }
+  ],
+  "published_reference": {
+   "path": "records/seeds/20260923_234600_one_pass_results.tex",
+   "sha256": "c7c99a988fe61cfd39f0bcf6e924678e634ed1079c0c2663782e098173dc3235",
+   "source_path": "runs/paper/one_pass_results.tex",
+   "macros": {
+    "ID": {
+     "soft": "onePassGsmGemmaSoftIDAcc",
+     "commit": "onePassGsmGemmaCommitIDAcc"
+    },
+    "Test": {
+     "soft": "onePassGsmGemmaSoftAcc",
+     "commit": "onePassGsmGemmaCommitAcc"
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "presentations": 8192,
+   "subset": "ID",
+   "readout": "soft",
+   "n": 128,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.015625,
+    0.0,
+    0.0
+   ],
+   "mean": 0.005208333333333333,
+   "std": 0.009021097956087902
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "presentations": 8192,
+   "subset": "ID",
+   "readout": "commit",
+   "n": 128,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.015625,
+    0.0,
+    0.0
+   ],
+   "mean": 0.005208333333333333,
+   "std": 0.009021097956087902
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "presentations": 8192,
+   "subset": "Test",
+   "readout": "soft",
+   "n": 1319,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.025018953752843062,
+    0.024260803639120546,
+    0.022744503411675512
+   ],
+   "mean": 0.024008086934546372,
+   "std": 0.0011580934280909368
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "presentations": 8192,
+   "subset": "Test",
+   "readout": "commit",
+   "n": 1319,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.030326004548900682,
+    0.011372251705837756,
+    0.01592115238817286
+   ],
+   "mean": 0.0192064695476371,
+   "std": 0.00989475458703659
+  }
+ ],
+ "verified_at_utc": "2026-09-24T00:41:25.460348+00:00"
+}

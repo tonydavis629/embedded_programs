@@ -1,0 +1,118 @@
+{
+ "config": {
+  "return_verification": "records/result_tokens/full_pool/returned_verification.json",
+  "bundle_manifest": "runs/20260925_170800_cub_adopt_e2e/bundle/stage/bundle_manifest.json",
+  "returned_root": "runs/20260925_170800_cub_adopt_e2e/returned",
+  "output_dir": "runs/20260925_170800_cub_adopt_e2e/imported",
+  "local_training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s3_r3.json",
+  "language_config": "configs/shared/language_retention.json",
+  "additional_rounds": "records/result_tokens/full_pool/extra_rounds.json"
+ },
+ "rounds": [
+  {
+   "seed": 0,
+   "stage": "r1",
+   "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s0_r1",
+   "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s0_r1.json",
+   "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s0_r1_validation",
+   "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s0_r1_validation.json",
+   "backbone": "gemma",
+   "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s0_r1",
+   "speaker_sha256": "fadd71815d4640f9b4ad5cd72a9e7645b02ea11eea94a84256cd735eb27e257c",
+   "validation_clock": {
+    "path": "records/cub/gemma/result_tokens/reader_lora/readback_s0_r1_validation/clock.json",
+    "sha256": "b80c2bcb289c65981e5668ccb08411152d9a9f28ab077de52b4def5dd702ccd3"
+   }
+  },
+  {
+   "seed": 0,
+   "stage": "r2",
+   "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback",
+   "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback.json",
+   "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_validation",
+   "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_validation.json",
+   "backbone": "gemma",
+   "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback",
+   "speaker_sha256": "61cf0f3c1864de707f0119347f393bd278da75585c4d60d6cfa0d94aaff8276f",
+   "validation_clock": {
+    "path": "records/cub/gemma/result_tokens/reader_lora/readback_validation/clock.json",
+    "sha256": "20f541a5f9bddd5cff14fab81e12624e8c7528e7b0da3fbf4a4f534f79790110"
+   }
+  },
+  {
+   "seed": 0,
+   "stage": "r3",
+   "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s0_r3",
+   "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s0_r3.json",
+   "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s0_r3_validation",
+   "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s0_r3_validation.json",
+   "backbone": "gemma",
+   "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s0_r3",
+   "speaker_sha256": "b84b598c002a4a184247b3b6321b5f7d5486705fc63da79e8e0e81331358282e",
+   "validation_clock": {
+    "path": "records/cub/gemma/result_tokens/reader_lora/readback_s0_r3_validation/clock.json",
+    "sha256": "139239a0921b17844e6ad142ec65cb34a5268ed820791d7844151ac5d51932cf"
+   }
+  },
+  {
+   "seed": 1,
+   "stage": "r1",
+   "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r1",
+   "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r1.json",
+   "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r1_validation",
+   "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r1_validation.json",
+   "backbone": "gemma",
+   "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r1",
+   "speaker_sha256": "5090790ccade39fd3a27dfa83c51575adfb80f98c762221d05fe1880512d4df1",
+   "validation_clock": {
+    "path": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r1_validation/clock.json",
+    "sha256": "97947d7ade089a53e1c065763199fd24f1d602140a78a6da2178e1bd115e95ae"
+   }
+  },
+  {
+   "seed": 1,
+   "stage": "r2",
+   "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r2",
+   "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r2.json",
+   "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r2_validation",
+   "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r2_validation.json",
+   "backbone": "gemma",
+   "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r2",
+   "speaker_sha256": "03f6fae22b165ed5b7aadb4c76502f3edf9791c1d464865f227a94278e99916a",
+   "validation_clock": {
+    "path": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r2_validation/clock.json",
+    "sha256": "6c494e2b6443388a86293eab72f09db1773771c4c54e06a8a0819e34bc943fb6"
+   }
+  },
+  {
+   "seed": 1,
+   "stage": "r3",
+   "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r3",
+   "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r3.json",
+   "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r3_validation",
+   "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s1_r3_validation.json",
+   "backbone": "gemma",
+   "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s1_r3",
+   "speaker_sha256": "98c5d1c321af55612adf3195110287968ed1d64f9cae5a3788a202bd3a51a93c",
+   "validation_clock": {
+    "path": "records/cub/gemma/result_tokens/reader_lora/readback_s1_r3_validation/clock.json",
+    "sha256": "28506e54ba7a53d6063dccdec073d225eded23e8daa2bb063c137f1d9ce57459"
+   }
+  },
+  {
+   "seed": 2,
+   "stage": "r3",
+   "training_dir": "runs/cub/gemma/result_tokens/reader_lora/readback_s2_r3",
+   "training_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s2_r3.json",
+   "validation_dir": "records/cub/gemma/result_tokens/reader_lora/readback_s2_r3_validation",
+   "validation_config": "configs/cub/gemma/result_tokens/reader_lora/readback_s2_r3_validation.json",
+   "backbone": "gemma",
+   "raw_returned_training": "runs/cub/gemma/result_tokens/reader_lora/readback_s2_r3",
+   "speaker_sha256": "1136e34964dbf7224aaee5e985f1425871c6fc7dfc9c591f1366642d94978975",
+   "validation_clock": {
+    "path": "records/cub/gemma/result_tokens/reader_lora/readback_s2_r3_validation/clock.json",
+    "sha256": "e2b882fa2c140433e412f828da2c0a09401c1d0ffdf088a60a6b94dfd9f05e9b"
+   }
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "task": "gsm8k",
+ "method": "GRPO",
+ "phase": "final",
+ "backbone": "qwen",
+ "device": "cuda:2",
+ "seed": 0,
+ "supervision": {
+  "answers": true,
+  "program": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "manifest": "data/gsm8k/common_pool/manifest.json",
+ "output_dir": "runs/gsm8k/qwen/grpo_plain_text",
+ "cap_seconds": 345600,
+ "learning_rate": 1e-05,
+ "lora_rank": 16,
+ "lora_alpha": 32,
+ "response_prefix": "program = ",
+ "max_ops": 10,
+ "stop_strings": [
+  "]]"
+ ],
+ "protocol_version": "gsm8k_bounded_text_v1",
+ "base_identity": {
+  "path": "data/shared/base_identity/qwen.json",
+  "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+ },
+ "batch_size": 8,
+ "micro_batch": 16,
+ "eval_batch": 16,
+ "validation_limit": 128,
+ "data_marks": [
+  512,
+  1024,
+  2048,
+  4096,
+  8192,
+  16384,
+  32768,
+  65536
+ ],
+ "evaluate_final": false,
+ "cpu_threads": 4,
+ "max_new": 2048,
+ "gen_batch": 16,
+ "max_gradient_tokens": 4096,
+ "upstream_seconds": 0,
+ "G": 8,
+ "temperature": 1.0,
+ "w_kl": 0.01,
+ "time_schedule": true,
+ "warmup_fraction": 0.02,
+ "step_reserve_seconds": 300,
+ "max_steps": 1024,
+ "equal_data_target": 8192,
+ "checkpoint_selection": "Use exact data_8192 checkpoint for paper evaluation; no development/test accuracy selection."
+}

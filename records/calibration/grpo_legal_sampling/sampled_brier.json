@@ -1,0 +1,156 @@
+{
+ "config": {
+  "variants": {
+   "clutrr": {
+    "unconstrained": "full replay of the published greedy decode",
+    "grammar": "native call with exactly n relation names (n = public edge count), each from the 14 edge relations",
+    "grammar_legal": "grammar, and the labeling must have at least one legal bracketing (SPACE executor legality), enforced by an exact prefix check"
+   }
+  },
+  "output_dir": "records/calibration/grpo_legal_sampling",
+  "n_boot": 2000,
+  "bootstrap_seed": 0,
+  "public_lexicon": "data/superclevr/public_lexicon/manifest.json",
+  "published_constrained_decoding": "records/controls/constrained_decoding",
+  "cohorts": [
+   {
+    "name": "clutrr_qwen_grpo_legal_trained",
+    "device": "cuda:0",
+    "batch": 16,
+    "evaluation": "runs/20261106_200334_control_grpo_legal_rollouts_clutrr_qwen_data32768_evaluation/summary.json",
+    "space_soft": {
+     "test": "runs/clutrr/qwen/eval/space/step_0002048/test.scored.jsonl"
+    }
+   },
+   {
+    "name": "clutrr_gemma_grpo_legal_trained",
+    "device": "cuda:0",
+    "batch": 16,
+    "evaluation": "runs/20261106_200334_control_grpo_legal_rollouts_clutrr_gemma_data32768_evaluation/summary.json",
+    "space_soft": {
+     "test": "runs/clutrr/gemma/eval/space/step_0002048/test.scored.jsonl"
+    }
+   }
+  ],
+  "sampled_brier": {
+   "draws": 8,
+   "batch": 64,
+   "seed": 0,
+   "note": "all 1,048 test stories (the paper Brier uses 128 shared questions); unbiased 8-draw estimator; invalid call = failure outcome; script scripts/controls/grpo_legal_sampling_brier.py"
+  },
+  "brier_cohorts": [
+   {
+    "name": "clutrr_qwen_grpo_published",
+    "device": "cuda:2",
+    "batch": 16,
+    "evaluation": "runs/clutrr/qwen/eval/grpo/summary.json",
+    "space_soft": {
+     "test": "runs/clutrr/qwen/eval/space/step_0002048/test.scored.jsonl"
+    }
+   },
+   {
+    "name": "clutrr_gemma_grpo_published",
+    "device": "cuda:2",
+    "batch": 16,
+    "evaluation": "runs/clutrr/gemma/eval/grpo/summary.json",
+    "space_soft": {
+     "test": "runs/clutrr/gemma/eval/space/step_0002048/test.scored.jsonl"
+    }
+   }
+  ],
+  "draws": 8,
+  "batch": 64,
+  "seed": 0,
+  "note": "all 1,048 test stories (the paper Brier uses 128 shared questions); unbiased 8-draw estimator; invalid call = failure outcome; script scripts/controls/grpo_legal_sampling_brier.py"
+ },
+ "rows": {
+  "clutrr_qwen_grpo_published/unconstrained/ID": {
+   "n": 222,
+   "brier": 0.3534427284427284,
+   "space_soft_brier": 0.2642568242662437,
+   "minus_space": {
+    "mean": 0.08918590417648473,
+    "low": 0.00496152573932861,
+    "high": 0.18001459279402146
+   },
+   "failure_rate": 0.1356981981981982
+  },
+  "clutrr_qwen_grpo_published/unconstrained/OOD": {
+   "n": 826,
+   "brier": 0.47812175717744726,
+   "space_soft_brier": 0.39033543175800745,
+   "minus_space": {
+    "mean": 0.0877863254194398,
+    "low": 0.03611034076742958,
+    "high": 0.14012046699410513
+   },
+   "failure_rate": 0.1983958837772397
+  },
+  "clutrr_qwen_grpo_published/grammar_legal/ID": {
+   "n": 222,
+   "brier": 0.23568211068211067,
+   "space_soft_brier": 0.2642568242662437,
+   "minus_space": {
+    "mean": -0.028574713584133025,
+    "low": -0.10676988576292432,
+    "high": 0.052690216157822184
+   },
+   "failure_rate": 0.0
+  },
+  "clutrr_qwen_grpo_published/grammar_legal/OOD": {
+   "n": 826,
+   "brier": 0.3432203389830508,
+   "space_soft_brier": 0.39033543175800745,
+   "minus_space": {
+    "mean": -0.0471150927749566,
+    "low": -0.09177519913597983,
+    "high": -0.003596729281586677
+   },
+   "failure_rate": 0.0
+  },
+  "clutrr_gemma_grpo_published/unconstrained/ID": {
+   "n": 222,
+   "brier": 0.4089446589446589,
+   "space_soft_brier": 0.18817151255922976,
+   "minus_space": {
+    "mean": 0.22077314638542922,
+    "low": 0.13000979611305083,
+    "high": 0.3198988213104209
+   },
+   "failure_rate": 0.1356981981981982
+  },
+  "clutrr_gemma_grpo_published/unconstrained/OOD": {
+   "n": 826,
+   "brier": 0.5629972327914217,
+   "space_soft_brier": 0.47209141330293414,
+   "minus_space": {
+    "mean": 0.09090581948848755,
+    "low": 0.02584938706416409,
+    "high": 0.15113444011871063
+   },
+   "failure_rate": 0.21504237288135594
+  },
+  "clutrr_gemma_grpo_published/grammar_legal/ID": {
+   "n": 222,
+   "brier": 0.3095238095238095,
+   "space_soft_brier": 0.18817151255922976,
+   "minus_space": {
+    "mean": 0.12135229696457979,
+    "low": 0.03924024758203562,
+    "high": 0.21567433068325956
+   },
+   "failure_rate": 0.0
+  },
+  "clutrr_gemma_grpo_published/grammar_legal/OOD": {
+   "n": 826,
+   "brier": 0.37469733656174337,
+   "space_soft_brier": 0.47209141330293414,
+   "minus_space": {
+    "mean": -0.09739407674119074,
+    "low": -0.15562377306328382,
+    "high": -0.04149016176409343
+   },
+   "failure_rate": 0.0
+  }
+ }
+}

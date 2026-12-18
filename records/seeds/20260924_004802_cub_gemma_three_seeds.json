@@ -1,0 +1,170 @@
+{
+ "status": "complete",
+ "config": "configs/seeds/aggregation.json",
+ "cell_config": {
+  "task": "cub",
+  "backbone": "gemma",
+  "presentations": 215800,
+  "source_training_config": "configs/cub/gemma/controls/frozen_reader.json",
+  "source_training_sha256": "888fac7bf907ae858afbb28f9e01a3d0a0e995c22338b6b6b86227a29f59f5fe",
+  "source_evaluation_config": "configs/cub/gemma/controls/frozen_reader_eval.json",
+  "source_evaluation_sha256": "4966562cbb444f510037c188595096148b714fd14d9b6a3cc40c9c268f46877c",
+  "seeds": [
+   {
+    "seed": 0,
+    "evaluation_summary": "runs/cub/gemma/controls/frozen_reader_eval/summary.json",
+    "original": true
+   },
+   {
+    "seed": 1,
+    "training_config": "configs/cub/gemma/controls/frozen_reader_s1.json",
+    "training_config_sha256": "aa51e729158e030dd646852356ed80336f3eb39c534dd9a3f2eea04e228fbda0",
+    "training_dir": "runs/cub/gemma/controls/frozen_reader_s1",
+    "evaluation_config": "configs/cub/gemma/controls/frozen_reader_s1_eval.json",
+    "evaluation_summary": "runs/cub/gemma/controls/frozen_reader_s1_eval/summary.json",
+    "config_changes": {
+     "output_dir": {
+      "original": "runs/cub/gemma/controls/frozen_reader",
+      "new": "runs/cub/gemma/controls/frozen_reader_s1"
+     },
+     "seed": {
+      "original": 0,
+      "new": 1
+     },
+     "device": {
+      "original": "cuda:3",
+      "new": "cuda:2"
+     }
+    },
+    "pending_evaluation_template": "configs/cub/gemma/controls/frozen_reader_eval.json",
+    "evaluation_output_dir": "runs/cub/gemma/controls/frozen_reader_s1_eval"
+   },
+   {
+    "seed": 2,
+    "training_config": "configs/cub/gemma/controls/frozen_reader_s2.json",
+    "training_config_sha256": "c470d2f1896905c4420155900dc4b24f911890215b4d5e3481bc941f19182ae6",
+    "training_dir": "runs/cub/gemma/controls/frozen_reader_s2",
+    "evaluation_config": "configs/cub/gemma/controls/frozen_reader_s2_eval.json",
+    "evaluation_summary": "runs/cub/gemma/controls/frozen_reader_s2_eval/summary.json",
+    "config_changes": {
+     "seed": {
+      "original": 0,
+      "new": 2
+     },
+     "output_dir": {
+      "original": "runs/cub/gemma/controls/frozen_reader",
+      "new": "runs/cub/gemma/controls/frozen_reader_s2"
+     }
+    },
+    "pending_evaluation_template": "configs/cub/gemma/controls/frozen_reader_eval.json",
+    "evaluation_output_dir": "runs/cub/gemma/controls/frozen_reader_s2_eval"
+   }
+  ],
+  "order": {
+   "path": "data/shared/epoch_orders/cub_40_epoch_order.json",
+   "sha256": "45a78b46cf76e00e440c1405a5692bcff09a3da8e428855d0dbf370155a83ed4"
+  },
+  "published_reference": {
+   "path": "records/seeds/20260923_234600_one_pass_results.tex",
+   "sha256": "c7c99a988fe61cfd39f0bcf6e924678e634ed1079c0c2663782e098173dc3235",
+   "source_path": "runs/paper/one_pass_results.tex",
+   "macros": {
+    "ID": {
+     "soft": "onePassCubGemmaSoftIDAcc",
+     "commit": "onePassCubGemmaCommitIDAcc"
+    },
+    "Test": {
+     "soft": "onePassCubGemmaSoftAcc",
+     "commit": "onePassCubGemmaCommitAcc"
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "task": "cub",
+   "backbone": "gemma",
+   "presentations": 215800,
+   "subset": "ID",
+   "readout": "soft",
+   "n": 599,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.7796327212020033,
+    0.7746243739565943,
+    0.7545909849749582
+   ],
+   "mean": 0.7696160267111853,
+   "std": 0.013250841290807643
+  },
+  {
+   "task": "cub",
+   "backbone": "gemma",
+   "presentations": 215800,
+   "subset": "ID",
+   "readout": "commit",
+   "n": 599,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.7579298831385642,
+    0.7495826377295493,
+    0.7328881469115192
+   ],
+   "mean": 0.7468002225932109,
+   "std": 0.012750627977061333
+  },
+  {
+   "task": "cub",
+   "backbone": "gemma",
+   "presentations": 215800,
+   "subset": "Test",
+   "readout": "soft",
+   "n": 5794,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.7573351743182603,
+    0.7549188816016569,
+    0.7481877804625474
+   ],
+   "mean": 0.7534806121274882,
+   "std": 0.004740270867590518
+  },
+  {
+   "task": "cub",
+   "backbone": "gemma",
+   "presentations": 215800,
+   "subset": "Test",
+   "readout": "commit",
+   "n": 5794,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.7340352088367277,
+    0.7285122540559199,
+    0.7283396617190196
+   ],
+   "mean": 0.7302957082038891,
+   "std": 0.003239652105695827
+  }
+ ],
+ "verified_at_utc": "2026-09-24T00:48:02.117682+00:00"
+}

@@ -1,0 +1,14 @@
+{
+ "run_dir": "runs/clutrr/qwen/sft_s1",
+ "device": "cuda:1",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "base_identity": {
+  "path": "data/20261109_193000_baseline_seed_base_identity/qwen.json",
+  "sha256": "a0bec3566e8a00f0000e4688fa426ee055858ef58c0b0d7c070c415333d660f4"
+ },
+ "eval_batch": 64,
+ "inference_gen_batch": 64,
+ "data_presentations": 32768,
+ "output_dir": "runs/clutrr/qwen/eval/sft_s1"
+}

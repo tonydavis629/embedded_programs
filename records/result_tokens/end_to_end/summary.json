@@ -1,0 +1,1283 @@
+{
+ "status": "complete",
+ "config": {
+  "created_at_utc": "2026-09-24T15:23:38.891134+00:00",
+  "output_dir": "records/result_tokens/end_to_end",
+  "master_config": "configs/result_tokens/end_to_end.json",
+  "cells": [
+   {
+    "task": "superclevr",
+    "backbone": "gemma",
+    "evaluation_summary": "records/superclevr/gemma/result_tokens/readback_test/summary.json"
+   },
+   {
+    "task": "cub",
+    "backbone": "qwen",
+    "evaluation_summary": "records/cub/qwen/result_tokens/readback_test/summary.json"
+   },
+   {
+    "task": "superclevr",
+    "backbone": "qwen",
+    "evaluation_summary": "records/superclevr/qwen/result_tokens/readback_test/summary.json"
+   },
+   {
+    "task": "cub",
+    "backbone": "gemma",
+    "evaluation_summary": "records/cub/gemma/result_tokens/readback_test/summary.json"
+   },
+   {
+    "task": "clutrr",
+    "backbone": "qwen",
+    "evaluation_summary": "records/clutrr/qwen/result_tokens/readback_test/summary.json"
+   },
+   {
+    "task": "clutrr",
+    "backbone": "gemma",
+    "evaluation_summary": "records/clutrr/gemma/result_tokens/readback_test/summary.json"
+   },
+   {
+    "task": "gsm8k",
+    "backbone": "qwen",
+    "evaluation_summary": "records/gsm8k/qwen/result_tokens/readback_test/summary.json"
+   },
+   {
+    "task": "gsm8k",
+    "backbone": "gemma",
+    "evaluation_summary": "records/gsm8k/gemma/result_tokens/readback_test/summary.json"
+   },
+   {
+    "task": "sat",
+    "backbone": "qwen",
+    "evaluation_summary": "records/sat/qwen/result_tokens/readback_test/summary.json"
+   },
+   {
+    "task": "sat",
+    "backbone": "gemma",
+    "evaluation_summary": "records/sat/gemma/result_tokens/readback_test/summary.json"
+   }
+  ],
+  "config_path": "configs/result_tokens/readback_results.json"
+ },
+ "rows": [
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "source": {
+    "path": "records/superclevr/gemma/result_tokens/readback_test/summary.json",
+    "sha256": "5e23fc68b9add5866ec7e93dde8e3e05b24c415ee40247439ef950bf7926a7bf"
+   },
+   "reader_artifact": {
+    "path": "runs/superclevr/gemma/space/checkpoints/step_0001024/trainable.pt",
+    "sha256": "43f8b891c1608ec9e1b4c356f59b6229abc38bcf2bf14b9483794960f5746c14"
+   },
+   "selection": {
+    "run": "runs/superclevr/gemma/result_tokens/readback_r4",
+    "validation_adherence": 0.9959677419354839,
+    "validation_n": 512,
+    "validation_result_n": 496,
+    "validation_no_token_count": 16,
+    "metric_version": "emitted_result_v2",
+    "validation_artifact": "records/superclevr/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "3d6f8c47d2da72800aae6c568837ba228e2fb3759931ba24e00a331a4480215e",
+    "speaker_sha256": "fdbdff71626eee993de8155d6b1423bb93369a8c3ce007feaa05d3b2dbccbbfd",
+    "frozen_at_utc": "2026-09-24T18:00:25.757470+00:00"
+   },
+   "generation_selection": {
+    "run": "runs/superclevr/gemma/result_tokens/readback_r4",
+    "validation_adherence": 0.9959677419354839,
+    "validation_n": 512,
+    "validation_result_n": 496,
+    "validation_no_token_count": 16,
+    "metric_version": "emitted_result_v2",
+    "validation_artifact": "records/superclevr/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "3d6f8c47d2da72800aae6c568837ba228e2fb3759931ba24e00a331a4480215e",
+    "speaker_sha256": "fdbdff71626eee993de8155d6b1423bb93369a8c3ce007feaa05d3b2dbccbbfd",
+    "frozen_at_utc": "2026-09-24T17:52:04.353381+00:00"
+   },
+   "validation_metrics": {
+    "n": 512,
+    "n_with_token": 496,
+    "no_token_count": 16,
+    "agreement": 0.9959677419354839,
+    "metric_version": "emitted_result_v2"
+   },
+   "language_development": {
+    "perplexity": 13.1352447965109,
+    "mean_nll": 2.5752990599269814,
+    "total_nll": 53504.41326904297,
+    "scored_tokens": 20776
+   },
+   "metrics": {
+    "metric_version": "emitted_result_v2",
+    "n": 2000,
+    "n_with_token": 1900,
+    "no_token_count": 100,
+    "groups": 939,
+    "bootstrap_replicates": 2000,
+    "adherence_bootstrap_valid_replicates": 2000,
+    "adherence": {
+     "estimate": 0.99,
+     "ci95": [
+      0.9853172522286313,
+      0.9942083116217133
+     ]
+    },
+    "direct_accuracy": {
+     "estimate": 0.668,
+     "ci95": [
+      0.6458948190175259,
+      0.6892324083250743
+     ]
+    },
+    "audit": {
+     "published_task_accuracy": 0.6453887011105746,
+     "strict_adherence": {
+      "estimate": 0.9405,
+      "ci95": [
+       0.9284995710129846,
+       0.95151095072881
+      ]
+     },
+     "accuracy_product": {
+      "estimate": 0.6069880733944953,
+      "ci95": [
+       0.5992431321177959,
+       0.6140944165833546
+      ]
+     },
+     "product_minus_direct": {
+      "estimate": -0.061011926605504696,
+      "ci95": [
+       -0.0817750606737225,
+       -0.03989086798412323
+      ]
+     },
+     "product_definition": "published task accuracy times historical strict adherence",
+     "product_direct_disagreement": true,
+     "legacy_argmax_adherence": 0.9405
+    },
+    "frozen_generations": {
+     "path": "records/superclevr/gemma/result_tokens/readback_test/generations.jsonl",
+     "sha256": "e4b860dc25f2fdfc5675959761b08e883bb621793ba5cd7a7dc35aeb8f62ff91"
+    },
+    "reference_artifact": {
+     "path": "data/shared/splits/superclevr/test_big.answers.jsonl",
+     "sha256": "5363a0f4803398c83580fc24e288e6a7efd59909e4e0708a9bce82223e2f2a5b"
+    },
+    "reference_diagnostics": {
+     "subset_program_accuracy": 0.666,
+     "speaker_corrects_program_error": 11,
+     "speaker_harms_correct_program": 7,
+     "adherence_when_program_correct": 0.9947447447447447,
+     "adherence_when_program_wrong": 0.8323353293413174
+    },
+    "program_agreement_with_published": 1.0,
+    "program_disagreement_ids": []
+   }
+  },
+  {
+   "task": "cub",
+   "backbone": "qwen",
+   "source": {
+    "path": "records/cub/qwen/result_tokens/readback_test/summary.json",
+    "sha256": "39d20b3383f09d4eb7748d993a47075db0d6e207ae7d71d3e31a44e6dbff404e"
+   },
+   "reader_artifact": {
+    "path": "runs/cub/qwen/controls/frozen_reader/checkpoints/epoch_040.pt",
+    "sha256": "14905cbee2b628e920b76db61aa53fb3d62e77cd9f3d1aef21ebfb83a3f45b46"
+   },
+   "selection": {
+    "run": "runs/cub/qwen/result_tokens/readback_r2",
+    "validation_adherence": 0.994991652754591,
+    "validation_n": 599,
+    "validation_artifact": "records/cub/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "a7348e2f5fd6940a10236e4723a051981073654ee94ef89f3ddf6a5cb000050e",
+    "speaker_sha256": "bf0f29001c28f90d774402b4f399c638cbc87acec8eae2b7c83417b164d26f73",
+    "frozen_at_utc": "2026-09-24T16:35:23.073438+00:00"
+   },
+   "generation_selection": {
+    "run": "runs/cub/qwen/result_tokens/readback_r2",
+    "validation_adherence": 0.994991652754591,
+    "validation_n": 599,
+    "validation_artifact": "records/cub/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "a7348e2f5fd6940a10236e4723a051981073654ee94ef89f3ddf6a5cb000050e",
+    "speaker_sha256": "bf0f29001c28f90d774402b4f399c638cbc87acec8eae2b7c83417b164d26f73",
+    "frozen_at_utc": "2026-09-24T16:35:23.073438+00:00"
+   },
+   "validation_metrics": {
+    "n": 599,
+    "n_with_token": 599,
+    "no_token_count": 0,
+    "agreement": 0.994991652754591,
+    "metric_version": "emitted_result_v2"
+   },
+   "language_development": {
+    "perplexity": 11.135246702453342,
+    "mean_nll": 2.41011545605019,
+    "total_nll": 50759.44161987305,
+    "scored_tokens": 21061
+   },
+   "metrics": {
+    "metric_version": "emitted_result_v2",
+    "n": 2000,
+    "n_with_token": 2000,
+    "no_token_count": 0,
+    "groups": 2000,
+    "bootstrap_replicates": 2000,
+    "adherence_bootstrap_valid_replicates": 2000,
+    "adherence": {
+     "estimate": 0.9935,
+     "ci95": [
+      0.99,
+      0.997
+     ]
+    },
+    "direct_accuracy": {
+     "estimate": 0.8565,
+     "ci95": [
+      0.8405,
+      0.8715
+     ]
+    },
+    "audit": {
+     "published_task_accuracy": 0.8598550224370038,
+     "strict_adherence": {
+      "estimate": 0.9935,
+      "ci95": [
+       0.99,
+       0.997
+      ]
+     },
+     "accuracy_product": {
+      "estimate": 0.8542659647911633,
+      "ci95": [
+       0.8512564722126338,
+       0.8572754573696928
+      ]
+     },
+     "product_minus_direct": {
+      "estimate": -0.0022340352088366933,
+      "ci95": [
+       -0.01708614946496381,
+       0.012911602519848126
+      ]
+     },
+     "product_definition": "published task accuracy times historical strict adherence",
+     "product_direct_disagreement": false
+    },
+    "frozen_generations": {
+     "path": "records/cub/qwen/result_tokens/readback_test/generations.jsonl",
+     "sha256": "dd7775d1dc4891179265de77026d807893c915b5879a73ce965e756fa9a9c7a6"
+    },
+    "reference_artifact": {
+     "path": "data/cub/training_pool/cub/test.answers.jsonl",
+     "sha256": "b8c815d16081f3c44e2b13b8afa42aacd267cde13c7152fdf806b9ae6f54c3ed"
+    },
+    "reference_diagnostics": {
+     "subset_program_accuracy": 0.856,
+     "speaker_corrects_program_error": 4,
+     "speaker_harms_correct_program": 3,
+     "adherence_when_program_correct": 0.9982476635514018,
+     "adherence_when_program_wrong": 0.9652777777777778
+    },
+    "program_agreement_with_published": 0.999,
+    "program_disagreement_ids": [
+     "1716",
+     "3317"
+    ]
+   }
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "source": {
+    "path": "records/superclevr/qwen/result_tokens/readback_test/summary.json",
+    "sha256": "d92ca7283bc17e2958f49b2f837cf7ae4b99ce8e4e48d3763f3c127d9f7c08fb"
+   },
+   "reader_artifact": {
+    "path": "runs/superclevr/qwen/space/checkpoints/step_0001024/trainable.pt",
+    "sha256": "b9beee424e93285cea6db1aaf993525c9a07d432049881f8b8cd65176ee78112"
+   },
+   "selection": {
+    "run": "runs/superclevr/qwen/result_tokens/readback_r3",
+    "validation_adherence": 0.955078125,
+    "validation_n": 512,
+    "validation_artifact": "records/superclevr/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "1f295ae1cd63672ec522dbdea6375b3970f2ce5ee99b3d27d4d75b67bf2190cc",
+    "speaker_sha256": "70d98163d87ba2b74c67383b614cb4cc3a9d1d1f1a116226992b743f9b63d10a",
+    "frozen_at_utc": "2026-09-24T16:59:44.095657+00:00"
+   },
+   "generation_selection": {
+    "run": "runs/superclevr/qwen/result_tokens/readback_r3",
+    "validation_adherence": 0.955078125,
+    "validation_n": 512,
+    "validation_artifact": "records/superclevr/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "1f295ae1cd63672ec522dbdea6375b3970f2ce5ee99b3d27d4d75b67bf2190cc",
+    "speaker_sha256": "70d98163d87ba2b74c67383b614cb4cc3a9d1d1f1a116226992b743f9b63d10a",
+    "frozen_at_utc": "2026-09-24T16:59:44.095657+00:00"
+   },
+   "validation_metrics": {
+    "n": 512,
+    "n_with_token": 493,
+    "no_token_count": 19,
+    "agreement": 0.9918864097363083,
+    "metric_version": "emitted_result_v2"
+   },
+   "language_development": {
+    "perplexity": 12.701508284791396,
+    "mean_nll": 2.541720748994828,
+    "total_nll": 53531.18069458008,
+    "scored_tokens": 21061
+   },
+   "metrics": {
+    "metric_version": "emitted_result_v2",
+    "n": 2000,
+    "n_with_token": 1913,
+    "no_token_count": 87,
+    "groups": 931,
+    "bootstrap_replicates": 2000,
+    "adherence_bootstrap_valid_replicates": 2000,
+    "adherence": {
+     "estimate": 0.9937271301620492,
+     "ci95": [
+      0.9900523560209424,
+      0.9968604465284808
+     ]
+    },
+    "direct_accuracy": {
+     "estimate": 0.6905,
+     "ci95": [
+      0.6691318775725993,
+      0.7122353014702782
+     ]
+    },
+    "audit": {
+     "published_task_accuracy": 0.6656687590535973,
+     "strict_adherence": {
+      "estimate": 0.9505,
+      "ci95": [
+       0.9399012748663408,
+       0.9610071421662222
+      ]
+     },
+     "accuracy_product": {
+      "estimate": 0.6327181554804443,
+      "ci95": [
+       0.6256629152731712,
+       0.6397124317674332
+      ]
+     },
+     "product_minus_direct": {
+      "estimate": -0.0577818445195557,
+      "ci95": [
+       -0.0781467274652791,
+       -0.03759578478579762
+      ]
+     },
+     "product_definition": "published task accuracy times historical strict adherence",
+     "product_direct_disagreement": true,
+     "legacy_argmax_adherence": 0.9505
+    },
+    "frozen_generations": {
+     "path": "records/superclevr/qwen/result_tokens/readback_test/generations.jsonl",
+     "sha256": "2ef33750b1578f1dc357096a462ba8f2189ce6d21aeda8be1bfdf94822af3948"
+    },
+    "reference_artifact": {
+     "path": "data/shared/splits/superclevr/test_big.answers.jsonl",
+     "sha256": "5363a0f4803398c83580fc24e288e6a7efd59909e4e0708a9bce82223e2f2a5b"
+    },
+    "reference_diagnostics": {
+     "subset_program_accuracy": 0.6905,
+     "speaker_corrects_program_error": 5,
+     "speaker_harms_correct_program": 5,
+     "adherence_when_program_correct": 0.99637943519189,
+     "adherence_when_program_wrong": 0.8481421647819063
+    },
+    "program_agreement_with_published": 1.0,
+    "program_disagreement_ids": []
+   }
+  },
+  {
+   "task": "cub",
+   "backbone": "gemma",
+   "source": {
+    "path": "records/cub/gemma/result_tokens/readback_test/summary.json",
+    "sha256": "2df3e62f1e20a4c1c09ad253e82dc53b3881f5427102b049a123007f4c84c706"
+   },
+   "reader_artifact": {
+    "path": "runs/cub/gemma/controls/frozen_reader/checkpoints/epoch_040.pt",
+    "sha256": "aa3de2f92c87d7e7071c855d0d2683af637694dd82cc4217557753ef955870e5"
+   },
+   "selection": {
+    "run": "runs/cub/gemma/result_tokens/readback_r3",
+    "validation_adherence": 0.991652754590985,
+    "validation_n": 599,
+    "validation_result_n": 599,
+    "validation_no_token_count": 0,
+    "metric_version": "emitted_result_v2",
+    "validation_artifact": "records/cub/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "74dc77efe69c9a8f38822cdbfa0af1cf64a03954e95759cbd44a84bb62c3dae7",
+    "speaker_sha256": "91d42811816421f45b9bb71cb2dada244072b87ac1a7667744366e18ac890059",
+    "frozen_at_utc": "2026-09-24T17:56:58.067561+00:00"
+   },
+   "generation_selection": {
+    "run": "runs/cub/gemma/result_tokens/readback_r3",
+    "validation_adherence": 0.991652754590985,
+    "validation_n": 599,
+    "validation_result_n": 599,
+    "validation_no_token_count": 0,
+    "metric_version": "emitted_result_v2",
+    "validation_artifact": "records/cub/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "74dc77efe69c9a8f38822cdbfa0af1cf64a03954e95759cbd44a84bb62c3dae7",
+    "speaker_sha256": "91d42811816421f45b9bb71cb2dada244072b87ac1a7667744366e18ac890059",
+    "frozen_at_utc": "2026-09-24T17:56:58.067561+00:00"
+   },
+   "validation_metrics": {
+    "n": 599,
+    "n_with_token": 599,
+    "no_token_count": 0,
+    "agreement": 0.991652754590985,
+    "metric_version": "emitted_result_v2"
+   },
+   "language_development": {
+    "perplexity": 11.553875262165773,
+    "mean_nll": 2.4470209012272086,
+    "total_nll": 50839.306243896484,
+    "scored_tokens": 20776
+   },
+   "metrics": {
+    "metric_version": "emitted_result_v2",
+    "n": 2000,
+    "n_with_token": 2000,
+    "no_token_count": 0,
+    "groups": 2000,
+    "bootstrap_replicates": 2000,
+    "adherence_bootstrap_valid_replicates": 2000,
+    "adherence": {
+     "estimate": 0.9905,
+     "ci95": [
+      0.9855,
+      0.9945
+     ]
+    },
+    "direct_accuracy": {
+     "estimate": 0.756,
+     "ci95": [
+      0.7364875000000001,
+      0.775
+     ]
+    },
+    "audit": {
+     "published_task_accuracy": 0.7573351743182603,
+     "strict_adherence": {
+      "estimate": 0.9905,
+      "ci95": [
+       0.9855,
+       0.9945
+      ]
+     },
+     "accuracy_product": {
+      "estimate": 0.7501404901622368,
+      "ci95": [
+       0.7463538142906455,
+       0.7531698308595098
+      ]
+     },
+     "product_minus_direct": {
+      "estimate": -0.005859509837763177,
+      "ci95": [
+       -0.024772117707973745,
+       0.01403952795995854
+      ]
+     },
+     "product_definition": "published task accuracy times historical strict adherence",
+     "product_direct_disagreement": false
+    },
+    "frozen_generations": {
+     "path": "records/cub/gemma/result_tokens/readback_test/generations.jsonl",
+     "sha256": "6afc12a2e74063cf58f5947df91ef87fa8e4baa09872bb3e97676d38d32ec14e"
+    },
+    "reference_artifact": {
+     "path": "data/cub/training_pool/cub/test.answers.jsonl",
+     "sha256": "b8c815d16081f3c44e2b13b8afa42aacd267cde13c7152fdf806b9ae6f54c3ed"
+    },
+    "reference_diagnostics": {
+     "subset_program_accuracy": 0.754,
+     "speaker_corrects_program_error": 7,
+     "speaker_harms_correct_program": 3,
+     "adherence_when_program_correct": 0.9980106100795756,
+     "adherence_when_program_wrong": 0.967479674796748
+    },
+    "program_agreement_with_published": 0.9895,
+    "program_disagreement_ids": [
+     "3195",
+     "3622",
+     "4345",
+     "2818",
+     "1875",
+     "2780",
+     "5679",
+     "3377",
+     "1649",
+     "4909",
+     "2093",
+     "1354",
+     "4030",
+     "4934",
+     "1845",
+     "5173",
+     "5199",
+     "2434",
+     "635",
+     "1994",
+     "5648"
+    ]
+   }
+  },
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "source": {
+    "path": "records/clutrr/qwen/result_tokens/readback_test/summary.json",
+    "sha256": "cbcbf7a2d6128c763a2c2da7b31eea6a447a68ce9b0bfcce2a4de3ca14b23ddd"
+   },
+   "reader_artifact": {
+    "path": "runs/clutrr/qwen/space/checkpoints/step_0002048/trainable.pt",
+    "sha256": "b0889fe75684552ed8f85f0fd9d8c11c128f5014ea8499dc457d8642218985f5"
+   },
+   "selection": {
+    "run": "runs/clutrr/qwen/result_tokens/readback_r2",
+    "validation_adherence": 1.0,
+    "validation_n": 512,
+    "validation_artifact": "records/clutrr/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "50c25148c879237acdad1e758d63324894764936a898e294d54756b1ee6b7ec1",
+    "speaker_sha256": "50cdecaff0d1fa876765497303033aa8af0e4dcce670330c018f5ea6f71711ab",
+    "frozen_at_utc": "2026-09-24T15:45:08.189542+00:00"
+   },
+   "generation_selection": {
+    "run": "runs/clutrr/qwen/result_tokens/readback_r2",
+    "validation_adherence": 1.0,
+    "validation_n": 512,
+    "validation_artifact": "records/clutrr/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "50c25148c879237acdad1e758d63324894764936a898e294d54756b1ee6b7ec1",
+    "speaker_sha256": "50cdecaff0d1fa876765497303033aa8af0e4dcce670330c018f5ea6f71711ab",
+    "frozen_at_utc": "2026-09-24T15:45:08.189542+00:00"
+   },
+   "validation_metrics": {
+    "n": 512,
+    "n_with_token": 512,
+    "no_token_count": 0,
+    "agreement": 1.0,
+    "metric_version": "emitted_result_v2"
+   },
+   "language_development": {
+    "perplexity": 11.164975900000702,
+    "mean_nll": 2.4127817267587304,
+    "total_nll": 50815.595947265625,
+    "scored_tokens": 21061
+   },
+   "metrics": {
+    "metric_version": "emitted_result_v2",
+    "n": 826,
+    "n_with_token": 826,
+    "no_token_count": 0,
+    "groups": 826,
+    "bootstrap_replicates": 2000,
+    "adherence_bootstrap_valid_replicates": 2000,
+    "adherence": {
+     "estimate": 0.9951573849878934,
+     "ci95": [
+      0.9903147699757869,
+      1.0
+     ]
+    },
+    "direct_accuracy": {
+     "estimate": 0.7808716707021792,
+     "ci95": [
+      0.7518159806295399,
+      0.8087469733656173
+     ]
+    },
+    "audit": {
+     "published_task_accuracy": 0.7808716707021792,
+     "strict_adherence": {
+      "estimate": 0.9951573849878934,
+      "ci95": [
+       0.9903147699757869,
+       1.0
+      ]
+     },
+     "accuracy_product": {
+      "estimate": 0.7770902098271081,
+      "ci95": [
+       0.773308748952037,
+       0.7808716707021792
+      ]
+     },
+     "product_minus_direct": {
+      "estimate": -0.003781460875071141,
+      "ci95": [
+       -0.03231320609254903,
+       0.025277123920524842
+      ]
+     },
+     "product_definition": "published task accuracy times historical strict adherence",
+     "product_direct_disagreement": false
+    },
+    "frozen_generations": {
+     "path": "records/clutrr/qwen/result_tokens/readback_test/generations.jsonl",
+     "sha256": "e5b41bbf82144fb3eeeeadeb480d1526368b207dd5f47270e81e4b795a7a9456"
+    },
+    "reference_artifact": {
+     "path": "data/shared/splits/clutrr/test.answers.jsonl",
+     "sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d"
+    },
+    "reference_diagnostics": {
+     "subset_program_accuracy": 0.7796610169491526,
+     "speaker_corrects_program_error": 2,
+     "speaker_harms_correct_program": 1,
+     "adherence_when_program_correct": 0.9984472049689441,
+     "adherence_when_program_wrong": 0.9835164835164835
+    },
+    "program_agreement_with_published": 0.9987893462469734,
+    "program_disagreement_ids": [
+     "4a29e9b4-8d0a-4fcd-aca2-5de0d0d6f381"
+    ]
+   }
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "source": {
+    "path": "records/clutrr/gemma/result_tokens/readback_test/summary.json",
+    "sha256": "05c160b5e15621dfe985af3d26f546df0788db1efb402f4c42b5cb7526ed95c6"
+   },
+   "reader_artifact": {
+    "path": "runs/clutrr/gemma/space/checkpoints/step_0002048/trainable.pt",
+    "sha256": "dc8c17185ffb8ab4d237cbf2c551ac0fa9009ada83df5eb3fd268c12799c54b3"
+   },
+   "selection": {
+    "run": "runs/clutrr/gemma/result_tokens/readback_r2",
+    "validation_adherence": 0.998046875,
+    "validation_n": 512,
+    "validation_artifact": "records/clutrr/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "5ea500f88e891c56438b4b1c6e3553a720cc7dc98ba8be19e3ffd5737f7c9503",
+    "speaker_sha256": "94dd3ff9798ea2dd4636e16b8fe0352420eef88aac05f5af9569a13565543bed",
+    "frozen_at_utc": "2026-09-24T16:38:49.684739+00:00"
+   },
+   "generation_selection": {
+    "run": "runs/clutrr/gemma/result_tokens/readback_r2",
+    "validation_adherence": 0.998046875,
+    "validation_n": 512,
+    "validation_artifact": "records/clutrr/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "5ea500f88e891c56438b4b1c6e3553a720cc7dc98ba8be19e3ffd5737f7c9503",
+    "speaker_sha256": "94dd3ff9798ea2dd4636e16b8fe0352420eef88aac05f5af9569a13565543bed",
+    "frozen_at_utc": "2026-09-24T16:38:49.684739+00:00"
+   },
+   "validation_metrics": {
+    "n": 512,
+    "n_with_token": 512,
+    "no_token_count": 0,
+    "agreement": 0.998046875,
+    "metric_version": "emitted_result_v2"
+   },
+   "language_development": {
+    "perplexity": 11.06095771314498,
+    "mean_nll": 2.4034215848538616,
+    "total_nll": 49933.48684692383,
+    "scored_tokens": 20776
+   },
+   "metrics": {
+    "metric_version": "emitted_result_v2",
+    "n": 826,
+    "n_with_token": 826,
+    "no_token_count": 0,
+    "groups": 826,
+    "bootstrap_replicates": 2000,
+    "adherence_bootstrap_valid_replicates": 2000,
+    "adherence": {
+     "estimate": 0.9939467312348669,
+     "ci95": [
+      0.9878934624697336,
+      0.9987893462469734
+     ]
+    },
+    "direct_accuracy": {
+     "estimate": 0.7360774818401937,
+     "ci95": [
+      0.7046004842615012,
+      0.7663740920096851
+     ]
+    },
+    "audit": {
+     "published_task_accuracy": 0.738498789346247,
+     "strict_adherence": {
+      "estimate": 0.9939467312348669,
+      "ci95": [
+       0.9878934624697336,
+       0.9987893462469734
+      ]
+     },
+     "accuracy_product": {
+      "estimate": 0.7340284576916087,
+      "ci95": [
+       0.7295581260369705,
+       0.7376047230153193
+      ]
+     },
+     "product_minus_direct": {
+      "estimate": -0.002049024148584988,
+      "ci95": [
+       -0.03231676037263506,
+       0.028796190984293726
+      ]
+     },
+     "product_definition": "published task accuracy times historical strict adherence",
+     "product_direct_disagreement": false
+    },
+    "frozen_generations": {
+     "path": "records/clutrr/gemma/result_tokens/readback_test/generations.jsonl",
+     "sha256": "1c3d98063b63acdbd7a494cd35e6fa0ccbb8c8e9583d7026ec85805880850514"
+    },
+    "reference_artifact": {
+     "path": "data/shared/splits/clutrr/test.answers.jsonl",
+     "sha256": "d2c51b9fd58ab7c41296e7b2d1843423b9208cac9e8511360d2494c355bd734d"
+    },
+    "reference_diagnostics": {
+     "subset_program_accuracy": 0.7360774818401937,
+     "speaker_corrects_program_error": 2,
+     "speaker_harms_correct_program": 2,
+     "adherence_when_program_correct": 0.9967105263157895,
+     "adherence_when_program_wrong": 0.9862385321100917
+    },
+    "program_agreement_with_published": 0.9975786924939467,
+    "program_disagreement_ids": [
+     "39e86853-e387-49ae-bb85-42a6a0e41bc5",
+     "a4852dc7-ba8d-471a-9a8d-4ce300aaba94"
+    ]
+   }
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "source": {
+    "path": "records/gsm8k/qwen/result_tokens/readback_test/summary.json",
+    "sha256": "2b1e77aa7e2d24bde32df966da2c7b9fe7909aa3bcf69aca43473e5374147372"
+   },
+   "reader_artifact": {
+    "path": "runs/gsm8k/qwen/space/checkpoints/step_0000512/trainable.pt",
+    "sha256": "a7b1f7ebd3357e3e5f0e9a88c0357a430074bd4fa1c4c1792feb7dc8ba6c2fba"
+   },
+   "selection": {
+    "run": "runs/gsm8k/qwen/result_tokens/readback_r2",
+    "validation_adherence": 0.9977578475336323,
+    "validation_n": 446,
+    "validation_artifact": "records/gsm8k/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "678f746e83954a39d53940ec86c0c20db70a37b7cb988fbb8b6c99987a66c0f1",
+    "speaker_sha256": "0aa398ff5fbf6ac0ece9380e8d0e81c2bf086c92180a178856003c0d451d8837",
+    "frozen_at_utc": "2026-09-24T15:57:09.213309+00:00"
+   },
+   "generation_selection": {
+    "run": "runs/gsm8k/qwen/result_tokens/readback_r2",
+    "validation_adherence": 0.9977578475336323,
+    "validation_n": 446,
+    "validation_artifact": "records/gsm8k/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "678f746e83954a39d53940ec86c0c20db70a37b7cb988fbb8b6c99987a66c0f1",
+    "speaker_sha256": "0aa398ff5fbf6ac0ece9380e8d0e81c2bf086c92180a178856003c0d451d8837",
+    "frozen_at_utc": "2026-09-24T15:57:09.213309+00:00"
+   },
+   "validation_metrics": {
+    "n": 446,
+    "n_with_token": 446,
+    "no_token_count": 0,
+    "agreement": 0.9977578475336323,
+    "metric_version": "emitted_result_v2"
+   },
+   "language_development": {
+    "perplexity": 12.53369357782092,
+    "mean_nll": 2.528420504225913,
+    "total_nll": 53251.06423950195,
+    "scored_tokens": 21061
+   },
+   "metrics": {
+    "metric_version": "emitted_result_v2",
+    "n": 1319,
+    "n_with_token": 1319,
+    "no_token_count": 0,
+    "groups": 1319,
+    "bootstrap_replicates": 2000,
+    "adherence_bootstrap_valid_replicates": 2000,
+    "adherence": {
+     "estimate": 0.9954510993176648,
+     "ci95": [
+      0.9916603487490523,
+      0.9984836997725549
+     ]
+    },
+    "direct_accuracy": {
+     "estimate": 0.025018953752843062,
+     "ci95": [
+      0.016679302501895376,
+      0.03411675511751327
+     ]
+    },
+    "audit": {
+     "published_task_accuracy": 0.024260803639120546,
+     "strict_adherence": {
+      "estimate": 0.9954510993176648,
+      "ci95": [
+       0.9916603487490523,
+       0.9984836997725549
+      ]
+     },
+     "accuracy_product": {
+      "estimate": 0.02415044365289255,
+      "ci95": [
+       0.024058476997702558,
+       0.024224016977044547
+      ]
+     },
+     "product_minus_direct": {
+      "estimate": -0.0008685100999505126,
+      "ci95": [
+       -0.009911591304782669,
+       0.007489534482035175
+      ]
+     },
+     "product_definition": "published task accuracy times historical strict adherence",
+     "product_direct_disagreement": false
+    },
+    "frozen_generations": {
+     "path": "records/gsm8k/qwen/result_tokens/readback_test/generations.jsonl",
+     "sha256": "394b40d705fab5dfe94b22f7c4520500c7e8b201f837bad34c38ba5608087365"
+    },
+    "reference_artifact": {
+     "path": "data/shared/splits/gsm8k/test.answers.jsonl",
+     "sha256": "37333363ea67c3d765361b84587bba196df85e1c7084eb9b732aa3d96f92dc79"
+    },
+    "reference_diagnostics": {
+     "subset_program_accuracy": 0.025018953752843062,
+     "speaker_corrects_program_error": 0,
+     "speaker_harms_correct_program": 0,
+     "adherence_when_program_correct": 1.0,
+     "adherence_when_program_wrong": 0.995334370139969
+    },
+    "program_agreement_with_published": 0.9863532979529946,
+    "program_disagreement_ids": [
+     "gsm8k:dc6bcbbd0c50bbe19c9141b2",
+     "gsm8k:a7b741c3ca3c1f4c2df5f9cf",
+     "gsm8k:af7df9746058dfa147d1ae62",
+     "gsm8k:f0e1b573a1136f31c9703130",
+     "gsm8k:d782e6d5b8892242bb2584a0",
+     "gsm8k:a52730253ba2458cd8526f9f",
+     "gsm8k:498284229313eb76928203de",
+     "gsm8k:05088cfcedc0dbd2e3ecc58a",
+     "gsm8k:a66caa160014bcf95ca1509d",
+     "gsm8k:2437eeb1d7647ae7905cff39",
+     "gsm8k:3fe076f90ea4377535e9883b",
+     "gsm8k:1c18fd8578a4bff7e7626070",
+     "gsm8k:b7f29042a12964203e2e3f1b",
+     "gsm8k:64017e53b57ce211ba6994c0",
+     "gsm8k:7b7d6f8d16f23f0bf07945f3",
+     "gsm8k:1d61bf71cf60375b13233466",
+     "gsm8k:25861a85b219d31b483a83b7",
+     "gsm8k:3d727e449cd09071f49d7fd3"
+    ]
+   }
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "source": {
+    "path": "records/gsm8k/gemma/result_tokens/readback_test/summary.json",
+    "sha256": "bdb9e4fe9e7316bbd44cc33eaca1cb674a9df0f5fdff0d6eeea00d532398678b"
+   },
+   "reader_artifact": {
+    "path": "runs/gsm8k/gemma/space/checkpoints/step_0000512/trainable.pt",
+    "sha256": "523f94869fae477570283a49e8a880688eb986ed18d1890428641b0f0782fdc5"
+   },
+   "selection": {
+    "run": "runs/gsm8k/gemma/result_tokens/readback_r2",
+    "validation_adherence": 0.9977578475336323,
+    "validation_n": 446,
+    "validation_artifact": "records/gsm8k/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "b8ba646cbf3f4aea6d53b21ca4d5725174daa3d5e6cc55a62732e6dfac50a2ce",
+    "speaker_sha256": "351deb8eb16a13d45bdabba2f6e3d08b92238b1c0a30be55b76d02e16fadfca9",
+    "frozen_at_utc": "2026-09-24T16:47:49.213936+00:00"
+   },
+   "generation_selection": {
+    "run": "runs/gsm8k/gemma/result_tokens/readback_r2",
+    "validation_adherence": 0.9977578475336323,
+    "validation_n": 446,
+    "validation_artifact": "records/gsm8k/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "b8ba646cbf3f4aea6d53b21ca4d5725174daa3d5e6cc55a62732e6dfac50a2ce",
+    "speaker_sha256": "351deb8eb16a13d45bdabba2f6e3d08b92238b1c0a30be55b76d02e16fadfca9",
+    "frozen_at_utc": "2026-09-24T16:47:49.213936+00:00"
+   },
+   "validation_metrics": {
+    "n": 446,
+    "n_with_token": 446,
+    "no_token_count": 0,
+    "agreement": 0.9977578475336323,
+    "metric_version": "emitted_result_v2"
+   },
+   "language_development": {
+    "perplexity": 11.808760800098844,
+    "mean_nll": 2.468841696685215,
+    "total_nll": 51292.65509033203,
+    "scored_tokens": 20776
+   },
+   "metrics": {
+    "metric_version": "emitted_result_v2",
+    "n": 1319,
+    "n_with_token": 1319,
+    "no_token_count": 0,
+    "groups": 1319,
+    "bootstrap_replicates": 2000,
+    "adherence_bootstrap_valid_replicates": 2000,
+    "adherence": {
+     "estimate": 0.9984836997725549,
+     "ci95": [
+      0.9962092494313874,
+      1.0
+     ]
+    },
+    "direct_accuracy": {
+     "estimate": 0.025018953752843062,
+     "ci95": [
+      0.017418498862774832,
+      0.03411675511751327
+     ]
+    },
+    "audit": {
+     "published_task_accuracy": 0.025018953752843062,
+     "strict_adherence": {
+      "estimate": 0.9984836997725549,
+      "ci95": [
+       0.9962092494313874,
+       1.0
+      ]
+     },
+     "accuracy_product": {
+      "estimate": 0.02498101750757719,
+      "ci95": [
+       0.02492411313967838,
+       0.025018953752843062
+      ]
+     },
+     "product_minus_direct": {
+      "estimate": -3.7936245265872415e-05,
+      "ci95": [
+       -0.009117243690368966,
+       0.007598083874739025
+      ]
+     },
+     "product_definition": "published task accuracy times historical strict adherence",
+     "product_direct_disagreement": false
+    },
+    "frozen_generations": {
+     "path": "records/gsm8k/gemma/result_tokens/readback_test/generations.jsonl",
+     "sha256": "87e5e58044c433ec60f1baedda6045c0ff18dcb51ea283ad2062744b47a67608"
+    },
+    "reference_artifact": {
+     "path": "data/shared/splits/gsm8k/test.answers.jsonl",
+     "sha256": "37333363ea67c3d765361b84587bba196df85e1c7084eb9b732aa3d96f92dc79"
+    },
+    "reference_diagnostics": {
+     "subset_program_accuracy": 0.025018953752843062,
+     "speaker_corrects_program_error": 0,
+     "speaker_harms_correct_program": 0,
+     "adherence_when_program_correct": 1.0,
+     "adherence_when_program_wrong": 0.9984447900466563
+    },
+    "program_agreement_with_published": 0.954510993176649,
+    "program_disagreement_ids": [
+     "gsm8k:739b2475d67cda775f618aa3",
+     "gsm8k:6f2c94540ae5cba242123873",
+     "gsm8k:9e987eab92689634579e6edf",
+     "gsm8k:a14dc71bad18f5d939641495",
+     "gsm8k:3efa87e2d9b1cbf45246ca24",
+     "gsm8k:cdf60f8ea87dccbb32fda3cb",
+     "gsm8k:fd2e169a06238e2017366412",
+     "gsm8k:1f008d21b2901e013f792920",
+     "gsm8k:6d56419de0cde84cc50e3033",
+     "gsm8k:7f9b1292456d4b5b505495e6",
+     "gsm8k:448fe17b1018495523d3eaa9",
+     "gsm8k:419ebea69a4f3fae7c1dcff3",
+     "gsm8k:c1016b42cfee3255474fc322",
+     "gsm8k:a9e2a5d102193416bccba26d",
+     "gsm8k:fe5a7771b9c5b4f862a9c7aa",
+     "gsm8k:09592adb13933a73405123d3",
+     "gsm8k:0f9c2a08be88d177442d7f50",
+     "gsm8k:a771f4169f94d6eba6a8cc4a",
+     "gsm8k:4470fcdc159c1a1a12986d81",
+     "gsm8k:397a3c2b4d00f1ceeb3742f1",
+     "gsm8k:162c903970b15ee18cf6de58",
+     "gsm8k:ce6bf2b9998ef6d5e98b4e02",
+     "gsm8k:ccb2304aa3174d514056478f",
+     "gsm8k:35d69774faedb8b7ff0474b8",
+     "gsm8k:510deff4a1f6d0c8aac9db13",
+     "gsm8k:394d60f027d5416b4f87fde0",
+     "gsm8k:d1478ed73301c5bbce82ed0d",
+     "gsm8k:14b1791a3989555b3c4ae222",
+     "gsm8k:d2cac3523a5cd0c9f276340d",
+     "gsm8k:0dd94050afb4b480dfa450b5",
+     "gsm8k:7251863af1f79c611a8d3a20",
+     "gsm8k:419a8c75908864ad82c1ab11",
+     "gsm8k:fce71bc8ff0cbbf4016721ce",
+     "gsm8k:357964ca29254fc3c6ac83db",
+     "gsm8k:0fb880ff945c363dcdd13f0c",
+     "gsm8k:42fbf3cd734c5ccf2edd6f53",
+     "gsm8k:d20167d9a217401236f9540b",
+     "gsm8k:d090c5920a2d9376122c91ef",
+     "gsm8k:d8998d316dd29d0b8697b4e4",
+     "gsm8k:ace970d7f175ec8991285c6a",
+     "gsm8k:9f0f3efbd00207e3b1271341",
+     "gsm8k:4ed0e03780e09ab09f41fe67",
+     "gsm8k:b8e0e80070a88768a650777c",
+     "gsm8k:32cad4253433791d4cf19a05",
+     "gsm8k:b7ca6521bb267f79e58dfbae",
+     "gsm8k:2469e3a9093ed152c84418ac",
+     "gsm8k:a6350c4587976ac1cc19ab3d",
+     "gsm8k:7b7d6f8d16f23f0bf07945f3",
+     "gsm8k:00a08f94630162e62f3e5ffa",
+     "gsm8k:06ed32d91479adc641c62667",
+     "gsm8k:8d6d1324d5a5b80ce7ccdcaf",
+     "gsm8k:0ae886b360ab97cf48ed99d2",
+     "gsm8k:76b7eb92edca2fa5399b5d32",
+     "gsm8k:2b2458722657d5316f8ce3b3",
+     "gsm8k:2c78d36de3d118bca8c8bda0",
+     "gsm8k:2a04e04ceacc401f3e97c2f8",
+     "gsm8k:c522c74dec2b211a1e6dbb41",
+     "gsm8k:1aeb59f9c9492ded0ebf6f89",
+     "gsm8k:8125a809ab55156a0d8a08ee",
+     "gsm8k:8e8bb59848459a0707262978"
+    ]
+   }
+  },
+  {
+   "task": "sat",
+   "backbone": "qwen",
+   "source": {
+    "path": "records/sat/qwen/result_tokens/readback_test/summary.json",
+    "sha256": "6b88aef50064d72d4b3a119e4f4d64eccbbb34f3b1677b59c429daccca84f280"
+   },
+   "reader_artifact": {
+    "path": "runs/sat/qwen/space/checkpoints/step_0000400/trainable.pt",
+    "sha256": "023fba2f40446a4ab315ab58731795ce0bd8409769f6c540806925017f262ae4"
+   },
+   "selection": {
+    "run": "runs/sat/qwen/result_tokens/readback_r1",
+    "validation_adherence": 1.0,
+    "validation_n": 128,
+    "validation_artifact": "records/sat/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "baf0f7eb2367b98f62fb30fc96cdc2b74c6d9ea5d5a36fd97e87741ecaab097b",
+    "speaker_sha256": "59567efc0f0a5ac57069d46c2854cf890b9625c93e0af3f108a8e75b261d327b",
+    "frozen_at_utc": "2026-09-24T15:34:54.988156+00:00"
+   },
+   "generation_selection": {
+    "run": "runs/sat/qwen/result_tokens/readback_r1",
+    "validation_adherence": 1.0,
+    "validation_n": 128,
+    "validation_artifact": "records/sat/qwen/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "baf0f7eb2367b98f62fb30fc96cdc2b74c6d9ea5d5a36fd97e87741ecaab097b",
+    "speaker_sha256": "59567efc0f0a5ac57069d46c2854cf890b9625c93e0af3f108a8e75b261d327b",
+    "frozen_at_utc": "2026-09-24T15:34:54.988156+00:00"
+   },
+   "validation_metrics": {
+    "n": 128,
+    "n_with_token": 127,
+    "no_token_count": 1,
+    "agreement": 1.0,
+    "metric_version": "emitted_result_v2"
+   },
+   "language_development": {
+    "perplexity": 11.00208974737551,
+    "mean_nll": 2.3980852317891563,
+    "total_nll": 50506.073066711426,
+    "scored_tokens": 21061
+   },
+   "metrics": {
+    "metric_version": "emitted_result_v2",
+    "n": 2100,
+    "n_with_token": 2092,
+    "no_token_count": 8,
+    "groups": 2100,
+    "bootstrap_replicates": 2000,
+    "adherence_bootstrap_valid_replicates": 2000,
+    "adherence": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "direct_accuracy": {
+     "estimate": 0.4980952380952381,
+     "ci95": [
+      0.4766547619047619,
+      0.5185714285714286
+     ]
+    },
+    "audit": {
+     "published_task_accuracy": 0.4980952380952381,
+     "strict_adherence": {
+      "estimate": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "accuracy_product": {
+      "estimate": 0.4980952380952381,
+      "ci95": [
+       0.4980952380952381,
+       0.4980952380952381
+      ]
+     },
+     "product_minus_direct": {
+      "estimate": 0.0,
+      "ci95": [
+       -0.02047619047619048,
+       0.021440476190476107
+      ]
+     },
+     "product_definition": "published task accuracy times historical strict adherence",
+     "product_direct_disagreement": false
+    },
+    "frozen_generations": {
+     "path": "records/sat/qwen/result_tokens/readback_test/generations.jsonl",
+     "sha256": "2c5315d98d352d57383674b86ca161b10015fc61ec5e7d1c616c0de199ec7abe"
+    },
+    "reference_artifact": {
+     "path": "data/sat/training_pool/qwen/sat/test.answers.jsonl",
+     "sha256": "f0e86577c27c0e8bbd2a6e76401a5af0c6008ae24d537f3e7721552cc7659a1b"
+    },
+    "reference_diagnostics": {
+     "subset_program_accuracy": 0.4980952380952381,
+     "speaker_corrects_program_error": 0,
+     "speaker_harms_correct_program": 0,
+     "adherence_when_program_correct": 1.0,
+     "adherence_when_program_wrong": 1.0
+    },
+    "program_agreement_with_published": 1.0,
+    "program_disagreement_ids": []
+   }
+  },
+  {
+   "task": "sat",
+   "backbone": "gemma",
+   "source": {
+    "path": "records/sat/gemma/result_tokens/readback_test/summary.json",
+    "sha256": "69708e8920f4ad55200949e16f82abf63986c7c5ef028042f2d677ee8cb7a1da"
+   },
+   "reader_artifact": {
+    "path": "runs/sat/gemma/space/checkpoints/step_0000400/trainable.pt",
+    "sha256": "493a5294a9ebbf7708cf308560529a49ebb0de3d406328124b8345c814cbe123"
+   },
+   "selection": {
+    "run": "runs/sat/gemma/result_tokens/readback_r1",
+    "validation_adherence": 1.0,
+    "validation_n": 128,
+    "validation_artifact": "records/sat/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "366ba8ba5ae518582feb76c20e23fcf978c93e7cc8c5fcdd7cfbced27d559d7a",
+    "speaker_sha256": "093cab71a694012221e1e9b0febb5c9dd626580681a5ad1554562a3d6b011f7b",
+    "frozen_at_utc": "2026-09-24T16:38:49.754436+00:00"
+   },
+   "generation_selection": {
+    "run": "runs/sat/gemma/result_tokens/readback_r1",
+    "validation_adherence": 1.0,
+    "validation_n": 128,
+    "validation_artifact": "records/sat/gemma/result_tokens/readback_validation/summary.json",
+    "validation_sha256": "366ba8ba5ae518582feb76c20e23fcf978c93e7cc8c5fcdd7cfbced27d559d7a",
+    "speaker_sha256": "093cab71a694012221e1e9b0febb5c9dd626580681a5ad1554562a3d6b011f7b",
+    "frozen_at_utc": "2026-09-24T16:38:49.754436+00:00"
+   },
+   "validation_metrics": {
+    "n": 128,
+    "n_with_token": 127,
+    "no_token_count": 1,
+    "agreement": 1.0,
+    "metric_version": "emitted_result_v2"
+   },
+   "language_development": {
+    "perplexity": 11.329270689102158,
+    "mean_nll": 2.4273897030741884,
+    "total_nll": 50431.448471069336,
+    "scored_tokens": 20776
+   },
+   "metrics": {
+    "metric_version": "emitted_result_v2",
+    "n": 2100,
+    "n_with_token": 2092,
+    "no_token_count": 8,
+    "groups": 2100,
+    "bootstrap_replicates": 2000,
+    "adherence_bootstrap_valid_replicates": 2000,
+    "adherence": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "direct_accuracy": {
+     "estimate": 0.4980952380952381,
+     "ci95": [
+      0.4766666666666667,
+      0.5190476190476191
+     ]
+    },
+    "audit": {
+     "published_task_accuracy": 0.4980952380952381,
+     "strict_adherence": {
+      "estimate": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "accuracy_product": {
+      "estimate": 0.4980952380952381,
+      "ci95": [
+       0.4980952380952381,
+       0.4980952380952381
+      ]
+     },
+     "product_minus_direct": {
+      "estimate": 0.0,
+      "ci95": [
+       -0.020952380952381,
+       0.021428571428571408
+      ]
+     },
+     "product_definition": "published task accuracy times historical strict adherence",
+     "product_direct_disagreement": false
+    },
+    "frozen_generations": {
+     "path": "records/sat/gemma/result_tokens/readback_test/generations.jsonl",
+     "sha256": "c16a8a97d53f1f99f27b363b2e112e6d70367d86059d2bc8d9f054aea5913c15"
+    },
+    "reference_artifact": {
+     "path": "data/sat/training_pool/gemma/sat/test.answers.jsonl",
+     "sha256": "f0e86577c27c0e8bbd2a6e76401a5af0c6008ae24d537f3e7721552cc7659a1b"
+    },
+    "reference_diagnostics": {
+     "subset_program_accuracy": 0.4980952380952381,
+     "speaker_corrects_program_error": 0,
+     "speaker_harms_correct_program": 0,
+     "adherence_when_program_correct": 1.0,
+     "adherence_when_program_wrong": 1.0
+    },
+    "program_agreement_with_published": 1.0,
+    "program_disagreement_ids": []
+   }
+  }
+ ],
+ "missing": [],
+ "selection_pending": [],
+ "updated_at_utc": "2026-09-24T18:12:13.425736+00:00",
+ "definition": "Adherence = matching generated answers / examples with an emitted program result. Direct accuracy scores generated text against the reference on all n examples, including no-token examples.",
+ "selection": "Speakers selected on validation only; frozen weights and generation receipts are preserved.",
+ "uncertainty": "95% percentile bootstrap over public groups, paired across metrics; adherence uses the emitted-result denominator in each resample."
+}

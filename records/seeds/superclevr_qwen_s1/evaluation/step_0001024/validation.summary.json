@@ -1,0 +1,101 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 128,
+   "acc": 0.6953125,
+   "ece": 0.25,
+   "binary_log_loss": Infinity,
+   "brier": 0.25,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 0.8461538461538461,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 0.6875,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.640625,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.6979166666666666,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.6953125,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.9453125
+  },
+  "soft": {
+   "n": 128,
+   "acc": 0.71875,
+   "ece": 0.079595426619901,
+   "binary_log_loss": 0.4670872629231667,
+   "brier": 0.1503366170710291,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 1.0,
+     "min_conf": 0.9435339570045471
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 0.96875,
+     "min_conf": 0.863766610622406
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.953125,
+     "min_conf": 0.68426114320755
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.8333333333333334,
+     "min_conf": 0.5196323990821838
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.71875,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.9765625
+  }
+ },
+ "seconds": 16.871236705221236,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (answer-only; no program supervision)",
+  "answer_supervised": true,
+  "program_supervised": false,
+  "direct_program_supervision": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "runs/superclevr/qwen/eval/space_s1/step_0001024/validation.predictions.jsonl",
+  "sha256": "c2d0e3895cce46e293b7a97de4db642eead262e1f7277a802aa236465503b0a7"
+ },
+ "split": "validation"
+}

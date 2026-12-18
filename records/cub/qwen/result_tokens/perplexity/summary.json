@@ -1,0 +1,110 @@
+{
+ "config": {
+  "task": "cub",
+  "backbone": "qwen",
+  "reader_artifact": {
+   "path": "runs/cub/qwen/controls/frozen_reader/checkpoints/epoch_040.pt",
+   "sha256": "14905cbee2b628e920b76db61aa53fb3d62e77cd9f3d1aef21ebfb83a3f45b46"
+  },
+  "base_identity": {
+   "path": "data/shared/base_identity/qwen.json",
+   "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+  },
+  "base_content_sha256": "7c242c273b01df106cf3dadb71e1c3529c06446e4b92c63dfe8f4b12cc2a20c8",
+  "selection": {
+   "run": "runs/cub/qwen/result_tokens/readback_r2",
+   "validation_adherence": 0.994991652754591,
+   "validation_n": 599,
+   "validation_artifact": "records/cub/qwen/result_tokens/readback_validation/summary.json",
+   "validation_sha256": "a7348e2f5fd6940a10236e4723a051981073654ee94ef89f3ddf6a5cb000050e",
+   "speaker_sha256": "bf0f29001c28f90d774402b4f399c638cbc87acec8eae2b7c83417b164d26f73",
+   "frozen_at_utc": "2026-09-24T16:35:23.073438+00:00"
+  },
+  "device": "cuda:1",
+  "cpu_threads": 4,
+  "batch_size": 2,
+  "n_boot": 10000,
+  "bootstrap_seed": 0,
+  "data_config": "configs/shared/language_retention.json",
+  "baseline_summary": "records/shared/language_baseline_qwen/summary.json",
+  "output_dir": "records/cub/qwen/result_tokens/perplexity",
+  "config_path": "configs/cub/qwen/result_tokens/perplexity.json"
+ },
+ "status": "complete",
+ "selection": {
+  "run": "runs/cub/qwen/result_tokens/readback_r2",
+  "validation_adherence": 0.994991652754591,
+  "validation_n": 599,
+  "validation_artifact": "records/cub/qwen/result_tokens/readback_validation/summary.json",
+  "validation_sha256": "a7348e2f5fd6940a10236e4723a051981073654ee94ef89f3ddf6a5cb000050e",
+  "speaker_sha256": "bf0f29001c28f90d774402b4f399c638cbc87acec8eae2b7c83417b164d26f73",
+  "frozen_at_utc": "2026-09-24T16:35:23.073438+00:00"
+ },
+ "reader_artifact": {
+  "path": "runs/cub/qwen/controls/frozen_reader/checkpoints/epoch_040.pt",
+  "sha256": "14905cbee2b628e920b76db61aa53fb3d62e77cd9f3d1aef21ebfb83a3f45b46"
+ },
+ "base_identity": {
+  "status": "verified",
+  "root": "models/qwen35_4b",
+  "content_sha256": "7c242c273b01df106cf3dadb71e1c3529c06446e4b92c63dfe8f4b12cc2a20c8",
+  "manifest": {
+   "path": "data/shared/base_identity/qwen.json",
+   "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+  },
+  "observed_at": "2026-09-15T00:50:58.431768+00:00",
+  "checked_at": "2026-09-24T16:44:54.590563+00:00",
+  "verification": "snapshot SHA256 plus unchanged file set, resolved targets, sizes, inodes, mtime and ctime"
+ },
+ "data_config": {
+  "dataset": "WikiText-103 raw v1",
+  "arrow_root": "data/hf/datasets/wikitext/wikitext-103-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3",
+  "selection": "first nonempty paragraphs with at least 200 stripped characters, in source order",
+  "min_characters": 200,
+  "validation_paragraphs": 128,
+  "test_paragraphs": 128,
+  "train_paragraphs": 4096,
+  "max_length": 512,
+  "sequence_format": "Native special tokens plus explicit BOS when bos_token_id is defined but absent; fresh paragraph context; right padding excluded",
+  "threshold_split": "validation",
+  "final_split": "test"
+ },
+ "splits": {
+  "validation": {
+   "perplexity": 11.135247081627549,
+   "ci95": [
+    10.282000291407993,
+    12.090687680818808
+   ],
+   "total_nll": 50759.44233703613,
+   "scored_tokens": 21061,
+   "n_paragraphs": 128,
+   "paragraphs": {
+    "path": "records/cub/qwen/result_tokens/perplexity/validation.paragraph_nll.jsonl",
+    "sha256": "904e70e283a94052cb4a8c885ad7a2d668230042084dd45b5e4ad052aa50c37f"
+   },
+   "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+  },
+  "test": {
+   "perplexity": 13.012337222441486,
+   "ci95": [
+    11.777849187973954,
+    14.389303555039639
+   ],
+   "total_nll": 61861.23306274414,
+   "scored_tokens": 24109,
+   "n_paragraphs": 128,
+   "paragraphs": {
+    "path": "records/cub/qwen/result_tokens/perplexity/test.paragraph_nll.jsonl",
+    "sha256": "208784cc723f4f4680de7ee39750b355c764144ef18536a5d9834367ce8ffc63"
+   },
+   "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+  }
+ },
+ "seconds": 25.128339069895446,
+ "source_sha256": {
+  "scripts/eval/result_tokens/end_to_end_perplexity.py": "b9bf90c2f43ad58da4937d1c68afbbd114e2d9acf2cc2834f7ecf4701945ddb8",
+  "embedded_programs/evaluation/language_retention.py": "09c606c9f742a59b29d36c64f78204c11de091d431e10cdd415adcea30729e41",
+  "embedded_programs/result_tokens/checkpoints.py": "619e02b387b02f840bc58a975e4834132546c4e9564b003a415897a77642b875"
+ }
+}

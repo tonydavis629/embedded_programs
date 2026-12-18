@@ -1,0 +1,1127 @@
+@article{ypma_historical_1995,
+	title = {Historical Development of the {Newton--Raphson} Method},
+	journal = {SIAM Review},
+	volume = {37},
+	number = {4},
+	pages = {531--551},
+	author = {Ypma, Tjalling J.},
+	year = {1995},
+	doi = {10.1137/1037125},
+}
+
+@article{schick_toolformer_2023,
+	title = {Toolformer: {Language} {Models} {Can} {Teach} {Themselves} to {Use} {Tools}},
+	journal = {Advances in Neural Information Processing Systems},
+	volume = {36},
+	author = {Schick, Timo and Dwivedi-Yu, Jane and Dess{\`i}, Roberto and Raileanu, Roberta and Lomeli, Maria and Hambro, Eric and Zettlemoyer, Luke and Cancedda, Nicola and Scialom, Thomas},
+	year = {2024},
+}
+
+@misc{shao_deepseekmath_2024,
+	title = {{DeepSeekMath}: {Pushing} the {Limits} of {Mathematical} {Reasoning} in {Open} {Language} {Models}},
+	note = {arXiv:2402.03300},
+	url = {http://arxiv.org/abs/2402.03300},
+	author = {Shao, Zhihong and Wang, Peiyi and Zhu, Qihao and Xu, Runxin and Song, Junxiao and Zhang, Mingchuan and Li, Y.K. and Wu, Y. and Guo, Daya},
+	year = {2024},
+}
+
+@misc{neelakantan_neural_2016,
+	title = {Neural {Programmer}: {Inducing} {Latent} {Programs} with {Gradient} {Descent}},
+	shorttitle = {Neural {Programmer}},
+	url = {http://arxiv.org/abs/1511.04834},
+	doi = {10.48550/arXiv.1511.04834},
+	abstract = {Deep neural networks have achieved impressive supervised classification performance in many tasks including image recognition, speech recognition, and sequence to sequence learning. However, this success has not been translated to applications like question answering that may involve complex arithmetic and logic reasoning. A major limitation of these models is in their inability to learn even simple arithmetic and logic operations. For example, it has been shown that neural networks fail to learn to add two binary numbers reliably. In this work, we propose Neural Programmer, an end-to-end differentiable neural network augmented with a small set of basic arithmetic and logic operations. Neural Programmer can call these augmented operations over several steps, thereby inducing compositional programs that are more complex than the built-in operations. The model learns from a weak supervision signal which is the result of execution of the correct program, hence it does not require expensive annotation of the correct program itself. The decisions of what operations to call, and what data segments to apply to are inferred by Neural Programmer. Such decisions, during training, are done in a differentiable fashion so that the entire network can be trained jointly by gradient descent. We find that training the model is difficult, but it can be greatly improved by adding random noise to the gradient. On a fairly complex synthetic table-comprehension dataset, traditional recurrent networks and attentional models perform poorly while Neural Programmer typically obtains nearly perfect accuracy.},
+	urldate = {2026-03-16},
+	publisher = {arXiv},
+	author = {Neelakantan, Arvind and Le, Quoc V. and Sutskever, Ilya},
+	month = aug,
+	year = {2016},
+	note = {arXiv:1511.04834 [cs]},
+	keywords = {Computer Science - Computation and Language, Computer Science - Machine Learning, Statistics - Machine Learning},
+	annote = {Comment: Accepted as a conference paper at ICLR 2015},
+	file = {Preprint PDF:/Users/davisac1/Zotero/storage/BU7SWTBW/Neelakantan et al. - 2016 - Neural Programmer Inducing Latent Programs with Gradient Descent.pdf:application/pdf;Snapshot:/Users/davisac1/Zotero/storage/AL7QJ8ZS/1511.html:text/html},
+}
+
+@software{shaw_alta_code_2024,
+	title = {{ALTA}: Compiler-Based Analysis of Transformers (code)},
+	author = {Shaw, Peter and Cohan, James and Eisenstein, Jacob and Lee, Kenton and Berant, Jonathan and Toutanova, Kristina},
+	url = {https://github.com/google-deepmind/alta},
+	year = {2024},
+	publisher = {Google DeepMind},
+}
+
+@software{lindner_tracr_code_2023,
+	title = {Tracr: {Compiled} {Transformers} as a {Laboratory} for {Interpretability} (code)},
+	author = {Lindner, David and Kramár, János and Rahtz, Matthew and McGrath, Thomas and Mikulik, Vladimir},
+	url = {https://github.com/google-deepmind/tracr},
+	year = {2023},
+	publisher = {Google DeepMind},
+}
+
+@misc{lindner_tracr_2023,
+	title = {Tracr: {Compiled} {Transformers} as a {Laboratory} for {Interpretability}},
+	shorttitle = {Tracr},
+	url = {http://arxiv.org/abs/2301.05062},
+	doi = {10.48550/arXiv.2301.05062},
+	abstract = {We show how to "compile" human-readable programs into standard decoder-only transformer models. Our compiler, Tracr, generates models with known structure. This structure can be used to design experiments. For example, we use it to study "superposition" in transformers that execute multi-step algorithms. Additionally, the known structure of Tracr-compiled models can serve as ground-truth for evaluating interpretability methods. Commonly, because the "programs" learned by transformers are unknown it is unclear whether an interpretation succeeded. We demonstrate our approach by implementing and examining programs including computing token frequencies, sorting, and parenthesis checking. We provide an open-source implementation of Tracr at https://github.com/google-deepmind/tracr.},
+	urldate = {2026-03-16},
+	publisher = {arXiv},
+	author = {Lindner, David and Kramár, János and Farquhar, Sebastian and Rahtz, Matthew and McGrath, Thomas and Mikulik, Vladimir},
+	month = nov,
+	year = {2023},
+	note = {arXiv:2301.05062 [cs]},
+	keywords = {Computer Science - Machine Learning, Statistics - Machine Learning, Computer Science - Artificial Intelligence},
+	annote = {Comment: Presented at NeurIPS 2023 (Spotlight)},
+	file = {Preprint PDF:/Users/davisac1/Zotero/storage/Z5594FXJ/Lindner et al. - 2023 - Tracr Compiled Transformers as a Laboratory for Interpretability.pdf:application/pdf;Snapshot:/Users/davisac1/Zotero/storage/AU6VFFEE/2301.html:text/html},
+}
+
+@misc{weiss_thinking_2021,
+	title = {Thinking {Like} {Transformers}},
+	url = {http://arxiv.org/abs/2106.06981},
+	doi = {10.48550/arXiv.2106.06981},
+	abstract = {What is the computational model behind a Transformer? Where recurrent neural networks have direct parallels in finite state machines, allowing clear discussion and thought around architecture variants or trained models, Transformers have no such familiar parallel. In this paper we aim to change that, proposing a computational model for the transformer-encoder in the form of a programming language. We map the basic components of a transformer-encoder -- attention and feed-forward computation -- into simple primitives, around which we form a programming language: the Restricted Access Sequence Processing Language (RASP). We show how RASP can be used to program solutions to tasks that could conceivably be learned by a Transformer, and how a Transformer can be trained to mimic a RASP solution. In particular, we provide RASP programs for histograms, sorting, and Dyck-languages. We further use our model to relate their difficulty in terms of the number of required layers and attention heads: analyzing a RASP program implies a maximum number of heads and layers necessary to encode a task in a transformer. Finally, we see how insights gained from our abstraction might be used to explain phenomena seen in recent works.},
+	urldate = {2026-03-16},
+	publisher = {arXiv},
+	author = {Weiss, Gail and Goldberg, Yoav and Yahav, Eran},
+	month = jul,
+	year = {2021},
+	note = {arXiv:2106.06981 [cs]},
+	keywords = {Computer Science - Computation and Language, Computer Science - Machine Learning},
+	annote = {Comment: ICML 2021},
+	file = {Preprint PDF:/Users/davisac1/Zotero/storage/C4853322/Weiss et al. - 2021 - Thinking Like Transformers.pdf:application/pdf;Snapshot:/Users/davisac1/Zotero/storage/PPW6V2LW/2106.html:text/html},
+}
+
+@misc{beck_towards_2026,
+	title = {Towards a {Neural} {Debugger} for {Python}},
+	url = {http://arxiv.org/abs/2603.09951},
+	doi = {10.48550/arXiv.2603.09951},
+	abstract = {Training large language models (LLMs) on Python execution traces grounds them in code execution and enables the line-by-line execution prediction of whole Python programs, effectively turning them into neural interpreters (FAIR CodeGen Team et al., 2025). However, developers rarely execute programs step by step; instead, they use debuggers to stop execution at certain breakpoints and step through relevant portions only while inspecting or modifying program variables. Existing neural interpreter approaches lack such interactive control. To address this limitation, we introduce neural debuggers: language models that emulate traditional debuggers, supporting operations such as stepping into, over, or out of functions, as well as setting breakpoints at specific source lines. We show that neural debuggers -- obtained via fine-tuning large LLMs or pre-training smaller models from scratch -- can reliably model both forward execution (predicting future states and outputs) and inverse execution (inferring prior states or inputs) conditioned on debugger actions. Evaluated on CruxEval, our models achieve strong performance on both output and input prediction tasks, demonstrating robust conditional execution modeling. Our work takes first steps towards future agentic coding systems in which neural debuggers serve as a world model for simulated debugging environments, providing execution feedback or enabling agents to interact with real debugging tools. This capability lays the foundation for more powerful code generation, program understanding, and automated debugging.},
+	urldate = {2026-03-18},
+	publisher = {arXiv},
+	author = {Beck, Maximilian and Gehring, Jonas and Kossen, Jannik and Synnaeve, Gabriel},
+	month = mar,
+	year = {2026},
+	note = {arXiv:2603.09951 [cs]},
+	keywords = {Computer Science - Machine Learning, Computer Science - Artificial Intelligence, Computer Science - Software Engineering},
+	annote = {Comment: 22 pages},
+	file = {Preprint PDF:/Users/davisac1/Zotero/storage/2TPR54BC/Beck et al. - 2026 - Towards a Neural Debugger for Python.pdf:application/pdf;Snapshot:/Users/davisac1/Zotero/storage/NHRV6V4M/2603.html:text/html},
+}
+
+@misc{percepta_can_2026,
+	title = {Can {LLMs} Be Computers?},
+	author = {Tzamos, Christos},
+	url = {https://percepta.ai/blog/can-llms-be-computers},
+	year = {2026},
+	note = {Code: \url{https://github.com/Percepta-Core/transformer-vm}},
+}
+
+@misc{giannou_looped_2023,
+	title = {Looped {Transformers} as {Programmable} {Computers}},
+	url = {http://arxiv.org/abs/2301.13196},
+	doi = {10.48550/arXiv.2301.13196},
+	abstract = {We present a framework for using transformer networks as universal computers by programming them with specific weights and placing them in a loop. Our input sequence acts as a punchcard, consisting of instructions and memory for data read/writes. We demonstrate that a constant number of encoder layers can emulate basic computing blocks, including embedding edit operations, non-linear functions, function calls, program counters, and conditional branches. Using these building blocks, we emulate a small instruction-set computer. This allows us to map iterative algorithms to programs that can be executed by a looped, 13-layer transformer. We show how this transformer, instructed by its input, can emulate a basic calculator, a basic linear algebra library, and in-context learning algorithms that employ backpropagation. Our work highlights the versatility of the attention mechanism, and demonstrates that even shallow transformers can execute full-fledged, general-purpose programs.},
+	urldate = {2026-03-23},
+	publisher = {arXiv},
+	author = {Giannou, Angeliki and Rajput, Shashank and Sohn, Jy-yong and Lee, Kangwook and Lee, Jason D. and Papailiopoulos, Dimitris},
+	month = jan,
+	year = {2023},
+	note = {arXiv:2301.13196 [cs]},
+	keywords = {Computer Science - Artificial Intelligence, Computer Science - Machine Learning},
+	file = {Preprint PDF:/Users/davisac1/Zotero/storage/VLZWGLTI/Giannou et al. - 2023 - Looped Transformers as Programmable Computers.pdf:application/pdf;Snapshot:/Users/davisac1/Zotero/storage/BJBSALWD/2301.html:text/html},
+}
+
+@misc{weng_mastering_2024,
+	title = {Mastering {Symbolic} {Operations}: {Augmenting} {Language} {Models} with {Compiled} {Neural} {Networks}},
+	shorttitle = {Mastering {Symbolic} {Operations}},
+	url = {http://arxiv.org/abs/2304.01665},
+	doi = {10.48550/arXiv.2304.01665},
+	abstract = {Language models' (LMs) proficiency in handling deterministic symbolic reasoning and rule-based tasks remains limited due to their dependency implicit learning on textual data. To endow LMs with genuine rule comprehension abilities, we propose "Neural Comprehension" - a framework that synergistically integrates compiled neural networks (CoNNs) into the standard transformer architecture. CoNNs are neural modules designed to explicitly encode rules through artificially generated attention weights. By incorporating CoNN modules, the Neural Comprehension framework enables LMs to accurately and robustly execute rule-intensive symbolic tasks. Extensive experiments demonstrate the superiority of our approach over existing techniques in terms of length generalization, efficiency, and interpretability for symbolic operations. Furthermore, it can be applied to LMs across different model scales, outperforming tool-calling methods in arithmetic reasoning tasks while maintaining superior inference efficiency. Our work highlights the potential of seamlessly unifying explicit rule learning via CoNNs and implicit pattern learning in LMs, paving the way for true symbolic comprehension capabilities.},
+	urldate = {2026-03-23},
+	publisher = {arXiv},
+	author = {Weng, Yixuan and Zhu, Minjun and Xia, Fei and Li, Bin and He, Shizhu and Liu, Kang and Zhao, Jun},
+	month = mar,
+	year = {2024},
+	note = {arXiv:2304.01665 [cs]},
+	keywords = {Computer Science - Computation and Language},
+	annote = {Comment: Accepted in ICLR 2024},
+	file = {Full Text PDF:/Users/davisac1/Zotero/storage/WQYLB7ZL/Weng et al. - 2024 - Mastering Symbolic Operations Augmenting Language Models with Compiled Neural Networks.pdf:application/pdf;Snapshot:/Users/davisac1/Zotero/storage/7E2XSBFD/2304.html:text/html},
+}
+
+@misc{mcleish_transformers_2024,
+	title = {Transformers {Can} {Do} {Arithmetic} with the {Right} {Embeddings}},
+	url = {http://arxiv.org/abs/2405.17399},
+	doi = {10.48550/arXiv.2405.17399},
+	abstract = {The poor performance of transformers on arithmetic tasks seems to stem in large part from their inability to keep track of the exact position of each digit inside of a large span of digits. We mend this problem by adding an embedding to each digit that encodes its position relative to the start of the number. In addition to the boost these embeddings provide on their own, we show that this fix enables architectural modifications such as input injection and recurrent layers to improve performance even further. With positions resolved, we can study the logical extrapolation ability of transformers. Can they solve arithmetic problems that are larger and more complex than those in their training data? We find that training on only 20 digit numbers with a single GPU for one day, we can reach state-of-the-art performance, achieving up to 99\% accuracy on 100 digit addition problems. Finally, we show that these gains in numeracy also unlock improvements on other multi-step reasoning tasks including sorting and multiplication.},
+	urldate = {2026-03-23},
+	publisher = {arXiv},
+	author = {McLeish, Sean and Bansal, Arpit and Stein, Alex and Jain, Neel and Kirchenbauer, John and Bartoldson, Brian R. and Kailkhura, Bhavya and Bhatele, Abhinav and Geiping, Jonas and Schwarzschild, Avi and Goldstein, Tom},
+	month = dec,
+	year = {2024},
+	note = {arXiv:2405.17399 [cs]
+version: 2},
+	keywords = {Computer Science - Artificial Intelligence, Computer Science - Machine Learning},
+	file = {Preprint PDF:/Users/davisac1/Zotero/storage/QMSDWQUW/McLeish et al. - 2024 - Transformers Can Do Arithmetic with the Right Embeddings.pdf:application/pdf;Snapshot:/Users/davisac1/Zotero/storage/SREMTQKR/2405.html:text/html},
+}
+
+@misc{han_folio_2024,
+	title = {{FOLIO}: {Natural} {Language} {Reasoning} with {First}-{Order} {Logic}},
+	shorttitle = {{FOLIO}},
+	url = {http://arxiv.org/abs/2209.00840},
+	doi = {10.48550/arXiv.2209.00840},
+	abstract = {Large language models (LLMs) have achieved remarkable performance on a variety of natural language understanding tasks. However, existing benchmarks are inadequate in measuring the complex logical reasoning capabilities of a model. We present FOLIO, a human-annotated, logically complex and diverse dataset for reasoning in natural language (NL), equipped with first-order logic (FOL) annotations. FOLIO consists of 1,430 examples (unique conclusions), each paired with one of 487 sets of premises used to deductively reason for the validity of each conclusion. The logical correctness of the premises and conclusions is ensured by their FOL annotations, which are automatically verified by an FOL inference engine. In addition to the main NL reasoning task, NL-FOL pairs in FOLIO constitute a new NL-FOL translation dataset. Our experiments on FOLIO systematically evaluate the FOL reasoning ability of supervised fine-tuning on medium-sized language models. For both NL reasoning and NL-FOL translation, we benchmark multiple state-of-the-art language models. Our results show that a subset of FOLIO presents a challenge for one of the most capable \{Large Language Model (LLM)\} publicly available, GPT-4.},
+	urldate = {2026-03-23},
+	publisher = {arXiv},
+	author = {Han, Simeng and Schoelkopf, Hailey and Zhao, Yilun and Qi, Zhenting and Riddell, Martin and Zhou, Wenfei and Coady, James and Peng, David and Qiao, Yujie and Benson, Luke and Sun, Lucy and Wardle-Solano, Alex and Szabo, Hannah and Zubova, Ekaterina and Burtell, Matthew and Fan, Jonathan and Liu, Yixin and Wong, Brian and Sailor, Malcolm and Ni, Ansong and Nan, Linyong and Kasai, Jungo and Yu, Tao and Zhang, Rui and Fabbri, Alexander R. and Kryscinski, Wojciech and Yavuz, Semih and Liu, Ye and Lin, Xi Victoria and Joty, Shafiq and Zhou, Yingbo and Xiong, Caiming and Ying, Rex and Cohan, Arman and Radev, Dragomir},
+	month = oct,
+	year = {2024},
+	note = {arXiv:2209.00840 [cs]},
+	keywords = {Computer Science - Computation and Language},
+	file = {Full Text PDF:/Users/davisac1/Zotero/storage/2ATP3EDB/Han et al. - 2024 - FOLIO Natural Language Reasoning with First-Order Logic.pdf:application/pdf;Snapshot:/Users/davisac1/Zotero/storage/MXHHKBDT/2209.html:text/html},
+}
+
+@misc{zhang_ambiguity_2026,
+	title = {From {Ambiguity} to {Verdict}: {A} {Semiotic}-{Grounded} {Multi}-{Perspective} {Agent} for {LLM} {Logical} {Reasoning}},
+	shorttitle = {From {Ambiguity} to {Verdict}},
+	url = {http://arxiv.org/abs/2509.24765},
+	doi = {10.48550/arXiv.2509.24765},
+	abstract = {Logical reasoning is a fundamental capability of large language models. However, existing studies often overlook the interaction between logical complexity and semantic complexity, leading to systems that struggle with abstract propositions, ambiguous contexts, and conflicting stances that are central to human reasoning. We propose LogicAgent, a semiotic-square-guided framework that jointly addresses these two axes of difficulty. The semiotic square provides a principled structure for multi-perspective semantic analysis, and LogicAgent integrates automated deduction with reflective verification to manage logical complexity across deeper reasoning chains. To support evaluation under these conditions, we introduce RepublicQA, a benchmark that couples semantic complexity with logical depth. RepublicQA reaches college-level semantic difficulty (FKGL 11.94), contains philosophically grounded abstract propositions with systematically constructed contrary and contradictory forms, and offers a semantically rich setting for assessing logical reasoning in large language models. Experiments show that LogicAgent achieves state-of-the-art performance on RepublicQA with a 6.25 percent average improvement over strong baselines, and generalizes effectively to mainstream logical reasoning benchmarks including ProntoQA, ProofWriter, FOLIO, and ProverQA, achieving an additional 7.05 percent average gain. These results demonstrate the effectiveness of semiotic-grounded multi-perspective reasoning in enhancing logical performance.},
+	urldate = {2026-03-23},
+	publisher = {arXiv},
+	author = {Zhang, Yunyao and Zhang, Xinglang and Sheng, Junxi and Li, Wenbing and Yu, Junqing and Chen, Yi-Ping Phoebe and Yang, Wei and Song, Zikai},
+	month = jan,
+	year = {2026},
+	note = {arXiv:2509.24765 [cs]},
+	keywords = {Computer Science - Artificial Intelligence},
+	file = {Full Text PDF:/Users/davisac1/Zotero/storage/ENHRWUJ3/Zhang et al. - 2026 - From Ambiguity to Verdict A Semiotic-Grounded Multi-Perspective Agent for LLM Logical Reasoning.pdf:application/pdf;Snapshot:/Users/davisac1/Zotero/storage/8JGCLXRE/2509.html:text/html},
+}
+
+@misc{tafjord_proofwriter_2021,
+	title = {{ProofWriter}: {Generating} {Implications}, {Proofs}, and {Abductive} {Statements} over {Natural} {Language}},
+	shorttitle = {{ProofWriter}},
+	url = {http://arxiv.org/abs/2012.13048},
+	doi = {10.48550/arXiv.2012.13048},
+	abstract = {Transformers have been shown to emulate logical deduction over natural language theories (logical rules expressed in natural language), reliably assigning true/false labels to candidate implications. However, their ability to generate implications of a theory has not yet been demonstrated, and methods for reconstructing proofs of answers are imperfect. In this work we show that a generative model, called ProofWriter, can reliably generate both implications of a theory and the natural language proof(s) that support them. In particular, iterating a 1-step implication generator results in proofs that are highly reliable, and represent actual model decisions (rather than post-hoc rationalizations). On the RuleTaker dataset, the accuracy of ProofWriter's proofs exceed previous methods by +9\% absolute, and in a way that generalizes to proof depths unseen in training and on out-of-domain problems. We also show that generative techniques can perform a type of abduction with high precision: Given a theory and an unprovable conclusion, identify a missing fact that allows the conclusion to be proved, along with a proof. These results significantly improve the viability of neural methods for systematically reasoning over natural language.},
+	urldate = {2026-03-23},
+	publisher = {arXiv},
+	author = {Tafjord, Oyvind and Mishra, Bhavana Dalvi and Clark, Peter},
+	month = jun,
+	year = {2021},
+	note = {arXiv:2012.13048 [cs]},
+	keywords = {Computer Science - Artificial Intelligence, Computer Science - Computation and Language},
+	annote = {Comment: Findings of ACL 2021},
+	file = {Preprint PDF:/Users/davisac1/Zotero/storage/TIGQJI4Z/Tafjord et al. - 2021 - ProofWriter Generating Implications, Proofs, and Abductive Statements over Natural Language.pdf:application/pdf;Snapshot:/Users/davisac1/Zotero/storage/98YDS7PV/2012.html:text/html},
+}
+
+@misc{shaw_alta_2025,
+	title = {{ALTA}: {Compiler}-{Based} {Analysis} of {Transformers}},
+	shorttitle = {{ALTA}},
+	url = {http://arxiv.org/abs/2410.18077},
+	doi = {10.48550/arXiv.2410.18077},
+	abstract = {We propose a new programming language called ALTA and a compiler that can map ALTA programs to Transformer weights. ALTA is inspired by RASP, a language proposed by Weiss et al. (2021), and Tracr (Lindner et al., 2023), a compiler from RASP programs to Transformer weights. ALTA complements and extends this prior work, offering the ability to express loops and to compile programs to Universal Transformers, among other advantages. ALTA allows us to constructively show how Transformers can represent length-invariant algorithms for computing parity and addition, as well as a solution to the SCAN benchmark of compositional generalization tasks, without requiring intermediate scratchpad decoding steps. We also propose tools to analyze cases where the expressibility of an algorithm is established, but end-to-end training on a given training set fails to induce behavior consistent with the desired algorithm. To this end, we explore training from ALTA execution traces as a more fine-grained supervision signal. This enables additional experiments and theoretical analyses relating the learnability of various algorithms to data availability and modeling decisions, such as positional encodings. We make the ALTA framework -- language specification, symbolic interpreter, and weight compiler -- available to the community to enable further applications and insights.},
+	urldate = {2026-03-24},
+	publisher = {arXiv},
+	author = {Shaw, Peter and Cohan, James and Eisenstein, Jacob and Lee, Kenton and Berant, Jonathan and Toutanova, Kristina},
+	month = jun,
+	year = {2025},
+	note = {arXiv:2410.18077 [cs]},
+	keywords = {Computer Science - Artificial Intelligence, Computer Science - Computation and Language, Computer Science - Machine Learning},
+	annote = {Comment: TMLR 2025},
+	file = {Preprint PDF:/Users/davisac1/Zotero/storage/LE5NRMQ6/Shaw et al. - 2025 - ALTA Compiler-Based Analysis of Transformers.pdf:application/pdf;Snapshot:/Users/davisac1/Zotero/storage/7NQ23PY2/2410.html:text/html},
+}
+
+@misc{li_camel_2024,
+	title = {{CAMEL} Physics Dataset},
+	author = {Li, Guohao and Hammoud, Hasan Abed Al Kader and Itani, Hani and Khizbullin, Dmitrii and Ghanem, Bernard},
+	url = {https://huggingface.co/datasets/camel-ai/physics},
+	year = {2024},
+}
+
+@misc{zheng_physics_2024,
+	title = {{PHYSICS}: A Multilingual Physics Word Problem Dataset},
+	author = {Zheng, Shenghe},
+	url = {https://huggingface.co/datasets/desimfj/PHYSICS},
+	year = {2024},
+}
+
+@misc{yang_looped_2024,
+	title = {Looped {Transformers} are {Better} at {Learning} {Learning} {Algorithms}},
+	url = {http://arxiv.org/abs/2311.12424},
+	doi = {10.48550/arXiv.2311.12424},
+	abstract = {Transformers have demonstrated effectiveness in in-context solving data-fitting problems from various (latent) models, as reported by Garg et al. However, the absence of an inherent iterative structure in the transformer architecture presents a challenge in emulating the iterative algorithms, which are commonly employed in traditional machine learning methods. To address this, we propose the utilization of looped transformer architecture and its associated training methodology, with the aim of incorporating iterative characteristics into the transformer architectures. Experimental results suggest that the looped transformer achieves performance comparable to the standard transformer in solving various data-fitting problems, while utilizing less than 10\% of the parameter count.},
+	urldate = {2026-03-24},
+	publisher = {arXiv},
+	author = {Yang, Liu and Lee, Kangwook and Nowak, Robert and Papailiopoulos, Dimitris},
+	month = mar,
+	year = {2024},
+	note = {arXiv:2311.12424 [cs]},
+	keywords = {Computer Science - Machine Learning, Computer Science - Neural and Evolutionary Computing},
+	annote = {Comment: Accepted for publication at ICLR 2024},
+	file = {Preprint PDF:/Users/davisac1/Zotero/storage/UT2TGBDX/Yang et al. - 2024 - Looped Transformers are Better at Learning Learning Algorithms.pdf:application/pdf;Snapshot:/Users/davisac1/Zotero/storage/2IAIMWQI/2311.html:text/html},
+}
+
+@misc{charton_linear_2022,
+	title = {Linear algebra with transformers},
+	url = {http://arxiv.org/abs/2112.01898},
+	doi = {10.48550/arXiv.2112.01898},
+	abstract = {Transformers can learn to perform numerical computations from examples only. I study nine problems of linear algebra, from basic matrix operations to eigenvalue decomposition and inversion, and introduce and discuss four encoding schemes to represent real numbers. On all problems, transformers trained on sets of random matrices achieve high accuracies (over 90\%). The models are robust to noise, and can generalize out of their training distribution. In particular, models trained to predict Laplace-distributed eigenvalues generalize to different classes of matrices: Wigner matrices or matrices with positive eigenvalues. The reverse is not true.},
+	urldate = {2026-03-24},
+	publisher = {arXiv},
+	author = {Charton, François},
+	month = nov,
+	year = {2022},
+	note = {arXiv:2112.01898 [cs]},
+	keywords = {Computer Science - Computation and Language, Computer Science - Machine Learning},
+	annote = {Comment: Transactions in Machine Learning Research (TMLR), October 2022},
+	file = {Preprint PDF:/Users/davisac1/Zotero/storage/3NF56C4C/Charton - 2022 - Linear algebra with transformers.pdf:application/pdf;Snapshot:/Users/davisac1/Zotero/storage/ZWYZGXSH/2112.html:text/html},
+}
+
+@misc{lu_pretrained_2021,
+	title = {Pretrained {Transformers} as {Universal} {Computation} {Engines}},
+	url = {http://arxiv.org/abs/2103.05247},
+	doi = {10.48550/arXiv.2103.05247},
+	abstract = {We investigate the capability of a transformer pretrained on natural language to generalize to other modalities with minimal finetuning -- in particular, without finetuning of the self-attention and feedforward layers of the residual blocks. We consider such a model, which we call a Frozen Pretrained Transformer (FPT), and study finetuning it on a variety of sequence classification tasks spanning numerical computation, vision, and protein fold prediction. In contrast to prior works which investigate finetuning on the same modality as the pretraining dataset, we show that pretraining on natural language can improve performance and compute efficiency on non-language downstream tasks. Additionally, we perform an analysis of the architecture, comparing the performance of a random initialized transformer to a random LSTM. Combining the two insights, we find language-pretrained transformers can obtain strong performance on a variety of non-language tasks.},
+	urldate = {2026-03-24},
+	publisher = {arXiv},
+	author = {Lu, Kevin and Grover, Aditya and Abbeel, Pieter and Mordatch, Igor},
+	month = jun,
+	year = {2021},
+	note = {arXiv:2103.05247 [cs]},
+	keywords = {Computer Science - Artificial Intelligence, Computer Science - Machine Learning},
+	file = {Preprint PDF:/Users/davisac1/Zotero/storage/AXJ8FC3M/Lu et al. - 2021 - Pretrained Transformers as Universal Computation Engines.pdf:application/pdf;Snapshot:/Users/davisac1/Zotero/storage/QP8TVTJF/2103.html:text/html},
+}
+
+@misc{saunshi_reasoning_2025,
+	title = {Reasoning with {Latent} {Thoughts}: {On} the {Power} of {Looped} {Transformers}},
+	shorttitle = {Reasoning with {Latent} {Thoughts}},
+	url = {http://arxiv.org/abs/2502.17416},
+	doi = {10.48550/arXiv.2502.17416},
+	abstract = {Large language models have shown remarkable reasoning abilities and scaling laws suggest that large parameter count, especially along the depth axis, is the primary driver. In this work, we make a stronger claim -- many reasoning problems require a large depth but not necessarily many parameters. This unlocks a novel application of looped models for reasoning. Firstly, we show that for many synthetic reasoning problems like addition, \$p\$-hop induction, and math problems, a \$k\$-layer transformer looped \$L\$ times nearly matches the performance of a \$kL\$-layer non-looped model, and is significantly better than a \$k\$-layer model. This is further corroborated by theoretical results showing that many such reasoning problems can be solved via iterative algorithms, and thus, can be solved effectively using looped models with nearly optimal depth. Perhaps surprisingly, these benefits also translate to practical settings of language modeling -- on many downstream reasoning tasks, a language model with \$k\$-layers looped \$L\$ times can be competitive to, if not better than, a \$kL\$-layer language model. In fact, our empirical analysis reveals an intriguing phenomenon: looped and non-looped models exhibit scaling behavior that depends on their effective depth, akin to the inference-time scaling of chain-of-thought (CoT) reasoning. We further elucidate the connection to CoT reasoning by proving that looped models implicitly generate latent thoughts and can simulate \$T\$ steps of CoT with \$T\$ loops. Inspired by these findings, we also present an interesting dichotomy between reasoning and memorization, and design a looping-based regularization that is effective on both fronts.},
+	urldate = {2026-03-24},
+	publisher = {arXiv},
+	author = {Saunshi, Nikunj and Dikkala, Nishanth and Li, Zhiyuan and Kumar, Sanjiv and Reddi, Sashank J.},
+	month = feb,
+	year = {2025},
+	note = {arXiv:2502.17416 [cs]},
+	keywords = {Computer Science - Artificial Intelligence, Computer Science - Computation and Language, Computer Science - Machine Learning},
+	annote = {Comment: ICLR 2025},
+	file = {Preprint PDF:/Users/davisac1/Zotero/storage/QEKMTNLQ/Saunshi et al. - 2025 - Reasoning with Latent Thoughts On the Power of Looped Transformers.pdf:application/pdf;Snapshot:/Users/davisac1/Zotero/storage/I2JFFDKF/2502.html:text/html},
+}
+
+@misc{luca_simulation_2024,
+	title = {Simulation of {Graph} {Algorithms} with {Looped} {Transformers}},
+	url = {http://arxiv.org/abs/2402.01107},
+	doi = {10.48550/arXiv.2402.01107},
+	abstract = {The execution of graph algorithms using neural networks has recently attracted significant interest due to promising empirical progress. This motivates further understanding of how neural networks can replicate reasoning steps with relational data. In this work, we study the ability of transformer networks to simulate algorithms on graphs from a theoretical perspective. The architecture we use is a looped transformer with extra attention heads that interact with the graph. We prove by construction that this architecture can simulate individual algorithms such as Dijkstra's shortest path, Breadth- and Depth-First Search, and Kosaraju's strongly connected components, as well as multiple algorithms simultaneously. The number of parameters in the networks does not increase with the input graph size, which implies that the networks can simulate the above algorithms for any graph. Despite this property, we show a limit to simulation in our solution due to finite precision. Finally, we show a Turing Completeness result with constant width when the extra attention heads are utilized.},
+	urldate = {2026-03-24},
+	publisher = {arXiv},
+	author = {Luca, Artur Back de and Fountoulakis, Kimon},
+	month = oct,
+	year = {2024},
+	note = {arXiv:2402.01107 [cs]},
+	keywords = {Computer Science - Artificial Intelligence, Computer Science - Data Structures and Algorithms, Computer Science - Machine Learning},
+	annote = {Comment: 55 pages, 3 figures},
+	file = {Preprint PDF:/Users/davisac1/Zotero/storage/ULY8AWPR/Luca and Fountoulakis - 2024 - Simulation of Graph Algorithms with Looped Transformers.pdf:application/pdf;Snapshot:/Users/davisac1/Zotero/storage/EBWYHV78/2402.html:text/html},
+}
+
+@misc{dehghani_universal_2019,
+	title = {Universal {Transformers}},
+	url = {http://arxiv.org/abs/1807.03819},
+	doi = {10.48550/arXiv.1807.03819},
+	abstract = {Recurrent neural networks (RNNs) sequentially process data by updating their state with each new data point, and have long been the de facto choice for sequence modeling tasks. However, their inherently sequential computation makes them slow to train. Feed-forward and convolutional architectures have recently been shown to achieve superior results on some sequence modeling tasks such as machine translation, with the added advantage that they concurrently process all inputs in the sequence, leading to easy parallelization and faster training times. Despite these successes, however, popular feed-forward sequence models like the Transformer fail to generalize in many simple tasks that recurrent models handle with ease, e.g. copying strings or even simple logical inference when the string or formula lengths exceed those observed at training time. We propose the Universal Transformer (UT), a parallel-in-time self-attentive recurrent sequence model which can be cast as a generalization of the Transformer model and which addresses these issues. UTs combine the parallelizability and global receptive field of feed-forward sequence models like the Transformer with the recurrent inductive bias of RNNs. We also add a dynamic per-position halting mechanism and find that it improves accuracy on several tasks. In contrast to the standard Transformer, under certain assumptions, UTs can be shown to be Turing-complete. Our experiments show that UTs outperform standard Transformers on a wide range of algorithmic and language understanding tasks, including the challenging LAMBADA language modeling task where UTs achieve a new state of the art, and machine translation where UTs achieve a 0.9 BLEU improvement over Transformers on the WMT14 En-De dataset.},
+	urldate = {2026-03-24},
+	publisher = {arXiv},
+	author = {Dehghani, Mostafa and Gouws, Stephan and Vinyals, Oriol and Uszkoreit, Jakob and Kaiser, Łukasz},
+	month = mar,
+	year = {2019},
+	note = {arXiv:1807.03819 [cs]},
+	keywords = {Computer Science - Computation and Language, Computer Science - Machine Learning, Statistics - Machine Learning},
+	annote = {Comment: Published at ICLR2019},
+	file = {Preprint PDF:/Users/davisac1/Zotero/storage/NKR8VIKQ/Dehghani et al. - 2019 - Universal Transformers.pdf:application/pdf;Snapshot:/Users/davisac1/Zotero/storage/5SDE2FDD/1807.html:text/html},
+}
+
+@misc{wei_statistically_2023,
+	title = {Statistically {Meaningful} {Approximation}: a {Case} {Study} on {Approximating} {Turing} {Machines} with {Transformers}},
+	shorttitle = {Statistically {Meaningful} {Approximation}},
+	url = {http://arxiv.org/abs/2107.13163},
+	doi = {10.48550/arXiv.2107.13163},
+	abstract = {A common lens to theoretically study neural net architectures is to analyze the functions they can approximate. However, constructions from approximation theory may be unrealistic and therefore less meaningful. For example, a common unrealistic trick is to encode target function values using infinite precision. To address these issues, this work proposes a formal definition of statistically meaningful (SM) approximation which requires the approximating network to exhibit good statistical learnability. We study SM approximation for two function classes: boolean circuits and Turing machines. We show that overparameterized feedforward neural nets can SM approximate boolean circuits with sample complexity depending only polynomially on the circuit size, not the size of the network. In addition, we show that transformers can SM approximate Turing machines with computation time bounded by \$T\$ with sample complexity polynomial in the alphabet size, state space size, and \${\textbackslash}log (T)\$. We also introduce new tools for analyzing generalization which provide much tighter sample complexities than the typical VC-dimension or norm-based bounds, which may be of independent interest.},
+	urldate = {2026-03-24},
+	publisher = {arXiv},
+	author = {Wei, Colin and Chen, Yining and Ma, Tengyu},
+	month = mar,
+	year = {2023},
+	note = {arXiv:2107.13163 [cs]},
+	keywords = {Computer Science - Machine Learning, Statistics - Machine Learning},
+	file = {Preprint PDF:/Users/davisac1/Zotero/storage/PFXAWJC9/Wei et al. - 2023 - Statistically Meaningful Approximation a Case Study on Approximating Turing Machines with Transform.pdf:application/pdf;Snapshot:/Users/davisac1/Zotero/storage/HLBXDYZ5/2107.html:text/html},
+}
+
+@misc{akyurek_what_2023,
+	title = {What learning algorithm is in-context learning? {Investigations} with linear models},
+	shorttitle = {What learning algorithm is in-context learning?},
+	url = {http://arxiv.org/abs/2211.15661},
+	doi = {10.48550/arXiv.2211.15661},
+	abstract = {Neural sequence models, especially transformers, exhibit a remarkable capacity for in-context learning. They can construct new predictors from sequences of labeled examples \$(x, f(x))\$ presented in the input without further parameter updates. We investigate the hypothesis that transformer-based in-context learners implement standard learning algorithms implicitly, by encoding smaller models in their activations, and updating these implicit models as new examples appear in the context. Using linear regression as a prototypical problem, we offer three sources of evidence for this hypothesis. First, we prove by construction that transformers can implement learning algorithms for linear models based on gradient descent and closed-form ridge regression. Second, we show that trained in-context learners closely match the predictors computed by gradient descent, ridge regression, and exact least-squares regression, transitioning between different predictors as transformer depth and dataset noise vary, and converging to Bayesian estimators for large widths and depths. Third, we present preliminary evidence that in-context learners share algorithmic features with these predictors: learners' late layers non-linearly encode weight vectors and moment matrices. These results suggest that in-context learning is understandable in algorithmic terms, and that (at least in the linear case) learners may rediscover standard estimation algorithms. Code and reference implementations are released at https://github.com/ekinakyurek/google-research/blob/master/incontext.},
+	urldate = {2026-03-24},
+	publisher = {arXiv},
+	author = {Akyürek, Ekin and Schuurmans, Dale and Andreas, Jacob and Ma, Tengyu and Zhou, Denny},
+	month = may,
+	year = {2023},
+	note = {arXiv:2211.15661 [cs]},
+	keywords = {Computer Science - Computation and Language, Computer Science - Machine Learning},
+	annote = {Comment: ICLR2023 Camera Ready},
+	file = {Preprint PDF:/Users/davisac1/Zotero/storage/GZVEMFNL/Akyürek et al. - 2023 - What learning algorithm is in-context learning Investigations with linear models.pdf:application/pdf;Snapshot:/Users/davisac1/Zotero/storage/MNDFTGFC/2211.html:text/html},
+}
+
+@misc{jefferson_wasm_2026,
+	title = {wasm-transformer: A Hand-Compiled {WebAssembly} Interpreter in Transformer Weights},
+	author = {Jefferson, Andrew},
+	url = {https://huggingface.co/eastlondoner/wasm-transformer},
+	year = {2026},
+}
+
+@inproceedings{miao_diverse_2020,
+	title = {A Diverse Corpus for Evaluating and Developing {English} Math Word Problem Solvers},
+	author = {Miao, Shen-Yun and Liang, Chao-Chun and Su, Keh-Yih},
+	booktitle = {Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics},
+	pages = {975--984},
+	year = {2020},
+	publisher = {Association for Computational Linguistics},
+	url = {https://aclanthology.org/2020.acl-main.92},
+}
+
+@misc{cobbe_training_2021,
+	title = {Training Verifiers to Solve Math Word Problems},
+	author = {Cobbe, Karl and Kosaraju, Vineet and Bavarian, Mohammad and Chen, Mark and Jun, Heewoo and Kaiser, Lukasz and Plappert, Matthias and Tworek, Jerry and Hilton, Jacob and Nakano, Reiichiro and Hesse, Christopher and Schulman, John},
+	year = {2021},
+	note = {arXiv:2110.14168},
+	url = {https://arxiv.org/abs/2110.14168},
+}
+
+@inproceedings{patel_are_2021,
+	title = {Are {NLP} Models really able to Solve Simple Math Word Problems?},
+	author = {Patel, Arkil and Bhatt, Satwik and Purohit, Hrishikesh},
+	booktitle = {Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies},
+	pages = {2080--2094},
+	year = {2021},
+	publisher = {Association for Computational Linguistics},
+	url = {https://aclanthology.org/2021.naacl-main.168},
+}
+
+@article{radford_language_2019,
+	title = {Language Models are Unsupervised Multitask Learners},
+	author = {Radford, Alec and Wu, Jeffrey and Child, Rewon and Luan, David and Amodei, Dario and Sutskever, Ilya},
+	year = {2019},
+	journal = {OpenAI Technical Report},
+	url = {https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf},
+}
+
+@misc{grattafiori_llama_2024,
+	title = {The {Llama} 3 Herd of Models},
+	author = {Grattafiori, Aaron and Dubey, Abhimanyu and Jauhri, Abhinav and Pandey, Abhinav and Kadian, Abhishek and others},
+	year = {2024},
+	note = {arXiv:2407.21783},
+	url = {https://arxiv.org/abs/2407.21783},
+}
+
+@misc{qwen_team_qwen3_2025,
+	title = {Qwen3 Technical Report},
+	author = {Yang, An and Li, Anfeng and Yang, Baosong and others},
+	year = {2025},
+	note = {arXiv:2505.09388},
+	url = {https://arxiv.org/abs/2505.09388},
+}
+
+@inproceedings{shazeer_outrageously_2017,
+	title = {Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer},
+	author = {Shazeer, Noam and Mirhoseini, Azalia and Maziarz, Krzysztof and Davis, Andy and Le, Quoc and Hinton, Geoffrey and Dean, Jeff},
+	booktitle = {International Conference on Learning Representations},
+	year = {2017},
+	url = {https://arxiv.org/abs/1701.06538},
+}
+
+@inproceedings{gao_pal_2023,
+	title = {{PAL}: Program-aided Language Models},
+	author = {Gao, Luyu and Madaan, Aman and Zhou, Shuyan and Alon, Uri and Liu, Pengfei and Yang, Yiming and Callan, Jamie and Neubig, Graham},
+	booktitle = {International Conference on Machine Learning (ICML)},
+	year = {2023},
+	url = {https://arxiv.org/abs/2211.10435},
+}
+
+@article{chen_pot_2023,
+	title = {Program of Thoughts Prompting: Disentangling Computation from Reasoning for Numerical Reasoning Tasks},
+	author = {Chen, Wenhu and Ma, Xueguang and Wang, Xinyi and Cohen, William W.},
+	journal = {Transactions on Machine Learning Research (TMLR)},
+	year = {2023},
+	url = {https://arxiv.org/abs/2211.12588},
+}
+
+@inproceedings{wang_satnet_2019,
+	title = {{SATNet}: Bridging deep learning and logical reasoning using a differentiable satisfiability solver},
+	author = {Wang, Po-Wei and Donti, Priya L. and Wilder, Bryan and Kolter, J. Zico},
+	booktitle = {International Conference on Machine Learning (ICML)},
+	year = {2019},
+	url = {https://arxiv.org/abs/1905.12149},
+}
+
+@article{hao_coconut_2024,
+	title = {Training Large Language Models to Reason in a Continuous Latent Space},
+	author = {Hao, Shibo and Sukhbaatar, Sainbayar and Su, DiJia and Li, Xian and Hu, Zhiting and Weston, Jason and Tian, Yuandong},
+	journal = {arXiv preprint arXiv:2412.06769},
+	year = {2024},
+	url = {https://arxiv.org/abs/2412.06769},
+}
+
+@article{greff_binding_2020,
+	title = {On the Binding Problem in Artificial Neural Networks},
+	author = {Greff, Klaus and van Steenkiste, Sjoerd and Schmidhuber, J{\"u}rgen},
+	journal = {arXiv preprint arXiv:2012.05208},
+	year = {2020},
+	url = {https://arxiv.org/abs/2012.05208},
+}
+
+@inproceedings{locatello_slot_2020,
+	title = {Object-Centric Learning with Slot Attention},
+	author = {Locatello, Francesco and Weissenborn, Dirk and Unterthiner, Thomas and Mahendran, Aravindh and Heigold, Georg and Uszkoreit, Jakob and Dosovitskiy, Alexey and Kipf, Thomas},
+	booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+	year = {2020},
+	url = {https://arxiv.org/abs/2006.15055},
+}
+
+@article{wei_satbench_2025,
+  title={{SATBench}: Benchmarking {LLMs}' Logical Reasoning via Automated Puzzle Generation from {SAT} Formulas},
+  author={Wei, Anjiang and Wu, Yuheng and Wan, Yingjia and Suresh, Tarun and Tan, Huanmi and Zhou, Zhanke and Koyejo, Sanmi and Wang, Ke and Aiken, Alex},
+  journal={arXiv preprint arXiv:2505.14615},
+  year={2025}
+}
+
+@inproceedings{dua_drop_2019,
+  title={{DROP}: A Reading Comprehension Benchmark Requiring Discrete Reasoning Over Paragraphs},
+  author={Dua, Dheeru and Wang, Yizhong and Dasigi, Pradeep and Stanovsky, Gabriel and Singh, Sameer and Gardner, Matt},
+  booktitle={Proceedings of NAACL-HLT},
+  pages={2368--2378},
+  year={2019}
+}
+
+@techreport{wah_cub_2011,
+  title={The {Caltech-UCSD} Birds-200-2011 Dataset},
+  author={Wah, Catherine and Branson, Steve and Welinder, Peter and Perona, Pietro and Belongie, Serge},
+  institution={California Institute of Technology},
+  number={CNS-TR-2011-001},
+  year={2011}
+}
+
+@inproceedings{ranjan_fsc147_2021,
+  title={Learning to Count Everything},
+  author={Ranjan, Viresh and Sharma, Udbhav and Nguyen, Thu and Hoai, Minh},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  pages={3394--3403},
+  year={2021}
+}
+
+@inproceedings{guu_language_2017,
+  title={From Language to Programs: Bridging Reinforcement Learning and Maximum Marginal Likelihood},
+  author={Guu, Kelvin and Pasupat, Panupong and Liu, Evan Zheran and Liang, Percy},
+  booktitle={Proceedings of ACL},
+  pages={1051--1062},
+  year={2017}
+}
+
+@inproceedings{min_hardem_2019,
+  title={A Discrete Hard {EM} Approach for Weakly Supervised Question Answering},
+  author={Min, Sewon and Chen, Danqi and Hajishirzi, Hannaneh and Zettlemoyer, Luke},
+  booktitle={Proceedings of EMNLP-IJCNLP},
+  pages={2851--2864},
+  year={2019}
+}
+
+@inproceedings{liang_mapo_2018,
+  title={Memory Augmented Policy Optimization for Program Synthesis and Semantic Parsing},
+  author={Liang, Chen and Norouzi, Mohammad and Berant, Jonathan and Le, Quoc V and Lao, Ni},
+  booktitle={Advances in Neural Information Processing Systems},
+  volume={31},
+  year={2018}
+}
+
+@inproceedings{berant_semantic_2013,
+  title={Semantic Parsing on {Freebase} from Question-Answer Pairs},
+  author={Berant, Jonathan and Chou, Andrew and Frostig, Roy and Liang, Percy},
+  booktitle={Proceedings of EMNLP},
+  pages={1533--1544},
+  year={2013}
+}
+
+@inproceedings{gupta_nmn_text_2020,
+  title={Neural Module Networks for Reasoning over Text},
+  author={Gupta, Nitish and Lin, Kevin and Roth, Dan and Singh, Sameer and Gardner, Matt},
+  booktitle={International Conference on Learning Representations},
+  year={2020}
+}
+
+@inproceedings{chen_nerd_2020,
+  title={Neural Symbolic Reader: Scalable Integration of Distributed and Symbolic Representations for Reading Comprehension},
+  author={Chen, Xinyun and Liang, Chen and Yu, Adams Wei and Zhou, Denny and Song, Dawn and Le, Quoc V},
+  booktitle={International Conference on Learning Representations},
+  year={2020}
+}
+
+@inproceedings{andreas_nmn_2016,
+  title={Neural Module Networks},
+  author={Andreas, Jacob and Rohrbach, Marcus and Darrell, Trevor and Klein, Dan},
+  booktitle={Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition},
+  pages={39--48},
+  year={2016}
+}
+
+@inproceedings{yi_nsvqa_2018,
+  title={Neural-Symbolic {VQA}: Disentangling Reasoning from Vision and Language Understanding},
+  author={Yi, Kexin and Wu, Jiajun and Gan, Chuang and Torralba, Antonio and Kohli, Pushmeet and Tenenbaum, Joshua B},
+  booktitle={Advances in Neural Information Processing Systems},
+  volume={31},
+  year={2018}
+}
+
+@inproceedings{carion_detr_2020,
+  title={End-to-End Object Detection with Transformers},
+  author={Carion, Nicolas and Massa, Francisco and Synnaeve, Gabriel and Usunier, Nicolas and Kirillov, Alexander and Zagoruyko, Sergey},
+  booktitle={European Conference on Computer Vision},
+  pages={213--229},
+  year={2020}
+}
+
+@article{bengio_straight_through_2013,
+  title={Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation},
+  author={Bengio, Yoshua and L{\'e}onard, Nicholas and Courville, Aaron},
+  journal={arXiv preprint arXiv:1308.3432},
+  year={2013}
+}
+
+@inproceedings{jang_gumbel_2017,
+  title={Categorical Reparameterization with {Gumbel-Softmax}},
+  author={Jang, Eric and Gu, Shixiang and Poole, Ben},
+  booktitle={International Conference on Learning Representations},
+  year={2017}
+}
+
+@inproceedings{naeini_ece_2015,
+  title={Obtaining Well Calibrated Probabilities Using {Bayesian} Binning},
+  author={Naeini, Mahdi Pakdaman and Cooper, Gregory F and Hauskrecht, Milos},
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+  year={2015}
+}
+
+@article{brier_verification_1950,
+  title={Verification of Forecasts Expressed in Terms of Probability},
+  author={Brier, Glenn W},
+  journal={Monthly Weather Review},
+  volume={78},
+  number={1},
+  pages={1--3},
+  year={1950}
+}
+
+@article{mcnemar_note_1947,
+  title={Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages},
+  author={McNemar, Quinn},
+  journal={Psychometrika},
+  volume={12},
+  number={2},
+  pages={153--157},
+  year={1947}
+}
+
+@inproceedings{li_scallop_2023,
+  title={Scallop: A Language for Neurosymbolic Programming},
+  author={Li, Ziyang and Huang, Jiani and Naik, Mayur},
+  booktitle={Proceedings of the ACM on Programming Languages (PLDI)},
+  year={2023}
+}
+
+@inproceedings{manhaeve_deepproblog_2018,
+  title={{DeepProbLog}: Neural Probabilistic Logic Programming},
+  author={Manhaeve, Robin and Dumancic, Sebastijan and Kimmig, Angelika and Demeester, Thomas and De Raedt, Luc},
+  booktitle={Advances in Neural Information Processing Systems},
+  volume={31},
+  year={2018}
+}
+
+@inproceedings{van_krieken_anesi_2023,
+  title={{A-NeSI}: A Scalable Approximate Method for Probabilistic Neurosymbolic Inference},
+  author={van Krieken, Emile and Thanapalasingam, Thiviyan and Tomczak, Jakub and van Harmelen, Frank and ten Teije, Annette},
+  booktitle={Advances in Neural Information Processing Systems},
+  volume={36},
+  year={2023}
+}
+
+@inproceedings{guo_calibration_2017,
+  title={On Calibration of Modern Neural Networks},
+  author={Guo, Chuan and Pleiss, Geoff and Sun, Yu and Weinberger, Kilian Q},
+  booktitle={International Conference on Machine Learning},
+  pages={1321--1330},
+  year={2017}
+}
+
+@article{gemma_team_2025,
+  title={Gemma 3 Technical Report},
+  author={{Gemma Team}},
+  journal={arXiv preprint arXiv:2503.19786},
+  year={2025}
+}
+
+@inproceedings{hu_lora_2022,
+  title={{LoRA}: Low-Rank Adaptation of Large Language Models},
+  author={Hu, Edward J and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyu and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
+  booktitle={International Conference on Learning Representations},
+  year={2022}
+}
+
+@article{yao_react_2023,
+  title={{ReAct}: Synergizing Reasoning and Acting in Language Models},
+  author={Yao, Shunyu and Zhao, Jeffrey and Yu, Dian and Du, Nan and Shafran, Izhak and Narasimhan, Karthik and Cao, Yuan},
+  journal={International Conference on Learning Representations},
+  year={2023}
+}
+
+@inproceedings{gruber_proper_2022,
+  title={Better Uncertainty Calibration via Proper Scores for Classification and Beyond},
+  author={Gruber, Sebastian and Buettner, Florian},
+  booktitle={Advances in Neural Information Processing Systems},
+  volume={35},
+  year={2022}
+}
+@inproceedings{sinha_clutrr_2019,
+  title={{CLUTRR}: A Diagnostic Benchmark for Inductive Reasoning from Text},
+  author={Sinha, Koustuv and Sodhani, Shagun and Dong, Jin and Pineau, Joelle and Hamilton, William L.},
+  booktitle={Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages={4506--4515},
+  year={2019}
+}
+
+@inproceedings{schrader_quite_2024,
+  title={{QUITE}: Quantifying Uncertainty in Natural Language Text in {Bayesian} Reasoning Scenarios},
+  author={Schrader, Timo Pierre and Lange, Lukas and Razniewski, Simon and Friedrich, Annemarie},
+  booktitle={Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year={2024}
+}
+
+
+@inproceedings{wang_selfconsistency_2023,
+  title={Self-Consistency Improves Chain of Thought Reasoning in Language Models},
+  author={Wang, Xuezhi and Wei, Jason and Schuurmans, Dale and Le, Quoc and Chi, Ed and Narang, Sharan and Chowdhery, Aakanksha and Zhou, Denny},
+  booktitle={International Conference on Learning Representations},
+  year={2023}
+}
+
+@misc{mccoy_emergent_2026,
+  title = {The Emergent Symbolic Structure of Artificial Neural Networks},
+  author = {McCoy, R. Thomas and Soulos, Paul and Linzen, Tal and Smolensky, Paul},
+  year = {2026},
+  eprint = {2608.29530},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2608.29530},
+}
+
+@article{smolensky_tensor_1990,
+  title = {Tensor product variable binding and the representation of symbolic structures in connectionist systems},
+  author = {Smolensky, Paul},
+  journal = {Artificial Intelligence},
+  volume = {46},
+  number = {1--2},
+  pages = {159--216},
+  year = {1990},
+}
+
+@article{owen_multilinear_1972,
+  title = {Multilinear extensions of games},
+  author = {Owen, Guillermo},
+  journal = {Management Science},
+  volume = {18},
+  number = {5},
+  pages = {64--79},
+  year = {1972},
+}
+
+@article{williams_simple_1992,
+  title = {Simple statistical gradient-following algorithms for connectionist reinforcement learning},
+  author = {Williams, Ronald J.},
+  journal = {Machine Learning},
+  volume = {8},
+  pages = {229--256},
+  year = {1992},
+}
+
+@inproceedings{kool_buy_2019,
+  title = {Buy 4 {REINFORCE} samples, get a baseline for free!},
+  author = {Kool, Wouter and van Hoof, Herke and Welling, Max},
+  booktitle = {ICLR 2019 Workshop on Deep Reinforcement Learning Meets Structured Prediction},
+  year = {2019},
+}
+
+@inproceedings{lake_generalization_2018,
+  title = {Generalization without systematicity: On the compositional skills of sequence-to-sequence recurrent networks},
+  author = {Lake, Brenden M. and Baroni, Marco},
+  booktitle = {Proceedings of the 35th International Conference on Machine Learning (ICML)},
+  year = {2018},
+}
+
+@article{hupkes_compositionality_2020,
+  title = {Compositionality decomposed: How do neural networks generalise?},
+  author = {Hupkes, Dieuwke and Dankers, Verna and Mul, Mathijs and Bruni, Elia},
+  journal = {Journal of Artificial Intelligence Research},
+  volume = {67},
+  pages = {757--795},
+  year = {2020},
+}
+
+@inproceedings{shi_stepgame_2022,
+  title = {{StepGame}: A new benchmark for robust multi-hop spatial reasoning in texts},
+  author = {Shi, Zhengxiang and Zhang, Qiang and Lipani, Aldo},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year = {2022},
+}
+
+@inproceedings{geifman_selective_2017,
+  title = {Selective classification for deep neural networks},
+  author = {Geifman, Yonatan and El-Yaniv, Ran},
+  booktitle = {Advances in Neural Information Processing Systems 30},
+  year = {2017},
+}
+
+@inproceedings{rocktaschel_ntp_2017,
+  title = {End-to-end differentiable proving},
+  author = {Rockt{\"a}schel, Tim and Riedel, Sebastian},
+  booktitle = {Advances in Neural Information Processing Systems 30},
+  year = {2017},
+}
+
+@article{evans_dilp_2018,
+  title = {Learning explanatory rules from noisy data},
+  author = {Evans, Richard and Grefenstette, Edward},
+  journal = {Journal of Artificial Intelligence Research},
+  volume = {61},
+  pages = {1--64},
+  year = {2018},
+}
+
+@misc{guo_deepseekr1_2025,
+  title = {{DeepSeek-R1}: Incentivizing reasoning capability in {LLMs} via reinforcement learning},
+  author = {{DeepSeek-AI} and Guo, Daya and Yang, Dejian and Zhang, Haowei and others},
+  year = {2025},
+  eprint = {2501.12948},
+  archivePrefix = {arXiv},
+}
+
+@misc{lambert_tulu3_2024,
+  title = {T\"ulu 3: Pushing frontiers in open language model post-training},
+  author = {Lambert, Nathan and Morrison, Jacob and Pyatkin, Valentina and Huang, Shengyi and Ivison, Hamish and Brahman, Faeze and others},
+  year = {2024},
+  eprint = {2411.15124},
+  archivePrefix = {arXiv},
+}
+
+@misc{damani_rlcr_2025,
+  title = {Beyond Binary Rewards: Training {LMs} to Reason About Their Uncertainty},
+  author = {Damani, Mehul and Puri, Isha and Slocum, Stewart and Shenfeld, Idan and Choshen, Leshem and Kim, Yoon and Andreas, Jacob},
+  year = {2025},
+  eprint = {2507.16806},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2507.16806},
+}
+
+@misc{yu_dapo_2025,
+  title = {{DAPO}: An Open-Source {LLM} Reinforcement Learning System at Scale},
+  author = {Yu, Qiying and Zhang, Zheng and Zhu, Ruofei and Yuan, Yufeng and Zuo, Xiaochen and Yue, Yu and others},
+  year = {2025},
+  eprint = {2503.14476},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2503.14476},
+}
+
+@misc{liu_drgrpo_2025,
+  title = {Understanding {R1-Zero}-Like Training: A Critical Perspective},
+  author = {Liu, Zichen and Chen, Changyu and Li, Wenjun and Qi, Penghui and Pang, Tianyu and Du, Chao and Lee, Wee Sun and Lin, Min},
+  year = {2025},
+  eprint = {2503.20783},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2503.20783},
+}
+
+@misc{kadavath_know_2022,
+  title = {Language Models (Mostly) Know What They Know},
+  author = {Kadavath, Saurav and Conerly, Tom and Askell, Amanda and Henighan, Tom and Drain, Dawn and Perez, Ethan and others},
+  year = {2022},
+  eprint = {2207.05221},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2207.05221},
+}
+
+@inproceedings{tian_just_ask_2023,
+  title = {Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback},
+  author = {Tian, Katherine and Mitchell, Eric and Zhou, Allan and Sharma, Archit and Rafailov, Rafael and Yao, Huaxiu and Finn, Chelsea and Manning, Christopher D.},
+  booktitle = {Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing},
+  year = {2023},
+  url = {https://aclanthology.org/2023.emnlp-main.330/},
+}
+
+@misc{lin_teaching_2022,
+  title = {Teaching Models to Express Their Uncertainty in Words},
+  author = {Lin, Stephanie and Hilton, Jacob and Evans, Owain},
+  year = {2022},
+  eprint = {2205.14334},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2205.14334},
+}
+
+@misc{gaunt_terpret_2016,
+  title = {{TerpreT}: A Probabilistic Programming Language for Program Induction},
+  author = {Gaunt, Alexander L. and Brockschmidt, Marc and Singh, Rishabh and Kushman, Nate and Kohli, Pushmeet and Taylor, Jonathan and Tarlow, Daniel},
+  year = {2016},
+  eprint = {1608.04428},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/1608.04428},
+}
+
+@inproceedings{zhang_dsrlm_2023,
+  title = {Improved Logical Reasoning of Language Models via Differentiable Symbolic Programming},
+  author = {Zhang, Hanlin and Huang, Jiani and Li, Ziyang and Naik, Mayur and Xing, Eric},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL},
+  year = {2023},
+  url = {https://arxiv.org/abs/2305.03742}
+}
+
+@inproceedings{dugan_occam_2024,
+  title = {{OccamLLM}: Fast and Exact Language Model Arithmetic in a Single Step},
+  author = {Dugan, Owen and Jim{\'e}nez-Benet{\'o}, Donato M. and Loh, Charlotte and Chen, Zhuo and Dangovski, Rumen and Solja{\v c}i{\'c}, Marin},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year = {2024},
+  url = {https://arxiv.org/abs/2406.06576}
+}
+
+@misc{vergara_tracr_injection_2025,
+  title = {{Tracr-Injection}: Distilling Algorithms into Pre-trained Language Models},
+  author = {Vergara-Browne, Tom{\'a}s and Soto, {\'A}lvaro},
+  year = {2025},
+  note = {arXiv:2505.10719},
+  url = {https://arxiv.org/abs/2505.10719}
+}
+
+@misc{saldyt_libraries_2024,
+  title = {Augmenting Language Models With Composable Differentiable Libraries},
+  author = {Saldyt, Lucas and Kambhampati, Subbarao},
+  year = {2024},
+  note = {Related arXiv version titled Algorithmic Language Models with Neurally Compiled Libraries, arXiv:2407.04899},
+  url = {https://arxiv.org/abs/2407.04899}
+}
+
+@inproceedings{lampert_attributes_2009,
+  title = {Learning to Detect Unseen Object Classes by Between-Class Attribute Transfer},
+  author = {Lampert, Christoph H. and Nickisch, Hannes and Harmeling, Stefan},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition},
+  pages = {951--958},
+  year = {2009},
+  url = {https://hannes.nickisch.org/papers/conferences/lampert09objclasses.pdf}
+}
+
+@article{lampert_attributes_2014,
+  title = {Attribute-Based Classification for Zero-Shot Visual Object Categorization},
+  author = {Lampert, Christoph H. and Nickisch, Hannes and Harmeling, Stefan},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume = {36},
+  number = {3},
+  pages = {453--465},
+  year = {2014},
+  url = {https://hannes.nickisch.org/papers/articles/lampert13attributes.pdf}
+}
+
+@inproceedings{atzmon_lago_2018,
+  title = {Probabilistic {AND-OR} Attribute Grouping for Zero-Shot Learning},
+  author = {Atzmon, Yuval and Chechik, Gal},
+  booktitle = {Conference on Uncertainty in Artificial Intelligence},
+  year = {2018},
+  url = {https://arxiv.org/abs/1806.02664}
+}
+
+@inproceedings{li_superclevr_2023,
+  title={Super-{CLEVR}: A Virtual Benchmark to Diagnose Domain Robustness in Visual Reasoning},
+  author={Li, Zhuowan and Wang, Xingrui and Stengel-Eskin, Elias and Kortylewski, Adam and Ma, Wufei and Van Durme, Benjamin and Yuille, Alan},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  pages={14963--14973},
+  year={2023}
+}
+@inproceedings{johnson_clevr_2017,
+  title={{CLEVR}: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning},
+  author={Johnson, Justin and Hariharan, Bharath and van der Maaten, Laurens and Fei-Fei, Li and Zitnick, C. Lawrence and Girshick, Ross},
+  booktitle={Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition},
+  pages={2901--2910},
+  year={2017}
+}
+
+@misc{zhang2026programasweightsprogrammingparadigmfuzzy,
+  title = {{Program-as-Weights: A Programming Paradigm for Fuzzy Functions}},
+  author = {Wentao Zhang and Liliana Hotsko and Woojeong Kim and Pengyu Nie and Stuart Shieber and Yuntian Deng},
+  year = {2026},
+  eprint = {2607.02512},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url = {https://arxiv.org/abs/2607.02512},
+  note = {arXiv:2607.02512}
+}
+
+@misc{graves2014neuralturingmachines,
+  title = {{Neural Turing Machines}},
+  author = {Alex Graves and Greg Wayne and Ivo Danihelka},
+  year = {2014},
+  eprint = {1410.5401},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.NE},
+  url = {https://arxiv.org/abs/1410.5401},
+  note = {arXiv:1410.5401}
+}
+
+@misc{ma2026hiddenapislanguagemodels,
+  title = {{Hidden APIs in Language Models: Discovering Reusable Causal Interfaces from Forked Futures}},
+  author = {SiYuan Ma and Yiqin Luo and {Zhangji} and Canran Xiao and Albert Gao and Wei Wang and Qiwei Wu and Xinran Li and Jinfeng Wei and Qixin Zhang},
+  year = {2026},
+  eprint = {2607.27617},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2607.27617},
+  note = {arXiv:2607.27617}
+}
+
+@article{ferro_fair_2014,
+  author={Ferro, Christopher A. T.},
+  title={Fair scores for ensemble forecasts},
+  journal={Quarterly Journal of the Royal Meteorological Society},
+  volume={140}, number={683}, pages={1917--1923}, year={2014},
+  doi={10.1002/qj.2270}
+}
+
+@article{gneiting_strictly_2007,
+  author={Gneiting, Tilmann and Raftery, Adrian E.},
+  title={Strictly Proper Scoring Rules, Prediction, and Estimation},
+  journal={Journal of the American Statistical Association},
+  volume={102}, number={477}, pages={359--378}, year={2007},
+  doi={10.1198/016214506000001437}
+}
+
+@article{murphy_new_1973,
+  author={Murphy, Allan H.},
+  title={A New Vector Partition of the Probability Score},
+  journal={Journal of Applied Meteorology},
+  volume={12}, number={4}, pages={595--600}, year={1973}
+}
+
+@inproceedings{mao_nscl_2019,
+  title = {The Neuro-Symbolic Concept Learner: Interpreting Scenes, Words, and Sentences From Natural Supervision},
+  author = {Mao, Jiayuan and Gan, Chuang and Kohli, Pushmeet and Tenenbaum, Joshua B. and Wu, Jiajun},
+  booktitle = {International Conference on Learning Representations},
+  year = {2019}
+}
+
+@inproceedings{merity_pointer_2017,
+  title = {Pointer Sentinel Mixture Models},
+  author = {Merity, Stephen and Xiong, Caiming and Bradbury, James and Socher, Richard},
+  booktitle = {International Conference on Learning Representations},
+  year = {2017}
+}
+
+@inproceedings{loshchilov_adamw_2019,
+  title = {Decoupled Weight Decay Regularization},
+  author = {Loshchilov, Ilya and Hutter, Frank},
+  booktitle = {International Conference on Learning Representations},
+  year = {2019}
+}
+
+@inproceedings{smith_superconvergence_2019,
+  title = {Super-Convergence: Very Fast Training of Neural Networks Using Large Learning Rates},
+  author = {Smith, Leslie N. and Topin, Nicholay},
+  booktitle = {Artificial Intelligence and Machine Learning for Multi-Domain Operations Applications},
+  series = {Proceedings of SPIE},
+  volume = {11006},
+  year = {2019}
+}
+
+@misc{qwen_team_qwen35_2026,
+  title = {{Qwen3.5-4B}},
+  author = {{Qwen Team}},
+  year = {2026},
+  howpublished = {\url{https://huggingface.co/Qwen/Qwen3.5-4B}},
+  note = {Model card}
+}
+
+@misc{gemma_team_gemma4_2026,
+  title = {{Gemma 4} Technical Report},
+  author = {{Gemma Team}},
+  year = {2026},
+  note = {arXiv:2607.02770},
+  url = {https://arxiv.org/abs/2607.02770}
+}
+
+@article{dimitriadis_stable_2021,
+  author={Dimitriadis, Timo and Gneiting, Tilmann and Jordan, Alexander I.},
+  title={Stable reliability diagrams for probabilistic classifiers},
+  journal={Proceedings of the National Academy of Sciences},
+  volume={118}, number={8}, pages={e2016191118}, year={2021},
+}
+
+@inproceedings{xu_semantic_loss_2018,
+  title={A Semantic Loss Function for Deep Learning with Symbolic Knowledge},
+  author={Xu, Jingyi and Zhang, Zilu and Friedman, Tal and Liang, Yitao and Van den Broeck, Guy},
+  booktitle={Proceedings of the 35th International Conference on Machine Learning},
+  pages={5502--5511}, year={2018}, url={https://proceedings.mlr.press/v80/xu18h.html}
+}
+@inproceedings{minervini_ctp_2020,
+  title={Learning Reasoning Strategies in End-to-End Differentiable Proving},
+  author={Minervini, Pasquale and Riedel, Sebastian and Stenetorp, Pontus and Grefenstette, Edward and Rockt{\"a}schel, Tim},
+  booktitle={Proceedings of the 37th International Conference on Machine Learning},
+  pages={6938--6949}, year={2020}, url={https://proceedings.mlr.press/v119/minervini20a.html}
+}
+@inproceedings{lu_r5_2022,
+  title={{R5}: Rule Discovery with Reinforced and Recurrent Relational Reasoning},
+  author={Lu, Shengyao and Liu, Bang and Mills, Keith G. and Jui, Shangling and Niu, Di},
+  booktitle={International Conference on Learning Representations}, year={2022},
+  url={https://openreview.net/forum?id=2eXhNpHeW6E}
+}
+@inproceedings{koh_cbm_2020,
+  title={Concept Bottleneck Models},
+  author={Koh, Pang Wei and Nguyen, Thao and Tang, Yew Siang and Mussmann, Stephen and Pierson, Emma and Kim, Been and Liang, Percy},
+  booktitle={Proceedings of the 37th International Conference on Machine Learning},
+  pages={5338--5348}, year={2020}, url={https://proceedings.mlr.press/v119/koh20a.html}
+}
+@misc{margeloiu_cbm_2021,
+  title={Do Concept Bottleneck Models Learn as Intended?},
+  author={Margeloiu, Andrei and Ashman, Matthew and Bhatt, Umang and Chen, Yanzhi and Jamnik, Mateja and Weller, Adrian},
+  year={2021}, note={ICLR Workshop on Responsible AI}, url={https://arxiv.org/abs/2105.04289}
+}
+@misc{mahinpei_concept_2021,
+  title={Promises and Pitfalls of Black-Box Concept Learning Models},
+  author={Mahinpei, Anita and Clark, Justin and Lage, Isaac and Doshi-Velez, Finale and Pan, Weiwei},
+  year={2021}, eprint={2106.13314}, archivePrefix={arXiv}, url={https://arxiv.org/abs/2106.13314}
+}
+@inproceedings{marconato_shortcuts_2023,
+  title={Not All Neuro-Symbolic Concepts Are Created Equal: Analysis and Mitigation of Reasoning Shortcuts},
+  author={Marconato, Emanuele and Teso, Stefano and Vergari, Antonio and Passerini, Andrea},
+  booktitle={Advances in Neural Information Processing Systems}, volume={36}, year={2023},
+  url={https://papers.nips.cc/paper_files/paper/2023/hash/e560202b6e779a82478edb46c6f8f4dd-Abstract-Conference.html}
+}
+@inproceedings{gupta_visprog_2023,
+  title={Visual Programming: Compositional Visual Reasoning Without Training},
+  author={Gupta, Tanmay and Kembhavi, Aniruddha},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  pages={14953--14962}, year={2023},
+  url={https://openaccess.thecvf.com/content/CVPR2023/html/Gupta_Visual_Programming_Compositional_Visual_Reasoning_Without_Training_CVPR_2023_paper.html}
+}
+@inproceedings{suris_vipergpt_2023,
+  title={{ViperGPT}: Visual Inference via Python Execution for Reasoning},
+  author={Sur{\'{\i}}s, D{\'{\i}}dac and Menon, Sachit and Vondrick, Carl},
+  booktitle={Proceedings of the IEEE/CVF International Conference on Computer Vision},
+  pages={11888--11898}, year={2023},
+  url={https://openaccess.thecvf.com/content/ICCV2023/html/Suris_ViperGPT_Visual_Inference_via_Python_Execution_for_Reasoning_ICCV_2023_paper.html}
+}
+@inproceedings{hao_toolkengpt_2023,
+  title={{ToolkenGPT}: Augmenting Frozen Language Models with Massive Tools via Tool Embeddings},
+  author={Hao, Shibo and Liu, Tianyang and Wang, Zhen and Hu, Zhiting},
+  booktitle={Advances in Neural Information Processing Systems}, volume={36}, year={2023},
+  url={https://proceedings.neurips.cc/paper_files/paper/2023/hash/8fd1a81c882cd45f64958da6284f4a3f-Abstract-Conference.html}
+}
+

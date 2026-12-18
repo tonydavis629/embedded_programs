@@ -1,0 +1,16 @@
+{
+ "device": "cuda:2",
+ "cpu_threads": 4,
+ "examples": 512,
+ "max_new_tokens": 32,
+ "pool": 1000000,
+ "seed": 3116297794,
+ "runs": [
+  "runs/superclevr/qwen/result_tokens/readback_r3"
+ ],
+ "output_dir": "records/superclevr/qwen/result_tokens/readback_validation",
+ "artifact": "records/superclevr/qwen/result_tokens/readback_validation/summary.json",
+ "report": "records/superclevr/qwen/result_tokens/readback_validation/validation.md",
+ "output_tex": "records/superclevr/qwen/result_tokens/readback_validation/validation.tex",
+ "output_table": "records/superclevr/qwen/result_tokens/readback_validation/validation_table.tex"
+}

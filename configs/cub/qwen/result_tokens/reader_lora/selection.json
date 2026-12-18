@@ -1,0 +1,18 @@
+{
+ "timestamp": "20260925_170800",
+ "backbone": "qwen",
+ "plan": "records/result_tokens/full_pool/plan.json",
+ "require_all": true,
+ "output_dir": "runs/cub/qwen/result_tokens/reader_lora/selection",
+ "reader_run": "runs/cub/qwen/space/run.json",
+ "full_pool_template": "configs/cub/qwen/result_tokens/readback_test_full_pool.json",
+ "perplexity_template": "configs/cub/qwen/result_tokens/perplexity.json",
+ "base_identity": {
+  "path": "records/result_tokens/spoken_full_pool/qwen_base_identity.json",
+  "sha256": "de7da683d4cc9e1dbbb5a6579c2d2f5aca6bb077a5c336fa5202fc74349e3d78"
+ },
+ "device": "cuda:0",
+ "full_output": "records/cub/qwen/result_tokens/reader_lora/readback_test",
+ "perplexity_output": "records/cub/qwen/result_tokens/reader_lora/perplexity",
+ "job_manifest": "records/result_tokens/full_pool/qwen_later_jobs.json"
+}

@@ -1,0 +1,21 @@
+{
+ "run_dir": "runs/superclevr/qwen/grpo",
+ "device": "cuda:2",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "base_identity": {
+  "path": "data/shared/base_identity/qwen.json",
+  "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+ },
+ "eval_batch": 8,
+ "data_presentations": 8192,
+ "test_sample": {
+  "n": 2048,
+  "stratify": "template"
+ },
+ "test_splits": [
+  "test_big"
+ ],
+ "output_dir": "runs/superclevr/qwen/eval/curve/grpo_8192",
+ "retry_note": "Preserve training-time batching after evaluator began honoring overrides; same checkpoint/pool. Local base fingerprint has identical content to training. No replay tolerance relaxed."
+}

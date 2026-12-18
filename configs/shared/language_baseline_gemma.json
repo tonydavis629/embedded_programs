@@ -1,0 +1,19 @@
+{
+ "item": "R5 gemma",
+ "entry": {
+  "name": "gemma",
+  "base": "models/gemma4_e4b_it",
+  "task": "base",
+  "family": "gemma",
+  "checkpoint": null
+ },
+ "device": "cuda:1",
+ "cpu_threads": 4,
+ "seed": 0,
+ "batch_size": 2,
+ "n_boot": 10000,
+ "bootstrap_seed": 0,
+ "data_config": "configs/shared/language_retention.json",
+ "output_dir": "records/shared/language_baseline_gemma",
+ "result_log": "runs/controls/results.md"
+}

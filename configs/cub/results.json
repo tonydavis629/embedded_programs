@@ -1,0 +1,17 @@
+{
+ "device": "cpu",
+ "output_dir": "records/cub/results",
+ "runs": {
+  "qwen": "runs/cub/qwen/space/run.json",
+  "gemma": "runs/cub/gemma/space/run.json"
+ },
+ "calibration_results": "runs/calibration/cub_reader_lora/matrix/results.json",
+ "attention_caption": {
+  "path": "records/result_tokens/full_pool/attention_comparison/recommended_caption.md",
+  "sha256": "b6a3e33fd73f9c8c49af600a08a183eb2bbf41c7dafe610fdccfcce9528696eb"
+ },
+ "attention_figure": {
+  "path": "records/figures/cub_attention_reader_lora/fig_cub_attention.pdf",
+  "sha256": "56f024675e8c68ef61c9fa99fce020432cf1a7afe922c827d174cb34fd2130cb"
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "config": {
+  "device": "cpu",
+  "output_dir": "runs/calibration/cub_reader_lora",
+  "matrix_config": "configs/calibration/brier.json",
+  "extension_results": "records/calibration/corp/k8_512_brier.json",
+  "seed": 0,
+  "bootstrap_replicates": 1000,
+  "curve_bootstrap_replicates": 500,
+  "close_accuracy_gap": 0.03,
+  "runs": {
+   "qwen": "runs/cub/qwen/space/run.json",
+   "gemma": "runs/cub/gemma/space/run.json"
+  },
+  "exports": {
+   "qwen": "runs/cub/qwen/eval/space_answer_laws/summary.json",
+   "gemma": "runs/cub/gemma/eval/space_answer_laws/summary.json"
+  },
+  "matching_text": {
+   "qwen": [
+    {
+     "summary": "runs/cub/qwen/eval/sft_clock/summary.json",
+     "arm": "SFT",
+     "examples": 960
+    },
+    {
+     "summary": "runs/cub/qwen/eval/sft/summary.json",
+     "arm": "SFT",
+     "examples": 215800
+    },
+    {
+     "summary": "runs/cub/qwen/eval/grpo_clock/summary.json",
+     "arm": "GRPO",
+     "examples": 40
+    }
+   ],
+   "gemma": [
+    {
+     "summary": "runs/cub/gemma/eval/sft_clock/summary.json",
+     "arm": "SFT",
+     "examples": 640
+    },
+    {
+     "summary": "runs/cub/gemma/eval/sft/summary.json",
+     "arm": "SFT",
+     "examples": 215800
+    },
+    {
+     "summary": "runs/cub/gemma/eval/grpo_clock/summary.json",
+     "arm": "GRPO",
+     "examples": 40
+    }
+   ]
+  },
+  "config_path": "configs/calibration/cub_reader_lora.json"
+ },
+ "sources": [
+  {
+   "backbone": "qwen",
+   "predictions": {
+    "path": "runs/cub/qwen/eval/space_answer_laws/test.predictions.jsonl",
+    "sha256": "ef953f6a481bba3f7bcb87097392e1b8fd79ac1a112b78c104400f86cb0d516a"
+   },
+   "checkpoint": {
+    "path": "runs/cub/qwen/space/checkpoints/epoch_040.pt",
+    "sha256": "a5a6b41036409d69e7024ced5be28cd6e0ab62f84d50a0f6a5e7756f32cacdf9",
+    "epoch": 40,
+    "presentations": 215800
+   },
+   "replay": {
+    "n": 11588,
+    "changed_answers": 0,
+    "max_absolute_confidence_change": 2.9206275939941406e-06
+   }
+  },
+  {
+   "backbone": "gemma",
+   "predictions": {
+    "path": "runs/cub/gemma/eval/space_answer_laws/test.predictions.jsonl",
+    "sha256": "da3976b15337b492a16b36a98faa4b79abe6668642c2e5e893bc1c637e269513"
+   },
+   "checkpoint": {
+    "path": "runs/cub/gemma/space/checkpoints/epoch_040.pt",
+    "sha256": "14f89585afb8d1642f8c6b4a0fb0cd06e5e00e4cf0f69f4e26dc1cd29bcd7ca7",
+    "epoch": 40,
+    "presentations": 215800
+   },
+   "replay": {
+    "n": 11588,
+    "changed_answers": 0,
+    "max_absolute_confidence_change": 1.6093254089355469e-06
+   }
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "task": "sat",
+ "backbone": "gemma",
+ "reader_artifact": {
+  "path": "runs/sat/gemma/space/checkpoints/step_0000400/trainable.pt",
+  "sha256": "493a5294a9ebbf7708cf308560529a49ebb0de3d406328124b8345c814cbe123"
+ },
+ "base_identity": {
+  "path": "data/shared/base_identity/gemma.json",
+  "sha256": "913a151e5487a1c4cb2ca01fbc35a4050fb5d5e43114df8471a21f2a24e1a7dd"
+ },
+ "base_content_sha256": "0ff049d84f71ac3fba4c17cadd0ab9b1602a2df7f859848b145b7afbbf9e1448",
+ "selection": {
+  "run": "runs/sat/gemma/result_tokens/readback_r1",
+  "validation_adherence": 1.0,
+  "validation_n": 128,
+  "validation_artifact": "records/sat/gemma/result_tokens/readback_validation/summary.json",
+  "validation_sha256": "366ba8ba5ae518582feb76c20e23fcf978c93e7cc8c5fcdd7cfbced27d559d7a",
+  "speaker_sha256": "093cab71a694012221e1e9b0febb5c9dd626580681a5ad1554562a3d6b011f7b",
+  "frozen_at_utc": "2026-09-24T16:38:49.754436+00:00"
+ },
+ "device": "cuda:1",
+ "cpu_threads": 4,
+ "batch_size": 2,
+ "n_boot": 10000,
+ "bootstrap_seed": 0,
+ "data_config": "configs/shared/language_retention.json",
+ "baseline_summary": "records/shared/language_baseline_gemma/summary.json",
+ "output_dir": "records/sat/gemma/result_tokens/perplexity"
+}

@@ -1,0 +1,65 @@
+{
+ "task": "clutrr",
+ "method": "GRPO",
+ "phase": "final",
+ "backbone": "gemma",
+ "device": "cuda:1",
+ "seed": 2,
+ "supervision": {
+  "answers": true,
+  "program": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "manifest": "data/shared/splits/clutrr/manifest_relations.json",
+ "output_dir": "runs/clutrr/gemma/grpo_s2",
+ "cap_seconds": 43200,
+ "learning_rate": 1e-05,
+ "lora_rank": 16,
+ "lora_alpha": 32,
+ "protocol_version": "clutrr_shared_pool_v3",
+ "batch_size": 8,
+ "micro_batch": 16,
+ "G": 8,
+ "temperature": 1.0,
+ "w_kl": 0.01,
+ "eval_batch": 16,
+ "validation_limit": 128,
+ "data_marks": [
+  512,
+  1024,
+  2048,
+  4096,
+  8192,
+  16384,
+  32768
+ ],
+ "evaluate_final": true,
+ "max_new": 128,
+ "gen_batch": 64,
+ "max_gradient_tokens": 4096,
+ "time_schedule": true,
+ "warmup_fraction": 0.01,
+ "step_reserve_seconds": 20,
+ "upstream_seconds": 0,
+ "cpu_threads": 4,
+ "native_tool": {
+  "mode": "call",
+  "max_new": 128
+ },
+ "clock_marks": [
+  625.0164569858462
+ ],
+ "base_identity": {
+  "path": "data/20261109_193000_baseline_seed_base_identity/gemma.json",
+  "sha256": "4525e8781432db9c5e03f444fdc4cc94ce706777bd73131d093aa9b173d27333"
+ },
+ "native_rerun": {
+  "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count",
+  "overrides": {
+   "cap_seconds": 43200,
+   "warmup_fraction": 0.01
+  }
+ },
+ "stop_after_presentations": 32768
+}

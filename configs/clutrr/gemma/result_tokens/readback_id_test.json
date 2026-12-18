@@ -1,0 +1,46 @@
+{
+ "task": "clutrr",
+ "backbone": "gemma",
+ "reader_artifact": {
+  "path": "runs/clutrr/gemma/space/checkpoints/step_0002048/trainable.pt",
+  "sha256": "dc8c17185ffb8ab4d237cbf2c551ac0fa9009ada83df5eb3fd268c12799c54b3"
+ },
+ "base_content_sha256": "0ff049d84f71ac3fba4c17cadd0ab9b1602a2df7f859848b145b7afbbf9e1448",
+ "manifest": "data/shared/splits/clutrr/manifest_relations.json",
+ "evaluation_split": "test",
+ "minimum_length": 2,
+ "published_accuracy": 0.8918918918918919,
+ "published_predictions": {
+  "path": "runs/clutrr/gemma/eval/space/step_0002048/test.scored.jsonl",
+  "sha256": "a902cbc4c15e5da383e4e704e08fc54af34647eee05e70b31496938a802d7348"
+ },
+ "sample_artifact": {
+  "path": "records/result_tokens/end_to_end/clutrr_gemma/id_test_sample.json",
+  "sha256": "93559fd34e07ded0c22bbd1bfa1f4aeadc98e27dad1b711cd51e1d1ce37bc98e"
+ },
+ "device": "cuda:0",
+ "cpu_threads": 4,
+ "examples": 2000,
+ "pool": 1000000,
+ "hash_sample": true,
+ "seed": "dc8c17185ffb8ab4d237cbf2c551ac0fa9009ada83df5eb3fd268c12799c54b3",
+ "bootstrap_seed": 3700168472,
+ "bootstrap_replicates": 2000,
+ "max_new_tokens": 32,
+ "output_dir": "runs/clutrr/gemma/result_tokens/readback_id_test",
+ "selection": {
+  "run": "runs/clutrr/gemma/result_tokens/readback_r2",
+  "validation_adherence": 0.998046875,
+  "validation_n": 512,
+  "validation_artifact": "records/clutrr/gemma/result_tokens/readback_validation/summary.json",
+  "validation_sha256": "5ea500f88e891c56438b4b1c6e3553a720cc7dc98ba8be19e3ffd5737f7c9503",
+  "speaker_sha256": "94dd3ff9798ea2dd4636e16b8fe0352420eef88aac05f5af9569a13565543bed",
+  "frozen_at_utc": "2026-09-24T16:38:49.684739+00:00"
+ },
+ "base_identity": {
+  "path": "data/shared/base_identity/gemma.json",
+  "sha256": "913a151e5487a1c4cb2ca01fbc35a4050fb5d5e43114df8471a21f2a24e1a7dd"
+ },
+ "maximum_length": 4,
+ "evaluation_label": "optional fixed ID audit; same frozen speaker as primary OOD test"
+}

@@ -1,0 +1,15 @@
+{
+ "checked_n": 50,
+ "difference_ids": [],
+ "comparison": "exact generated text, program answer, emitted-result state",
+ "reused_n": 2000,
+ "source_summary": {
+  "path": "records/superclevr/qwen/result_tokens/readback_test/summary.json",
+  "sha256": "d92ca7283bc17e2958f49b2f837cf7ae4b99ce8e4e48d3763f3c127d9f7c08fb"
+ },
+ "source_generations": {
+  "path": "records/superclevr/qwen/result_tokens/readback_test/generations.jsonl",
+  "sha256": "2ef33750b1578f1dc357096a462ba8f2189ce6d21aeda8be1bfdf94822af3948"
+ },
+ "policy": "If any replay differs, regenerate the entire pool; never patch by reference answers."
+}

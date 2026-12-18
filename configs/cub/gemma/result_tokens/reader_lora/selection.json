@@ -1,0 +1,21 @@
+{
+ "timestamp": "20260925_170800",
+ "backbone": "gemma",
+ "plan": "records/result_tokens/full_pool/plan.json",
+ "require_all": false,
+ "output_dir": "runs/cub/gemma/result_tokens/reader_lora/selection",
+ "reader_run": "runs/cub/gemma/space/run.json",
+ "full_pool_template": "configs/cub/gemma/result_tokens/readback_test_full_pool.json",
+ "perplexity_template": "configs/cub/gemma/result_tokens/perplexity.json",
+ "base_identity": {
+  "path": "records/result_tokens/full_pool/gemma_base_identity.json",
+  "sha256": "ce11043cb095cfedf59b8b05383aa198499a75b77351ecd76f512f6947339ee8"
+ },
+ "device": "cuda:1",
+ "full_output": "records/cub/gemma/result_tokens/reader_lora/readback_test",
+ "perplexity_output": "records/cub/gemma/result_tokens/reader_lora/perplexity",
+ "job_manifest": "records/result_tokens/full_pool/gemma_later_jobs.json",
+ "imports": "runs/20260925_170800_cub_adopt_e2e/imported/imports.json",
+ "selection_cutoff_utc": "2026-09-25T18:40:00+00:00",
+ "perplexity_device": "cuda:0"
+}

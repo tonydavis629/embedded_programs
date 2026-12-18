@@ -1,0 +1,23 @@
+{
+ "image_ids": [
+  10131,
+  11729
+ ],
+ "rendering": {
+  "upsampling": "uint8 PIL bilinear",
+  "smoothing": null,
+  "normalization": "positive contrast / per-panel p99.5",
+  "alpha": "up ** 1.35",
+  "colormap": "inferno",
+  "grey": 0.72,
+  "crop": "none; full native aspect",
+  "dpi": 200
+ },
+ "coordinate_convention": "token centers: x/W*grid_width - 0.5",
+ "sigma": 1.0,
+ "n_perm": 200,
+ "batch": 192,
+ "run": "runs/cub/qwen/space_s2/run.json",
+ "output_dir": "runs/cub/qwen/eval/space_attention_s2",
+ "renderer_ready": "data/20260925_135236_cub_attention_debug/README.md"
+}

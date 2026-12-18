@@ -1,0 +1,148 @@
+\section{CLUTRR}
+\label{app:clutrr}
+
+\paragraph{Data}
+The split is \texttt{gen\_train234\_test2to10}, with 12,064 training stories with chains of length 2 to 4,
+3,019 validation stories, and 1,048 test stories with chains of length 2 to 10, of which 826 have
+length 5 to 10 (185, 105, 155, 135, 124 and 122 stories at lengths 5 to 10). Names in the stories are
+bracketed. The equal-data pool removes 26 exact validation-input duplicates from the training split,
+leaving 12,038 stories. An input-only audit finds 27 validation prompts in the training pool after
+case-folding and whitespace normalization, but no such overlap in the test pool; the canonical test
+denominator is retained, including three repeated prompts within the test set.
+
+\paragraph{Program}
+The composition table is the dataset's own set of 64 rules over relation pairs, checked against every
+derivation in the training and validation splits (30,127 instances, 62 distinct rules observed, no
+mismatch). The 21 states are the 14 relations a sentence can state, six that arise only as
+compositions, and ``no legal relation''. The chart of Equation~\ref{eq:legal_chart} fills a
+distribution over the 21 states for every span of the chain from the beliefs of its sentences,
+summing over the legal split points, and discards undefined compositions before the final
+normalization (Figure~\ref{fig:clutrr_chart}). The benchmark uses 18 answer relations; training
+indexes the target relation in the chart. On the reference relations the sum over legal bracketings
+keeps 0.95 to 1.00 of the mass on the reference answer out to length ten, while an average over all
+bracketings falls to 0.01, because most bracketings pass through a pair with no rule.
+
+\begin{figure}[h]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{figures/program_construction.tikz}}
+\caption{The compiled CLUTRR program as layers of the network (left, input at the bottom)
+and as the chart it computes on one test story (right). Left: the backbone reads the story,
+the adapter emits one belief per sentence at layer $\ell$, and the green layers are the chart
+with constant weights: a lift to 21 relation states, one bilinear layer per span width
+contracting with the rule table $K$, and a normalization; the result token re-enters the
+backbone and the upper layers write the answer. Right: bars are probability vectors, grids
+are outer products of two beliefs, the arrow marked $K$ contracts a grid with the rule table,
+grey cells have no rule, and the full span sums both bracketings. Only the input beliefs are
+learned.}
+\label{fig:clutrr_chart}
+\end{figure}
+
+\paragraph{Argument distributions and the contrast term}
+Each sentence of the chain is read on its own. When a sentence states two relations of the chain,
+the whole story is the sentence's context; this happens for about 45\% of sentences and is why
+the prompt needs a 512-token budget. A 128-token budget truncates the query in 34\% to 45\% of
+sentences at lengths eight to ten and limits accuracy to 0.61.
+For a sentence with query names $h$ (head) and $t$ (tail), the adapter gives three distributions: a belief over the
+direction $d\in\{\text{$t$ is $h$'s}, \text{$h$ is $t$'s}\}$, the stated relation word $s$ (16
+values, the 14 relations plus \emph{nephew} and \emph{niece}, which appear only as the reverse of an
+aunt or uncle) and the tail's gender $g$. A fixed table $T[d,g,s,\ell]$ built from the dataset's
+relation store maps the triple to the edge relation $\ell$ (14 values). For the first direction
+$\ell=s$ when $s$ is an edge relation, for the second $\ell$ is the inverse of $s$ for a tail of
+gender $g$, and triples with no legal relation carry no mass. The belief over $\ell$ is the
+contraction of the three distributions with $T$, renormalized. The contrast term swaps $h$ and $t$ in the
+sentence, reads it again, and adds $\mathrm{KL}(d'\,\|\,\mathrm{flip}(d))+\mathrm{KL}(s'\,\|\,s)$
+with weight 1. Both halves are needed, since a uniform direction belief satisfies the first alone and
+a name-blind relation belief satisfies the second alone, which is the solution the collapsed sampled
+adapter reaches with a contrast loss of 0.000. A rule-based adapter that reads roles from position
+satisfies the term exactly; one that keys them on the names does not.
+
+\paragraph{Equal-data results}
+In the run plotted in Figure~\ref{fig:main_results}, at 32,768 samples, SPACE exceeds GRPO's long-chain accuracy by
+5.33 percentage points on Qwen (paired 95\% interval $[2.30,8.35]$) and 4.24 points on Gemma
+($[0.73,7.87]$). GRPO exceeds SFT by 25.79 points on Qwen ($[22.15,29.42]$), where SFT overfits the training
+lengths, and trails SFT by 3.27 points on Gemma ($[0.73,5.81]$); Gemma SFT and Soft differ by 0.97 points
+($[-2.30,4.36]$). Table~\ref{tab:rb_baseline_seeds} gives the means of three seeds, on which GRPO is above SFT on Gemma. Figure~\ref{fig:clutrr_by_length} breaks these results down by chain length.
+Table~\ref{tab:results} and
+Figure~\ref{fig:main_results} use multiclass Brier on 128 shared OOD questions to compare
+complete answer distributions, including failures.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/clutrr_by_length.pdf}
+\caption{CLUTRR test accuracy by chain length at 32,768 training
+samples on both backbones. Shading marks the training lengths 2 to 4; lengths 5 to 10 are
+out of distribution. Error bars are 95\% bootstrap intervals over test stories for one
+training run.}
+\label{fig:clutrr_by_length}
+\end{figure}
+
+\paragraph{Exact and sampled training of the same adapter}
+\label{sec:gradient}
+The controls below use the original 12,064-story pool for two epochs with final-step reporting,
+separately from the equal-data comparison. Qwen has one saved exact run; Gemma exact and contrast
+average two runs, and sampled-adapter training has one run per backbone.
+This control trains the same adapter by exact differentiation or sampled policy gradients, with the same data and schedule.
+The exact arm differentiates the full relation chart; the sampled arm draws eight assignments per
+story and rewards correct answers. Sampled training reaches about 0.13 on both backbones,
+compared with 0.86 and 0.79 for exact training. Figure~\ref{fig:clutrr_training} shows that
+the sampled adapter becomes nearly deterministic while accuracy remains low. Gemma ends
+with mean edge entropy 0.0026 nats and identical answers under both readouts.
+At the observed initial success rate near 0.01, Equation~\ref{eq:silent} gives about 92\% of
+groups with uniform rewards, and once the adapter collapses, sampled assignments usually agree.
+This explains the lack of reward signal in these runs; it is not a claim
+that sampled training must fail. With a tuned recipe in the paper pipeline (three seeds,
+Table~\ref{tab:interface}), sampled training reaches \rbAblationClutrrQwenSampledSoftMean{} on Qwen and \rbAblationClutrrGemmaSampledSoftMean{} on Gemma OOD, against
+\rbAblationClutrrQwenExactSoftMean{} and \rbAblationClutrrGemmaExactSoftMean{} for exact training.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/clutrr_training.pdf}
+\caption{CLUTRR adapter training: edge entropy, sampled reward and
+long-chain accuracy by training samples, for exact and sampled gradients.}
+\label{fig:clutrr_training}
+\end{figure}
+
+\paragraph{Accuracy by chain length}
+Table~\ref{tab:clutrr_length} gives the test accuracy by chain length for the exact-gradient, contrast,
+sampled-adapter, answer-SFT and chain-of-thought controls on the original training pool.
+
+\begin{table}[h]
+\centering
+\caption{CLUTRR test accuracy by chain length. Means over seeds; lengths 2 to 4 are the training lengths.}
+\label{tab:clutrr_length}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llccccccccc}
+\toprule
+backbone & training & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+\input{clutrr_lengths}
+Qwen3.5-4B & CoT, 3,072 tokens & 0.74 & 0.40 & 0.25 & 0.46 & 0.39 & 0.39 & 0.41 & 0.27 & 0.27 \\
+Qwen3.5-4B & thinking CoT, 8,192 tokens & 0.79 & 0.27 & 0.21 & 0.41 & 0.31 & 0.25 & 0.24 & 0.16 & 0.10 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{The chain-of-thought budget}
+Table~\ref{tab:clutrr_cot} reports the chain-of-thought baseline at three budgets, without a
+confidence instruction. The prompt holds the story with the
+brackets removed, the chain of names, the question, and a fixed answer line; decoding is greedy. A
+generation cut off by its budget counts as wrong. The failures are mostly generations that re-derive
+the chain and never stop, and the stories that do finish are answered well, in particular by the
+thinking mode, at a mean cost of 7,264 generated tokens per story.
+
+\begin{table}[h]
+\centering
+\caption{Qwen3.5-4B chain of thought without a confidence instruction, greedy decoding.}
+\label{tab:clutrr_cot}
+\small
+\resizebox{\linewidth}{!}{\begin{tabular}{llcccccr}
+\toprule
+mode & budget & acc all (1,048) & acc 5--10 (826) & cut off & acc on finished long stories & mean new tokens & GPU s \\
+\midrule
+no thinking, chain given & 3,072 & 0.382 & 0.375 & 31\% & 0.582 ($n=533$) & 1,548 & 4,331 \\
+thinking, chain given & 8,192 & 0.273 & 0.255 & 77\% & 0.901 ($n=162$) & 7,264 & 10,611 \\
+no thinking, no chain & 768 & 0.287 & 0.274 & 48\% & \textendash & 502 & 459 \\
+\bottomrule
+\end{tabular}}
+\end{table}

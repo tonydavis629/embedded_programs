@@ -1,0 +1,4349 @@
+{
+ "config": {
+  "task": "cub",
+  "method": "SPACE",
+  "backbone": "gemma",
+  "phase": "final",
+  "seed": 0,
+  "device": "cuda:1",
+  "cpu_threads": 4,
+  "vlm": "models/gemma4_e4b_it",
+  "manifest": "data/cub/training_pool/cub/manifest.json",
+  "feature_summary": "data/cub/gemma_features/summary.json",
+  "database_root": "data/raw/cub_200/CUB_200_2011",
+  "output_dir": "records/cub/gemma/controls/linear_head",
+  "supervision": {
+   "answers": true,
+   "program": "none",
+   "program_sources": [],
+   "inherited": []
+  },
+  "rule": "loglik",
+  "read_layer": 18,
+  "n_img": 320,
+  "dim": 512,
+  "layers": 2,
+  "temperature": 1.0,
+  "epochs": 40,
+  "batch_size": 48,
+  "eval_batch": 48,
+  "lr": 0.0003,
+  "calibration_ridge": 0.0001,
+  "n_boot": 10000,
+  "tag": "e4b",
+  "val_frac": 0.1,
+  "commit_in_training": "soft",
+  "expected_train_images": 5395,
+  "expected_presentations": 215800,
+  "checkpoint_selection": "fixed final epoch 40, matching Table 1",
+  "item": "R1",
+  "kind": "direct",
+  "variant": "linear",
+  "table_seed": 1729,
+  "bootstrap_seed": 0,
+  "space_reference": "runs/cub/gemma/controls/frozen_reader_eval/summary.json",
+  "result_log": "runs/controls/results.md",
+  "supersedes_config": "configs/cub/gemma/controls/linear_head.json",
+  "numerical_correction": "Use log_softmax directly as species scores; eliminate log(softmax().clamp_min(1e-30)) and its clipped rare-class gradients. Architecture and all training settings unchanged.",
+  "entrypoint_source_sha256": "97cc81fff8547f730b455373db3ed695ea98c08a747b029aa9eb12342d468c3e",
+  "config_path": "configs/cub/gemma/controls/linear_head.json"
+ },
+ "status": "complete",
+ "presentations": 215800,
+ "updates": 4520,
+ "history": [
+  {
+   "epoch": 1,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 5.512963726566941,
+   "gradient_norm": 32.29778954835064,
+   "seconds": 3.8920947471633554,
+   "order_sha256": "766a2fcd0b57b4a8eaecd73bbebd35432c1927e651eafe91d94d2bfb4d8e9dfa",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_001/validation.predictions.jsonl",
+     "sha256": "1203d3f5c169f0b711838408b18ddc93b42d328e077c52c0c1e4c1f8a9b40736"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_001/validation.scored.jsonl",
+     "sha256": "0edbd10c8ad6887aaefa95914f97864b5234d3144c8852c1cf176ece861df162"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.008347245409015025,
+      "ece": 0.033304691159217706,
+      "binary_log_loss": 0.06548431960147195,
+      "brier": 0.009144660962059384,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.05,
+        "min_conf": 0.05467811971902847
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.02666666666666667,
+        "min_conf": 0.047123655676841736
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.013333333333333334,
+        "min_conf": 0.04036198928952217
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.011135857461024499,
+        "min_conf": 0.03375505656003952
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.008347245409015025,
+        "min_conf": 0.023492315784096718
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.008347245409015025,
+      "ece": 0.033304691159217706,
+      "binary_log_loss": 0.06548431960147195,
+      "brier": 0.009144660962059384,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.05,
+        "min_conf": 0.05467811971902847
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.02666666666666667,
+        "min_conf": 0.047123655676841736
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.013333333333333334,
+        "min_conf": 0.04036198928952217
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.011135857461024499,
+        "min_conf": 0.03375505656003952
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.008347245409015025,
+        "min_conf": 0.023492315784096718
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 2,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 5.049781123701348,
+   "gradient_norm": 30.359320581486795,
+   "seconds": 3.668096370063722,
+   "order_sha256": "06c697b23cd37ffc8b8dd2ef7097fe6cb26e9a4b81a2edc6b7e69e0641406533",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_002/validation.predictions.jsonl",
+     "sha256": "8d98322212e5d4830844199dbf05b30cd58445766c585a0acf6782286930e4b3"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_002/validation.scored.jsonl",
+     "sha256": "e00fe2d29145ff566d8bbd3e6a0c39a5b580bbe41a34257df6f38c9976e86245"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.041736227045075125,
+      "ece": 0.05811723988061656,
+      "binary_log_loss": 0.19115046028495067,
+      "brier": 0.04474634723996635,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.11666666666666667,
+        "min_conf": 0.2284599244594574
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.08,
+        "min_conf": 0.1298046112060547
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.06,
+        "min_conf": 0.06975283473730087
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.044543429844097995,
+        "min_conf": 0.04708510637283325
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.041736227045075125,
+        "min_conf": 0.024727657437324524
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.041736227045075125,
+      "ece": 0.05811723988061656,
+      "binary_log_loss": 0.19115046028495067,
+      "brier": 0.04474634723996635,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.11666666666666667,
+        "min_conf": 0.2284599244594574
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.08,
+        "min_conf": 0.1298046112060547
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.06,
+        "min_conf": 0.06975283473730087
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.044543429844097995,
+        "min_conf": 0.04708510637283325
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.041736227045075125,
+        "min_conf": 0.024727657437324524
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 3,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 3.9597886842085988,
+   "gradient_norm": 22.402677080272575,
+   "seconds": 4.007961429655552,
+   "order_sha256": "e3d675cda64df02983868cde667c1189134aba30a46b703c30efb7c574419c21",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_003/validation.predictions.jsonl",
+     "sha256": "3f885caedca9292f52396785bcdbaa7216d859875beecb5f62bc5771553d669b"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_003/validation.scored.jsonl",
+     "sha256": "03ba2d6c6e664393fdbdd37cf806fb394db1814e09e4193db8e40a244026e293"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.15692821368948248,
+      "ece": 0.08092991042515271,
+      "binary_log_loss": 0.43538982081500655,
+      "brier": 0.13513343350263063,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.4,
+        "min_conf": 0.43133002519607544
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.26,
+        "min_conf": 0.28302842378616333
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.18666666666666668,
+        "min_conf": 0.1837352067232132
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.18930957683741648,
+        "min_conf": 0.12543436884880066
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.15692821368948248,
+        "min_conf": 0.05273347347974777
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.15692821368948248,
+      "ece": 0.08092991042515271,
+      "binary_log_loss": 0.43538982081500655,
+      "brier": 0.13513343350263063,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.4,
+        "min_conf": 0.43133002519607544
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.26,
+        "min_conf": 0.28302842378616333
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.18666666666666668,
+        "min_conf": 0.1837352067232132
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.18930957683741648,
+        "min_conf": 0.12543436884880066
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.15692821368948248,
+        "min_conf": 0.05273347347974777
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 4,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 2.7197749578919646,
+   "gradient_norm": 12.623218080638784,
+   "seconds": 3.8610761743038893,
+   "order_sha256": "6985b46002a8a2980d1e3b6a0b545bdb49752d5af5b7deb3d475631788363e57",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_004/validation.predictions.jsonl",
+     "sha256": "6ef4a48d7d0457aa852df190ce31758e0c47137758b8cc6b464f905ec653d71e"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_004/validation.scored.jsonl",
+     "sha256": "e7b70ded47d517a9c84ea653e34ec01d4eac0a24e0a30f809fee07063b005f9e"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.335559265442404,
+      "ece": 0.05797976214370266,
+      "binary_log_loss": 0.599342237658422,
+      "brier": 0.20632146687740663,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.6333333333333333,
+        "min_conf": 0.6655022501945496
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.54,
+        "min_conf": 0.48902004957199097
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.44,
+        "min_conf": 0.33708456158638
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.39198218262806234,
+        "min_conf": 0.23325525224208832
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.335559265442404,
+        "min_conf": 0.09038712829351425
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.335559265442404,
+      "ece": 0.05797976214370266,
+      "binary_log_loss": 0.599342237658422,
+      "brier": 0.20632146687740663,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.6333333333333333,
+        "min_conf": 0.6655022501945496
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.54,
+        "min_conf": 0.48902004957199097
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.44,
+        "min_conf": 0.33708456158638
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.39198218262806234,
+        "min_conf": 0.23325525224208832
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.335559265442404,
+        "min_conf": 0.09038712829351425
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 5,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 1.9465383048406677,
+   "gradient_norm": 10.754225760434581,
+   "seconds": 3.979343319311738,
+   "order_sha256": "c3853fac9279aa0bd165b611d9338856f5d333321025e40ccce7a7aa826c31e4",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_005/validation.predictions.jsonl",
+     "sha256": "11c43c7f8f8f494c2f0d97e198baf0d86a44ec057ed6eadc41f4e2c2593f77ce"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_005/validation.scored.jsonl",
+     "sha256": "3466969d4a6cfc1d786f18c924374da12a84cda0c8a022303234c71146da199a"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.48080133555926546,
+      "ece": 0.025581349303109416,
+      "binary_log_loss": 0.5756301750295616,
+      "brier": 0.19713217705237676,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9333333333333333,
+        "min_conf": 0.8119641542434692
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.82,
+        "min_conf": 0.6125974655151367
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.6566666666666666,
+        "min_conf": 0.4332877993583679
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.5657015590200446,
+        "min_conf": 0.28530946373939514
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.48080133555926546,
+        "min_conf": 0.12404414266347885
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.48080133555926546,
+      "ece": 0.025581349303109416,
+      "binary_log_loss": 0.5756301750295616,
+      "brier": 0.19713217705237676,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9333333333333333,
+        "min_conf": 0.8119641542434692
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.82,
+        "min_conf": 0.6125974655151367
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.6566666666666666,
+        "min_conf": 0.4332877993583679
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.5657015590200446,
+        "min_conf": 0.28530946373939514
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.48080133555926546,
+        "min_conf": 0.12404414266347885
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 6,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 1.5262054779443397,
+   "gradient_norm": 8.662502094707659,
+   "seconds": 3.6380999702960253,
+   "order_sha256": "ac7f6cb64428c4773ab20c8fa5721fbb2a40d31505175f4008896fc48c088fdc",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_006/validation.predictions.jsonl",
+     "sha256": "fca73ba52114bb17f3d3b4393e86585147cefd5742b246b7585c363043991e10"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_006/validation.scored.jsonl",
+     "sha256": "3f2631ccbc561ca41f5d6be6cf5d32f682cf873449625c8944f986d51b88a8d5"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.5141903171953256,
+      "ece": 0.05172051156005,
+      "binary_log_loss": 0.5565797075795048,
+      "brier": 0.19018763584733103,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9038407802581787
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.8733333333333333,
+        "min_conf": 0.7647444009780884
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.73,
+        "min_conf": 0.5286776423454285
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.6146993318485523,
+        "min_conf": 0.3526512086391449
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.5141903171953256,
+        "min_conf": 0.10166903585195541
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.5141903171953256,
+      "ece": 0.05172051156005,
+      "binary_log_loss": 0.5565797075795048,
+      "brier": 0.19018763584733103,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9038407802581787
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.8733333333333333,
+        "min_conf": 0.7647444009780884
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.73,
+        "min_conf": 0.5286776423454285
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.6146993318485523,
+        "min_conf": 0.3526512086391449
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.5141903171953256,
+        "min_conf": 0.10166903585195541
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 7,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 1.246664797806762,
+   "gradient_norm": 7.615786569308391,
+   "seconds": 3.5725636119022965,
+   "order_sha256": "f471df69e4b1943a00107bed3f75828a3ebf6dbc42f4d58d8d447ffc67c84ccc",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_007/validation.predictions.jsonl",
+     "sha256": "3c91c34e83b6646510a7f5934dce12f6ce4486a6a8a81b1cf2a5dfb7b185e710"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_007/validation.scored.jsonl",
+     "sha256": "8d99b1652b23f241792fbacc26b16fa0575454e9bcf7a3c2c6de54cae193cce9"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.5993322203672788,
+      "ece": 0.03524042409728089,
+      "binary_log_loss": 0.5543088815394775,
+      "brier": 0.18786326569629658,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9333333333333333,
+        "min_conf": 0.9444680213928223
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.8933333333333333,
+        "min_conf": 0.7997369766235352
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.7933333333333333,
+        "min_conf": 0.5785269737243652
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.688195991091314,
+        "min_conf": 0.41133299469947815
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.5993322203672788,
+        "min_conf": 0.13594187796115875
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.5993322203672788,
+      "ece": 0.03524042409728089,
+      "binary_log_loss": 0.5543088815394775,
+      "brier": 0.18786326569629658,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9333333333333333,
+        "min_conf": 0.9444680213928223
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.8933333333333333,
+        "min_conf": 0.7997369766235352
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.7933333333333333,
+        "min_conf": 0.5785269737243652
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.688195991091314,
+        "min_conf": 0.41133299469947815
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.5993322203672788,
+        "min_conf": 0.13594187796115875
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 8,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 1.0549453902399242,
+   "gradient_norm": 7.158205070326813,
+   "seconds": 3.5995715791359544,
+   "order_sha256": "3a47c297d9489454097b6b09d3d3f23553fe0097bd66e86fee38c9689535fb73",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_008/validation.predictions.jsonl",
+     "sha256": "5cabf8bc92bac588833a3be4c099231d8511cd0962844b1aca055970092b1ff0"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_008/validation.scored.jsonl",
+     "sha256": "828da88c2693623aac3952b4303fe99a37995cecb5f80e3657cf74e272ab19d5"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.6193656093489148,
+      "ece": 0.0625995272935332,
+      "binary_log_loss": 0.5623933745414411,
+      "brier": 0.19019567271323262,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.95,
+        "min_conf": 0.9665788412094116
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9066666666666666,
+        "min_conf": 0.8963215351104736
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.8,
+        "min_conf": 0.6707523465156555
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.7282850779510023,
+        "min_conf": 0.47553005814552307
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.6193656093489148,
+        "min_conf": 0.14634013175964355
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.6193656093489148,
+      "ece": 0.0625995272935332,
+      "binary_log_loss": 0.5623933745414411,
+      "brier": 0.19019567271323262,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.95,
+        "min_conf": 0.9665788412094116
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9066666666666666,
+        "min_conf": 0.8963215351104736
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.8,
+        "min_conf": 0.6707523465156555
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.7282850779510023,
+        "min_conf": 0.47553005814552307
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.6193656093489148,
+        "min_conf": 0.14634013175964355
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 9,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.8915803989732122,
+   "gradient_norm": 6.306719495131906,
+   "seconds": 3.4909084048122168,
+   "order_sha256": "59c854a69bd897a4514cd610e6c822f2313b5f44d02c1797db70c3395dd930d0",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_009/validation.predictions.jsonl",
+     "sha256": "1287646896e0f9fc28915106cb618219e8bf3208d988e328d67e5fc9fbaa8bb6"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_009/validation.scored.jsonl",
+     "sha256": "2ba79fe39bb5e40394f7ec37e26b109937a5b6d4ad38b2aa27097e23cbfc1386"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.6811352253756261,
+      "ece": 0.0597062751227906,
+      "binary_log_loss": 0.5009842211733517,
+      "brier": 0.16627248504612552,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9843268990516663
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9533333333333334,
+        "min_conf": 0.9518558979034424
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9033333333333333,
+        "min_conf": 0.7868595123291016
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.7750556792873051,
+        "min_conf": 0.532281219959259
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.6811352253756261,
+        "min_conf": 0.1947309672832489
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.6811352253756261,
+      "ece": 0.0597062751227906,
+      "binary_log_loss": 0.5009842211733517,
+      "brier": 0.16627248504612552,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9843268990516663
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9533333333333334,
+        "min_conf": 0.9518558979034424
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9033333333333333,
+        "min_conf": 0.7868595123291016
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.7750556792873051,
+        "min_conf": 0.532281219959259
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.6811352253756261,
+        "min_conf": 0.1947309672832489
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 10,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.756614771686957,
+   "gradient_norm": 6.029007974979097,
+   "seconds": 3.5775543758645654,
+   "order_sha256": "ef971f7ec2676ad8891acb79dc9e9d6eac4a5f36250bfb1a4a3a760e44ab3f35",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_010/validation.predictions.jsonl",
+     "sha256": "fcbbc3b030b399e9859a4f12b0b417b2a0964ccfc61555fbfc728d94c5bcff70"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_010/validation.scored.jsonl",
+     "sha256": "6a7afd107d66c8a3024c9a210c2d7a85d8288f3aa78c37fbd5d9ca4d9263d139"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.666110183639399,
+      "ece": 0.07426775481943694,
+      "binary_log_loss": 0.5172453606709372,
+      "brier": 0.16892529464077455,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.95,
+        "min_conf": 0.9922744631767273
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9533333333333334,
+        "min_conf": 0.959227979183197
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.8833333333333333,
+        "min_conf": 0.795850396156311
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.7728285077951003,
+        "min_conf": 0.5495057106018066
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.666110183639399,
+        "min_conf": 0.17402687668800354
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.666110183639399,
+      "ece": 0.07426775481943694,
+      "binary_log_loss": 0.5172453606709372,
+      "brier": 0.16892529464077455,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.95,
+        "min_conf": 0.9922744631767273
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9533333333333334,
+        "min_conf": 0.959227979183197
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.8833333333333333,
+        "min_conf": 0.795850396156311
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.7728285077951003,
+        "min_conf": 0.5495057106018066
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.666110183639399,
+        "min_conf": 0.17402687668800354
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 11,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.6283270742630274,
+   "gradient_norm": 5.715216908834677,
+   "seconds": 3.6144919274374843,
+   "order_sha256": "233b28194b393faa5cd2785a5529612d522cc61978464fad4365e44be768d3e2",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_011/validation.predictions.jsonl",
+     "sha256": "478ec358b6c0d9e56861d55aa8180d71dfe412a584718d467316c21fb2429757"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_011/validation.scored.jsonl",
+     "sha256": "d3c147f469ccaffc706079376b4a5fafe0736aac63feb1048a466be511e1cbdc"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.666110183639399,
+      "ece": 0.09932113313217193,
+      "binary_log_loss": 0.5363222239609233,
+      "brier": 0.17832267969802623,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.992915153503418
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9667096138000488
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.8733333333333333,
+        "min_conf": 0.8223830461502075
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.7728285077951003,
+        "min_conf": 0.5715961456298828
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.666110183639399,
+        "min_conf": 0.1428733617067337
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.666110183639399,
+      "ece": 0.09932113313217193,
+      "binary_log_loss": 0.5363222239609233,
+      "brier": 0.17832267969802623,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.992915153503418
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9667096138000488
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.8733333333333333,
+        "min_conf": 0.8223830461502075
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.7728285077951003,
+        "min_conf": 0.5715961456298828
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.666110183639399,
+        "min_conf": 0.1428733617067337
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 12,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.516307978888592,
+   "gradient_norm": 5.30804364449155,
+   "seconds": 3.5429397504776716,
+   "order_sha256": "4d1f492af5f233958675ae692cf84485f61aacea11bb45e884a0605b3d392777",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_012/validation.predictions.jsonl",
+     "sha256": "788b1be231395fa10b05ceff15d0c08f37e98b5314327565d00122be592935f5"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_012/validation.scored.jsonl",
+     "sha256": "f36855339f5a3ab8feab8eb34b8b0395b2143c0167ce02a15d632e551f6f33f8"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.6911519198664441,
+      "ece": 0.10206189117268447,
+      "binary_log_loss": 0.5552106178046884,
+      "brier": 0.1768268015600006,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9970610737800598
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.981451690196991
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.8833333333333333,
+        "min_conf": 0.8960895538330078
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.7928730512249443,
+        "min_conf": 0.607385516166687
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.6911519198664441,
+        "min_conf": 0.1606057584285736
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.6911519198664441,
+      "ece": 0.10206189117268447,
+      "binary_log_loss": 0.5552106178046884,
+      "brier": 0.1768268015600006,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9970610737800598
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.981451690196991
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.8833333333333333,
+        "min_conf": 0.8960895538330078
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.7928730512249443,
+        "min_conf": 0.607385516166687
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.6911519198664441,
+        "min_conf": 0.1606057584285736
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 13,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.4339484336312111,
+   "gradient_norm": 4.992859815074279,
+   "seconds": 3.4181608706712723,
+   "order_sha256": "5af236adb9791308bb6e5aa80271975e2e376a2eb299dbe43e42e9e91b8ce586",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_013/validation.predictions.jsonl",
+     "sha256": "e07f528c250b603e361e900366afcaad3c17734b4f99b0e2a3b69ef6fca97052"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_013/validation.scored.jsonl",
+     "sha256": "0e54619a82486ac9b141ac86bc0e7b3c5023d886261fae5bb8ef90b686611607"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.6944908180300501,
+      "ece": 0.11010717746112902,
+      "binary_log_loss": 0.531226160371331,
+      "brier": 0.16573341738968891,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.95,
+        "min_conf": 0.9973675608634949
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.96,
+        "min_conf": 0.9867868423461914
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9066666666666666,
+        "min_conf": 0.9049744606018066
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8129175946547884,
+        "min_conf": 0.6280394792556763
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.6944908180300501,
+        "min_conf": 0.16340969502925873
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.6944908180300501,
+      "ece": 0.11010717746112902,
+      "binary_log_loss": 0.531226160371331,
+      "brier": 0.16573341738968891,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.95,
+        "min_conf": 0.9973675608634949
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.96,
+        "min_conf": 0.9867868423461914
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9066666666666666,
+        "min_conf": 0.9049744606018066
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8129175946547884,
+        "min_conf": 0.6280394792556763
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.6944908180300501,
+        "min_conf": 0.16340969502925873
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 14,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.35388803749420333,
+   "gradient_norm": 4.689691315710017,
+   "seconds": 3.5072681568562984,
+   "order_sha256": "2705dfa8195f1a2d62470ce945789d4ac85a685460de0c082de7d8bf12d9c0e9",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_014/validation.predictions.jsonl",
+     "sha256": "6b2295738741bf486a7755dc31c114e3db0fd2197c212d456337356dafe144a9"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_014/validation.scored.jsonl",
+     "sha256": "69594be66091c64b644b9e308b047401e07aa90ded73e4637374f9cc94e54641"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.6978297161936561,
+      "ece": 0.11603593461849854,
+      "binary_log_loss": 0.5169417166216245,
+      "brier": 0.16430717245665688,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.95,
+        "min_conf": 0.9980788230895996
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9533333333333334,
+        "min_conf": 0.9899543523788452
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9266666666666666,
+        "min_conf": 0.9149271845817566
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8151447661469933,
+        "min_conf": 0.6526917219161987
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.6978297161936561,
+        "min_conf": 0.11549987643957138
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.6978297161936561,
+      "ece": 0.11603593461849854,
+      "binary_log_loss": 0.5169417166216245,
+      "brier": 0.16430717245665688,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.95,
+        "min_conf": 0.9980788230895996
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9533333333333334,
+        "min_conf": 0.9899543523788452
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9266666666666666,
+        "min_conf": 0.9149271845817566
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8151447661469933,
+        "min_conf": 0.6526917219161987
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.6978297161936561,
+        "min_conf": 0.11549987643957138
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 15,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.2704308752036128,
+   "gradient_norm": 4.443083225098332,
+   "seconds": 3.508150553330779,
+   "order_sha256": "9b2f1b7b7356c616e2e6355f5482831d0322fcfe732fbf444684ecf41092b7bf",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_015/validation.predictions.jsonl",
+     "sha256": "08398e4da6cb47c2d9283b943a70299ca556ca67dd0261082f8d2e8aa261e7b0"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_015/validation.scored.jsonl",
+     "sha256": "d849a13d3648e7df2cf9217517b4d9e6b81afc0f71a0b76ff229e01ad4e753e2"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.676126878130217,
+      "ece": 0.1656333735968314,
+      "binary_log_loss": 0.6594749579674349,
+      "brier": 0.19591598663126827,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9994972944259644
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9957297444343567
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.8933333333333333,
+        "min_conf": 0.9493433833122253
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.7906458797327395,
+        "min_conf": 0.7114750742912292
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.676126878130217,
+        "min_conf": 0.2181413471698761
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.676126878130217,
+      "ece": 0.1656333735968314,
+      "binary_log_loss": 0.6594749579674349,
+      "brier": 0.19591598663126827,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9994972944259644
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9957297444343567
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.8933333333333333,
+        "min_conf": 0.9493433833122253
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.7906458797327395,
+        "min_conf": 0.7114750742912292
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.676126878130217,
+        "min_conf": 0.2181413471698761
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 16,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.21543741901236843,
+   "gradient_norm": 4.1486079460751695,
+   "seconds": 3.5739642288535833,
+   "order_sha256": "cd0eb64cfef4c29febd4f02bb1b2c9543219862bb079ba87738cdbfdce6caa19",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_016/validation.predictions.jsonl",
+     "sha256": "7bb6a8d6ea169d986f9e59bce856316dbc2de81340f73a863911c920019a2614"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_016/validation.scored.jsonl",
+     "sha256": "97bf941202ec6beec686971bd9d2539433400766c60732a5930ba017338412bb"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.664440734557596,
+      "ece": 0.18156689833321038,
+      "binary_log_loss": 0.744258732542795,
+      "brier": 0.2140539933546008,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9996122717857361
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9466666666666667,
+        "min_conf": 0.9967843294143677
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.86,
+        "min_conf": 0.9561175107955933
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.7594654788418709,
+        "min_conf": 0.7269700765609741
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.664440734557596,
+        "min_conf": 0.26350274682044983
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.664440734557596,
+      "ece": 0.18156689833321038,
+      "binary_log_loss": 0.744258732542795,
+      "brier": 0.2140539933546008,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9996122717857361
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9466666666666667,
+        "min_conf": 0.9967843294143677
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.86,
+        "min_conf": 0.9561175107955933
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.7594654788418709,
+        "min_conf": 0.7269700765609741
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.664440734557596,
+        "min_conf": 0.26350274682044983
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 17,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.17773693257026146,
+   "gradient_norm": 3.8079026631549397,
+   "seconds": 3.6286768205463886,
+   "order_sha256": "529acfe329dc880828dd8060fa18665cc37be4dc32914864863092636402e43d",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_017/validation.predictions.jsonl",
+     "sha256": "3c4e33f8f3b3d38799eaf5ed1b86d55669e6eebd9ac29c6294943802258633a1"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_017/validation.scored.jsonl",
+     "sha256": "b217da465eb918c5487240008714a436db2e8b0d3f5a416b3446afc723a35a92"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.6911519198664441,
+      "ece": 0.1823696494102478,
+      "binary_log_loss": 0.718085886853541,
+      "brier": 0.20381373406592954,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9998750686645508
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.998580813407898
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.92,
+        "min_conf": 0.9706111550331116
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8017817371937639,
+        "min_conf": 0.7948560118675232
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.6911519198664441,
+        "min_conf": 0.23452386260032654
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.6911519198664441,
+      "ece": 0.1823696494102478,
+      "binary_log_loss": 0.718085886853541,
+      "brier": 0.20381373406592954,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9998750686645508
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.998580813407898
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.92,
+        "min_conf": 0.9706111550331116
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8017817371937639,
+        "min_conf": 0.7948560118675232
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.6911519198664441,
+        "min_conf": 0.23452386260032654
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 18,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.14707101278707896,
+   "gradient_norm": 3.6510182286785766,
+   "seconds": 3.5831451658159494,
+   "order_sha256": "0282be7661042ca593714e09c27e9da4bd85b244e34548963748d034b09fec95",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_018/validation.predictions.jsonl",
+     "sha256": "5c1d540e725dee1c47737cbdd687eabcc2a64a2cfc5d066005b70bfbb6ef06d7"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_018/validation.scored.jsonl",
+     "sha256": "0fd4e0f5a4600118d049da5d4bfbe1b9afef640b16a760d383d05fd60fe6de85"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7011686143572621,
+      "ece": 0.17438747128083032,
+      "binary_log_loss": 0.6587121076583844,
+      "brier": 0.1877162680758986,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9997788071632385
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.998238205909729
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9133333333333333,
+        "min_conf": 0.9777431488037109
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8240534521158129,
+        "min_conf": 0.7979570627212524
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7011686143572621,
+        "min_conf": 0.22383622825145721
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7011686143572621,
+      "ece": 0.17438747128083032,
+      "binary_log_loss": 0.6587121076583844,
+      "brier": 0.1877162680758986,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9997788071632385
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9733333333333334,
+        "min_conf": 0.998238205909729
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9133333333333333,
+        "min_conf": 0.9777431488037109
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8240534521158129,
+        "min_conf": 0.7979570627212524
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7011686143572621,
+        "min_conf": 0.22383622825145721
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 19,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.10996527742107673,
+   "gradient_norm": 3.32907206083821,
+   "seconds": 3.6215585004538298,
+   "order_sha256": "b25f78057e0ee0aaf7fa7af9bad7aac739617f7d7d903516b43c5ecd3cc6d8e5",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_019/validation.predictions.jsonl",
+     "sha256": "35b0bc6411ef418d5ec2d9e592271b948a72017b994c0d1d61911392c16a91ca"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_019/validation.scored.jsonl",
+     "sha256": "dd3e322d5df3e18ab62152878db6a64b042d04994647392cf9e421844411368d"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.6911519198664441,
+      "ece": 0.1904694471813005,
+      "binary_log_loss": 0.8065978307565399,
+      "brier": 0.20305541436801997,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.95,
+        "min_conf": 0.9999363422393799
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9533333333333334,
+        "min_conf": 0.9993739724159241
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.8866666666666667,
+        "min_conf": 0.9839710593223572
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8062360801781737,
+        "min_conf": 0.8124485611915588
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.6911519198664441,
+        "min_conf": 0.25591546297073364
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.6911519198664441,
+      "ece": 0.1904694471813005,
+      "binary_log_loss": 0.8065978307565399,
+      "brier": 0.20305541436801997,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.95,
+        "min_conf": 0.9999363422393799
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9533333333333334,
+        "min_conf": 0.9993739724159241
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.8866666666666667,
+        "min_conf": 0.9839710593223572
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8062360801781737,
+        "min_conf": 0.8124485611915588
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.6911519198664441,
+        "min_conf": 0.25591546297073364
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 20,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.07918207544602102,
+   "gradient_norm": 3.15035117463728,
+   "seconds": 3.5499148601666093,
+   "order_sha256": "f8f1f9bf0c02796732acd773d4e8f4860a7b4e83ae1ea9452a2f4ca74bc1e76e",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_020/validation.predictions.jsonl",
+     "sha256": "a3fd3d04123a3527ac2f89a8ec1d6e0910b7673a24e090183c4bd762ea60c37f"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_020/validation.scored.jsonl",
+     "sha256": "0ce3990bf1891ae2c7b7c6e90a7370b6c5ad35f0d838e4320a036de7b8f2af72"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7045075125208681,
+      "ece": 0.1979091964002842,
+      "binary_log_loss": 0.8657051504932245,
+      "brier": 0.21481330448027866,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999845027923584
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9997501969337463
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9133333333333333,
+        "min_conf": 0.9910382032394409
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.7973273942093542,
+        "min_conf": 0.8605510592460632
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7045075125208681,
+        "min_conf": 0.3094412088394165
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7045075125208681,
+      "ece": 0.1979091964002842,
+      "binary_log_loss": 0.8657051504932245,
+      "brier": 0.21481330448027866,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999845027923584
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9997501969337463
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9133333333333333,
+        "min_conf": 0.9910382032394409
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.7973273942093542,
+        "min_conf": 0.8605510592460632
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7045075125208681,
+        "min_conf": 0.3094412088394165
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 21,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.06726766355314998,
+   "gradient_norm": 2.7881693924422812,
+   "seconds": 3.6318188533186913,
+   "order_sha256": "9bfa11c4b8cf953f0e21a599542c36c7351578cb1a4e8db0708fce82528ac06d",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_021/validation.predictions.jsonl",
+     "sha256": "ac648388c51fb8bd349201783f0115ef01379a90e32c8b278ec9c71eb1b6a164"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_021/validation.scored.jsonl",
+     "sha256": "ab86e1a58349a859aac3d03d5da101a5ae8d08e284b852dde44de6d2c82fb1d4"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.679465776293823,
+      "ece": 0.21205730840737907,
+      "binary_log_loss": 0.8402492133927308,
+      "brier": 0.21318081705713196,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9999890327453613
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.96,
+        "min_conf": 0.9998012185096741
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.91,
+        "min_conf": 0.991007387638092
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.799554565701559,
+        "min_conf": 0.8263742923736572
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.679465776293823,
+        "min_conf": 0.22138960659503937
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.679465776293823,
+      "ece": 0.21205730840737907,
+      "binary_log_loss": 0.8402492133927308,
+      "brier": 0.21318081705713196,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9999890327453613
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.96,
+        "min_conf": 0.9998012185096741
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.91,
+        "min_conf": 0.991007387638092
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.799554565701559,
+        "min_conf": 0.8263742923736572
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.679465776293823,
+        "min_conf": 0.22138960659503937
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 22,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.04901265398054569,
+   "gradient_norm": 2.2285765100237542,
+   "seconds": 3.5713408226147294,
+   "order_sha256": "7aefe2b29f0ced25043f1e51263a48080c486f316aca4944cc5b2d286b7f90a0",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_022/validation.predictions.jsonl",
+     "sha256": "6ea634e5485573cea5087968e10a0e40636adca54e26c7fe34631387ac2148cf"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_022/validation.scored.jsonl",
+     "sha256": "122825670adbd83ff9741b798e04d6205ccfd35224aa420ab2ed570ec611eae5"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.6861435726210351,
+      "ece": 0.21513461034266107,
+      "binary_log_loss": Infinity,
+      "brier": 0.22178990932380468,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9999890327453613
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9998225569725037
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.89,
+        "min_conf": 0.9906811118125916
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8062360801781737,
+        "min_conf": 0.8786987066268921
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.6861435726210351,
+        "min_conf": 0.24331243336200714
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.6861435726210351,
+      "ece": 0.21513461034266107,
+      "binary_log_loss": Infinity,
+      "brier": 0.22178990932380468,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9999890327453613
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9998225569725037
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.89,
+        "min_conf": 0.9906811118125916
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8062360801781737,
+        "min_conf": 0.8786987066268921
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.6861435726210351,
+        "min_conf": 0.24331243336200714
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 23,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.03911719651766764,
+   "gradient_norm": 1.9797082286888519,
+   "seconds": 3.548797270283103,
+   "order_sha256": "dc0f2d9e0bc34e2ee89803153fdc3a4c342f5edd9e06ad44ef1e4a8634a1e320",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_023/validation.predictions.jsonl",
+     "sha256": "fc610263f56c43069fb3b866a218749b1c9c4924df36f2e16e33e5387620779b"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_023/validation.scored.jsonl",
+     "sha256": "d335f9496ea5cc0e57e0f85c35ae766a83d05de8b53f70ff705ed4b21d6257af"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7028380634390651,
+      "ece": 0.20405896368727267,
+      "binary_log_loss": Infinity,
+      "brier": 0.20702253443061164,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999946355819702
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9533333333333334,
+        "min_conf": 0.9999017715454102
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9133333333333333,
+        "min_conf": 0.9951751232147217
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8173719376391982,
+        "min_conf": 0.9069110751152039
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7028380634390651,
+        "min_conf": 0.2958432137966156
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7028380634390651,
+      "ece": 0.20405896368727267,
+      "binary_log_loss": Infinity,
+      "brier": 0.20702253443061164,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999946355819702
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9533333333333334,
+        "min_conf": 0.9999017715454102
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9133333333333333,
+        "min_conf": 0.9951751232147217
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8173719376391982,
+        "min_conf": 0.9069110751152039
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7028380634390651,
+        "min_conf": 0.2958432137966156
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 24,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.018968089285211254,
+   "gradient_norm": 1.2767539011825502,
+   "seconds": 3.475659037940204,
+   "order_sha256": "1e4a94fdb33a4500c7563174a32e66073b8f9a4aafc8ee7492a3e124d7b2b927",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_024/validation.predictions.jsonl",
+     "sha256": "1a4901e8c10dcfaf3ff72430595dede9dc199650c6b6751a19ffed2ee9a0132d"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_024/validation.scored.jsonl",
+     "sha256": "c8af6446d9bfe295c2c16f480507900b8b1431d4b24f8b546d173852ddb70adf"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7045075125208681,
+      "ece": 0.2033183204510773,
+      "binary_log_loss": Infinity,
+      "brier": 0.205000838143305,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.95,
+        "min_conf": 0.9999983310699463
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.999948263168335
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.92,
+        "min_conf": 0.9971215128898621
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8329621380846325,
+        "min_conf": 0.9066088795661926
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7045075125208681,
+        "min_conf": 0.23037323355674744
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7045075125208681,
+      "ece": 0.2033183204510773,
+      "binary_log_loss": Infinity,
+      "brier": 0.205000838143305,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.95,
+        "min_conf": 0.9999983310699463
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.999948263168335
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.92,
+        "min_conf": 0.9971215128898621
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8329621380846325,
+        "min_conf": 0.9066088795661926
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7045075125208681,
+        "min_conf": 0.23037323355674744
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 25,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.008157263352968095,
+   "gradient_norm": 0.548117526048646,
+   "seconds": 3.520770849660039,
+   "order_sha256": "21453809f46e6adc3a94d28ad6427a4ac08f78bb9c90fd8886c88c475ddda560",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_025/validation.predictions.jsonl",
+     "sha256": "cfc7cf77abafa92d385a1382621bec83d1bd0ff129c39f82cadfe1f82bd92ace"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_025/validation.scored.jsonl",
+     "sha256": "8540743cb0f3a18a4478f9b631ce1f1f0855c56c06c675016e3f4e7ac344bf2d"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7095158597662772,
+      "ece": 0.21238775553806793,
+      "binary_log_loss": Infinity,
+      "brier": 0.21503648513740317,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999990463256836
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9533333333333334,
+        "min_conf": 0.9999815225601196
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9133333333333333,
+        "min_conf": 0.9982643723487854
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8307349665924276,
+        "min_conf": 0.9405660033226013
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7095158597662772,
+        "min_conf": 0.28312376141548157
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7095158597662772,
+      "ece": 0.21238775553806793,
+      "binary_log_loss": Infinity,
+      "brier": 0.21503648513740317,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999990463256836
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.9533333333333334,
+        "min_conf": 0.9999815225601196
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9133333333333333,
+        "min_conf": 0.9982643723487854
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8307349665924276,
+        "min_conf": 0.9405660033226013
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7095158597662772,
+        "min_conf": 0.28312376141548157
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 26,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.0011273052095084049,
+   "gradient_norm": 0.10826595669274375,
+   "seconds": 3.4764715572819114,
+   "order_sha256": "ea881aea3e570c7e7664f60ad47d5e4690c57bbef0204e7a555b93b180ec396b",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_026/validation.predictions.jsonl",
+     "sha256": "57b1871ad976cb067522aa6593eefecb8ee37173d17af2c1d017d59d5674f61e"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_026/validation.scored.jsonl",
+     "sha256": "21ca445b204e6f36c4b9c74a49a0f6025b3616168d6e3e1f6a70cc24dc8644ef"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7161936560934892,
+      "ece": 0.21228060285515699,
+      "binary_log_loss": Infinity,
+      "brier": 0.21418903302937928,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9999991655349731
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999861717224121
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9133333333333333,
+        "min_conf": 0.9987379908561707
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8374164810690423,
+        "min_conf": 0.9457311630249023
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7161936560934892,
+        "min_conf": 0.32198840379714966
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7161936560934892,
+      "ece": 0.21228060285515699,
+      "binary_log_loss": Infinity,
+      "brier": 0.21418903302937928,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9833333333333333,
+        "min_conf": 0.9999991655349731
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999861717224121
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9133333333333333,
+        "min_conf": 0.9987379908561707
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8374164810690423,
+        "min_conf": 0.9457311630249023
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7161936560934892,
+        "min_conf": 0.32198840379714966
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 27,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.00016240581832357347,
+   "gradient_norm": 0.012432907652357114,
+   "seconds": 3.5765797467902303,
+   "order_sha256": "9c0f16fb151e5d2186b6eb0a019746aaf7cd2729e54b50bf2146845cba39ed90",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_027/validation.predictions.jsonl",
+     "sha256": "0de7307f1778642644341113ce9f469e04f60b873214f7c0c87a56ac50b65bed"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_027/validation.scored.jsonl",
+     "sha256": "21d5acd1c495fc8ddf608a641e987ba5e3b82f55ea954edd78cf31a59a2c78ed"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7195325542570952,
+      "ece": 0.2104419817610058,
+      "binary_log_loss": Infinity,
+      "brier": 0.21234821074167182,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999994039535522
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999892711639404
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.998943030834198
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8463251670378619,
+        "min_conf": 0.9517824649810791
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7195325542570952,
+        "min_conf": 0.3171398937702179
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7195325542570952,
+      "ece": 0.2104419817610058,
+      "binary_log_loss": Infinity,
+      "brier": 0.21234821074167182,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999994039535522
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999892711639404
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.998943030834198
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8463251670378619,
+        "min_conf": 0.9517824649810791
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7195325542570952,
+        "min_conf": 0.3171398937702179
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 28,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.00011490174822452214,
+   "gradient_norm": 0.006975145322328384,
+   "seconds": 3.6258894419297576,
+   "order_sha256": "78f0ccb379e048b39bcc03bd1abc7a5b1af2ec148b18443f8d595237a1e7d4fd",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_028/validation.predictions.jsonl",
+     "sha256": "3ba0a95100bdb28dce0c88a8371d88a2e0837e5efd09dab3124812bebc5074dd"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_028/validation.scored.jsonl",
+     "sha256": "48b7811c7810a44b959d396de60753c97a24007e8cef78fef5471e09da2842ad"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7195325542570952,
+      "ece": 0.21069388064199782,
+      "binary_log_loss": Infinity,
+      "brier": 0.2115553231800742,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999994039535522
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999898672103882
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9988973140716553
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8485523385300668,
+        "min_conf": 0.9519487023353577
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7195325542570952,
+        "min_conf": 0.30203792452812195
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7195325542570952,
+      "ece": 0.21069388064199782,
+      "binary_log_loss": Infinity,
+      "brier": 0.2115553231800742,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999994039535522
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999898672103882
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9988973140716553
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8485523385300668,
+        "min_conf": 0.9519487023353577
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7195325542570952,
+        "min_conf": 0.30203792452812195
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 29,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 0.00010224653905204932,
+   "gradient_norm": 0.006169717227298338,
+   "seconds": 3.4924326855689287,
+   "order_sha256": "ba40457021b67ed4b343eb3c68ac011a612fbb6d5ac1bc2e6af19d7b6b5221fc",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_029/validation.predictions.jsonl",
+     "sha256": "e3c55f1b47be1b3b2cc080fb79fe2bb57fe4fc1de3d178fc3d7f9b1b58ac6299"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_029/validation.scored.jsonl",
+     "sha256": "54eefa6e5cb2a0558a63970034b55bbbcdeb0f40587d24b0f5f011de881849c6"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7195325542570952,
+      "ece": 0.20959913272889513,
+      "binary_log_loss": Infinity,
+      "brier": 0.21055681837747658,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999995231628418
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999901056289673
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9133333333333333,
+        "min_conf": 0.9989257454872131
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8485523385300668,
+        "min_conf": 0.9517468214035034
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7195325542570952,
+        "min_conf": 0.2998806834220886
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7195325542570952,
+      "ece": 0.20959913272889513,
+      "binary_log_loss": Infinity,
+      "brier": 0.21055681837747658,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999995231628418
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999901056289673
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9133333333333333,
+        "min_conf": 0.9989257454872131
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8485523385300668,
+        "min_conf": 0.9517468214035034
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7195325542570952,
+        "min_conf": 0.2998806834220886
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 30,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 9.36695328586501e-05,
+   "gradient_norm": 0.005565136725668161,
+   "seconds": 3.5566109167411923,
+   "order_sha256": "4a8e399ec3b24d392c5bb7720e340a97effea759604b53fece54c15896099d04",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_030/validation.predictions.jsonl",
+     "sha256": "5a19d0380a28d75c5a1ab8c248a1e403356ad927903f0b84008913f6a51fff7f"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_030/validation.scored.jsonl",
+     "sha256": "cff29b0ca3deb6c4db3e98765b9f219d1d399cb288c05ca4228797a71772b0ab"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7195325542570952,
+      "ece": 0.20959686431940494,
+      "binary_log_loss": Infinity,
+      "brier": 0.21008862110514268,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999995231628418
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999902248382568
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9989448189735413
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8485523385300668,
+        "min_conf": 0.9501585960388184
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7195325542570952,
+        "min_conf": 0.30415621399879456
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7195325542570952,
+      "ece": 0.20959686431940494,
+      "binary_log_loss": Infinity,
+      "brier": 0.21008862110514268,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999995231628418
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999902248382568
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9989448189735413
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8485523385300668,
+        "min_conf": 0.9501585960388184
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7195325542570952,
+        "min_conf": 0.30415621399879456
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 31,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 8.746702811622257e-05,
+   "gradient_norm": 0.00503522686689136,
+   "seconds": 3.5140182059258223,
+   "order_sha256": "ad2c9647f915684e3a7bd2c8a2bbf99cb1cb145810ff490fa14d862a77b9d191",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_031/validation.predictions.jsonl",
+     "sha256": "dea5f552f44ffce8f8265e1fc7517f1e7fbfb51794b9b050229c73e0d1b7410f"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_031/validation.scored.jsonl",
+     "sha256": "79a3b90ba52e5cbd76bce7f573c78c5c2773b35d102ba9b049a04840b4a47272"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7195325542570952,
+      "ece": 0.20969337488653667,
+      "binary_log_loss": Infinity,
+      "brier": 0.20949448621593292,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999995231628418
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999902248382568
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9989526271820068
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8485523385300668,
+        "min_conf": 0.951903760433197
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7195325542570952,
+        "min_conf": 0.31164294481277466
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7195325542570952,
+      "ece": 0.20969337488653667,
+      "binary_log_loss": Infinity,
+      "brier": 0.20949448621593292,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999995231628418
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999902248382568
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9989526271820068
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8485523385300668,
+        "min_conf": 0.951903760433197
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7195325542570952,
+        "min_conf": 0.31164294481277466
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 32,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 8.312157546001744e-05,
+   "gradient_norm": 0.004804004585386905,
+   "seconds": 3.674679578281939,
+   "order_sha256": "797339529a961e386c56c9be9dbfee3b406ab4a75e73d406c3d8db4c17841a08",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_032/validation.predictions.jsonl",
+     "sha256": "c7f93290bfb9becd2639c523136a9db1d8442cba541b9d6c000506ae4bfe03c0"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_032/validation.scored.jsonl",
+     "sha256": "315da09290847bf67bfe1eedcd99da7d50bfdc394877395f7e329c287ee701e5"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7195325542570952,
+      "ece": 0.2098912583766676,
+      "binary_log_loss": Infinity,
+      "brier": 0.20940888515186462,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999995231628418
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999899864196777
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.998967170715332
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8507795100222717,
+        "min_conf": 0.953791618347168
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7195325542570952,
+        "min_conf": 0.3208768963813782
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7195325542570952,
+      "ece": 0.2098912583766676,
+      "binary_log_loss": Infinity,
+      "brier": 0.20940888515186462,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999995231628418
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999899864196777
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.998967170715332
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8507795100222717,
+        "min_conf": 0.953791618347168
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7195325542570952,
+        "min_conf": 0.3208768963813782
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 33,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 7.978991389598166e-05,
+   "gradient_norm": 0.004477135104588768,
+   "seconds": 3.66874769795686,
+   "order_sha256": "ad98c60e191d5b3b95fc58e77d27b3993a9a23d1170f967c82c76daf9d601666",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_033/validation.predictions.jsonl",
+     "sha256": "04efeab45167f642ce613ad0cb807f8280a61cac9ba80eaf70769160f26a3142"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_033/validation.scored.jsonl",
+     "sha256": "255b7bb934115ac8beeca27c7d02177a6a8173145f2802076607c8066958df5e"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7195325542570952,
+      "ece": 0.2098161390607862,
+      "binary_log_loss": Infinity,
+      "brier": 0.20914885349389356,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999995231628418
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999903440475464
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9990065693855286
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8485523385300668,
+        "min_conf": 0.954180121421814
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7195325542570952,
+        "min_conf": 0.3240523338317871
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7195325542570952,
+      "ece": 0.2098161390607862,
+      "binary_log_loss": Infinity,
+      "brier": 0.20914885349389356,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999995231628418
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999903440475464
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9990065693855286
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8485523385300668,
+        "min_conf": 0.954180121421814
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7195325542570952,
+        "min_conf": 0.3240523338317871
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 34,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 7.729042539776232e-05,
+   "gradient_norm": 0.004380726473883981,
+   "seconds": 3.640672465786338,
+   "order_sha256": "0970b76d1f52ccbd4909d171078fa977659286f1604f8f7c35460b1a5b13f697",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_034/validation.predictions.jsonl",
+     "sha256": "9920a6616f5c0768f8c57c9d963823894b064ef10c4d28f675a2affe090d00fe"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_034/validation.scored.jsonl",
+     "sha256": "72aa005c63c946f6eb3d75492a54e387914a498bac204e7030ad705c3b4ba424"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7195325542570952,
+      "ece": 0.2098940308384584,
+      "binary_log_loss": Infinity,
+      "brier": 0.20908800845636488,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999995231628418
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999908208847046
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9990279674530029
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8507795100222717,
+        "min_conf": 0.9538915157318115
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7195325542570952,
+        "min_conf": 0.32752323150634766
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7195325542570952,
+      "ece": 0.2098940308384584,
+      "binary_log_loss": Infinity,
+      "brier": 0.20908800845636488,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999995231628418
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999908208847046
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9990279674530029
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8507795100222717,
+        "min_conf": 0.9538915157318115
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7195325542570952,
+        "min_conf": 0.32752323150634766
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 35,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 7.540388011485355e-05,
+   "gradient_norm": 0.0043515747503698925,
+   "seconds": 3.6110250102356076,
+   "order_sha256": "8b85f0717b4b6dcde5ee1fcdf2705ff0a6c469cacdadd0b66c3ec0dc2d76242f",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_035/validation.predictions.jsonl",
+     "sha256": "df601efdc071bbfee4a100dbc995be9c5860e0b9973c56e38a2853f1a33b4bed"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_035/validation.scored.jsonl",
+     "sha256": "1ac16bba91bad2e0e27ae9f9f0f0e8c8d068b13293adefa6782572d7f5d05f3d"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7195325542570952,
+      "ece": 0.20989815231555686,
+      "binary_log_loss": Infinity,
+      "brier": 0.2089977926537368,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999996423721313
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999910593032837
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9990242719650269
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8485523385300668,
+        "min_conf": 0.9541918635368347
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7195325542570952,
+        "min_conf": 0.3294628858566284
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7195325542570952,
+      "ece": 0.20989815231555686,
+      "binary_log_loss": Infinity,
+      "brier": 0.2089977926537368,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999996423721313
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999910593032837
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9990242719650269
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8485523385300668,
+        "min_conf": 0.9541918635368347
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7195325542570952,
+        "min_conf": 0.3294628858566284
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 36,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 7.403539039590116e-05,
+   "gradient_norm": 0.004113410384728021,
+   "seconds": 3.5736607583239675,
+   "order_sha256": "706f8e4ec68ecd0d7a1c6a69f781fa8dcf515b365ef7604b555ac5ab7695284b",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_036/validation.predictions.jsonl",
+     "sha256": "470f73971ba212a5cc427ea4a0a8ebf5e6a727b96f60ca2854e8b871d15f0781"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_036/validation.scored.jsonl",
+     "sha256": "3ee9759bfcd5f9c84b4b1b60099d2725f92ff41907e1e012c6c49f248b629dff"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7178631051752922,
+      "ece": 0.2115968408588575,
+      "binary_log_loss": Infinity,
+      "brier": 0.2089451144002331,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999996423721313
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999911785125732
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9990197420120239
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8485523385300668,
+        "min_conf": 0.9546536207199097
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7178631051752922,
+        "min_conf": 0.33049818873405457
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7178631051752922,
+      "ece": 0.2115968408588575,
+      "binary_log_loss": Infinity,
+      "brier": 0.2089451144002331,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999996423721313
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999911785125732
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9990197420120239
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8485523385300668,
+        "min_conf": 0.9546536207199097
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7178631051752922,
+        "min_conf": 0.33049818873405457
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 37,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 7.311432080270431e-05,
+   "gradient_norm": 0.004064446954938492,
+   "seconds": 3.541819172911346,
+   "order_sha256": "f3858cc0eeadbb83102ee2e8d99edc969cd4da1e76083c305f261c6366c68294",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_037/validation.predictions.jsonl",
+     "sha256": "15a215e34d5816c8b887745b9171da2bd2f327c3298e7116bc40509ccf1fbb80"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_037/validation.scored.jsonl",
+     "sha256": "7b68fadcabe0896bda521348032a29d12cde3143105ce0d512c17def4957ed53"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7178631051752922,
+      "ece": 0.21160973909502234,
+      "binary_log_loss": Infinity,
+      "brier": 0.20887459729524538,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999996423721313
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999911785125732
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9990183115005493
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8507795100222717,
+        "min_conf": 0.954468309879303
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7178631051752922,
+        "min_conf": 0.32954052090644836
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7178631051752922,
+      "ece": 0.21160973909502234,
+      "binary_log_loss": Infinity,
+      "brier": 0.20887459729524538,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999996423721313
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999911785125732
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9990183115005493
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8507795100222717,
+        "min_conf": 0.954468309879303
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7178631051752922,
+        "min_conf": 0.32954052090644836
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 38,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 7.255307188522665e-05,
+   "gradient_norm": 0.0040326748770636925,
+   "seconds": 3.587653477676213,
+   "order_sha256": "3cae0662c4ec275d132d3d9d6b279dbc9fc5f8ba5f2ddab437b4bcfefc838ce4",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_038/validation.predictions.jsonl",
+     "sha256": "d129526a62844d55df60e2294d49160c94ed2da8649c586c22df240cf347bfdf"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_038/validation.scored.jsonl",
+     "sha256": "6bb1d127419982aea3725cfd14315133e211cbbfc68923f62c58c79f30e39baf"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7178631051752922,
+      "ece": 0.21162745167496605,
+      "binary_log_loss": Infinity,
+      "brier": 0.2088645694358254,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999996423721313
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999911785125732
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9990134239196777
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8507795100222717,
+        "min_conf": 0.9542698264122009
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7178631051752922,
+        "min_conf": 0.32936155796051025
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7178631051752922,
+      "ece": 0.21162745167496605,
+      "binary_log_loss": Infinity,
+      "brier": 0.2088645694358254,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999996423721313
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999911785125732
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9990134239196777
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8507795100222717,
+        "min_conf": 0.9542698264122009
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7178631051752922,
+        "min_conf": 0.32936155796051025
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 39,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 7.224855427172784e-05,
+   "gradient_norm": 0.004022016766917916,
+   "seconds": 3.433596285060048,
+   "order_sha256": "ecd393497a98b6516e4b1320523162fe4a9c1cd0988011822bf12ceec2a11e82",
+   "checkpoint": null,
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_039/validation.predictions.jsonl",
+     "sha256": "cc767db824bdf815e0daea86bf9ea848327e963189d75fd12b5105f8701cb436"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_039/validation.scored.jsonl",
+     "sha256": "0a07f025e546c5a0803c8a2951e0d76bb90ed00759e5d9d71648887bbd100ef7"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7178631051752922,
+      "ece": 0.2116369527448994,
+      "binary_log_loss": Infinity,
+      "brier": 0.20885558161455958,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999996423721313
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999911785125732
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9990139007568359
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8507795100222717,
+        "min_conf": 0.9542266130447388
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7178631051752922,
+        "min_conf": 0.32952558994293213
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7178631051752922,
+      "ece": 0.2116369527448994,
+      "binary_log_loss": Infinity,
+      "brier": 0.20885558161455958,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999996423721313
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999911785125732
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9990139007568359
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8507795100222717,
+        "min_conf": 0.9542266130447388
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7178631051752922,
+        "min_conf": 0.32952558994293213
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  },
+  {
+   "epoch": 40,
+   "presentations": 5395,
+   "updates": 113,
+   "loss": 7.214394886352198e-05,
+   "gradient_norm": 0.003945119192708383,
+   "seconds": 3.4345446107909083,
+   "order_sha256": "22c3273e0144dad67381068df2cc18c9ffc0420262eef2863d398bdc9ab5273e",
+   "checkpoint": {
+    "path": "records/cub/gemma/controls/linear_head/checkpoints/epoch_040.pt",
+    "sha256": "f7313008b2d580f5a059413ce65ae40395f55ccc99c3a9a5e68586f530f2058a",
+    "epoch": 40,
+    "presentations": 215800
+   },
+   "validation": {
+    "predictions": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_040/validation.predictions.jsonl",
+     "sha256": "c83109d119264ead8302ae8bd7e8a02cf6bd013f013842622daa96c851f80fd1"
+    },
+    "scored": {
+     "path": "records/cub/gemma/controls/linear_head/epoch_040/validation.scored.jsonl",
+     "sha256": "c73599419c98873e113b2cd812bb16ff7227f459a18a160ad0a6427ffc8cb502"
+    },
+    "metrics": {
+     "commit": {
+      "n": 599,
+      "acc": 0.7178631051752922,
+      "ece": 0.21163763909387664,
+      "binary_log_loss": Infinity,
+      "brier": 0.20885562524635276,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999996423721313
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999911785125732
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9990140199661255
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8507795100222717,
+        "min_conf": 0.9542340040206909
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7178631051752922,
+        "min_conf": 0.3295399844646454
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     },
+     "soft": {
+      "n": 599,
+      "acc": 0.7178631051752922,
+      "ece": 0.21163763909387664,
+      "binary_log_loss": Infinity,
+      "brier": 0.20885562524635276,
+      "selective_accuracy": [
+       {
+        "coverage": 0.1,
+        "n": 60,
+        "acc": 0.9666666666666667,
+        "min_conf": 0.9999996423721313
+       },
+       {
+        "coverage": 0.25,
+        "n": 150,
+        "acc": 0.98,
+        "min_conf": 0.9999911785125732
+       },
+       {
+        "coverage": 0.5,
+        "n": 300,
+        "acc": 0.9166666666666666,
+        "min_conf": 0.9990140199661255
+       },
+       {
+        "coverage": 0.75,
+        "n": 449,
+        "acc": 0.8507795100222717,
+        "min_conf": 0.9542340040206909
+       },
+       {
+        "coverage": 1.0,
+        "n": 599,
+        "acc": 0.7178631051752922,
+        "min_conf": 0.3295399844646454
+       }
+      ],
+      "truncated_rate": 0.0,
+      "valid_call_rate": 1.0
+     }
+    }
+   }
+  }
+ ],
+ "table_evidence": {},
+ "table_sha256": "34268eaf3198c7e19ba098d732f75e07db52d7f960720088a5f9731193814ca9",
+ "feature_summary_sha256": "1e470d1886fa8f65e020a658ceea02f1d327794577c529a5a1dc95e7bd40d88a",
+ "manifest_sha256": "8e69efcfdc652b6e3758003cd69fcfc218a2ffca0734a83e941cf6cf8e9608f9",
+ "trainable_parameters": 11815113,
+ "selection": "fixed final epoch 40, matching Table 1; development scores are diagnostics only",
+ "source_sha256": {
+  "scripts/train/cub/extra_controls.py": "28093619c08ed9909e2fd6e609f819310937e6fda755f946d9c45113b3c11ea6",
+  "scripts/controls/cub_frozen_reader.py": "ec9484c07de3c6bda00086106d749bde662aadd0bd3601eff72708ad05c4aae4"
+ },
+ "test": {
+  "predictions": {
+   "path": "records/cub/gemma/controls/linear_head/final/test.predictions.jsonl",
+   "sha256": "584262b65b1385f2717f5f0a8e2778d65877eb04aa4cf10df72e66924aa7c973"
+  },
+  "scored": {
+   "path": "records/cub/gemma/controls/linear_head/final/test.scored.jsonl",
+   "sha256": "9479059b9313bac55b6aa58c9059da6751fe32827a1dd03d916cbdd5cd0402b6"
+  },
+  "metrics": {
+   "commit": {
+    "n": 5794,
+    "acc": 0.7340352088367277,
+    "ece": 0.19272158216989813,
+    "binary_log_loss": Infinity,
+    "brier": 0.19743390291308865,
+    "selective_accuracy": [
+     {
+      "coverage": 0.1,
+      "n": 579,
+      "acc": 0.9827288428324698,
+      "min_conf": 0.9999996423721313
+     },
+     {
+      "coverage": 0.25,
+      "n": 1448,
+      "acc": 0.9723756906077348,
+      "min_conf": 0.9999881982803345
+     },
+     {
+      "coverage": 0.5,
+      "n": 2897,
+      "acc": 0.9309630652399034,
+      "min_conf": 0.9987190961837769
+     },
+     {
+      "coverage": 0.75,
+      "n": 4346,
+      "acc": 0.8453750575241602,
+      "min_conf": 0.9378522038459778
+     },
+     {
+      "coverage": 1.0,
+      "n": 5794,
+      "acc": 0.7340352088367277,
+      "min_conf": 0.2201836109161377
+     }
+    ],
+    "truncated_rate": 0.0,
+    "valid_call_rate": 1.0
+   },
+   "soft": {
+    "n": 5794,
+    "acc": 0.7340352088367277,
+    "ece": 0.19272158216989813,
+    "binary_log_loss": Infinity,
+    "brier": 0.19743390291308865,
+    "selective_accuracy": [
+     {
+      "coverage": 0.1,
+      "n": 579,
+      "acc": 0.9827288428324698,
+      "min_conf": 0.9999996423721313
+     },
+     {
+      "coverage": 0.25,
+      "n": 1448,
+      "acc": 0.9723756906077348,
+      "min_conf": 0.9999881982803345
+     },
+     {
+      "coverage": 0.5,
+      "n": 2897,
+      "acc": 0.9309630652399034,
+      "min_conf": 0.9987190961837769
+     },
+     {
+      "coverage": 0.75,
+      "n": 4346,
+      "acc": 0.8453750575241602,
+      "min_conf": 0.9378522038459778
+     },
+     {
+      "coverage": 1.0,
+      "n": 5794,
+      "acc": 0.7340352088367277,
+      "min_conf": 0.2201836109161377
+     }
+    ],
+    "truncated_rate": 0.0,
+    "valid_call_rate": 1.0
+   }
+  }
+ },
+ "comparisons": {
+  "soft": {
+   "n": 5794,
+   "accuracy": 0.7340352088367277,
+   "reference_accuracy": 0.7573351743182603,
+   "accuracy_ci": {
+    "mean": 0.7340352088367277,
+    "low": 0.7226441146013117,
+    "high": 0.7452537107352434,
+    "excludes_zero": true,
+    "n": 5794,
+    "n_groups": 5794
+   },
+   "delta_vs_space_soft": {
+    "mean": -0.02329996548153262,
+    "low": -0.0340006903693476,
+    "high": -0.012426648256817397,
+    "excludes_zero": true,
+    "n": 5794,
+    "n_groups": 5794
+   }
+  }
+ },
+ "seconds": 173.5498111313209
+}

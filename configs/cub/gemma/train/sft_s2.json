@@ -1,0 +1,121 @@
+{
+ "task": "cub",
+ "backbone": "gemma",
+ "seed": 2,
+ "device": "cuda:3",
+ "cpu_threads": 4,
+ "vlm": "models/gemma4_e4b_it",
+ "database_root": "data/raw/cub_200/CUB_200_2011",
+ "database_identity": [
+  {
+   "path": "data/raw/cub_200/CUB_200_2011/attributes/attributes.txt",
+   "sha256": "d5b158c197a8548071114150b2384c55cbd8881b32e57816c6ccc1437e946a1a"
+  },
+  {
+   "path": "data/raw/cub_200/CUB_200_2011/attributes/class_attribute_labels_continuous.txt",
+   "sha256": "2f253a4be38f8c55f30d8456e845edf3d45bd6349504b4401ef464b78a4647bb"
+  },
+  {
+   "path": "data/raw/cub_200/CUB_200_2011/classes.txt",
+   "sha256": "66a884364a73edde6c71eeb7fd5d8bb791e80979b64759bd6a5d5d209bdc02ba"
+  }
+ ],
+ "manifest": "data/cub/arguments/cub/manifest.json",
+ "example_order": {
+  "path": "data/shared/epoch_orders/cub_40_epoch_order.json",
+  "sha256": "45a78b46cf76e00e440c1405a5692bcff09a3da8e428855d0dbf370155a83ed4"
+ },
+ "base_identity": {
+  "path": "data/20261109_193000_baseline_seed_base_identity/gemma.json",
+  "sha256": "4525e8781432db9c5e03f444fdc4cc94ce706777bd73131d093aa9b173d27333"
+ },
+ "lora_rank": 16,
+ "lora_alpha": 32,
+ "batch_size": 8,
+ "micro_batch": 1,
+ "gen_batch": 8,
+ "inference_gen_batch": 1,
+ "eval_batch": 8,
+ "validation_limit": 599,
+ "max_new": 384,
+ "mlp_checkpointing": true,
+ "time_schedule": false,
+ "evaluate_final": false,
+ "upstream_seconds": 0,
+ "protocol_version": "cub_e4b_human_attributes_masked_tensor_lookup_v1",
+ "selected_presentations": 215800,
+ "training_allocation_presentations": 215800,
+ "selection_note": "Same 40 verified epoch permutations as the existing answer-only SPACE run.",
+ "accounting_note": "Record all elapsed time, preprocessing, prior attempts, checks and evaluation separately. Equal retained training data, not equal compute.",
+ "method": "SFT",
+ "phase": "final",
+ "learning_rate": 0.0001,
+ "cap_seconds": 7776000,
+ "max_steps": 27000,
+ "data_marks": [
+  5395,
+  10790,
+  16185,
+  21580,
+  26975,
+  32370,
+  37765,
+  43160,
+  48555,
+  53950,
+  59345,
+  64740,
+  70135,
+  75530,
+  80925,
+  86320,
+  91715,
+  97110,
+  102505,
+  107900,
+  113295,
+  118690,
+  124085,
+  129480,
+  134875,
+  140270,
+  145665,
+  151060,
+  156455,
+  161850,
+  167245,
+  172640,
+  178035,
+  183430,
+  188825,
+  194220,
+  199615,
+  205010,
+  210405,
+  215800
+ ],
+ "supervision": {
+  "answers": false,
+  "program": "direct",
+  "program_sources": [
+   "CUB training-only human image attributes, certainty >=3; no species-derived imputation"
+  ],
+  "inherited": []
+ },
+ "output_dir": "runs/cub/gemma/sft_s2",
+ "comparison_presentations": 215800,
+ "equal_data_target": 215800,
+ "checkpoint_selection": "Exact epochs 1,2,4,8,16,40; no outcome-based selection.",
+ "equal_data_design": "40 complete passes over the identical 5395 training images; same 599 development and 5794 test images. Eight GRPO rollouts are additional compute.",
+ "stop_after_presentations": 215800,
+ "clock_marks": [
+  385.4618617873639
+ ],
+ "native_tool": {
+  "mode": "call",
+  "max_new": 384
+ },
+ "native_rerun": {
+  "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count"
+ }
+}

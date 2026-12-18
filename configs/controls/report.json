@@ -1,0 +1,101 @@
+{
+ "config_path": "configs/controls/report.json",
+ "output_dir": "records/controls/report",
+ "n_boot": 10000,
+ "bootstrap_seed": 0,
+ "sources": {
+  "R1": [
+   {
+    "path": "records/cub/gemma/controls/linear_head/summary.json",
+    "sha256": "d1dc2b5aa5b69e12afb04c57ea4781337c20e7b2110af6faf63f8338bb6b1184"
+   },
+   {
+    "path": "records/cub/gemma/controls/mlp_head/summary.json",
+    "sha256": "49f830d51491ebe378b8cec61cd4719c671d63c4b0f5b783f4a0c491e7c3b863"
+   },
+   {
+    "path": "records/cub/qwen/controls/linear_head/summary.json",
+    "sha256": "46485b4648f379c634b7451d8a1b8b0be26ca1973c480fa7cce7eb7df96ffe63"
+   },
+   {
+    "path": "records/cub/qwen/controls/mlp_head/summary.json",
+    "sha256": "e301bcb0e5b98e6f956445e981bdec0d24fce65b8335229ac4f8e164a2728ac0"
+   }
+  ],
+  "R2": [
+   {
+    "path": "records/cub/gemma/controls/random_table/summary.json",
+    "sha256": "7d1488550aead745e3d6cc3f813fe5ea9b1e1d3312b73d9d609bad07b6491615"
+   },
+   {
+    "path": "records/cub/gemma/controls/shuffled_table/summary.json",
+    "sha256": "c55076dd8e42cade91eda9e93d439c92a327cc29e724c973510a183de64860f2"
+   },
+   {
+    "path": "records/cub/qwen/controls/random_table/summary.json",
+    "sha256": "9bfbed6b4fd45e203ff85e26cbe4a121718b43e2735d2d06b0bd5ff49710fc86"
+   },
+   {
+    "path": "records/cub/qwen/controls/shuffled_table/summary.json",
+    "sha256": "1103c1e73406cc6631d57f947061fb7dd530de746bb4a8b81d51145bd803addb"
+   }
+  ],
+  "R3": [
+   {
+    "path": "records/controls/vote/summary.json",
+    "sha256": "90a2463e20d88ea342bdb27eee53b9270a482721ee2b2463506c7ef37be8a2a3"
+   },
+   {
+    "path": "records/controls/vote_superclevr_gemma_grpo/summary.json",
+    "sha256": "cb05d0a9506565e3f605c0ba6ed4c02e823f21852f4807a66686e3c2ace8bfa9"
+   }
+  ],
+  "R4": [
+   {
+    "path": "records/clutrr/controls/id_selected_pairs/summary.json",
+    "sha256": "0ff0c16030e411c24210df280acc90e513a242a07b9d2a9e1fb1731612042683"
+   }
+  ],
+  "R5": [
+   {
+    "path": "records/shared/language_baseline_qwen/summary.json",
+    "sha256": "cd2e48da943ae958ae87c438917edff278770547826980446e4be27504be2f42"
+   },
+   {
+    "path": "records/shared/language_baseline_gemma/summary.json",
+    "sha256": "b5a7039a276db20cf05b68979fb390704ba0937e4d56023ae76c8c7f7742aaeb"
+   }
+  ],
+  "R6": [
+   {
+    "path": "records/clutrr/controls/grpo_replay_diagnosis/summary.json",
+    "sha256": "0020e03bc301eb560eea782002cb1bb7b4e533bd06f877a7db444f5823b548a0"
+   }
+  ],
+  "Independence": [
+   {
+    "path": "records/controls/r1_r2_independence/summary.json",
+    "sha256": "5e5d3cc3116a9a937ce21feef4e820db00dc93f66c0c822fac5bc0068698fede"
+   }
+  ],
+  "Supervision": [
+   {
+    "path": "records/controls/supervision_receipt/summary.json",
+    "sha256": "c4c05ff82595db43f72aa7ca6cacc9dddd3f175de12b7751e73b666c8a1e55d8"
+   }
+  ],
+  "R9": [
+   {
+    "path": "runs/superclevr/qwen/controls/no_lexical_prior_eval/paired_results.json",
+    "sha256": "4ec2ba723afb082ce6140e078d7c50b1203426975e292125ccc50e88c0d317ae"
+   }
+  ],
+  "R9_diagnostics": [
+   {
+    "path": "records/superclevr/qwen/controls/no_lexical_prior_training/summary.json",
+    "sha256": "c3a1000671644867b3cbb52f40fdbd8f9adc2ac54cfe825576799ebdc5a3d258"
+   }
+  ]
+ },
+ "report_source_sha256": "0a5b00e14e2f7457041b225db7cfc2ef9ef7acce0033fb061cf98df8cffdbb06"
+}

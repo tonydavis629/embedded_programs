@@ -1,0 +1,65 @@
+\providecommand{\calCloseMatches}{}\renewcommand{\calCloseMatches}{26}
+\providecommand{\calCloseGap}{}\renewcommand{\calCloseGap}{0.05}
+\providecommand{\calMatchedRawLower}{}\renewcommand{\calMatchedRawLower}{21}
+\providecommand{\calMatchedRawHigher}{}\renewcommand{\calMatchedRawHigher}{2}
+\providecommand{\calMatchedRawUnresolved}{}\renewcommand{\calMatchedRawUnresolved}{3}
+\providecommand{\calMatchedGatedLower}{}\renewcommand{\calMatchedGatedLower}{6}
+\providecommand{\calMatchedGatedHigher}{}\renewcommand{\calMatchedGatedHigher}{16}
+\providecommand{\calMatchedGatedUnresolved}{}\renewcommand{\calMatchedGatedUnresolved}{4}
+\providecommand{\calMatchedDevLower}{}\renewcommand{\calMatchedDevLower}{0}
+\providecommand{\calMatchedDevHigher}{}\renewcommand{\calMatchedDevHigher}{26}
+\providecommand{\calMatchedDevUnresolved}{}\renewcommand{\calMatchedDevUnresolved}{0}
+\providecommand{\calCLUTRRGemmaSFTMcbRaw}{}\renewcommand{\calCLUTRRGemmaSFTMcbRaw}{0.1127}
+\providecommand{\calCLUTRRGemmaSFTMcbDev}{}\renewcommand{\calCLUTRRGemmaSFTMcbDev}{0.0073}
+\providecommand{\calCLUTRRGemmaSFTFailN}{}\renewcommand{\calCLUTRRGemmaSFTFailN}{154}
+\providecommand{\calCLUTRRGemmaSFTFailConf}{}\renewcommand{\calCLUTRRGemmaSFTFailConf}{1.00}
+\providecommand{\calCLUTRRGemmaSFTN}{}\renewcommand{\calCLUTRRGemmaSFTN}{826}
+\providecommand{\calCLUTRRGemmaSoftMcbRaw}{}\renewcommand{\calCLUTRRGemmaSoftMcbRaw}{0.0476}
+\providecommand{\calCLUTRRGemmaSoftMcbDev}{}\renewcommand{\calCLUTRRGemmaSoftMcbDev}{0.0360}
+\providecommand{\calCLUTRRGemmaSoftFailN}{}\renewcommand{\calCLUTRRGemmaSoftFailN}{0}
+\providecommand{\calCLUTRRGemmaSoftFailConf}{}\renewcommand{\calCLUTRRGemmaSoftFailConf}{---}
+\providecommand{\calCLUTRRGemmaSoftN}{}\renewcommand{\calCLUTRRGemmaSoftN}{826}
+\providecommand{\calSuperCLEVRQwenSFTMcbRaw}{}\renewcommand{\calSuperCLEVRQwenSFTMcbRaw}{0.0732}
+\providecommand{\calSuperCLEVRQwenSFTMcbDev}{}\renewcommand{\calSuperCLEVRQwenSFTMcbDev}{0.0034}
+\providecommand{\calSuperCLEVRQwenSFTFailN}{}\renewcommand{\calSuperCLEVRQwenSFTFailN}{1684}
+\providecommand{\calSuperCLEVRQwenSFTFailConf}{}\renewcommand{\calSuperCLEVRQwenSFTFailConf}{0.95}
+\providecommand{\calSuperCLEVRQwenSFTN}{}\renewcommand{\calSuperCLEVRQwenSFTN}{10355}
+\providecommand{\calSuperCLEVRQwenSoftMcbRaw}{}\renewcommand{\calSuperCLEVRQwenSoftMcbRaw}{0.0354}
+\providecommand{\calSuperCLEVRQwenSoftMcbDev}{}\renewcommand{\calSuperCLEVRQwenSoftMcbDev}{0.0347}
+\providecommand{\calSuperCLEVRQwenSoftFailN}{}\renewcommand{\calSuperCLEVRQwenSoftFailN}{467}
+\providecommand{\calSuperCLEVRQwenSoftFailConf}{}\renewcommand{\calSuperCLEVRQwenSoftFailConf}{0.00}
+\providecommand{\calSuperCLEVRQwenSoftN}{}\renewcommand{\calSuperCLEVRQwenSoftN}{10355}
+\providecommand{\calSatSoftNearOne}{}\renewcommand{\calSatSoftNearOne}{2092}
+\providecommand{\calSatSoftN}{}\renewcommand{\calSatSoftN}{2100}
+\providecommand{\calSatSoftAcc}{}\renewcommand{\calSatSoftAcc}{0.498}
+\begin{table}[h]\centering\scriptsize
+\caption{Top-label CORP decomposition of each method\textquotesingle s own confidence on the full test pools (CLUTRR lengths 5--10, large Super-CLEVR scenes). MCB is the miscalibration term (lower is better) for raw confidence, after setting failed calls to zero confidence (gated), and after the development-fitted map (dev); DSC is discrimination.}
+\label{tab:corp}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllccccc}\toprule
+Dataset & Backbone & Method & Accuracy & MCB raw & MCB gated & MCB dev & DSC \\\midrule
+CLUTRR & Qwen & SFT & 0.470 & 0.307 & 0.061 & 0.016 & 0.031 \\
+CLUTRR & Qwen & GRPO & 0.728 & 0.084 & 0.012 & 0.007 & 0.015 \\
+CLUTRR & Qwen & SPACE & 0.781 & 0.038 & 0.038 & 0.042 & 0.026 \\
+CLUTRR & Gemma & SFT & 0.729 & 0.113 & 0.019 & 0.007 & 0.041 \\
+CLUTRR & Gemma & GRPO & 0.696 & 0.113 & 0.014 & 0.003 & 0.023 \\
+CLUTRR & Gemma & SPACE & 0.738 & 0.048 & 0.048 & 0.036 & 0.015 \\
+\midrule
+Super-CLEVR & Qwen & SFT & 0.676 & 0.073 & 0.016 & 0.003 & 0.000 \\
+Super-CLEVR & Qwen & GRPO & 0.597 & 0.155 & 0.121 & 0.007 & 0.002 \\
+Super-CLEVR & Qwen & SPACE & 0.666 & 0.035 & 0.035 & 0.035 & 0.048 \\
+Super-CLEVR & Gemma & SFT & 0.627 & 0.083 & 0.019 & 0.003 & 0.000 \\
+Super-CLEVR & Gemma & GRPO & 0.485 & 0.267 & 0.138 & 0.006 & 0.019 \\
+Super-CLEVR & Gemma & SPACE & 0.645 & 0.038 & 0.038 & 0.028 & 0.054 \\
+\bottomrule
+\end{tabular}\end{table}
+\begin{table}[h]\centering\small
+\caption{Multiclass Brier differences on 512 shared questions (a superset of the 128 in Table~\ref{tab:brier_intervals}), with paired 95\% intervals. Negative values favor SPACE. Comparisons unresolved at 128 questions were extended, except Super-CLEVR Gemma GRPO, whose checkpoint finished later; --- marks a comparison not re-sampled.}
+\label{tab:brier_512}
+\begin{tabular}{llll}\toprule
+Dataset & Backbone & Soft $-$ SFT & Soft $-$ GRPO \\\midrule
+CLUTRR & Qwen & --- & -0.114 [-0.179, -0.049] \\
+CLUTRR & Gemma & -0.031 [-0.107, 0.045] & -0.079 [-0.158, -0.001] \\
+Super-CLEVR & Qwen & 0.045 [0.005, 0.086] & -0.077 [-0.156, 0.000] \\
+Super-CLEVR & Gemma & 0.104 [0.056, 0.152] & --- \\
+\bottomrule\end{tabular}\end{table}

@@ -1,0 +1,16 @@
+{
+ "output_dir": "records/calibration/superclevr_gemma_grpo",
+ "matrix_config": "configs/calibration/brier.json",
+ "matrix_results": "records/calibration/superclevr_gemma_grpo/matrix_results_snapshot.json",
+ "figure_config": "configs/figures/main_results.json",
+ "k8_512_config": "configs/calibration/brier_512.json",
+ "supplementary_superclevr_gemma_full_call_summary": "runs/superclevr/gemma/eval/zero_shot/summary.json",
+ "seed": 0,
+ "bootstrap_replicates": 1000,
+ "curve_bootstrap_replicates": 500,
+ "ece_bins": 10,
+ "consistency_band_replicates": 500,
+ "classwise_min_positives": 12,
+ "classwise_max_classes": 4,
+ "config_path": "configs/calibration/superclevr_gemma_grpo_corp.json"
+}

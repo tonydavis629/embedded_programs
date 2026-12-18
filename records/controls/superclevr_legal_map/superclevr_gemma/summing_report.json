@@ -1,0 +1,522 @@
+{
+ "script": "scripts/controls/superclevr_summing.py",
+ "config": "configs/controls/superclevr_legal_map.json",
+ "source": "superclevr_gemma",
+ "result": {
+  "by_template": {
+   "part_count": {
+    "n": 1431,
+    "disagree": 708,
+    "acc": {
+     "raw": 0.5625436757512229,
+     "parts_committed": 0.44863731656184486,
+     "objects_committed": 0.56743535988819,
+     "presence_committed": 0.5625436757512229,
+     "parts_clip_0.05": 0.45213137665967856,
+     "parts_clip_0.2": 0.44863731656184486,
+     "legal_map": 0.4570230607966457
+    },
+    "on_disagree": {
+     "soft_right": 250,
+     "map_right": 99
+    },
+    "soft_wrong_map_right": {
+     "soft=3 gold=4": 11,
+     "soft=3 gold=2": 8,
+     "soft=1 gold=0": 8,
+     "soft=2 gold=1": 7,
+     "soft=7 gold=6": 7,
+     "soft=1 gold=2": 7
+    },
+    "soft_right_map_wrong": {
+     "map=4 gold=8": 18,
+     "map=3 gold=8": 14,
+     "map=5 gold=8": 11,
+     "map=7 gold=10": 11,
+     "map=4 gold=9": 9,
+     "map=2 gold=3": 8
+    },
+    "median_diagnostics_on_disagree": {
+     "n_read_parts": {
+      "soft_wrong": 18.0,
+      "map_wrong": 134.5
+     },
+     "n_small_off": {
+      "soft_wrong": 0.0,
+      "map_wrong": 0.0
+     },
+     "n_mid_off": {
+      "soft_wrong": 18.0,
+      "map_wrong": 134.5
+     },
+     "off_mass": {
+      "soft_wrong": 10.447392106056213,
+      "map_wrong": 77.95462837815285
+     },
+     "n_phantom": {
+      "soft_wrong": 0.0,
+      "map_wrong": 0.0
+     },
+     "share": {
+      "soft_wrong": 1.5806427781904455e-08,
+      "map_wrong": 3.610970703401394e-54
+     }
+    },
+    "objects_carrying_soft_answer": {
+     "soft_wrong": {
+      "median_objects_over_10pct": 1.0,
+      "median_max_single_object_share": 0.19810764437652706,
+      "share_flipped_by_one_object": 0.8484848484848485
+     },
+     "soft_right": {
+      "median_objects_over_10pct": 3.0,
+      "median_max_single_object_share": 0.3792947103819733,
+      "share_flipped_by_one_object": 0.8866995073891626
+     }
+    }
+   },
+   "part_exist": {
+    "n": 1054,
+    "disagree": 89,
+    "acc": {
+     "raw": 0.8719165085388995,
+     "parts_committed": 0.8842504743833017,
+     "objects_committed": 0.8652751423149905,
+     "presence_committed": 0.8719165085388995,
+     "parts_clip_0.05": 0.8833017077798861,
+     "parts_clip_0.2": 0.8842504743833017,
+     "legal_map": 0.8804554079696395
+    },
+    "on_disagree": {
+     "soft_right": 40,
+     "map_right": 49
+    },
+    "soft_wrong_map_right": {
+     "soft=yes gold=no": 42,
+     "soft=no gold=yes": 7
+    },
+    "soft_right_map_wrong": {
+     "map=no gold=yes": 39,
+     "map=yes gold=no": 1
+    },
+    "median_diagnostics_on_disagree": {
+     "n_read_parts": {
+      "soft_wrong": 26.0,
+      "map_wrong": 123.5
+     },
+     "n_small_off": {
+      "soft_wrong": 0.0,
+      "map_wrong": 0.0
+     },
+     "n_mid_off": {
+      "soft_wrong": 26.0,
+      "map_wrong": 123.5
+     },
+     "off_mass": {
+      "soft_wrong": 15.127916395664215,
+      "map_wrong": 71.45900738239288
+     },
+     "n_phantom": {
+      "soft_wrong": 0.0,
+      "map_wrong": 0.0
+     },
+     "share": {
+      "soft_wrong": 5.1063225661075344e-12,
+      "map_wrong": 1.7777077359195278e-48
+     }
+    },
+    "objects_carrying_soft_answer": {
+     "soft_wrong": {
+      "median_objects_over_10pct": 2.0,
+      "median_max_single_object_share": 0.3875117256422135,
+      "share_flipped_by_one_object": 0.6122448979591837
+     },
+     "soft_right": {
+      "median_objects_over_10pct": 1.0,
+      "median_max_single_object_share": 0.15022724398003978,
+      "share_flipped_by_one_object": 0.25
+     }
+    }
+   },
+   "part_compare": {
+    "n": 1055,
+    "disagree": 143,
+    "acc": {
+     "raw": 0.8113744075829384,
+     "parts_committed": 0.837914691943128,
+     "objects_committed": 0.8123222748815165,
+     "presence_committed": 0.8113744075829384,
+     "parts_clip_0.05": 0.842654028436019,
+     "parts_clip_0.2": 0.837914691943128,
+     "legal_map": 0.8369668246445497
+    },
+    "on_disagree": {
+     "soft_right": 58,
+     "map_right": 85
+    },
+    "soft_wrong_map_right": {
+     "soft=no gold=yes": 70,
+     "soft=yes gold=no": 15
+    },
+    "soft_right_map_wrong": {
+     "map=yes gold=no": 34,
+     "map=no gold=yes": 24
+    },
+    "median_diagnostics_on_disagree": {
+     "n_read_parts": {
+      "soft_wrong": 29.0,
+      "map_wrong": 34.5
+     },
+     "n_small_off": {
+      "soft_wrong": 0.0,
+      "map_wrong": 0.0
+     },
+     "n_mid_off": {
+      "soft_wrong": 29.0,
+      "map_wrong": 34.5
+     },
+     "off_mass": {
+      "soft_wrong": 16.81173175573349,
+      "map_wrong": 20.002083390951157
+     },
+     "n_phantom": {
+      "soft_wrong": 0.0,
+      "map_wrong": 0.0
+     },
+     "share": {
+      "soft_wrong": 7.678556813343738e-13,
+      "map_wrong": 3.5437937441454483e-15
+     }
+    },
+    "objects_carrying_soft_answer": {
+     "soft_wrong": {
+      "median_objects_over_10pct": 1.0,
+      "median_max_single_object_share": 0.17386835114019547,
+      "share_flipped_by_one_object": 0.4235294117647059
+     },
+     "soft_right": {
+      "median_objects_over_10pct": 1.0,
+      "median_max_single_object_share": 0.10549371079447786,
+      "share_flipped_by_one_object": 0.2413793103448276
+     }
+    }
+   },
+   "by_role": {
+    "part_count any part": {
+     "n": 648,
+     "soft": 0.5246913580246914,
+     "legal_map": 0.22993827160493827,
+     "median_read_parts": 144.5
+    },
+    "part_count named part": {
+     "n": 783,
+     "soft": 0.5938697318007663,
+     "legal_map": 0.644955300127714,
+     "median_read_parts": 15.0
+    },
+    "part_exist any part": {
+     "n": 127,
+     "soft": 0.7952755905511811,
+     "legal_map": 0.7480314960629921,
+     "median_read_parts": 145.0
+    },
+    "part_exist named part": {
+     "n": 927,
+     "soft": 0.8824163969795038,
+     "legal_map": 0.8985976267529665,
+     "median_read_parts": 7.0
+    },
+    "part_compare any part": {
+     "n": 271,
+     "soft": 0.7822878228782287,
+     "legal_map": 0.8081180811808119,
+     "median_read_parts": 141.0
+    },
+    "part_compare named part": {
+     "n": 784,
+     "soft": 0.8214285714285714,
+     "legal_map": 0.8469387755102041,
+     "median_read_parts": 17.0
+    }
+   },
+   "read_parts_auc_soft_right": 0.7543350106062848,
+   "hybrid_soft_if_40_read_parts": {
+    "hybrid": 0.7502824858757062,
+    "soft": 0.7288135593220338,
+    "legal_map": 0.6963276836158192
+   },
+   "part_laws": {
+    "n": 151835,
+    "p_inherited_mean": 0.4202605996537178,
+    "p_inherited_sd": 0.007355174220548965,
+    "argmax_inherited_share": 1.0,
+    "tv_to_mean_law_median": 0.07164435847159725,
+    "tv_to_mean_law_p95": 0.16398081417930982
+   }
+  },
+  "examples": {
+   "part_count": [
+    {
+     "id": "superclevr:9000213",
+     "question": "How many purple vehicles have a green part?",
+     "gold": "1",
+     "legal_map": "0",
+     "soft_law_top3": {
+      "1": 0.467,
+      "2": 0.395,
+      "0": 0.137
+     },
+     "top_program": "scene filter_color=purple parts_role=part filter_pcolor=green owners count",
+     "share_of_best_reading": 1.58287254963667e-64,
+     "read_part_beliefs": [
+      "obj0 (presence 1.00, sedan) back_bumper: body 0.42, red/metal/large 0.04, blue/metal/large 0.03",
+      "obj0 (presence 1.00, sedan) back_left_door: body 0.42, red/metal/large 0.03, blue/metal/large 0.03",
+      "obj0 (presence 1.00, sedan) back_left_wheel: body 0.42, red/metal/large 0.03, blue/metal/large 0.03",
+      "obj0 (presence 1.00, sedan) back_license_plate: body 0.42, red/metal/large 0.04, blue/metal/large 0.03",
+      "obj0 (presence 1.00, sedan) back_right_door: body 0.42, red/metal/large 0.03, blue/metal/large 0.03",
+      "obj0 (presence 1.00, sedan) back_right_wheel: body 0.42, red/metal/large 0.04, blue/metal/large 0.03",
+      "obj0 (presence 1.00, sedan) front_bumper: body 0.42, red/metal/large 0.03, blue/metal/large 0.03",
+      "obj0 (presence 1.00, sedan) front_left_door: body 0.42, red/metal/large 0.03, blue/metal/large 0.03",
+      "obj0 (presence 1.00, sedan) front_left_wheel: body 0.42, red/metal/large 0.03, blue/metal/large 0.03",
+      "obj0 (presence 1.00, sedan) front_license_plate: body 0.42, red/metal/large 0.04, blue/metal/large 0.03",
+      "obj0 (presence 1.00, sedan) front_right_door: body 0.42, red/metal/large 0.03, blue/metal/large 0.03",
+      "obj0 (presence 1.00, sedan) front_right_wheel: body 0.42, red/metal/large 0.04, blue/metal/large 0.03",
+      "obj0 (presence 1.00, sedan) hood: body 0.42, red/metal/small 0.03, red/metal/large 0.03",
+      "obj0 (presence 1.00, sedan) left_head_light: body 0.42, red/metal/large 0.03, blue/metal/large 0.03",
+      "obj0 (presence 1.00, sedan) left_mirror: body 0.42, red/metal/large 0.03, blue/metal/large 0.03",
+      "obj0 (presence 1.00, sedan) left_tail_light: body 0.42, red/metal/large 0.03, blue/metal/large 0.03",
+      "obj0 (presence 1.00, sedan) right_head_light: body 0.42, red/metal/large 0.03, blue/metal/large 0.03",
+      "obj0 (presence 1.00, sedan) right_mirror: body 0.42, red/metal/large 0.03, blue/metal/large 0.03",
+      "obj0 (presence 1.00, sedan) right_tail_light: body 0.42, red/metal/large 0.04, blue/metal/large 0.03",
+      "obj0 (presence 1.00, sedan) roof: body 0.42, red/metal/large 0.03, blue/metal/large 0.03",
+      "obj0 (presence 1.00, sedan) trunk: body 0.42, red/metal/large 0.03, blue/metal/large 0.03",
+      "obj1 (presence 1.00, articulated) bumper_back: body 0.42, red/metal/small 0.04, blue/metal/small 0.03",
+      "obj1 (presence 1.00, articulated) door_back_right: body 0.42, red/metal/small 0.04, blue/metal/small 0.03",
+      "obj1 (presence 1.00, articulated) door_front_right: body 0.42, red/metal/small 0.04, blue/metal/small 0.03"
+     ]
+    },
+    {
+     "id": "superclevr:9004716",
+     "question": "How many purple vehicles have a green part?",
+     "gold": "1",
+     "legal_map": "0",
+     "soft_law_top3": {
+      "1": 0.55,
+      "0": 0.271,
+      "2": 0.178
+     },
+     "top_program": "scene filter_color=purple parts_role=part filter_pcolor=green owners count",
+     "share_of_best_reading": 9.570471917591742e-55,
+     "read_part_beliefs": [
+      "obj0 (presence 1.00, suv) back_bumper: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj0 (presence 1.00, suv) back_left_door: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj0 (presence 1.00, suv) back_left_wheel: body 0.41, blue/metal/large 0.05, red/metal/large 0.04",
+      "obj0 (presence 1.00, suv) back_right_door: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj0 (presence 1.00, suv) back_right_wheel: body 0.41, blue/metal/large 0.05, red/metal/large 0.04",
+      "obj0 (presence 1.00, suv) front_bumper: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj0 (presence 1.00, suv) front_left_door: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj0 (presence 1.00, suv) front_left_wheel: body 0.41, blue/metal/large 0.05, red/metal/large 0.04",
+      "obj0 (presence 1.00, suv) front_right_door: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj0 (presence 1.00, suv) front_right_wheel: body 0.41, blue/metal/large 0.05, red/metal/large 0.04",
+      "obj0 (presence 1.00, suv) hood: body 0.42, blue/metal/large 0.05, red/metal/large 0.04",
+      "obj0 (presence 1.00, suv) left_head_light: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj0 (presence 1.00, suv) left_mirror: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj0 (presence 1.00, suv) left_tail_light: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj0 (presence 1.00, suv) right_head_light: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj0 (presence 1.00, suv) right_mirror: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj0 (presence 1.00, suv) right_tail_light: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj0 (presence 1.00, suv) roof: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj0 (presence 1.00, suv) trunk: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj1 (presence 1.00, double) bumper_back: body 0.42, blue/metal/large 0.03, red/metal/large 0.03",
+      "obj1 (presence 1.00, double) bumper_front: body 0.42, blue/metal/large 0.03, red/metal/large 0.03",
+      "obj1 (presence 1.00, double) door_front_left: body 0.42, blue/metal/large 0.03, red/metal/large 0.03",
+      "obj1 (presence 1.00, double) door_front_right: body 0.42, blue/metal/large 0.03, red/metal/large 0.03",
+      "obj1 (presence 1.00, double) door_mid_left: body 0.42, blue/metal/large 0.03, red/metal/large 0.03"
+     ]
+    },
+    {
+     "id": "superclevr:9008863",
+     "question": "How many buses have a brown part?",
+     "gold": "1",
+     "legal_map": "0",
+     "soft_law_top3": {
+      "1": 0.769,
+      "0": 0.226,
+      "2": 0.002
+     },
+     "top_program": "scene filter_shape=bus parts_role=part filter_pcolor=brown owners count",
+     "share_of_best_reading": 9.9407957376388e-56,
+     "read_part_beliefs": [
+      "obj0 (presence 1.00, tandem) fender_back: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj0 (presence 1.00, tandem) fender_front: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj0 (presence 1.00, tandem) fork: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj0 (presence 1.00, tandem) rearlight: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj0 (presence 1.00, tandem) wheel_back: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj0 (presence 1.00, tandem) wheel_front: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj1 (presence 1.00, utility) brake_system: body 0.42, red/metal/small 0.03, blue/metal/small 0.03",
+      "obj1 (presence 1.00, utility) carrier: body 0.42, red/metal/small 0.03, blue/metal/small 0.03",
+      "obj1 (presence 1.00, utility) crank_arm_left: body 0.42, red/metal/small 0.03, blue/metal/small 0.03",
+      "obj1 (presence 1.00, utility) crank_arm_right: body 0.42, red/metal/small 0.03, blue/metal/small 0.03",
+      "obj1 (presence 1.00, utility) drive_chain: body 0.42, red/metal/small 0.03, blue/metal/small 0.03",
+      "obj1 (presence 1.00, utility) fender_back: body 0.42, red/metal/small 0.03, blue/metal/small 0.03",
+      "obj1 (presence 1.00, utility) fender_front: body 0.42, red/metal/small 0.03, blue/metal/small 0.03",
+      "obj1 (presence 1.00, utility) fork: body 0.42, red/metal/small 0.03, blue/metal/small 0.03",
+      "obj1 (presence 1.00, utility) handle_left: body 0.42, red/metal/small 0.03, blue/metal/small 0.03",
+      "obj1 (presence 1.00, utility) handle_right: body 0.42, red/metal/small 0.03, blue/metal/small 0.03",
+      "obj1 (presence 1.00, utility) pedal_left: body 0.42, red/metal/small 0.03, blue/metal/small 0.03",
+      "obj1 (presence 1.00, utility) pedal_right: body 0.42, red/metal/small 0.03, blue/metal/small 0.03",
+      "obj1 (presence 1.00, utility) saddle: body 0.41, blue/metal/large 0.04, red/metal/large 0.03",
+      "obj1 (presence 1.00, utility) side_stand: body 0.42, red/metal/small 0.03, blue/metal/small 0.03",
+      "obj1 (presence 1.00, utility) wheel_back: body 0.42, red/metal/small 0.03, blue/metal/small 0.03",
+      "obj1 (presence 1.00, utility) wheel_front: body 0.42, red/metal/small 0.03, blue/metal/small 0.03",
+      "obj2 (presence 1.00, scooter) cover_back: body 0.44, red/metal/small 0.05, blue/metal/small 0.04",
+      "obj2 (presence 1.00, scooter) cover_front: body 0.44, red/metal/small 0.05, blue/metal/small 0.04"
+     ]
+    }
+   ],
+   "part_exist": [
+    {
+     "id": "superclevr:9004685",
+     "question": "Is there a thing with a rubber license plate?",
+     "gold": "no",
+     "legal_map": "no",
+     "soft_law_top3": {
+      "yes": 0.793,
+      "no": 0.207,
+      "1": 0.0
+     },
+     "top_program": "scene parts_role=license plate filter_pmaterial=rubber owners exist",
+     "share_of_best_reading": 9.214695128822215e-05,
+     "read_part_beliefs": [
+      "obj0 (presence 1.00, articulated) license_plate_back: body 0.42, red/metal/small 0.04, blue/metal/small 0.03",
+      "obj0 (presence 1.00, articulated) license_plate_front: body 0.42, red/metal/small 0.04, blue/metal/small 0.03",
+      "obj1 (presence 1.00, school) license_plate_back: body 0.42, blue/metal/large 0.04, red/metal/large 0.03",
+      "obj1 (presence 1.00, school) license_plate_front: body 0.42, blue/metal/large 0.04, red/metal/large 0.03",
+      "obj2 (presence 1.00, truck) front_license_plate: body 0.42, blue/metal/large 0.04, red/metal/large 0.04",
+      "obj6 (presence 1.00, articulated) license_plate_back: body 0.41, blue/metal/large 0.04, red/metal/large 0.04",
+      "obj6 (presence 1.00, articulated) license_plate_front: body 0.41, blue/metal/large 0.04, red/metal/large 0.04"
+     ]
+    },
+    {
+     "id": "superclevr:9001432",
+     "question": "Are there any metal things with a matte taillight?",
+     "gold": "no",
+     "legal_map": "no",
+     "soft_law_top3": {
+      "yes": 0.525,
+      "no": 0.474,
+      "0": 0.0
+     },
+     "top_program": "scene filter_material=metal parts_role=taillight filter_pmaterial=rubber owners exist",
+     "share_of_best_reading": 7.763312744400032e-06,
+     "read_part_beliefs": [
+      "obj1 (presence 1.00, cruiser) taillight_left: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj1 (presence 1.00, cruiser) taillight_right: body 0.41, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj2 (presence 1.00, school) tail_light_left: body 0.41, blue/metal/large 0.05, red/metal/large 0.04",
+      "obj2 (presence 1.00, school) tail_light_right: body 0.41, blue/metal/large 0.05, red/metal/large 0.04",
+      "obj5 (presence 1.00, regular) tail_light_left: body 0.43, red/metal/small 0.04, blue/metal/small 0.04",
+      "obj5 (presence 1.00, regular) tail_light_right: body 0.43, red/metal/small 0.04, blue/metal/small 0.04",
+      "obj6 (presence 1.00, tandem) rearlight: body 0.43, red/metal/small 0.04, blue/metal/small 0.04",
+      "obj7 (presence 1.00, sedan) left_tail_light: body 0.43, red/metal/small 0.04, blue/metal/small 0.04",
+      "obj7 (presence 1.00, sedan) right_tail_light: body 0.43, red/metal/small 0.04, blue/metal/small 0.04"
+     ]
+    },
+    {
+     "id": "superclevr:9006538",
+     "question": "Are there any brown cars with a metal door?",
+     "gold": "no",
+     "legal_map": "no",
+     "soft_law_top3": {
+      "yes": 0.867,
+      "no": 0.133,
+      "1": 0.0
+     },
+     "top_program": "scene filter_color=brown filter_shape=car parts_role=door filter_pmaterial=metal owners exist",
+     "share_of_best_reading": 3.427608424531572e-06,
+     "read_part_beliefs": [
+      "obj5 (presence 1.00, wagon) back_left_door: body 0.43, red/metal/large 0.03, red/metal/small 0.03",
+      "obj5 (presence 1.00, wagon) back_right_door: body 0.43, red/metal/small 0.03, red/metal/large 0.03",
+      "obj5 (presence 1.00, wagon) front_left_door: body 0.43, red/metal/large 0.03, red/metal/small 0.03",
+      "obj5 (presence 1.00, wagon) front_right_door: body 0.43, red/metal/large 0.03, red/metal/small 0.03",
+      "obj7 (presence 1.00, jet) door_left_s: body 0.42, blue/metal/large 0.04, red/metal/large 0.04",
+      "obj8 (presence 1.00, sedan) back_left_door: body 0.42, red/metal/small 0.04, blue/metal/small 0.03",
+      "obj8 (presence 1.00, sedan) back_right_door: body 0.42, red/metal/small 0.04, blue/metal/small 0.03",
+      "obj8 (presence 1.00, sedan) front_left_door: body 0.42, red/metal/small 0.04, blue/metal/small 0.03",
+      "obj8 (presence 1.00, sedan) front_right_door: body 0.42, red/metal/small 0.04, blue/metal/small 0.03",
+      "obj9 (presence 1.00, airliner) door_left_s: body 0.41, blue/metal/large 0.03, red/metal/large 0.03",
+      "obj9 (presence 1.00, airliner) door_right_s: body 0.41, blue/metal/large 0.03, red/metal/large 0.03"
+     ]
+    }
+   ],
+   "part_compare": [
+    {
+     "id": "superclevr:9002608",
+     "question": "Are there the same number of matte vehicles with a large roof and objects with a purple tailplane?",
+     "gold": "yes",
+     "legal_map": "yes",
+     "soft_law_top3": {
+      "no": 0.511,
+      "yes": 0.489,
+      "0": 0.0
+     },
+     "top_program": "scene filter_size=large filter_material=rubber parts_role=roof owners count scene parts_role=tailplane filter_pcolor=purple owners count equal_integer",
+     "share_of_best_reading": 0.0015470556287256142,
+     "read_part_beliefs": [
+      "obj2 (presence 1.00, biplane) tailplane_left: body 0.42, red/metal/small 0.04, blue/metal/small 0.04",
+      "obj2 (presence 1.00, biplane) tailplane_right: body 0.42, red/metal/small 0.04, blue/metal/small 0.04",
+      "obj4 (presence 1.00, double) roof: body 0.43, red/metal/small 0.04, blue/metal/small 0.04",
+      "obj5 (presence 1.00, regular) roof: body 0.42, red/metal/small 0.04, blue/metal/small 0.04",
+      "obj6 (presence 1.00, articulated) roof: body 0.41, blue/metal/large 0.04, red/metal/large 0.04",
+      "obj7 (presence 1.00, double) roof: body 0.42, red/metal/small 0.04, blue/metal/small 0.04"
+     ]
+    },
+    {
+     "id": "superclevr:9009006",
+     "question": "Are there the same number of metallic objects with a blue tailplane and things with a purple panel?",
+     "gold": "yes",
+     "legal_map": "yes",
+     "soft_law_top3": {
+      "no": 0.645,
+      "yes": 0.355,
+      "0": 0.0
+     },
+     "top_program": "scene filter_material=metal parts_role=tailplane filter_pcolor=blue owners count scene parts_role=panel filter_pcolor=purple owners count equal_integer",
+     "share_of_best_reading": 0.00020446249854321846,
+     "read_part_beliefs": [
+      "obj1 (presence 1.00, airliner) tailplane_left: body 0.40, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj1 (presence 1.00, airliner) tailplane_right: body 0.40, blue/metal/large 0.05, red/metal/large 0.05",
+      "obj4 (presence 1.00, airliner) tailplane_left: body 0.42, red/metal/small 0.04, blue/metal/small 0.04",
+      "obj4 (presence 1.00, airliner) tailplane_right: body 0.42, red/metal/small 0.04, blue/metal/small 0.04",
+      "obj5 (presence 1.00, fighter) tailplane_left: body 0.44, red/metal/small 0.05, blue/metal/small 0.04",
+      "obj5 (presence 1.00, fighter) tailplane_right: body 0.43, red/metal/small 0.05, blue/metal/small 0.04",
+      "obj7 (presence 1.00, chopper) panel: body 0.41, blue/metal/large 0.05, red/metal/large 0.04"
+     ]
+    },
+    {
+     "id": "superclevr:9000800",
+     "question": "Are there the same number of objects with a matte seat and things with a big roof?",
+     "gold": "yes",
+     "legal_map": "yes",
+     "soft_law_top3": {
+      "no": 0.692,
+      "yes": 0.308,
+      "0": 0.0
+     },
+     "top_program": "scene parts_role=seat filter_pmaterial=rubber owners count scene parts_role=roof filter_psize=large owners count equal_integer",
+     "share_of_best_reading": 7.37288093043034e-05,
+     "read_part_beliefs": [
+      "obj0 (presence 1.00, double) roof: body 0.43, red/metal/small 0.04, blue/metal/small 0.04",
+      "obj1 (presence 1.00, truck) roof: body 0.41, blue/metal/large 0.04, red/metal/large 0.04",
+      "obj2 (presence 1.00, chopper) seat: body 0.43, red/metal/small 0.04, blue/metal/small 0.04",
+      "obj3 (presence 1.00, dirtbike) seat: body 0.42, blue/metal/small 0.03, red/metal/small 0.03",
+      "obj4 (presence 1.00, cruiser) seat: body 0.43, red/metal/small 0.04, blue/metal/small 0.04",
+      "obj5 (presence 1.00, sedan) roof: body 0.42, blue/metal/large 0.03, red/metal/large 0.03",
+      "obj6 (presence 1.00, road) saddle: body 0.41, blue/metal/large 0.04, red/metal/large 0.04",
+      "obj7 (presence 1.00, cruiser) seat: body 0.41, red/metal/large 0.04, blue/metal/large 0.04",
+      "obj8 (presence 1.00, mountain) saddle: body 0.41, blue/metal/large 0.06, red/metal/large 0.05"
+     ]
+    }
+   ]
+  }
+ }
+}

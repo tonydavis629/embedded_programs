@@ -1,0 +1,66 @@
+{
+ "master_config": "records/result_tokens/full_pool/speaker_master.json",
+ "output_dir": "records/result_tokens/full_pool",
+ "baselines": {
+  "qwen": {
+   "path": "records/shared/language_baseline_qwen/summary.json",
+   "sha256": "cd2e48da943ae958ae87c438917edff278770547826980446e4be27504be2f42"
+  },
+  "gemma": {
+   "path": "records/shared/language_baseline_gemma/summary.json",
+   "sha256": "b5a7039a276db20cf05b68979fb390704ba0937e4d56023ae76c8c7f7742aaeb"
+  }
+ },
+ "cells": [
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "summary": "records/clutrr/qwen/result_tokens/perplexity/summary.json"
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "summary": "records/clutrr/gemma/result_tokens/perplexity/summary.json"
+  },
+  {
+   "task": "cub",
+   "backbone": "qwen",
+   "summary": "records/cub/qwen/result_tokens/reader_lora/perplexity/summary.json"
+  },
+  {
+   "task": "cub",
+   "backbone": "gemma",
+   "summary": "records/cub/gemma/result_tokens/reader_lora/perplexity/summary.json"
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "summary": "records/superclevr/qwen/result_tokens/perplexity/summary.json"
+  },
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "summary": "records/superclevr/gemma/result_tokens/perplexity/summary.json"
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "summary": "records/gsm8k/qwen/result_tokens/perplexity/summary.json"
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "summary": "records/gsm8k/gemma/result_tokens/perplexity/summary.json"
+  },
+  {
+   "task": "sat",
+   "backbone": "qwen",
+   "summary": "records/sat/qwen/result_tokens/perplexity/summary.json"
+  },
+  {
+   "task": "sat",
+   "backbone": "gemma",
+   "summary": "records/sat/gemma/result_tokens/perplexity/summary.json"
+  }
+ ]
+}

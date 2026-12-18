@@ -1,0 +1,92 @@
+{
+ "step": 2048,
+ "active_operation": null,
+ "evaluation_seconds": 9.751368716359138,
+ "checkpoint_seconds": 3.0215339213609695,
+ "checkpoints": [
+  {
+   "step": 0,
+   "path": "runs/clutrr/gemma/controls/adapter_grpo/untuned_g8_center_ent0p01_lr1x_s0/checkpoints/step_0000000",
+   "seconds": 20.496575608849525,
+   "examples": 0,
+   "marks": [
+    "initial"
+   ]
+  },
+  {
+   "step": 32,
+   "path": "runs/clutrr/gemma/controls/adapter_grpo/untuned_g8_center_ent0p01_lr1x_s0/checkpoints/step_0000032",
+   "seconds": 32.60911269672215,
+   "examples": 512,
+   "marks": [
+    "data_512"
+   ]
+  },
+  {
+   "step": 64,
+   "path": "runs/clutrr/gemma/controls/adapter_grpo/untuned_g8_center_ent0p01_lr1x_s0/checkpoints/step_0000064",
+   "seconds": 43.41311350464821,
+   "examples": 1024,
+   "marks": [
+    "data_1024"
+   ]
+  },
+  {
+   "step": 128,
+   "path": "runs/clutrr/gemma/controls/adapter_grpo/untuned_g8_center_ent0p01_lr1x_s0/checkpoints/step_0000128",
+   "seconds": 64.55052399262786,
+   "examples": 2048,
+   "marks": [
+    "data_2048"
+   ]
+  },
+  {
+   "step": 256,
+   "path": "runs/clutrr/gemma/controls/adapter_grpo/untuned_g8_center_ent0p01_lr1x_s0/checkpoints/step_0000256",
+   "seconds": 107.66721977479756,
+   "examples": 4096,
+   "marks": [
+    "data_4096"
+   ]
+  },
+  {
+   "step": 512,
+   "path": "runs/clutrr/gemma/controls/adapter_grpo/untuned_g8_center_ent0p01_lr1x_s0/checkpoints/step_0000512",
+   "seconds": 193.35452925041318,
+   "examples": 8192,
+   "marks": [
+    "data_8192"
+   ]
+  },
+  {
+   "step": 1024,
+   "path": "runs/clutrr/gemma/controls/adapter_grpo/untuned_g8_center_ent0p01_lr1x_s0/checkpoints/step_0001024",
+   "seconds": 364.3559526093304,
+   "examples": 16384,
+   "marks": [
+    "data_16384"
+   ]
+  },
+  {
+   "step": 2048,
+   "path": "runs/clutrr/gemma/controls/adapter_grpo/untuned_g8_center_ent0p01_lr1x_s0/checkpoints/step_0002048",
+   "seconds": 704.9626508373767,
+   "examples": 32768,
+   "marks": [
+    "data_32768",
+    "pilot_final"
+   ]
+  }
+ ],
+ "selection": [
+  {
+   "mark": "pilot_final",
+   "path": "runs/clutrr/gemma/controls/adapter_grpo/untuned_g8_center_ent0p01_lr1x_s0/checkpoints/step_0002048",
+   "step": 2048,
+   "seconds": 704.9626508373767,
+   "validation_acc": 0.22265625
+  }
+ ],
+ "max_step_seconds": 3,
+ "operation_started_at": null
+}

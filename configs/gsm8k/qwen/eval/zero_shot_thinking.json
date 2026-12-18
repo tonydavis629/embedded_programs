@@ -1,0 +1,19 @@
+{
+ "run_dir": "runs/gsm8k/qwen/grpo_plain_text",
+ "data_presentations": 0,
+ "output_dir": "runs/gsm8k/qwen/eval/zero_shot_thinking",
+ "device": "cuda:0",
+ "cpu_threads": 4,
+ "calibration_ridge": 0.0001,
+ "native_tool": {
+  "mode": "think",
+  "max_new": 512,
+  "thinking_budget": 1024
+ },
+ "base_identity": {
+  "path": "data/shared/base_identity/qwen.json",
+  "sha256": "04a77a0238ce9f00442c8cb9b3598be7456269d88c5d3b15d0c9578715665721"
+ },
+ "eval_batch": 64,
+ "inference_gen_batch": 64
+}

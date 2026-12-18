@@ -1,0 +1,77 @@
+{
+ "metric_version": "emitted_result_v2",
+ "n": 10355,
+ "n_with_token": 9887,
+ "no_token_count": 468,
+ "groups": 1086,
+ "bootstrap_replicates": 2000,
+ "adherence_bootstrap_valid_replicates": 2000,
+ "adherence": {
+  "estimate": 0.9930211388692222,
+  "ci95": [
+   0.9913305577333472,
+   0.9946656064894096
+  ]
+ },
+ "direct_accuracy": {
+  "estimate": 0.6668276195074843,
+  "ci95": [
+   0.655455544478212,
+   0.6778228807125951
+  ]
+ },
+ "audit": {
+  "published_task_accuracy": 0.6656687590535973,
+  "strict_adherence": {
+   "estimate": 0.9481409946885563,
+   "ci95": [
+    0.9404354420193343,
+    0.9552341875166033
+   ]
+  },
+  "accuracy_product": {
+   "estimate": 0.6311478393421747,
+   "ci95": [
+    0.6260184936590315,
+    0.6358695562097486
+   ]
+  },
+  "product_minus_direct": {
+   "estimate": -0.035679780165309594,
+   "ci95": [
+    -0.04445443111537731,
+    -0.02643849114418881
+   ]
+  },
+  "product_definition": "published task accuracy times historical strict adherence",
+  "product_direct_disagreement": true,
+  "legacy_argmax_adherence": 0.9481409946885563
+ },
+ "program_accuracy": {
+  "estimate": 0.6657653307580879,
+  "ci95": [
+   0.6542418590917419,
+   0.677065131063522
+  ]
+ },
+ "frozen_generations": {
+  "path": "records/superclevr/qwen/result_tokens/readback_test_full_pool/full/generations.jsonl",
+  "sha256": "dd1360552d2f99c8387bf7c7845e68dff10035a3268d9202fe83666492e45151"
+ },
+ "reference_artifact": {
+  "path": "data/shared/splits/superclevr/test_big.answers.jsonl",
+  "sha256": "5363a0f4803398c83580fc24e288e6a7efd59909e4e0708a9bce82223e2f2a5b"
+ },
+ "reference_diagnostics": {
+  "subset_program_accuracy": 0.6657653307580879,
+  "speaker_corrects_program_error": 33,
+  "speaker_harms_correct_program": 22,
+  "adherence_when_program_correct": 0.9968088192631274,
+  "adherence_when_program_wrong": 0.8511990754117307
+ },
+ "program_agreement_with_published": 0.9998068565910189,
+ "program_disagreement_ids": [
+  "superclevr:9006433",
+  "superclevr:9006177"
+ ]
+}

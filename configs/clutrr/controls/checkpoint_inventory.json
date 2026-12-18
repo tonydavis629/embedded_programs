@@ -1,0 +1,17 @@
+{
+ "item": "R4 inventory",
+ "device": "cpu",
+ "max_presentations": 32768,
+ "validation_limit": 128,
+ "tie_break": "earliest saved checkpoint",
+ "runs": {
+  "qwen_SFT": "runs/clutrr/qwen/sft",
+  "gemma_SFT": "runs/clutrr/gemma/sft",
+  "qwen_GRPO": "runs/clutrr/qwen/grpo",
+  "gemma_GRPO": "runs/clutrr/gemma/grpo",
+  "qwen_SPACE": "runs/clutrr/qwen/space",
+  "gemma_SPACE": "runs/clutrr/gemma/space"
+ },
+ "output_dir": "records/clutrr/controls/checkpoint_inventory",
+ "result_log": "runs/controls/results.md"
+}

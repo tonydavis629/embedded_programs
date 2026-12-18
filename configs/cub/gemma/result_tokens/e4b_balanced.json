@@ -1,0 +1,31 @@
+{
+ "entry": {
+  "name": "cub_gemma_e4b",
+  "task": "cub",
+  "family": "gemma",
+  "base": "models/gemma4_e4b_it",
+  "checkpoint": null,
+  "feature_checkpoint": "runs/cub/gemma/controls/frozen_reader/checkpoints/epoch_028.pt"
+ },
+ "data_config": "configs/shared/language_retention.json",
+ "device": "cuda:0",
+ "cpu_threads": 4,
+ "seed": 0,
+ "task_train_examples": 8192,
+ "task_eval_examples": 128,
+ "task_batch": 4,
+ "language_batch": 4,
+ "bridge_steps": 4096,
+ "bridge_lr": 0.0005,
+ "speaker_lr": 5e-05,
+ "speaker_rank": 16,
+ "speaker_alpha": 32,
+ "threshold": 30.0,
+ "recovery_steps": 200,
+ "max_recovery_rounds": 0,
+ "log_every": 100,
+ "minimum_recovery_rounds": 0,
+ "output_dir": "runs/cub/gemma/result_tokens/e4b_balanced",
+ "resume_from": "runs/cub/gemma/result_tokens/e4b",
+ "balance_answers": true
+}

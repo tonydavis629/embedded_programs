@@ -1,0 +1,30 @@
+{
+ "task": "cub",
+ "backbone": "qwen",
+ "reader_artifact": {
+  "path": "runs/cub/qwen/controls/frozen_reader/checkpoints/epoch_040.pt",
+  "sha256": "14905cbee2b628e920b76db61aa53fb3d62e77cd9f3d1aef21ebfb83a3f45b46"
+ },
+ "base_identity": {
+  "path": "data/shared/base_identity/qwen.json",
+  "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+ },
+ "base_content_sha256": "7c242c273b01df106cf3dadb71e1c3529c06446e4b92c63dfe8f4b12cc2a20c8",
+ "selection": {
+  "run": "runs/cub/qwen/result_tokens/readback_r2",
+  "validation_adherence": 0.994991652754591,
+  "validation_n": 599,
+  "validation_artifact": "records/cub/qwen/result_tokens/readback_validation/summary.json",
+  "validation_sha256": "a7348e2f5fd6940a10236e4723a051981073654ee94ef89f3ddf6a5cb000050e",
+  "speaker_sha256": "bf0f29001c28f90d774402b4f399c638cbc87acec8eae2b7c83417b164d26f73",
+  "frozen_at_utc": "2026-09-24T16:35:23.073438+00:00"
+ },
+ "device": "cuda:1",
+ "cpu_threads": 4,
+ "batch_size": 2,
+ "n_boot": 10000,
+ "bootstrap_seed": 0,
+ "data_config": "configs/shared/language_retention.json",
+ "baseline_summary": "records/shared/language_baseline_qwen/summary.json",
+ "output_dir": "records/cub/qwen/result_tokens/perplexity"
+}

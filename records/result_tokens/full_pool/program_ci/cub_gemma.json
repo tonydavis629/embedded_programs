@@ -1,0 +1,93 @@
+{
+ "metric_version": "emitted_result_v2",
+ "n": 5794,
+ "n_with_token": 5794,
+ "no_token_count": 0,
+ "groups": 5794,
+ "bootstrap_replicates": 2000,
+ "adherence_bootstrap_valid_replicates": 2000,
+ "adherence": {
+  "estimate": 0.9905074214704868,
+  "ci95": [
+   0.9879185364169831,
+   0.9929237141870901
+  ]
+ },
+ "direct_accuracy": {
+  "estimate": 0.8173973075595443,
+  "ci95": [
+   0.8075595443562306,
+   0.8275802554366586
+  ]
+ },
+ "audit": {
+  "published_task_accuracy": 0.8172247152226441,
+  "strict_adherence": {
+   "estimate": 0.9905074214704868,
+   "ci95": [
+    0.9879185364169831,
+    0.9929237141870901
+   ]
+  },
+  "accuracy_product": {
+   "estimate": 0.809467145437134,
+   "ci95": [
+    0.8073514445865404,
+    0.8114417995643548
+   ]
+  },
+  "product_minus_direct": {
+   "estimate": -0.007930162122410267,
+   "ci95": [
+    -0.017814380635390058,
+    0.001595671113714395
+   ]
+  },
+  "product_definition": "published task accuracy times historical strict adherence",
+  "product_direct_disagreement": false
+ },
+ "program_accuracy": {
+  "estimate": 0.8172247152226441,
+  "ci95": [
+   0.8073826372109077,
+   0.8270667932343804
+  ]
+ },
+ "frozen_generations": {
+  "path": "records/cub/gemma/result_tokens/reader_lora/readback_test/full/generations.jsonl",
+  "sha256": "8712a822427fdcc715ef584e40aabc325ad997ab383aa3997deaccdbe3519b13"
+ },
+ "reference_artifact": {
+  "path": "data/cub/training_pool/cub/test.answers.jsonl",
+  "sha256": "b8c815d16081f3c44e2b13b8afa42aacd267cde13c7152fdf806b9ae6f54c3ed"
+ },
+ "reference_diagnostics": {
+  "subset_program_accuracy": 0.8172247152226441,
+  "speaker_corrects_program_error": 14,
+  "speaker_harms_correct_program": 13,
+  "adherence_when_program_correct": 0.9972544878563886,
+  "adherence_when_program_wrong": 0.9603399433427762
+ },
+ "program_agreement_with_published": 0.9967207455988955,
+ "program_disagreement_ids": [
+  "3439",
+  "1632",
+  "757",
+  "3790",
+  "5701",
+  "5289",
+  "5725",
+  "1532",
+  "171",
+  "464",
+  "2911",
+  "3285",
+  "173",
+  "4221",
+  "3442",
+  "3563",
+  "4193",
+  "3537",
+  "766"
+ ]
+}

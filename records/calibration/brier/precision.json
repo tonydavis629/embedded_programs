@@ -1,0 +1,1327 @@
+{
+ "config": "configs/calibration/brier.json",
+ "updated_unix": 1790236821.126054,
+ "samples_per_question": 8,
+ "rows": [
+  {
+   "key": "gsm8k_qwen_SFT",
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "brier": {
+    "mean": 0.4609375,
+    "low": 0.3911830357142857,
+    "high": 0.5340401785714286,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.03680798098265598,
+   "normal_95pct_halfwidth": 0.07214364272600572,
+   "questions_for_halfwidth_005": 267,
+   "questions_for_halfwidth_010": 128,
+   "approx_mde_80pct_power": 0.10312201248860962
+  },
+  {
+   "key": "gsm8k_qwen_GRPO",
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "brier": {
+    "mean": 0.21763392857142855,
+    "low": 0.14369419642857142,
+    "high": 0.296875,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.03959518484866593,
+   "normal_95pct_halfwidth": 0.07760656230338522,
+   "questions_for_halfwidth_005": 309,
+   "questions_for_halfwidth_010": 128,
+   "approx_mde_80pct_power": 0.11093070137090429
+  },
+  {
+   "key": "gsm8k_qwen_Soft",
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "brier": {
+    "mean": 1.0582492623301811,
+    "low": 1.045233644755401,
+    "high": 1.0718947790138829,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.006871761270855153,
+   "normal_95pct_halfwidth": 0.0134686520908761,
+   "questions_for_halfwidth_005": 128,
+   "questions_for_halfwidth_010": 128,
+   "approx_mde_80pct_power": 0.019252070683414484
+  },
+  {
+   "key": "gsm8k_qwen_Commit",
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "arm": "Commit",
+   "brier": {
+    "mean": 1.984375,
+    "low": 1.953125,
+    "high": 2.0,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.015625,
+   "normal_95pct_halfwidth": 0.030625,
+   "questions_for_halfwidth_005": 128,
+   "questions_for_halfwidth_010": 128,
+   "approx_mde_80pct_power": 0.043775328125
+  },
+  {
+   "key": "gsm8k_qwen_ZeroShot",
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "arm": "ZeroShot",
+   "brier": {
+    "mean": 0.4274553571428571,
+    "low": 0.33872767857142855,
+    "high": 0.5206473214285714,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.04576921576318533,
+   "normal_95pct_halfwidth": 0.08970766289584324,
+   "questions_for_halfwidth_005": 413,
+   "questions_for_halfwidth_010": 128,
+   "approx_mde_80pct_power": 0.12822799603567103
+  },
+  {
+   "key": "gsm8k_gemma_SFT",
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "brier": {
+    "mean": 0.4840959821428571,
+    "low": 0.4168526785714285,
+    "high": 0.5544084821428572,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.03536059527936436,
+   "normal_95pct_halfwidth": 0.06930676674755415,
+   "questions_for_halfwidth_005": 246,
+   "questions_for_halfwidth_010": 128,
+   "approx_mde_80pct_power": 0.09906698630716805
+  },
+  {
+   "key": "gsm8k_gemma_GRPO",
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "brier": {
+    "mean": 0.32645089285714285,
+    "low": 0.22991071428571427,
+    "high": 0.43247767857142855,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.05186688535950797,
+   "normal_95pct_halfwidth": 0.10165909530463563,
+   "questions_for_halfwidth_005": 530,
+   "questions_for_halfwidth_010": 133,
+   "approx_mde_80pct_power": 0.1453113552277901
+  },
+  {
+   "key": "gsm8k_gemma_Soft",
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "brier": {
+    "mean": 1.0671707672055444,
+    "low": 1.0507000361337369,
+    "high": 1.083932973613509,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.008589992694674135,
+   "normal_95pct_halfwidth": 0.016836385681561306,
+   "questions_for_halfwidth_005": 128,
+   "questions_for_halfwidth_010": 128,
+   "approx_mde_80pct_power": 0.024065903923245646
+  },
+  {
+   "key": "gsm8k_gemma_Commit",
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "arm": "Commit",
+   "brier": {
+    "mean": 1.96875,
+    "low": 1.921875,
+    "high": 2.0,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.022009918576587954,
+   "normal_95pct_halfwidth": 0.04313944041011239,
+   "questions_for_halfwidth_005": 128,
+   "questions_for_halfwidth_010": 128,
+   "approx_mde_80pct_power": 0.06166345009245892
+  },
+  {
+   "key": "gsm8k_gemma_ZeroShot",
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "arm": "ZeroShot",
+   "brier": {
+    "mean": 1.5708705357142856,
+    "low": 1.466796875,
+    "high": 1.6690848214285716,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.051454141060610685,
+   "normal_95pct_halfwidth": 0.10085011647879694,
+   "questions_for_halfwidth_005": 521,
+   "questions_for_halfwidth_010": 131,
+   "approx_mde_80pct_power": 0.14415500213236918
+  },
+  {
+   "key": "sat_qwen_SFT",
+   "task": "sat",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "brier": {
+    "mean": 0.08537946428571429,
+    "low": 0.039062499999999986,
+    "high": 0.14341517857142858,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.02668368026109562,
+   "normal_95pct_halfwidth": 0.05230001331174741,
+   "questions_for_halfwidth_005": 141,
+   "questions_for_halfwidth_010": 128,
+   "approx_mde_80pct_power": 0.07475755897677097
+  },
+  {
+   "key": "sat_qwen_GRPO",
+   "task": "sat",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "brier": {
+    "mean": 0.057756696428571425,
+    "low": 0.015066964285714284,
+    "high": 0.11300223214285715,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.025608998747064102,
+   "normal_95pct_halfwidth": 0.05019363754424564,
+   "questions_for_halfwidth_005": 129,
+   "questions_for_halfwidth_010": 128,
+   "approx_mde_80pct_power": 0.07174670867874848
+  },
+  {
+   "key": "sat_qwen_Soft",
+   "task": "sat",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "brier": {
+    "mean": 1.046875,
+    "low": 0.875,
+    "high": 1.21875,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.08863810943323214,
+   "normal_95pct_halfwidth": 0.17373069448913497,
+   "questions_for_halfwidth_005": 1546,
+   "questions_for_halfwidth_010": 387,
+   "approx_mde_80pct_power": 0.24833038878844124
+  },
+  {
+   "key": "sat_qwen_Commit",
+   "task": "sat",
+   "backbone": "qwen",
+   "arm": "Commit",
+   "brier": {
+    "mean": 1.046875,
+    "low": 0.875,
+    "high": 1.21875,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.08863810943323215,
+   "normal_95pct_halfwidth": 0.173730694489135,
+   "questions_for_halfwidth_005": 1546,
+   "questions_for_halfwidth_010": 387,
+   "approx_mde_80pct_power": 0.2483303887884413
+  },
+  {
+   "key": "sat_qwen_ZeroShot",
+   "task": "sat",
+   "backbone": "qwen",
+   "arm": "ZeroShot",
+   "brier": {
+    "mean": 0.3568638392857143,
+    "low": 0.27064732142857145,
+    "high": 0.44921875,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.04589172750585266,
+   "normal_95pct_halfwidth": 0.0899477859114712,
+   "questions_for_halfwidth_005": 415,
+   "questions_for_halfwidth_010": 128,
+   "approx_mde_80pct_power": 0.12857122750667443
+  },
+  {
+   "key": "sat_gemma_SFT",
+   "task": "sat",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "brier": {
+    "mean": 0.2943638392857143,
+    "low": 0.1939174107142857,
+    "high": 0.40401785714285715,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.053318538150193905,
+   "normal_95pct_halfwidth": 0.10450433477438005,
+   "questions_for_halfwidth_005": 560,
+   "questions_for_halfwidth_010": 140,
+   "approx_mde_80pct_power": 0.1493783361708844
+  },
+  {
+   "key": "sat_gemma_GRPO",
+   "task": "sat",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "brier": {
+    "mean": 0.3688616071428571,
+    "low": 0.25725446428571425,
+    "high": 0.48772321428571425,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.05895070944429565,
+   "normal_95pct_halfwidth": 0.11554339051081948,
+   "questions_for_halfwidth_005": 684,
+   "questions_for_halfwidth_010": 171,
+   "approx_mde_80pct_power": 0.16515754554403703
+  },
+  {
+   "key": "sat_gemma_Soft",
+   "task": "sat",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "brier": {
+    "mean": 1.046875,
+    "low": 0.875,
+    "high": 1.21875,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.08863810943323214,
+   "normal_95pct_halfwidth": 0.17373069448913497,
+   "questions_for_halfwidth_005": 1546,
+   "questions_for_halfwidth_010": 387,
+   "approx_mde_80pct_power": 0.24833038878844124
+  },
+  {
+   "key": "sat_gemma_Commit",
+   "task": "sat",
+   "backbone": "gemma",
+   "arm": "Commit",
+   "brier": {
+    "mean": 1.046875,
+    "low": 0.875,
+    "high": 1.21875,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.08863810943323215,
+   "normal_95pct_halfwidth": 0.173730694489135,
+   "questions_for_halfwidth_005": 1546,
+   "questions_for_halfwidth_010": 387,
+   "approx_mde_80pct_power": 0.2483303887884413
+  },
+  {
+   "key": "sat_gemma_ZeroShot",
+   "task": "sat",
+   "backbone": "gemma",
+   "arm": "ZeroShot",
+   "brier": {
+    "mean": 0.6339285714285715,
+    "low": 0.4910714285714286,
+    "high": 0.7818080357142856,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.07540640932154534,
+   "normal_95pct_halfwidth": 0.14779656227022886,
+   "questions_for_halfwidth_005": 1119,
+   "questions_for_halfwidth_010": 280,
+   "approx_mde_80pct_power": 0.21126017988983717
+  },
+  {
+   "key": "clutrr_qwen_SFT",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "brier": {
+    "mean": 0.859375,
+    "low": 0.7106584821428571,
+    "high": 1.013392857142857,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.07876615026307804,
+   "normal_95pct_halfwidth": 0.15438165451563296,
+   "questions_for_halfwidth_005": 1221,
+   "questions_for_halfwidth_010": 306,
+   "approx_mde_80pct_power": 0.22067290066619494
+  },
+  {
+   "key": "clutrr_qwen_GRPO",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "brier": {
+    "mean": 0.4623325892857143,
+    "low": 0.33203125,
+    "high": 0.6004464285714286,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.0698886987020398,
+   "normal_95pct_halfwidth": 0.136981849455998,
+   "questions_for_halfwidth_005": 961,
+   "questions_for_halfwidth_010": 241,
+   "approx_mde_80pct_power": 0.19580164594630745
+  },
+  {
+   "key": "clutrr_qwen_Soft",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "brier": {
+    "mean": 0.3679207994290382,
+    "low": 0.24893456966124403,
+    "high": 0.4933110189183084,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.06359206065849668,
+   "normal_95pct_halfwidth": 0.12464043889065349,
+   "questions_for_halfwidth_005": 796,
+   "questions_for_halfwidth_010": 199,
+   "approx_mde_80pct_power": 0.17816085257411812
+  },
+  {
+   "key": "clutrr_qwen_Commit",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "Commit",
+   "brier": {
+    "mean": 0.71875,
+    "low": 0.5625,
+    "high": 0.890625,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.0851537949783367,
+   "normal_95pct_halfwidth": 0.1669014381575399,
+   "questions_for_halfwidth_005": 1427,
+   "questions_for_halfwidth_010": 357,
+   "approx_mde_80pct_power": 0.23856866024100262
+  },
+  {
+   "key": "clutrr_qwen_ZeroShot",
+   "task": "clutrr",
+   "backbone": "qwen",
+   "arm": "ZeroShot",
+   "brier": {
+    "mean": 1.3339843749999998,
+    "low": 1.240234375,
+    "high": 1.4221540178571428,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.0464239572541242,
+   "normal_95pct_halfwidth": 0.09099095621808344,
+   "questions_for_halfwidth_005": 424,
+   "questions_for_halfwidth_010": 128,
+   "approx_mde_80pct_power": 0.1300623335462567
+  },
+  {
+   "key": "clutrr_gemma_SFT",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "brier": {
+    "mean": 0.486328125,
+    "low": 0.35016741071428575,
+    "high": 0.6286272321428571,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.07222615320805675,
+   "normal_95pct_halfwidth": 0.14156326028779123,
+   "questions_for_halfwidth_005": 1027,
+   "questions_for_halfwidth_010": 257,
+   "approx_mde_80pct_power": 0.20235030757690917
+  },
+  {
+   "key": "clutrr_gemma_GRPO",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "brier": {
+    "mean": 0.6322544642857142,
+    "low": 0.48493303571428564,
+    "high": 0.78515625,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.07726112182741461,
+   "normal_95pct_halfwidth": 0.15143179878173263,
+   "questions_for_halfwidth_005": 1175,
+   "questions_for_halfwidth_010": 294,
+   "approx_mde_80pct_power": 0.21645638139524315
+  },
+  {
+   "key": "clutrr_gemma_Soft",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "brier": {
+    "mean": 0.4260616748033017,
+    "low": 0.30191071441007744,
+    "high": 0.556618368822852,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.06533174931061549,
+   "normal_95pct_halfwidth": 0.12805022864880636,
+   "questions_for_halfwidth_005": 840,
+   "questions_for_halfwidth_010": 210,
+   "approx_mde_80pct_power": 0.18303480083535587
+  },
+  {
+   "key": "clutrr_gemma_Commit",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "Commit",
+   "brier": {
+    "mean": 0.953125,
+    "low": 0.78125,
+    "high": 1.125,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.08863810943323215,
+   "normal_95pct_halfwidth": 0.173730694489135,
+   "questions_for_halfwidth_005": 1546,
+   "questions_for_halfwidth_010": 387,
+   "approx_mde_80pct_power": 0.2483303887884413
+  },
+  {
+   "key": "clutrr_gemma_ZeroShot",
+   "task": "clutrr",
+   "backbone": "gemma",
+   "arm": "ZeroShot",
+   "brier": {
+    "mean": 0.7806919642857142,
+    "low": 0.6509486607142856,
+    "high": 0.9165736607142858,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.06848861972144844,
+   "normal_95pct_halfwidth": 0.13423769465403895,
+   "questions_for_halfwidth_005": 923,
+   "questions_for_halfwidth_010": 231,
+   "approx_mde_80pct_power": 0.1918791552726241
+  },
+  {
+   "key": "superclevr_qwen_SFT",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "brier": {
+    "mean": 0.6316964285714285,
+    "low": 0.4991694352159468,
+    "high": 0.7690092165898617,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 120
+   },
+   "n_questions": 128,
+   "n_groups": 120,
+   "cluster_se": 0.06959666415378775,
+   "normal_95pct_halfwidth": 0.136409461741424,
+   "questions_for_halfwidth_005": 953,
+   "questions_for_halfwidth_010": 239,
+   "approx_mde_80pct_power": 0.19498347582319897
+  },
+  {
+   "key": "superclevr_qwen_GRPO",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "GRPO",
+   "brier": {
+    "mean": 0.8247767857142857,
+    "low": 0.6741071428571428,
+    "high": 0.9789088863892014,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 120
+   },
+   "n_questions": 128,
+   "n_groups": 120,
+   "cluster_se": 0.0781131160295723,
+   "normal_95pct_halfwidth": 0.1531017074179617,
+   "questions_for_halfwidth_005": 1201,
+   "questions_for_halfwidth_010": 301,
+   "approx_mde_80pct_power": 0.21884334624388638
+  },
+  {
+   "key": "superclevr_qwen_Soft",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "brier": {
+    "mean": 0.692576644679181,
+    "low": 0.5745513202034379,
+    "high": 0.8131772504682215,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 120
+   },
+   "n_questions": 128,
+   "n_groups": 120,
+   "cluster_se": 0.06125304413426576,
+   "normal_95pct_halfwidth": 0.12005596650316089,
+   "questions_for_halfwidth_005": 738,
+   "questions_for_halfwidth_010": 185,
+   "approx_mde_80pct_power": 0.17160781476048576
+  },
+  {
+   "key": "superclevr_qwen_Commit",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "Commit",
+   "brier": {
+    "mean": 0.875,
+    "low": 0.7096774193548387,
+    "high": 1.0461538461538462,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 120
+   },
+   "n_questions": 128,
+   "n_groups": 120,
+   "cluster_se": 0.08620862978417361,
+   "normal_95pct_halfwidth": 0.16896891437698028,
+   "questions_for_halfwidth_005": 1462,
+   "questions_for_halfwidth_010": 366,
+   "approx_mde_80pct_power": 0.24152390758456624
+  },
+  {
+   "key": "superclevr_qwen_ZeroShot",
+   "task": "superclevr",
+   "backbone": "qwen",
+   "arm": "ZeroShot",
+   "brier": {
+    "mean": 1.7659040178571428,
+    "low": 1.717331118493909,
+    "high": 1.8127177700348434,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 120
+   },
+   "n_questions": 128,
+   "n_groups": 120,
+   "cluster_se": 0.024050760514682988,
+   "normal_95pct_halfwidth": 0.04713949060877866,
+   "questions_for_halfwidth_005": 128,
+   "questions_for_halfwidth_010": 128,
+   "approx_mde_80pct_power": 0.06738111572390666
+  },
+  {
+   "key": "superclevr_gemma_SFT",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "brier": {
+    "mean": 0.701171875,
+    "low": 0.5571428571428572,
+    "high": 0.8519585253456221,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 120
+   },
+   "n_questions": 128,
+   "n_groups": 120,
+   "cluster_se": 0.07469563748447929,
+   "normal_95pct_halfwidth": 0.1464034494695794,
+   "questions_for_halfwidth_005": 1098,
+   "questions_for_halfwidth_010": 275,
+   "approx_mde_80pct_power": 0.20926886658490435
+  },
+  {
+   "key": "superclevr_gemma_GRPO",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "GRPO",
+   "brier": {
+    "mean": 0.8459821428571429,
+    "low": 0.7165354330708661,
+    "high": 0.9781284606866001,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 120
+   },
+   "n_questions": 128,
+   "n_groups": 120,
+   "cluster_se": 0.06770387060323735,
+   "normal_95pct_halfwidth": 0.1326995863823452,
+   "questions_for_halfwidth_005": 902,
+   "questions_for_halfwidth_010": 226,
+   "approx_mde_80pct_power": 0.18968058566331242
+  },
+  {
+   "key": "superclevr_gemma_Soft",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "brier": {
+    "mean": 0.7539156000808223,
+    "low": 0.6332025071089221,
+    "high": 0.8797373402528027,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 120
+   },
+   "n_questions": 128,
+   "n_groups": 120,
+   "cluster_se": 0.06316836867138612,
+   "normal_95pct_halfwidth": 0.12381000259591679,
+   "questions_for_halfwidth_005": 785,
+   "questions_for_halfwidth_010": 197,
+   "approx_mde_80pct_power": 0.17697382820549742
+  },
+  {
+   "key": "superclevr_gemma_Commit",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "Commit",
+   "brier": {
+    "mean": 0.921875,
+    "low": 0.7596899224806202,
+    "high": 1.088,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 120
+   },
+   "n_questions": 128,
+   "n_groups": 120,
+   "cluster_se": 0.0841324369384711,
+   "normal_95pct_halfwidth": 0.16489957639940334,
+   "questions_for_halfwidth_005": 1393,
+   "questions_for_halfwidth_010": 349,
+   "approx_mde_80pct_power": 0.23570720210799634
+  },
+  {
+   "key": "superclevr_gemma_ZeroShot",
+   "task": "superclevr",
+   "backbone": "gemma",
+   "arm": "ZeroShot",
+   "brier": {
+    "mean": 1.7388392857142858,
+    "low": 1.6598502304147467,
+    "high": 1.8093317972350231,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 120
+   },
+   "n_questions": 128,
+   "n_groups": 120,
+   "cluster_se": 0.03825184927777877,
+   "normal_95pct_halfwidth": 0.07497362458444638,
+   "questions_for_halfwidth_005": 288,
+   "questions_for_halfwidth_010": 128,
+   "approx_mde_80pct_power": 0.10716718422545983
+  },
+  {
+   "key": "cub_qwen_SFT",
+   "task": "cub",
+   "backbone": "qwen",
+   "arm": "SFT",
+   "brier": {
+    "mean": 0.6830357142857143,
+    "low": 0.564453125,
+    "high": 0.8010602678571428,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.059632095915280695,
+   "normal_95pct_halfwidth": 0.11687890799395016,
+   "questions_for_halfwidth_005": 700,
+   "questions_for_halfwidth_010": 175,
+   "approx_mde_80pct_power": 0.1670665321902646
+  },
+  {
+   "key": "cub_qwen_Soft",
+   "task": "cub",
+   "backbone": "qwen",
+   "arm": "Soft",
+   "brier": {
+    "mean": 0.2606000530745722,
+    "low": 0.1628809856922822,
+    "high": 0.37251331659933457,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.05253618057231166,
+   "normal_95pct_halfwidth": 0.10297091392173084,
+   "questions_for_halfwidth_005": 543,
+   "questions_for_halfwidth_010": 136,
+   "approx_mde_80pct_power": 0.14718646675118036
+  },
+  {
+   "key": "cub_qwen_Commit",
+   "task": "cub",
+   "backbone": "qwen",
+   "arm": "Commit",
+   "brier": {
+    "mean": 0.2705774001299381,
+    "low": 0.16937693671356913,
+    "high": 0.38626159225787043,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.05498359526915338,
+   "normal_95pct_halfwidth": 0.10776784672754063,
+   "questions_for_halfwidth_005": 595,
+   "questions_for_halfwidth_010": 149,
+   "approx_mde_80pct_power": 0.15404319516156076
+  },
+  {
+   "key": "cub_qwen_ZeroShot",
+   "task": "cub",
+   "backbone": "qwen",
+   "arm": "ZeroShot",
+   "brier": {
+    "mean": 1.0359933035714286,
+    "low": 0.9751674107142856,
+    "high": 1.095703125,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.030872336511298233,
+   "normal_95pct_halfwidth": 0.06050977956214454,
+   "questions_for_halfwidth_005": 188,
+   "questions_for_halfwidth_010": 128,
+   "approx_mde_80pct_power": 0.08649258628911986
+  },
+  {
+   "key": "cub_gemma_SFT",
+   "task": "cub",
+   "backbone": "gemma",
+   "arm": "SFT",
+   "brier": {
+    "mean": 0.7056361607142857,
+    "low": 0.5837053571428572,
+    "high": 0.8278459821428571,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.06328565990861384,
+   "normal_95pct_halfwidth": 0.12403989342088313,
+   "questions_for_halfwidth_005": 788,
+   "questions_for_halfwidth_010": 197,
+   "approx_mde_80pct_power": 0.17730243379883062
+  },
+  {
+   "key": "cub_gemma_Soft",
+   "task": "cub",
+   "backbone": "gemma",
+   "arm": "Soft",
+   "brier": {
+    "mean": 0.3752930585074138,
+    "low": 0.2732301883501028,
+    "high": 0.48174880508199835,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.05483080361496756,
+   "normal_95pct_halfwidth": 0.10746837508533641,
+   "questions_for_halfwidth_005": 592,
+   "questions_for_halfwidth_010": 148,
+   "approx_mde_80pct_power": 0.15361513085456902
+  },
+  {
+   "key": "cub_gemma_Commit",
+   "task": "cub",
+   "backbone": "gemma",
+   "arm": "Commit",
+   "brier": {
+    "mean": 0.39821592183657195,
+    "low": 0.29276540285506236,
+    "high": 0.5105046398424509,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.05698741149459066,
+   "normal_95pct_halfwidth": 0.11169532652939769,
+   "questions_for_halfwidth_005": 639,
+   "questions_for_halfwidth_010": 160,
+   "approx_mde_80pct_power": 0.15965712877888658
+  },
+  {
+   "key": "cub_gemma_ZeroShot",
+   "task": "cub",
+   "backbone": "gemma",
+   "arm": "ZeroShot",
+   "brier": {
+    "mean": 1.4274553571428572,
+    "low": 1.3225446428571428,
+    "high": 1.5281808035714286,
+    "excludes_zero": true,
+    "n": 128,
+    "n_groups": 128
+   },
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.05300000108369096,
+   "normal_95pct_halfwidth": 0.10388000212403428,
+   "questions_for_halfwidth_005": 553,
+   "questions_for_halfwidth_010": 139,
+   "approx_mde_80pct_power": 0.14848591603609135
+  }
+ ],
+ "paired": [
+  {
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "comparison": "Soft minus SFT",
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.03623784627255331,
+   "normal_95pct_halfwidth": 0.07102617869420448,
+   "questions_for_halfwidth_005": 259,
+   "questions_for_halfwidth_010": 128,
+   "approx_mde_80pct_power": 0.10152471111195707
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "comparison": "Soft minus GRPO",
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.039320437594738716,
+   "normal_95pct_halfwidth": 0.07706805768568788,
+   "questions_for_halfwidth_005": 305,
+   "questions_for_halfwidth_010": 128,
+   "approx_mde_80pct_power": 0.11016096369460947
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "comparison": "Soft minus SFT",
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.03533833723610443,
+   "normal_95pct_halfwidth": 0.06926314098276469,
+   "questions_for_halfwidth_005": 246,
+   "questions_for_halfwidth_010": 128,
+   "approx_mde_80pct_power": 0.09900462770575214
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "comparison": "Soft minus GRPO",
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.0522832833916006,
+   "normal_95pct_halfwidth": 0.10247523544753717,
+   "questions_for_halfwidth_005": 538,
+   "questions_for_halfwidth_010": 135,
+   "approx_mde_80pct_power": 0.14647794469885947
+  },
+  {
+   "task": "sat",
+   "backbone": "qwen",
+   "comparison": "Soft minus SFT",
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.0880009946026995,
+   "normal_95pct_halfwidth": 0.17248194942129103,
+   "questions_for_halfwidth_005": 1524,
+   "questions_for_halfwidth_010": 381,
+   "approx_mde_80pct_power": 0.24654543449980956
+  },
+  {
+   "task": "sat",
+   "backbone": "qwen",
+   "comparison": "Soft minus GRPO",
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.09299163531946081,
+   "normal_95pct_halfwidth": 0.18226360522614318,
+   "questions_for_halfwidth_005": 1701,
+   "questions_for_halfwidth_010": 426,
+   "approx_mde_80pct_power": 0.2605273183353431
+  },
+  {
+   "task": "sat",
+   "backbone": "gemma",
+   "comparison": "Soft minus SFT",
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.09862103210252189,
+   "normal_95pct_halfwidth": 0.1932972229209429,
+   "questions_for_halfwidth_005": 1914,
+   "questions_for_halfwidth_010": 479,
+   "approx_mde_80pct_power": 0.27629875458009945
+  },
+  {
+   "task": "sat",
+   "backbone": "gemma",
+   "comparison": "Soft minus GRPO",
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.10453476422577736,
+   "normal_95pct_halfwidth": 0.2048881378825236,
+   "questions_for_halfwidth_005": 2150,
+   "questions_for_halfwidth_010": 538,
+   "approx_mde_80pct_power": 0.29286679068498656
+  },
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "comparison": "Soft minus SFT",
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.08127718949240019,
+   "normal_95pct_halfwidth": 0.15930329140510438,
+   "questions_for_halfwidth_005": 1300,
+   "questions_for_halfwidth_010": 325,
+   "approx_mde_80pct_power": 0.2277078809028877
+  },
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "comparison": "Soft minus GRPO",
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.05000644467105508,
+   "normal_95pct_halfwidth": 0.09801263155526795,
+   "questions_for_halfwidth_005": 492,
+   "questions_for_halfwidth_010": 128,
+   "approx_mde_80pct_power": 0.140099105525766
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "comparison": "Soft minus SFT",
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.07085856497779429,
+   "normal_95pct_halfwidth": 0.1388827873564768,
+   "questions_for_halfwidth_005": 988,
+   "questions_for_halfwidth_010": 247,
+   "approx_mde_80pct_power": 0.198518843671653
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "comparison": "Soft minus GRPO",
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.07674962312147902,
+   "normal_95pct_halfwidth": 0.1504292613180989,
+   "questions_for_halfwidth_005": 1159,
+   "questions_for_halfwidth_010": 290,
+   "approx_mde_80pct_power": 0.21502335587922117
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "comparison": "Soft minus SFT",
+   "n_questions": 128,
+   "n_groups": 120,
+   "cluster_se": 0.042209484289653175,
+   "normal_95pct_halfwidth": 0.08273058920772022,
+   "questions_for_halfwidth_005": 351,
+   "questions_for_halfwidth_010": 128,
+   "approx_mde_80pct_power": 0.11825497758506241
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "comparison": "Soft minus GRPO",
+   "n_questions": 128,
+   "n_groups": 120,
+   "cluster_se": 0.0721852892121311,
+   "normal_95pct_halfwidth": 0.14148316685577697,
+   "questions_for_halfwidth_005": 1025,
+   "questions_for_halfwidth_010": 257,
+   "approx_mde_80pct_power": 0.20223582214777994
+  },
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "comparison": "Soft minus SFT",
+   "n_questions": 128,
+   "n_groups": 120,
+   "cluster_se": 0.05106349986604928,
+   "normal_95pct_halfwidth": 0.10008445973745658,
+   "questions_for_halfwidth_005": 513,
+   "questions_for_halfwidth_010": 129,
+   "approx_mde_80pct_power": 0.14306057355822085
+  },
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "comparison": "Soft minus GRPO",
+   "n_questions": 128,
+   "n_groups": 120,
+   "cluster_se": 0.057148403702633,
+   "normal_95pct_halfwidth": 0.11201087125716068,
+   "questions_for_halfwidth_005": 643,
+   "questions_for_halfwidth_010": 161,
+   "approx_mde_80pct_power": 0.16010816792977436
+  },
+  {
+   "task": "cub",
+   "backbone": "qwen",
+   "comparison": "Soft minus SFT",
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.06714875609232128,
+   "normal_95pct_halfwidth": 0.1316115619409497,
+   "questions_for_halfwidth_005": 887,
+   "questions_for_halfwidth_010": 222,
+   "approx_mde_80pct_power": 0.18812536519212522
+  },
+  {
+   "task": "cub",
+   "backbone": "gemma",
+   "comparison": "Soft minus SFT",
+   "n_questions": 128,
+   "n_groups": 128,
+   "cluster_se": 0.0740209218796325,
+   "normal_95pct_halfwidth": 0.14508100688407968,
+   "questions_for_halfwidth_005": 1078,
+   "questions_for_halfwidth_010": 270,
+   "approx_mde_80pct_power": 0.20737856917733785
+  }
+ ],
+ "existing_draw_count_sensitivity": [
+  {
+   "key": "clutrr_qwen_GRPO",
+   "fixed_prefix_results": {
+    "8": {
+     "mean": 0.4623325892857143,
+     "low": 0.33203125,
+     "high": 0.6004464285714286,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    },
+    "16": {
+     "mean": 0.4657552083333333,
+     "low": 0.33346354166666664,
+     "high": 0.6044921875,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    },
+    "32": {
+     "mean": 0.46824596774193544,
+     "low": 0.33526020665322576,
+     "high": 0.6074376260080645,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    }
+   }
+  },
+  {
+   "key": "clutrr_qwen_SFT",
+   "fixed_prefix_results": {
+    "8": {
+     "mean": 0.859375,
+     "low": 0.7106584821428571,
+     "high": 1.013392857142857,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    },
+    "16": {
+     "mean": 0.8591145833333333,
+     "low": 0.7127604166666667,
+     "high": 1.0125000000000002,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    },
+    "32": {
+     "mean": 0.873141381048387,
+     "low": 0.7264837449596775,
+     "high": 1.025847404233871,
+     "excludes_zero": true,
+     "n": 128,
+     "n_groups": 128
+    }
+   }
+  }
+ ],
+ "pool_runtime_projections": [
+  {
+   "questions_per_dataset": 128,
+   "remaining_gpu_hours": 0.11629395222627661,
+   "ideal_two_gpu_hours": 0.05814697611313831,
+   "two_gpu_hours_with_25pct_margin": 0.07268372014142288
+  },
+  {
+   "questions_per_dataset": 256,
+   "remaining_gpu_hours": 36.304867232768494,
+   "ideal_two_gpu_hours": 18.152433616384247,
+   "two_gpu_hours_with_25pct_margin": 22.690542020480308
+  },
+  {
+   "questions_per_dataset": 512,
+   "remaining_gpu_hours": 108.68201379385292,
+   "ideal_two_gpu_hours": 54.34100689692646,
+   "two_gpu_hours_with_25pct_margin": 67.92625862115807
+  },
+  {
+   "questions_per_dataset": 1024,
+   "remaining_gpu_hours": 253.43630691602178,
+   "ideal_two_gpu_hours": 126.71815345801089,
+   "two_gpu_hours_with_25pct_margin": 158.39769182251362
+  }
+ ],
+ "notes": [
+  "The fair multicategory estimator is unbiased for the underlying categorical Brier under independent identically distributed draws, for K >= 2.",
+  "Eight samples are not eight questions. Effective sample size for generalization is governed by the number of public question groups.",
+  "Planning uses observed variance, not the sign or significance of an observed method effect. Required N is approximate, assumes stable variance/cluster structure, and is not capped at the available finite pool.",
+  "Intervals describe one fitted checkpoint, not training-seed variation. Pointwise curve intervals do not support a simultaneous claim over all checkpoints.",
+  "128 questions support only differences that their intervals resolve; they do not justify fine ranking or claims of equivalence. There is no universally adequate question count.",
+  "Runtime projections are conservative probe extrapolations; no point or failure is removed to meet precision targets."
+ ]
+}

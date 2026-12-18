@@ -1,0 +1,228 @@
+{
+ "config": {
+  "task": "cub",
+  "backbone": "qwen",
+  "reader_artifact": {
+   "path": "runs/cub/qwen/space/checkpoints/epoch_040.pt",
+   "sha256": "a5a6b41036409d69e7024ced5be28cd6e0ab62f84d50a0f6a5e7756f32cacdf9"
+  },
+  "base_identity": {
+   "path": "records/result_tokens/spoken_full_pool/qwen_base_identity.json",
+   "sha256": "de7da683d4cc9e1dbbb5a6579c2d2f5aca6bb077a5c336fa5202fc74349e3d78"
+  },
+  "base_content_sha256": "7c242c273b01df106cf3dadb71e1c3529c06446e4b92c63dfe8f4b12cc2a20c8",
+  "selection": {
+   "run": "runs/cub/qwen/result_tokens/reader_lora/readback",
+   "validation_adherence": 0.998330550918197,
+   "validation_n": 599,
+   "validation_result_n": 599,
+   "validation_no_token_count": 0,
+   "metric_version": "emitted_result_v2",
+   "validation_artifact": "records/cub/qwen/result_tokens/reader_lora/readback_validation/summary.json",
+   "validation_sha256": "ae326e46f95b9421350f48ba10826e3a68c031e516a4ae04991dcc892106be54",
+   "speaker_sha256": "aeef8f8cbb4e0ffe289810b798a8f3e4b96ad9065ccd3233c35da7e421d27e1c",
+   "frozen_at_utc": "2026-09-25T18:11:35.427809+00:00",
+   "candidates_considered": [
+    {
+     "backbone": "qwen",
+     "seed": 0,
+     "stage": "r1",
+     "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s0_r1.json",
+     "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s0_r1",
+     "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s0_r1_validation.json",
+     "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s0_r1_validation"
+    },
+    {
+     "backbone": "qwen",
+     "seed": 0,
+     "stage": "r2",
+     "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback.json",
+     "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback",
+     "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_validation.json",
+     "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_validation"
+    },
+    {
+     "backbone": "qwen",
+     "seed": 1,
+     "stage": "r1",
+     "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r1.json",
+     "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s1_r1",
+     "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r1_validation.json",
+     "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s1_r1_validation"
+    },
+    {
+     "backbone": "qwen",
+     "seed": 1,
+     "stage": "r2",
+     "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r2.json",
+     "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s1_r2",
+     "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r2_validation.json",
+     "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s1_r2_validation"
+    },
+    {
+     "backbone": "qwen",
+     "seed": 2,
+     "stage": "warm",
+     "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s2_warm.json",
+     "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s2_warm",
+     "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s2_warm_validation.json",
+     "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s2_warm_validation"
+    },
+    {
+     "backbone": "qwen",
+     "seed": 3,
+     "stage": "warm",
+     "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s3_warm.json",
+     "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s3_warm",
+     "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s3_warm_validation.json",
+     "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s3_warm_validation"
+    }
+   ]
+  },
+  "device": "cuda:0",
+  "cpu_threads": 4,
+  "batch_size": 2,
+  "n_boot": 10000,
+  "bootstrap_seed": 0,
+  "data_config": "configs/shared/language_retention.json",
+  "baseline_summary": "records/shared/language_baseline_qwen/summary.json",
+  "output_dir": "records/cub/qwen/result_tokens/reader_lora/perplexity",
+  "config_path": "configs/cub/qwen/result_tokens/reader_lora/perplexity.json"
+ },
+ "status": "complete",
+ "selection": {
+  "run": "runs/cub/qwen/result_tokens/reader_lora/readback",
+  "validation_adherence": 0.998330550918197,
+  "validation_n": 599,
+  "validation_result_n": 599,
+  "validation_no_token_count": 0,
+  "metric_version": "emitted_result_v2",
+  "validation_artifact": "records/cub/qwen/result_tokens/reader_lora/readback_validation/summary.json",
+  "validation_sha256": "ae326e46f95b9421350f48ba10826e3a68c031e516a4ae04991dcc892106be54",
+  "speaker_sha256": "aeef8f8cbb4e0ffe289810b798a8f3e4b96ad9065ccd3233c35da7e421d27e1c",
+  "frozen_at_utc": "2026-09-25T18:11:35.427809+00:00",
+  "candidates_considered": [
+   {
+    "backbone": "qwen",
+    "seed": 0,
+    "stage": "r1",
+    "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s0_r1.json",
+    "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s0_r1",
+    "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s0_r1_validation.json",
+    "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s0_r1_validation"
+   },
+   {
+    "backbone": "qwen",
+    "seed": 0,
+    "stage": "r2",
+    "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback.json",
+    "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback",
+    "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_validation.json",
+    "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_validation"
+   },
+   {
+    "backbone": "qwen",
+    "seed": 1,
+    "stage": "r1",
+    "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r1.json",
+    "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s1_r1",
+    "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r1_validation.json",
+    "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s1_r1_validation"
+   },
+   {
+    "backbone": "qwen",
+    "seed": 1,
+    "stage": "r2",
+    "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r2.json",
+    "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s1_r2",
+    "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s1_r2_validation.json",
+    "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s1_r2_validation"
+   },
+   {
+    "backbone": "qwen",
+    "seed": 2,
+    "stage": "warm",
+    "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s2_warm.json",
+    "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s2_warm",
+    "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s2_warm_validation.json",
+    "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s2_warm_validation"
+   },
+   {
+    "backbone": "qwen",
+    "seed": 3,
+    "stage": "warm",
+    "training_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s3_warm.json",
+    "training_dir": "runs/cub/qwen/result_tokens/reader_lora/readback_s3_warm",
+    "validation_config": "configs/cub/qwen/result_tokens/reader_lora/readback_s3_warm_validation.json",
+    "validation_dir": "records/cub/qwen/result_tokens/reader_lora/readback_s3_warm_validation"
+   }
+  ]
+ },
+ "reader_artifact": {
+  "path": "runs/cub/qwen/space/checkpoints/epoch_040.pt",
+  "sha256": "a5a6b41036409d69e7024ced5be28cd6e0ab62f84d50a0f6a5e7756f32cacdf9"
+ },
+ "base_identity": {
+  "status": "verified",
+  "root": "models/qwen35_4b",
+  "content_sha256": "7c242c273b01df106cf3dadb71e1c3529c06446e4b92c63dfe8f4b12cc2a20c8",
+  "manifest": {
+   "path": "records/result_tokens/spoken_full_pool/qwen_base_identity.json",
+   "sha256": "de7da683d4cc9e1dbbb5a6579c2d2f5aca6bb077a5c336fa5202fc74349e3d78"
+  },
+  "observed_at": "2026-09-25T15:47:39.607277+00:00",
+  "checked_at": "2026-09-25T18:14:27.418853+00:00",
+  "verification": "snapshot SHA256 plus unchanged file set, resolved targets, sizes, inodes, mtime and ctime"
+ },
+ "data_config": {
+  "dataset": "WikiText-103 raw v1",
+  "arrow_root": "data/hf/datasets/wikitext/wikitext-103-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3",
+  "selection": "first nonempty paragraphs with at least 200 stripped characters, in source order",
+  "min_characters": 200,
+  "validation_paragraphs": 128,
+  "test_paragraphs": 128,
+  "train_paragraphs": 4096,
+  "max_length": 512,
+  "sequence_format": "Native special tokens plus explicit BOS when bos_token_id is defined but absent; fresh paragraph context; right padding excluded",
+  "threshold_split": "validation",
+  "final_split": "test"
+ },
+ "splits": {
+  "validation": {
+   "perplexity": 12.532507011261082,
+   "ci95": [
+    11.571469913690521,
+    13.608500517207414
+   ],
+   "total_nll": 53249.07029724121,
+   "scored_tokens": 21061,
+   "n_paragraphs": 128,
+   "paragraphs": {
+    "path": "records/cub/qwen/result_tokens/reader_lora/perplexity/validation.paragraph_nll.jsonl",
+    "sha256": "5ea6d89dd3c94491d689029c5b777e7dcec37ef4b78da4a2c7c6d41814d13276"
+   },
+   "corpus_sha256": "de60e37725609d3617866d9da018a4912b43eb1a39ac96d7f7f76aa1ea819994"
+  },
+  "test": {
+   "perplexity": 14.273649668470863,
+   "ci95": [
+    12.890124554421686,
+    15.79768095326248
+   ],
+   "total_nll": 64091.731018066406,
+   "scored_tokens": 24109,
+   "n_paragraphs": 128,
+   "paragraphs": {
+    "path": "records/cub/qwen/result_tokens/reader_lora/perplexity/test.paragraph_nll.jsonl",
+    "sha256": "913262c50cdfe4e94aba0d0e9cdbf0436e379afba7a7c5704f02edc65ee4cdba"
+   },
+   "corpus_sha256": "ccb9f73f1ac5a03810297f51b9e373ee69e54612f1a585e91052c004e654c405"
+  }
+ },
+ "seconds": 26.777484832331538,
+ "source_sha256": {
+  "scripts/eval/result_tokens/end_to_end_perplexity.py": "9827eb4a197e9586614770bd663db0c989b0ca777786321fa05ba68666808e49",
+  "embedded_programs/evaluation/language_retention.py": "3e910229c0db7da1792e60751808e65b557167984e6341feabbd058ed24d513e",
+  "embedded_programs/result_tokens/checkpoints.py": "bfdc9bf7eb56266760ff9c14c1726603492bf87882fef4170a2bb946e225932b"
+ }
+}

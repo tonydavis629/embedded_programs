@@ -1,0 +1,25 @@
+task,backbone,comparison,n_questions,K,mean,low,high,ordering,source
+gsm8k,qwen,Soft minus SFT,128,8,0.5973117623301812,0.5254811278533964,0.6668938789805349,Soft higher,records/calibration/superclevr_gemma_grpo/matrix_results_snapshot.json
+gsm8k,qwen,Soft minus GRPO,128,8,0.8406153337587527,0.7617142374639161,0.9140853333915445,Soft higher,records/calibration/superclevr_gemma_grpo/matrix_results_snapshot.json
+gsm8k,gemma,Soft minus SFT,128,8,0.5830747850626872,0.5129166907166607,0.6517808603472913,Soft higher,records/calibration/superclevr_gemma_grpo/matrix_results_snapshot.json
+gsm8k,gemma,Soft minus GRPO,128,8,0.7407198743484016,0.6347612453977584,0.8376532124366103,Soft higher,records/calibration/superclevr_gemma_grpo/matrix_results_snapshot.json
+sat,qwen,Soft minus SFT,128,8,0.9614955357142856,0.79296875,1.1322544642857144,Soft higher,records/calibration/superclevr_gemma_grpo/matrix_results_snapshot.json
+sat,qwen,Soft minus GRPO,128,8,0.9891183035714286,0.8069196428571428,1.169642857142857,Soft higher,records/calibration/superclevr_gemma_grpo/matrix_results_snapshot.json
+sat,gemma,Soft minus SFT,128,8,0.7525111607142857,0.5602678571428571,0.9450334821428572,Soft higher,records/calibration/superclevr_gemma_grpo/matrix_results_snapshot.json
+sat,gemma,Soft minus GRPO,128,8,0.6780133928571428,0.47600446428571425,0.8836495535714286,Soft higher,records/calibration/superclevr_gemma_grpo/matrix_results_snapshot.json
+clutrr,qwen,Soft minus SFT,128,8,-0.49145420057096173,-0.6491478800065429,-0.33776031013967167,Soft lower,records/calibration/superclevr_gemma_grpo/matrix_results_snapshot.json
+clutrr,qwen,Soft minus GRPO,128,8,-0.09441178985667603,-0.19343965821162618,0.00266500613327089,unresolved,records/calibration/superclevr_gemma_grpo/matrix_results_snapshot.json
+clutrr,gemma,Soft minus SFT,128,8,-0.06026645019669835,-0.19862768558309282,0.07579893438407155,unresolved,records/calibration/superclevr_gemma_grpo/matrix_results_snapshot.json
+clutrr,gemma,Soft minus GRPO,128,8,-0.20619278948241263,-0.36026009234599615,-0.0596151495123586,Soft lower,records/calibration/superclevr_gemma_grpo/matrix_results_snapshot.json
+superclevr,qwen,Soft minus SFT,128,8,0.060880216107752516,-0.021900783006974664,0.14486216160619103,unresolved,records/calibration/superclevr_gemma_grpo/matrix_results_snapshot.json
+superclevr,qwen,Soft minus GRPO,128,8,-0.13220014103510463,-0.27097746488711755,0.007864404291585404,unresolved,records/calibration/superclevr_gemma_grpo/matrix_results_snapshot.json
+superclevr,gemma,Soft minus SFT,128,8,0.05274372508082224,-0.0457462969925154,0.1544041065585117,unresolved,records/calibration/superclevr_gemma_grpo/matrix_results_snapshot.json
+superclevr,gemma,Soft minus GRPO,128,8,-0.09206654277632062,-0.20306407381867303,0.01729011312382834,unresolved,records/calibration/superclevr_gemma_grpo/matrix_results_snapshot.json
+cub,qwen,Soft minus SFT,128,8,-0.42243566121114207,-0.5540219801154048,-0.2877921775373181,Soft lower,records/calibration/superclevr_gemma_grpo/matrix_results_snapshot.json
+cub,gemma,Soft minus SFT,128,8,-0.3303431022068719,-0.4771661051468517,-0.19124026266654526,Soft lower,records/calibration/superclevr_gemma_grpo/matrix_results_snapshot.json
+superclevr,gemma,Soft minus SFT,512,8,0.10397099293965897,0.05606946102012472,0.15236931596187786,Soft higher,records/calibration/corp/k8_512_brier.json
+superclevr,qwen,Soft minus SFT,512,8,0.04532445945461264,0.0046583371740763465,0.08591656605810931,Soft higher,records/calibration/corp/k8_512_brier.json
+superclevr,qwen,Soft minus GRPO,512,8,-0.07730388875967309,-0.15560727680408942,5.976642543969816e-05,unresolved,records/calibration/corp/k8_512_brier.json
+clutrr,gemma,Soft minus SFT,512,8,-0.03126203843076495,-0.10699620152277198,0.04460146768683981,unresolved,records/calibration/corp/k8_512_brier.json
+clutrr,gemma,Soft minus GRPO,512,8,-0.07904384646647923,-0.15815456278430962,-0.0007662804306108051,Soft lower,records/calibration/corp/k8_512_brier.json
+clutrr,qwen,Soft minus GRPO,512,8,-0.11357269473189414,-0.17862590336960474,-0.04948948220615345,Soft lower,records/calibration/corp/k8_512_brier.json

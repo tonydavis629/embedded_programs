@@ -1,0 +1,230 @@
+{
+ "job": {
+  "key": "sat_gemma_ZeroShot",
+  "task": "sat",
+  "backbone": "gemma",
+  "method": "ZeroShot",
+  "source_summary": "runs/sat/gemma/eval/zero_shot/summary.json",
+  "source_summary_sha256": "8ccf7e2e0860d1fef6350e193db592757c6f08ff2be1d61a4512492cd28740d7",
+  "training_config": {
+   "task": "sat",
+   "method": "SFT",
+   "phase": "final",
+   "backbone": "gemma",
+   "device": "cuda:0",
+   "seed": 20260601,
+   "supervision": {
+    "answers": false,
+    "program": "direct",
+    "program_sources": [
+     "SAT train raw.readable coordinate clauses; same source as SPACE extractor targets"
+    ],
+    "inherited": []
+   },
+   "manifest": "data/sat/training_pool/gemma/sat/manifest.json",
+   "example_order": {
+    "path": "data/sat/training_pool/gemma/example_order.json",
+    "sha256": "3d0cbe685afe5c1c7cbf1d2e88bd2ccbb2c598d866ee31d79a963dc960cfdc4a"
+   },
+   "output_dir": "runs/sat/gemma/sft",
+   "cap_seconds": 172800,
+   "learning_rate": 0.0001,
+   "lora_rank": 16,
+   "lora_alpha": 32,
+   "batch_size": 8,
+   "micro_batch": 1,
+   "gen_batch": 8,
+   "eval_batch": 8,
+   "validation_limit": 128,
+   "max_steps": 400,
+   "max_new": 4096,
+   "sat_tool": {
+    "n_max": 130,
+    "m_max": 130,
+    "k_max": 9,
+    "d_max": 5,
+    "solver_steps": 31,
+    "max_program_bytes": 32768,
+    "max_line_bytes": 256,
+    "execution_batch": 8
+   },
+   "max_gradient_tokens": 4096,
+   "gradient_checkpointing": true,
+   "time_schedule": false,
+   "data_marks": [
+    400,
+    800,
+    1600,
+    2400,
+    3200
+   ],
+   "evaluate_final": false,
+   "cpu_threads": 4,
+   "upstream_seconds": 0,
+   "base_identity": {
+    "path": "data/shared/base_identity/gemma.json",
+    "sha256": "cacf3ceb1cba66cb5929d80dd237441b9809f052f3ab9d1c466797d554fd7419"
+   },
+   "protocol_version": "sat_shared_coordinate_program_v1",
+   "training_allocation_presentations": 3200,
+   "space_selected_checkpoint_presentations": 3200,
+   "selection_note": "First 3,200 presentations of the existing frozen SAT order; report the final checkpoint. User-authorized shorter SAT budget.",
+   "pilot_presentation_cost": 32,
+   "pilot_wall_seconds": 165.8757724845782,
+   "pilot_training_seconds": 9.385674057528377,
+   "training_time_extrapolation_seconds": 11368.397702181246,
+   "stop_after_presentations": 3200,
+   "snapshot_steps": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    50,
+    75,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350
+   ],
+   "selected_presentations": 3200,
+   "equal_data_target": 3200,
+   "comparison_presentations": 3200,
+   "checkpoint_selection": "Fixed 3200-presentation checkpoint; no score selection.",
+   "equal_data_design": "SAT: first3200 questions in the existing per-backbone frozen order, shared by SFT/GRPO/SPACE.",
+   "native_tool": {
+    "mode": "call",
+    "max_new": 4096
+   },
+   "clock_marks": [
+    492.29183088615537
+   ],
+   "native_rerun": {
+    "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count"
+   },
+   "config_path": "configs/sat/gemma/train/sft.json",
+   "resume": false
+  },
+  "checkpoint": {
+   "step": 0,
+   "path": "runs/sat/gemma/sft/checkpoints/step_0000000",
+   "seconds": 12.876836254959926,
+   "examples": 0,
+   "marks": [
+    "initial"
+   ]
+  },
+  "weights_sha256": null,
+  "inputs": {
+   "path": "records/calibration/brier/inputs/sat.jsonl",
+   "sha256": "d1270398faea4db8cdfe02265f720a1c39b5871326173919fc84f6b9b28c0962"
+  },
+  "answers": "data/sat/training_pool/gemma/sat/test.answers.jsonl",
+  "split": "test",
+  "generation_batch": 32,
+  "output_dir": "records/calibration/brier/sat_gemma_ZeroShot",
+  "initialization": "fresh_zero_lora"
+ },
+ "status": "complete",
+ "samples_per_question": 8,
+ "seed": 1140457628,
+ "seconds": 6519.964540038258,
+ "prompt_sha256": "c41e527218cab38c6f794e7f38c80003d148810acbc086cdef2876ed99f76c21",
+ "attempted_batches": [
+  64,
+  32
+ ],
+ "environment": {
+  "torch": "2.10.0+cu128",
+  "generation_config": {
+   "max_length": null,
+   "max_new_tokens": null,
+   "min_length": null,
+   "min_new_tokens": null,
+   "early_stopping": null,
+   "max_time": null,
+   "stop_strings": null,
+   "do_sample": true,
+   "num_beams": null,
+   "use_cache": null,
+   "cache_implementation": null,
+   "cache_config": null,
+   "temperature": 1.0,
+   "top_k": 64,
+   "top_p": 0.95,
+   "min_p": null,
+   "top_h": null,
+   "typical_p": null,
+   "epsilon_cutoff": null,
+   "eta_cutoff": null,
+   "repetition_penalty": null,
+   "encoder_repetition_penalty": null,
+   "length_penalty": null,
+   "no_repeat_ngram_size": null,
+   "bad_words_ids": null,
+   "renormalize_logits": null,
+   "forced_bos_token_id": null,
+   "forced_eos_token_id": null,
+   "remove_invalid_values": null,
+   "exponential_decay_length_penalty": null,
+   "suppress_tokens": null,
+   "begin_suppress_tokens": null,
+   "sequence_bias": null,
+   "token_healing": null,
+   "guidance_scale": null,
+   "watermarking_config": null,
+   "num_return_sequences": null,
+   "output_attentions": null,
+   "output_hidden_states": null,
+   "output_scores": null,
+   "output_logits": null,
+   "return_dict_in_generate": null,
+   "pad_token_id": 0,
+   "bos_token_id": 2,
+   "eos_token_id": [
+    1,
+    106,
+    50
+   ],
+   "encoder_no_repeat_ngram_size": null,
+   "decoder_start_token_id": null,
+   "is_assistant": null,
+   "num_assistant_tokens": null,
+   "num_assistant_tokens_schedule": null,
+   "assistant_confidence_threshold": null,
+   "prompt_lookup_num_tokens": null,
+   "max_matching_ngram_size": null,
+   "assistant_early_exit": null,
+   "assistant_lookbehind": null,
+   "target_lookbehind": null,
+   "compile_config": null,
+   "disable_compile": null,
+   "continuous_batching_config": null,
+   "low_memory": null,
+   "penalty_alpha": null,
+   "dola_layers": null,
+   "diversity_penalty": null,
+   "num_beam_groups": null,
+   "constraints": null,
+   "force_words_ids": null,
+   "prefill_chunk_size": null,
+   "_from_model_config": null,
+   "transformers_version": "5.6.2"
+  }
+ },
+ "calls": {
+  "path": "records/calibration/brier/sat_gemma_ZeroShot/calls.jsonl",
+  "sha256": "7c2774d518eda48867e1d868b09760230ea64bba3e194cdf1f04b31309177a23"
+ },
+ "predictions": {
+  "path": "records/calibration/brier/sat_gemma_ZeroShot/counts.predictions.jsonl",
+  "sha256": "b87163dcbfd0e33ece6fc8188b682560a1cee9302d0bb20095ee2fb7d29ed95d"
+ },
+ "scored": {
+  "path": "records/calibration/brier/sat_gemma_ZeroShot/counts.scored.jsonl",
+  "sha256": "4ed768b7aa778ff6e59161edc7b6d5d023fcab40e96e0c6094296fcd11fa46bb"
+ }
+}

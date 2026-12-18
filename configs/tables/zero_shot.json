@@ -1,0 +1,195 @@
+{
+ "runs": [
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "mode": "call",
+   "sample": false,
+   "summary": "runs/clutrr/qwen/eval/zero_shot/summary.json",
+   "config": "configs/clutrr/qwen/eval/zero_shot.json"
+  },
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "summary": "runs/clutrr/qwen/eval/zero_shot_sample_thinking/summary.json",
+   "config": "configs/clutrr/qwen/eval/zero_shot_sample_thinking.json"
+  },
+  {
+   "task": "clutrr",
+   "backbone": "qwen",
+   "mode": "think",
+   "sample": false,
+   "summary": "runs/clutrr/qwen/eval/zero_shot_thinking/summary.json",
+   "config": "configs/clutrr/qwen/eval/zero_shot_thinking.json"
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "mode": "call",
+   "sample": false,
+   "summary": "runs/clutrr/gemma/eval/zero_shot/summary.json",
+   "config": "configs/clutrr/gemma/eval/zero_shot.json"
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "summary": "runs/clutrr/gemma/eval/zero_shot_sample_thinking/summary.json",
+   "config": "configs/clutrr/gemma/eval/zero_shot_sample_thinking.json"
+  },
+  {
+   "task": "clutrr",
+   "backbone": "gemma",
+   "mode": "think",
+   "sample": false,
+   "summary": "runs/clutrr/gemma/eval/zero_shot_thinking/summary.json",
+   "config": "configs/clutrr/gemma/eval/zero_shot_thinking.json"
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "mode": "call",
+   "sample": false,
+   "summary": "runs/superclevr/qwen/eval/zero_shot/summary.json",
+   "config": "configs/superclevr/qwen/eval/zero_shot.json"
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "summary": "runs/superclevr/qwen/eval/zero_shot_sample_thinking/summary.json",
+   "config": "configs/superclevr/qwen/eval/zero_shot_sample_thinking.json"
+  },
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "summary": "runs/superclevr/gemma/eval/zero_shot_sample_thinking/summary.json",
+   "config": "configs/superclevr/gemma/eval/zero_shot_sample_thinking.json"
+  },
+  {
+   "task": "cub",
+   "backbone": "qwen",
+   "summary": "runs/cub/qwen/eval/zero_shot_sample_thinking/summary.json",
+   "config": "configs/cub/qwen/eval/zero_shot_sample_thinking.json"
+  },
+  {
+   "task": "cub",
+   "backbone": "gemma",
+   "summary": "runs/cub/gemma/eval/zero_shot_sample_thinking/summary.json",
+   "config": "configs/cub/gemma/eval/zero_shot_sample_thinking.json"
+  },
+  {
+   "task": "sat",
+   "backbone": "qwen",
+   "mode": "call",
+   "sample": false,
+   "summary": "runs/sat/qwen/eval/zero_shot/summary.json",
+   "config": "configs/sat/qwen/eval/zero_shot.json"
+  },
+  {
+   "task": "sat",
+   "backbone": "qwen",
+   "summary": "runs/sat/qwen/eval/zero_shot_sample_thinking/summary.json",
+   "config": "configs/sat/qwen/eval/zero_shot_sample_thinking.json"
+  },
+  {
+   "task": "sat",
+   "backbone": "gemma",
+   "summary": "runs/sat/gemma/eval/zero_shot_sample_thinking/summary.json",
+   "config": "configs/sat/gemma/eval/zero_shot_sample_thinking.json"
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "mode": "call",
+   "sample": false,
+   "summary": "runs/gsm8k/qwen/eval/zero_shot/summary.json",
+   "config": "configs/gsm8k/qwen/eval/zero_shot.json"
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "summary": "runs/gsm8k/qwen/eval/zero_shot_sample_thinking/summary.json",
+   "config": "configs/gsm8k/qwen/eval/zero_shot_sample_thinking.json"
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "qwen",
+   "mode": "think",
+   "sample": false,
+   "summary": "runs/gsm8k/qwen/eval/zero_shot_thinking/summary.json",
+   "config": "configs/gsm8k/qwen/eval/zero_shot_thinking.json"
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "mode": "call",
+   "sample": false,
+   "summary": "runs/gsm8k/gemma/eval/zero_shot/summary.json",
+   "config": "configs/gsm8k/gemma/eval/zero_shot.json"
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "summary": "runs/gsm8k/gemma/eval/zero_shot_sample_thinking/summary.json",
+   "config": "configs/gsm8k/gemma/eval/zero_shot_sample_thinking.json"
+  },
+  {
+   "task": "gsm8k",
+   "backbone": "gemma",
+   "mode": "think",
+   "sample": false,
+   "summary": "runs/gsm8k/gemma/eval/zero_shot_thinking/summary.json",
+   "config": "configs/gsm8k/gemma/eval/zero_shot_thinking.json"
+  },
+  {
+   "task": "cub",
+   "backbone": "qwen",
+   "mode": "call",
+   "sample": false,
+   "summary": "runs/cub/qwen/eval/zero_shot/summary.json",
+   "config": "configs/cub/qwen/eval/zero_shot.json"
+  },
+  {
+   "task": "cub",
+   "backbone": "gemma",
+   "mode": "call",
+   "sample": false,
+   "summary": "runs/cub/gemma/eval/zero_shot/summary.json",
+   "config": "configs/cub/gemma/eval/zero_shot.json"
+  },
+  {
+   "task": "sat",
+   "backbone": "gemma",
+   "mode": "call",
+   "sample": false,
+   "summary": "runs/sat/gemma/eval/zero_shot/summary.json",
+   "config": "configs/sat/gemma/eval/zero_shot.json"
+  },
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "mode": "call",
+   "sample": false,
+   "summary": "runs/superclevr/gemma/eval/zero_shot/summary.json",
+   "config": "configs/superclevr/gemma/eval/zero_shot.json"
+  },
+  {
+   "task": "superclevr",
+   "backbone": "gemma",
+   "mode": "call",
+   "sample": false,
+   "summary": "runs/superclevr/gemma/eval/zero_shot_id/summary.json",
+   "config": "configs/superclevr/gemma/eval/zero_shot_id.json"
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "mode": "call",
+   "sample": false,
+   "summary": "runs/superclevr/qwen/eval/zero_shot_id/summary.json",
+   "config": "configs/superclevr/qwen/eval/zero_shot_id.json"
+  }
+ ],
+ "tex_output": "runs/paper/appendices/zero_shot_native.tex",
+ "report": "reports/20260922_183000_zero_shot_table.md",
+ "macros_output": "runs/paper/zero_shot_native_results.tex"
+}

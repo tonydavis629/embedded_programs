@@ -1,0 +1,41 @@
+{
+ "config": "configs/seeds/aggregation.json",
+ "status": "complete",
+ "result": {
+  "seed": 2,
+  "metrics": {
+   "ID": {
+    "commit": {
+     "n": 599,
+     "acc": 0.7328881469115192
+    },
+    "soft": {
+     "n": 599,
+     "acc": 0.7545909849749582
+    }
+   },
+   "Test": {
+    "commit": {
+     "n": 5794,
+     "acc": 0.7283396617190196
+    },
+    "soft": {
+     "n": 5794,
+     "acc": 0.7481877804625474
+    }
+   }
+  },
+  "source": {
+   "path": "runs/cub/gemma/controls/frozen_reader_s2_eval/summary.json",
+   "sha256": "47eedf07ceeef481dfb6dcaef91fa9151228dd0bf79ee444536759ba8e979323"
+  },
+  "checkpoint": {
+   "path": "runs/cub/gemma/controls/frozen_reader_s2/checkpoints/epoch_040.pt",
+   "sha256": "fb98bdf709c11d6d87391cf9e407ebba1f8359f9dcf204d933cb4c34e0ed900d",
+   "epoch": 40,
+   "presentations": 215800
+  },
+  "base": "0ff049d84f71ac3fba4c17cadd0ab9b1602a2df7f859848b145b7afbbf9e1448"
+ },
+ "verified_at_utc": "2026-09-24T00:48:09.918888+00:00"
+}

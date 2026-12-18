@@ -1,0 +1,56 @@
+{
+ "timestamp": "20260925_154556",
+ "source_summary": {
+  "path": "records/superclevr/qwen/result_tokens/readback_test/summary.json",
+  "sha256": "d92ca7283bc17e2958f49b2f837cf7ae4b99ce8e4e48d3763f3c127d9f7c08fb"
+ },
+ "evaluation": {
+  "task": "superclevr",
+  "backbone": "qwen",
+  "reader_artifact": {
+   "path": "runs/superclevr/qwen/space/checkpoints/step_0001024/trainable.pt",
+   "sha256": "b9beee424e93285cea6db1aaf993525c9a07d432049881f8b8cd65176ee78112"
+  },
+  "base_identity": {
+   "path": "records/result_tokens/spoken_full_pool/qwen_base_identity.json",
+   "sha256": "de7da683d4cc9e1dbbb5a6579c2d2f5aca6bb077a5c336fa5202fc74349e3d78"
+  },
+  "base_content_sha256": "7c242c273b01df106cf3dadb71e1c3529c06446e4b92c63dfe8f4b12cc2a20c8",
+  "manifest": "data/superclevr/fresh_arguments/manifest.json",
+  "evaluation_split": "test_big",
+  "minimum_length": 0,
+  "published_accuracy": 0.6656687590535973,
+  "published_predictions": {
+   "path": "runs/superclevr/qwen/eval/space/step_0001024/test_big.scored.jsonl",
+   "sha256": "7c2ccf176f49dac45202dfaa2041805bfbdb0feb8ec9246386a139b795ff355a"
+  },
+  "sample_artifact": {
+   "path": "records/result_tokens/end_to_end/superclevr_qwen/test_sample.json",
+   "sha256": "d72e8a14056acda4a686e6736fb1260e49bbac0a2cdc703bd2a9ea33ebdb0870"
+  },
+  "device": "cuda:0",
+  "cpu_threads": 4,
+  "selection": {
+   "run": "runs/superclevr/qwen/result_tokens/readback_r3",
+   "validation_adherence": 0.955078125,
+   "validation_n": 512,
+   "validation_artifact": "records/superclevr/qwen/result_tokens/readback_validation/summary.json",
+   "validation_sha256": "1f295ae1cd63672ec522dbdea6375b3970f2ce5ee99b3d27d4d75b67bf2190cc",
+   "speaker_sha256": "70d98163d87ba2b74c67383b614cb4cc3a9d1d1f1a116226992b743f9b63d10a",
+   "frozen_at_utc": "2026-09-24T16:59:44.095657+00:00"
+  },
+  "examples": 2000,
+  "pool": 1000000,
+  "hash_sample": true,
+  "seed": "b9beee424e93285cea6db1aaf993525c9a07d432049881f8b8cd65176ee78112",
+  "bootstrap_seed": 3116297794,
+  "bootstrap_replicates": 2000,
+  "max_new_tokens": 32,
+  "output_dir": "records/superclevr/qwen/result_tokens/readback_test",
+  "config_path": "configs/superclevr/qwen/result_tokens/readback_test.json"
+ },
+ "expected_n": 10355,
+ "output_dir": "records/superclevr/qwen/result_tokens/readback_test_full_pool",
+ "config_dir": "scripts/data/configs",
+ "reuse_policy": "50-row exact generated-text/program-result replay; all rows regenerated on any mismatch"
+}

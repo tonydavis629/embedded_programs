@@ -1,0 +1,190 @@
+{
+ "status": "complete",
+ "config": "configs/seeds/aggregation.json",
+ "cell_config": {
+  "task": "superclevr",
+  "backbone": "qwen",
+  "presentations": 8192,
+  "source_training_config": "configs/superclevr/qwen/train/space.json",
+  "source_training_sha256": "bb44d0885cdcc1a033ba9a6e3923015877657ab931ef537e65c7c9e5394c5096",
+  "source_evaluation_config": "configs/superclevr/qwen/eval/space.json",
+  "source_evaluation_sha256": "00fb0cd0088bcb9191662d0bd0f874f54ae9fdc601fe0a29d5ed69df7750002c",
+  "seeds": [
+   {
+    "seed": 0,
+    "evaluation_summary": "runs/superclevr/qwen/eval/space/summary.json",
+    "original": true
+   },
+   {
+    "seed": 1,
+    "training_config": "configs/superclevr/qwen/train/space_s1.json",
+    "training_config_sha256": "b1427c20e8c21bbbf5b5c9c863f6341865a8d038ee91abafbd393f45e30b3207",
+    "training_dir": "runs/superclevr/qwen/space_s1",
+    "evaluation_config": "configs/superclevr/qwen/eval/space_s1.json",
+    "evaluation_summary": "runs/superclevr/qwen/eval/space_s1/summary.json",
+    "config_changes": {
+     "output_dir": {
+      "original": "runs/superclevr/qwen/space",
+      "new": "runs/superclevr/qwen/space_s1"
+     },
+     "base_identity": {
+      "original": {
+       "path": "data/shared/base_identity/qwen.json",
+       "sha256": "04a77a0238ce9f00442c8cb9b3598be7456269d88c5d3b15d0c9578715665721"
+      },
+      "new": {
+       "path": "data/shared/base_identity/qwen.json",
+       "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+      }
+     },
+     "seed": {
+      "original": 0,
+      "new": 1
+     },
+     "stop_after_presentations": {
+      "original": 32768,
+      "new": 8192
+     }
+    }
+   },
+   {
+    "seed": 2,
+    "training_config": "configs/superclevr/qwen/train/space_s2.json",
+    "training_config_sha256": "224bd1703e01d30454fea7dd24c9a0c76b27e5e47d3abc9df7499780195027f1",
+    "training_dir": "runs/superclevr/qwen/space_s2",
+    "evaluation_config": "configs/superclevr/qwen/eval/space_s2.json",
+    "evaluation_summary": "runs/superclevr/qwen/eval/space_s2/summary.json",
+    "config_changes": {
+     "output_dir": {
+      "original": "runs/superclevr/qwen/space",
+      "new": "runs/superclevr/qwen/space_s2"
+     },
+     "device": {
+      "original": "cuda:0",
+      "new": "cuda:1"
+     },
+     "base_identity": {
+      "original": {
+       "path": "data/shared/base_identity/qwen.json",
+       "sha256": "04a77a0238ce9f00442c8cb9b3598be7456269d88c5d3b15d0c9578715665721"
+      },
+      "new": {
+       "path": "data/shared/base_identity/qwen.json",
+       "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+      }
+     },
+     "seed": {
+      "original": 0,
+      "new": 2
+     },
+     "stop_after_presentations": {
+      "original": 32768,
+      "new": 8192
+     }
+    }
+   }
+  ],
+  "published_reference": {
+   "path": "records/seeds/20260923_234600_one_pass_results.tex",
+   "sha256": "c7c99a988fe61cfd39f0bcf6e924678e634ed1079c0c2663782e098173dc3235",
+   "source_path": "runs/paper/one_pass_results.tex",
+   "macros": {
+    "ID": {
+     "soft": "onePassSuperclevrQwenSoftIDAcc",
+     "commit": "onePassSuperclevrQwenCommitIDAcc"
+    },
+    "OOD": {
+     "soft": "onePassSuperclevrQwenSoftOODAcc",
+     "commit": "onePassSuperclevrQwenCommitOODAcc"
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "presentations": 8192,
+   "subset": "ID",
+   "readout": "soft",
+   "n": 16042,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.7049619748161077,
+    0.7025308565016831,
+    0.6997257199850393
+   ],
+   "mean": 0.70240618376761,
+   "std": 0.0026203527686053402
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "presentations": 8192,
+   "subset": "ID",
+   "readout": "commit",
+   "n": 16042,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.6805261189377884,
+    0.6712380002493454,
+    0.6659394090512405
+   ],
+   "mean": 0.6725678427461248,
+   "std": 0.007383724475375454
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "presentations": 8192,
+   "subset": "OOD",
+   "readout": "soft",
+   "n": 10355,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.6656687590535973,
+    0.6606470304200869,
+    0.6483824239497827
+   ],
+   "mean": 0.6582327378078223,
+   "std": 0.00889246602150212
+  },
+  {
+   "task": "superclevr",
+   "backbone": "qwen",
+   "presentations": 8192,
+   "subset": "OOD",
+   "readout": "commit",
+   "n": 10355,
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "values": [
+    0.5881216803476581,
+    0.5791405118300338,
+    0.5690004828585224
+   ],
+   "mean": 0.5787542250120714,
+   "std": 0.009566449784738877
+  }
+ ],
+ "verified_at_utc": "2026-09-24T00:12:33.772251+00:00"
+}

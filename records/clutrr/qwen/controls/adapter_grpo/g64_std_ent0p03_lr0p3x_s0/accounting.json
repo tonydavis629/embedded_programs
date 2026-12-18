@@ -1,0 +1,92 @@
+{
+ "step": 2048,
+ "active_operation": null,
+ "evaluation_seconds": 8.899802219122648,
+ "checkpoint_seconds": 2.721121270209551,
+ "checkpoints": [
+  {
+   "step": 0,
+   "path": "runs/clutrr/qwen/controls/adapter_grpo/g64_std_ent0p03_lr0p3x_s0/checkpoints/step_0000000",
+   "seconds": 21.31565558537841,
+   "examples": 0,
+   "marks": [
+    "initial"
+   ]
+  },
+  {
+   "step": 32,
+   "path": "runs/clutrr/qwen/controls/adapter_grpo/g64_std_ent0p03_lr0p3x_s0/checkpoints/step_0000032",
+   "seconds": 43.93353938870132,
+   "examples": 512,
+   "marks": [
+    "data_512"
+   ]
+  },
+  {
+   "step": 64,
+   "path": "runs/clutrr/qwen/controls/adapter_grpo/g64_std_ent0p03_lr0p3x_s0/checkpoints/step_0000064",
+   "seconds": 62.698856266215444,
+   "examples": 1024,
+   "marks": [
+    "data_1024"
+   ]
+  },
+  {
+   "step": 128,
+   "path": "runs/clutrr/qwen/controls/adapter_grpo/g64_std_ent0p03_lr0p3x_s0/checkpoints/step_0000128",
+   "seconds": 98.78226754814386,
+   "examples": 2048,
+   "marks": [
+    "data_2048"
+   ]
+  },
+  {
+   "step": 256,
+   "path": "runs/clutrr/qwen/controls/adapter_grpo/g64_std_ent0p03_lr0p3x_s0/checkpoints/step_0000256",
+   "seconds": 171.6264695674181,
+   "examples": 4096,
+   "marks": [
+    "data_4096"
+   ]
+  },
+  {
+   "step": 512,
+   "path": "runs/clutrr/qwen/controls/adapter_grpo/g64_std_ent0p03_lr0p3x_s0/checkpoints/step_0000512",
+   "seconds": 313.8554813358933,
+   "examples": 8192,
+   "marks": [
+    "data_8192"
+   ]
+  },
+  {
+   "step": 1024,
+   "path": "runs/clutrr/qwen/controls/adapter_grpo/g64_std_ent0p03_lr0p3x_s0/checkpoints/step_0001024",
+   "seconds": 608.2898231055588,
+   "examples": 16384,
+   "marks": [
+    "data_16384"
+   ]
+  },
+  {
+   "step": 2048,
+   "path": "runs/clutrr/qwen/controls/adapter_grpo/g64_std_ent0p03_lr0p3x_s0/checkpoints/step_0002048",
+   "seconds": 1196.278669493273,
+   "examples": 32768,
+   "marks": [
+    "data_32768",
+    "pilot_final"
+   ]
+  }
+ ],
+ "selection": [
+  {
+   "mark": "pilot_final",
+   "path": "runs/clutrr/qwen/controls/adapter_grpo/g64_std_ent0p03_lr0p3x_s0/checkpoints/step_0002048",
+   "step": 2048,
+   "seconds": 1196.278669493273,
+   "validation_acc": 0.9619140625
+  }
+ ],
+ "max_step_seconds": 3,
+ "operation_started_at": null
+}

@@ -1,0 +1,20 @@
+{
+ "config": "configs/clutrr/gemma/controls/belief_export.json",
+ "source_summary": "runs/clutrr/gemma/eval/space/summary.json",
+ "source_sha256": "db8cb1ef24d2583a3102d6e2c25089adcb0248601f99ab8d8c42f176c9dfd351",
+ "base_identity": {
+  "path": "data/shared/base_identity/gemma.json",
+  "sha256": "913a151e5487a1c4cb2ca01fbc35a4050fb5d5e43114df8471a21f2a24e1a7dd"
+ },
+ "checkpoint": "runs/clutrr/gemma/space/checkpoints/step_0002048",
+ "weights_sha256": "dc8c17185ffb8ab4d237cbf2c551ac0fa9009ada83df5eb3fd268c12799c54b3",
+ "inputs": {
+  "path": "records/calibration/corp/clutrr.inputs.jsonl",
+  "sha256": "f96fdfde6e85f367027275b00c1b9ba6773712b93e6e6806ff23a76a8f57b31a"
+ },
+ "n_questions": 512,
+ "beliefs": {
+  "path": "runs/clutrr/gemma/controls/belief_export/beliefs.jsonl",
+  "sha256": "99ecc2dc69283a6e4c8059312e353ba8a1795fd4b77ea1302e5dc7d767023467"
+ }
+}

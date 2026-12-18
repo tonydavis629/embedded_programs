@@ -1,0 +1,59 @@
+\FloatBarrier
+\subsection{Constrained decoding of the text baselines}
+\label{app:constrained_decoding}
+We decode the published argument-SFT and text-GRPO checkpoints again with one greedy call per question, and change only the decoder; the prompts, checkpoints and test sets stay the same. Accuracies are out of distribution (OOD) unless a row says otherwise: CLUTRR stories of lengths 5 to 10 ($n=826$) and Super-CLEVR large scenes ($n=10{,}355$ questions in 1,086 scenes). Differences are in percentage points with paired 95\% bootstrap intervals (2,000 resamples), which resample scenes on Super-CLEVR and stories on CLUTRR. The CLUTRR test file does not record which stories derive from the same underlying story, and clustering paraphrases (stories with the same names, query and edge topology) changes no conclusion.
+ On CLUTRR, \emph{grammar} allows exactly $n$ relation names from the 14 edge relations, and \emph{+legal} also requires that the labeling has at least one bracketing with a legal composition, which is the rule SPACE's executor applies, checked exactly on every prefix. On Super-CLEVR, \emph{grammar} allows only programs from the 111 skeletons with values from the vocabulary; \emph{+lexical} adds SPACE's hard lexical rule (the skeleton must pass the arity mask, and every value must be named in the question); and \emph{+exec} requires that every finished subprogram executes on the scene that the text tool uses and that the finished call returns an answer, with a fallback to the grammar call when no such call exists (0.1\% to 1.0\% of questions).
+Table~\ref{tab:rb_constrained} gives the results. On CLUTRR the invalid calls are well formed but have no legal composition, so the grammar alone changes nothing, and the legality rule raises OOD accuracy over the replayed greedy decode by 5.9 to 14.3 points. With it, GRPO matches SPACE on Qwen and leads it by \rbCdClutrrGemmaGrpoGrammarLegalMinusSpaceAbs{} points on Gemma, an interval that just includes zero, and SFT exceeds SPACE on Gemma.
+On Super-CLEVR most invalid calls are also well formed but fail when executed, for example when a \texttt{unique} step matches zero or two objects. The execution check answers 99.0\% to 99.9\% of questions but adds only 1.1 to 5.3 points OOD (0.5 to 3.1 in distribution), because most repaired calls are wrong.
+The lexical rule leaves SFT unchanged but breaks text GRPO, which learned short programs that leave out the relation chains the questions ask for: when the rule forces a relation-chain skeleton, GRPO fills it with repeated filters, and its relation-chain accuracy falls to \rbCdSuperclevrQwenGrpoGrammarLexicalChainsAcc{} (Qwen) and \rbCdSuperclevrGemmaGrpoGrammarLexicalChainsAcc{} (Gemma), with 99.7\% and 97.5\% of calls invalid (Table~\ref{tab:rb_slices}).
+After the execution check, SFT is ahead of SPACE overall (SFT minus SPACE: \rbCdSuperclevrQwenSftGrammarExecMinusSpace{} and \rbCdSuperclevrGemmaSftGrammarExecMinusSpace{} points on Qwen and Gemma) but still behind it on relation chains (\rbCdSuperclevrQwenSftGrammarExecChainsMinusSpace{} and \rbCdSuperclevrGemmaSftGrammarExecChainsMinusSpace{} points, against \rbCdSuperclevrQwenSftUnconstrainedChainsMinusSpace{} and \rbCdSuperclevrGemmaSftUnconstrainedChainsMinusSpace{} without the check), so failed calls explain about a quarter of that gap. One greedy call has no Brier score comparable to Soft's, so these rows report accuracy only.
+
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Constrained greedy decoding of the published text baselines (accuracy). CLUTRR: OOD stories; Super-CLEVR: small scenes (ID, $n=16{,}042$) and large scenes (OOD, $n=10{,}355$). ``+legal'' applies to CLUTRR and ``+lexical'' to Super-CLEVR; ``+exec'' is Super-CLEVR only. ``Answered'' is the share of calls that return an answer, as published and with the strongest constraint (+legal on CLUTRR, +exec on Super-CLEVR). $\Delta$ is the strongest constrained decoder minus SPACE (the run plotted in Figure~\ref{fig:main_results}), in points. The CLUTRR grammar column is the grammar-constrained decode at batch 16; the +legal gains in the text are measured against an unconstrained replay of the greedy decode at the same batch size, which is within 0.5 points of the published row.}
+\label{tab:rb_constrained}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{llcccccc}
+\toprule
+Data, backbone & Cohort & Published & Grammar & +legal / +lexical & +exec & Answered & $\Delta$ vs.\ Soft \\
+\midrule
+CLUTRR, Qwen & SFT  & \rbCdClutrrQwenSftPublishedAcc & \rbCdClutrrQwenSftGrammarAcc & \rbCdClutrrQwenSftGrammarLegalAcc & --- & \rbCdClutrrQwenSftPublishedAnswered{} $\to$ \rbCdClutrrQwenSftGrammarLegalAnswered & \rbCdClutrrQwenSftGrammarLegalMinusSpace{}\,\rbCdClutrrQwenSftGrammarLegalMinusSpaceCi \\
+             & GRPO & \rbCdClutrrQwenGrpoPublishedAcc & \rbCdClutrrQwenGrpoGrammarAcc & \rbCdClutrrQwenGrpoGrammarLegalAcc & --- & \rbCdClutrrQwenGrpoPublishedAnswered{} $\to$ \rbCdClutrrQwenGrpoGrammarLegalAnswered & \rbCdClutrrQwenGrpoGrammarLegalMinusSpace{}\,\rbCdClutrrQwenGrpoGrammarLegalMinusSpaceCi \\
+CLUTRR, Gemma & SFT  & \rbCdClutrrGemmaSftPublishedAcc & \rbCdClutrrGemmaSftGrammarAcc & \rbCdClutrrGemmaSftGrammarLegalAcc & --- & \rbCdClutrrGemmaSftPublishedAnswered{} $\to$ \rbCdClutrrGemmaSftGrammarLegalAnswered & \rbCdClutrrGemmaSftGrammarLegalMinusSpace{}\,\rbCdClutrrGemmaSftGrammarLegalMinusSpaceCi \\
+              & GRPO & \rbCdClutrrGemmaGrpoPublishedAcc & \rbCdClutrrGemmaGrpoGrammarAcc & \rbCdClutrrGemmaGrpoGrammarLegalAcc & --- & \rbCdClutrrGemmaGrpoPublishedAnswered{} $\to$ \rbCdClutrrGemmaGrpoGrammarLegalAnswered & \rbCdClutrrGemmaGrpoGrammarLegalMinusSpace{}\,\rbCdClutrrGemmaGrpoGrammarLegalMinusSpaceCi \\
+\midrule
+SC ID, Qwen & SFT  & \rbCdSuperclevrQwenSftUnconstrainedIDAcc & \rbCdSuperclevrQwenSftGrammarIDAcc & \rbCdSuperclevrQwenSftGrammarLexicalIDAcc & \rbCdSuperclevrQwenSftGrammarExecIDAcc & \rbCdSuperclevrQwenSftUnconstrainedIDAnswered{} $\to$ \rbCdSuperclevrQwenSftGrammarExecIDAnswered & \rbCdSuperclevrQwenSftGrammarExecIDMinusSpace{}\,\rbCdSuperclevrQwenSftGrammarExecIDMinusSpaceCi \\
+            & GRPO & \rbCdSuperclevrQwenGrpoUnconstrainedIDAcc & \rbCdSuperclevrQwenGrpoGrammarIDAcc & \rbCdSuperclevrQwenGrpoGrammarLexicalIDAcc & \rbCdSuperclevrQwenGrpoGrammarExecIDAcc & \rbCdSuperclevrQwenGrpoUnconstrainedIDAnswered{} $\to$ \rbCdSuperclevrQwenGrpoGrammarExecIDAnswered & \rbCdSuperclevrQwenGrpoGrammarExecIDMinusSpace{}\,\rbCdSuperclevrQwenGrpoGrammarExecIDMinusSpaceCi \\
+SC ID, Gemma & SFT  & \rbCdSuperclevrGemmaSftUnconstrainedIDAcc & \rbCdSuperclevrGemmaSftGrammarIDAcc & \rbCdSuperclevrGemmaSftGrammarLexicalIDAcc & \rbCdSuperclevrGemmaSftGrammarExecIDAcc & \rbCdSuperclevrGemmaSftUnconstrainedIDAnswered{} $\to$ \rbCdSuperclevrGemmaSftGrammarExecIDAnswered & \rbCdSuperclevrGemmaSftGrammarExecIDMinusSpace{}\,\rbCdSuperclevrGemmaSftGrammarExecIDMinusSpaceCi \\
+             & GRPO & \rbCdSuperclevrGemmaGrpoUnconstrainedIDAcc & \rbCdSuperclevrGemmaGrpoGrammarIDAcc & \rbCdSuperclevrGemmaGrpoGrammarLexicalIDAcc & \rbCdSuperclevrGemmaGrpoGrammarExecIDAcc & \rbCdSuperclevrGemmaGrpoUnconstrainedIDAnswered{} $\to$ \rbCdSuperclevrGemmaGrpoGrammarExecIDAnswered & \rbCdSuperclevrGemmaGrpoGrammarExecIDMinusSpace{}\,\rbCdSuperclevrGemmaGrpoGrammarExecIDMinusSpaceCi \\
+\midrule
+SC OOD, Qwen & SFT  & \rbCdSuperclevrQwenSftUnconstrainedAcc & \rbCdSuperclevrQwenSftGrammarAcc & \rbCdSuperclevrQwenSftGrammarLexicalAcc & \rbCdSuperclevrQwenSftGrammarExecAcc & \rbCdSuperclevrQwenSftUnconstrainedAnswered{} $\to$ \rbCdSuperclevrQwenSftGrammarExecAnswered & \rbCdSuperclevrQwenSftGrammarExecMinusSpace{}\,\rbCdSuperclevrQwenSftGrammarExecMinusSpaceCi \\
+             & GRPO & \rbCdSuperclevrQwenGrpoUnconstrainedAcc & \rbCdSuperclevrQwenGrpoGrammarAcc & \rbCdSuperclevrQwenGrpoGrammarLexicalAcc & \rbCdSuperclevrQwenGrpoGrammarExecAcc & \rbCdSuperclevrQwenGrpoUnconstrainedAnswered{} $\to$ \rbCdSuperclevrQwenGrpoGrammarExecAnswered & \rbCdSuperclevrQwenGrpoGrammarExecMinusSpace{}\,\rbCdSuperclevrQwenGrpoGrammarExecMinusSpaceCi \\
+SC OOD, Gemma & SFT  & \rbCdSuperclevrGemmaSftUnconstrainedAcc & \rbCdSuperclevrGemmaSftGrammarAcc & \rbCdSuperclevrGemmaSftGrammarLexicalAcc & \rbCdSuperclevrGemmaSftGrammarExecAcc & \rbCdSuperclevrGemmaSftUnconstrainedAnswered{} $\to$ \rbCdSuperclevrGemmaSftGrammarExecAnswered & \rbCdSuperclevrGemmaSftGrammarExecMinusSpace{}\,\rbCdSuperclevrGemmaSftGrammarExecMinusSpaceCi \\
+              & GRPO & \rbCdSuperclevrGemmaGrpoUnconstrainedAcc & \rbCdSuperclevrGemmaGrpoGrammarAcc & \rbCdSuperclevrGemmaGrpoGrammarLexicalAcc & \rbCdSuperclevrGemmaGrpoGrammarExecAcc & \rbCdSuperclevrGemmaGrpoUnconstrainedAnswered{} $\to$ \rbCdSuperclevrGemmaGrpoGrammarExecAnswered & \rbCdSuperclevrGemmaGrpoGrammarExecMinusSpace{}\,\rbCdSuperclevrGemmaGrpoGrammarExecMinusSpaceCi \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\scriptsize SPACE: CLUTRR \rbCdClutrrQwenSpaceSoftAcc{} (Qwen), \rbCdClutrrGemmaSpaceSoftAcc{} (Gemma); Super-CLEVR ID \rbCdSuperclevrQwenSpaceSoftIDAcc, \rbCdSuperclevrGemmaSpaceSoftIDAcc; OOD \rbCdSuperclevrQwenSpaceSoftAcc, \rbCdSuperclevrGemmaSpaceSoftAcc.}
+\end{table}
+
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Super-CLEVR large scenes by question type: relation chains (deep count and deep query, $n=3{,}576$) and part attributes ($n=6{,}779$). Accuracy, with the share of invalid calls in parentheses. $\Delta$ is the \emph{+exec} decoder minus SPACE, in points. SPACE scores 0.711 on relation chains on both backbones, and 0.642 (Qwen) and 0.611 (Gemma) on part attributes.}
+\label{tab:rb_slices}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllllc}
+\toprule
+Cohort & Slice & As published & +lexical & +exec & $\Delta$ +exec $-$ Soft \\
+\midrule
+Qwen SFT & relation chains & \rbCdSuperclevrQwenSftUnconstrainedChainsAcc{} (32.9\%) & \rbCdSuperclevrQwenSftGrammarLexicalChainsAcc{} (32.3\%) & \rbCdSuperclevrQwenSftGrammarExecChainsAcc{} (0.0\%) & \rbCdSuperclevrQwenSftGrammarExecChainsMinusSpace{}\,\rbCdSuperclevrQwenSftGrammarExecChainsMinusSpaceCi \\
+         & part attributes & 0.743 (7.5\%) & 0.747 (6.9\%) & 0.761 (0.9\%) & $+11.9\,[+10.7,+13.1]$ \\
+Gemma SFT & relation chains & \rbCdSuperclevrGemmaSftUnconstrainedChainsAcc{} (35.6\%) & \rbCdSuperclevrGemmaSftGrammarLexicalChainsAcc{} (34.2\%) & \rbCdSuperclevrGemmaSftGrammarExecChainsAcc{} (0.0\%) & \rbCdSuperclevrGemmaSftGrammarExecChainsMinusSpace{}\,\rbCdSuperclevrGemmaSftGrammarExecChainsMinusSpaceCi \\
+          & part attributes & 0.679 (8.3\%) & 0.689 (7.0\%) & 0.702 (1.1\%) & $+9.1\,[+8.0,+10.3]$ \\
+Qwen GRPO & relation chains & \rbCdSuperclevrQwenGrpoUnconstrainedChainsAcc{} (7.2\%) & \rbCdSuperclevrQwenGrpoGrammarLexicalChainsAcc{} (99.7\%) & \rbCdSuperclevrQwenGrpoGrammarExecChainsAcc{} (0.0\%) & \rbCdSuperclevrQwenGrpoGrammarExecChainsMinusSpace{}\,\rbCdSuperclevrQwenGrpoGrammarExecChainsMinusSpaceCi \\
+          & part attributes & 0.539 (4.7\%) & 0.437 (24.4\%) & 0.551 (0.3\%) & $-9.1\,[-10.3,-7.8]$ \\
+Gemma GRPO & relation chains & \rbCdSuperclevrGemmaGrpoUnconstrainedChainsAcc{} (24.6\%) & \rbCdSuperclevrGemmaGrpoGrammarLexicalChainsAcc{} (97.5\%) & \rbCdSuperclevrGemmaGrpoGrammarExecChainsAcc{} (0.4\%) & \rbCdSuperclevrGemmaGrpoGrammarExecChainsMinusSpace{}\,\rbCdSuperclevrGemmaGrpoGrammarExecChainsMinusSpaceCi \\
+           & part attributes & 0.530 (14.6\%) & 0.470 (25.9\%) & 0.585 (1.4\%) & $-2.6\,[-3.7,-1.5]$ \\
+\bottomrule
+\end{tabular}
+\end{table}

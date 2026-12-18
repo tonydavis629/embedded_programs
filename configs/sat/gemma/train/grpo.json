@@ -1,0 +1,86 @@
+{
+ "task": "sat",
+ "method": "GRPO",
+ "phase": "final",
+ "backbone": "gemma",
+ "device": "cuda:1",
+ "seed": 20260601,
+ "supervision": {
+  "answers": true,
+  "program": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "manifest": "data/sat/training_pool/gemma/sat/manifest.json",
+ "example_order": {
+  "path": "data/sat/training_pool/gemma/example_order.json",
+  "sha256": "3d0cbe685afe5c1c7cbf1d2e88bd2ccbb2c598d866ee31d79a963dc960cfdc4a"
+ },
+ "output_dir": "runs/sat/gemma/grpo",
+ "cap_seconds": 2592000,
+ "learning_rate": 1e-05,
+ "lora_rank": 16,
+ "lora_alpha": 32,
+ "batch_size": 8,
+ "micro_batch": 1,
+ "gen_batch": 64,
+ "eval_batch": 8,
+ "validation_limit": 128,
+ "max_steps": 1615,
+ "max_new": 4096,
+ "sat_tool": {
+  "n_max": 130,
+  "m_max": 130,
+  "k_max": 9,
+  "d_max": 5,
+  "solver_steps": 31,
+  "max_program_bytes": 32768,
+  "max_line_bytes": 256,
+  "execution_batch": 8
+ },
+ "max_gradient_tokens": 4096,
+ "gradient_checkpointing": false,
+ "time_schedule": false,
+ "data_marks": [
+  3200
+ ],
+ "evaluate_final": false,
+ "cpu_threads": 4,
+ "upstream_seconds": 0,
+ "base_identity": {
+  "path": "data/shared/base_identity/gemma.json",
+  "sha256": "cacf3ceb1cba66cb5929d80dd237441b9809f052f3ab9d1c466797d554fd7419"
+ },
+ "protocol_version": "sat_shared_coordinate_program_v1",
+ "G": 8,
+ "temperature": 1.0,
+ "w_kl": 0.01,
+ "training_allocation_presentations": 12917,
+ "selection_note": "Exactly one complete pass over the frozen eligible training pool; partial final batch retained.",
+ "pilot_presentation_cost": 32,
+ "pilot_wall_seconds": 1077.9392565898597,
+ "pilot_training_seconds": 734.1630938202143,
+ "comparison_presentations": 12917,
+ "equal_data_target": 12917,
+ "selected_presentations": 12917,
+ "checkpoint_selection": "Prescribed final one-pass checkpoint; no development/test score selection.",
+ "equal_data_design": "Exactly one complete frozen eligible pool per method and backbone; no dropped final batch, no score-based checkpoint selection. Eight GRPO rollouts per question are additional compute, not eight unique training questions.",
+ "accounting_note": "Record all elapsed time, preprocessing, prior attempts, checks and evaluation separately. Equal retained training data, not equal compute.",
+ "previous_training_time_extrapolation_seconds": 889255.0473897345,
+ "native_tool": {
+  "mode": "call",
+  "max_new": 4096
+ },
+ "clock_marks": [
+  492.29183088615537
+ ],
+ "native_rerun": {
+  "changed": "reply format (native chat-template tool call, thinking off), generation cap, output name, clock mark, stopping count"
+ },
+ "stop_after_presentations": 3200,
+ "gen_batch_fallbacks": [
+  32,
+  16,
+  8
+ ]
+}

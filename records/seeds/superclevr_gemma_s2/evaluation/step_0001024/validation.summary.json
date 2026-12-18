@@ -1,0 +1,101 @@
+{
+ "metrics": {
+  "commit": {
+   "n": 128,
+   "acc": 0.6640625,
+   "ece": 0.28125,
+   "binary_log_loss": Infinity,
+   "brier": 0.28125,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 0.8461538461538461,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 0.65625,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.59375,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.6770833333333334,
+     "min_conf": 1.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.6640625,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.9453125
+  },
+  "soft": {
+   "n": 128,
+   "acc": 0.703125,
+   "ece": 0.10842045495059426,
+   "binary_log_loss": 0.49286014442217324,
+   "brier": 0.16064256630896745,
+   "selective_accuracy": [
+    {
+     "coverage": 0.1,
+     "n": 13,
+     "acc": 1.0,
+     "min_conf": 0.9431326985359192
+    },
+    {
+     "coverage": 0.25,
+     "n": 32,
+     "acc": 0.96875,
+     "min_conf": 0.8089443445205688
+    },
+    {
+     "coverage": 0.5,
+     "n": 64,
+     "acc": 0.90625,
+     "min_conf": 0.6329920291900635
+    },
+    {
+     "coverage": 0.75,
+     "n": 96,
+     "acc": 0.8125,
+     "min_conf": 0.46928587555885315
+    },
+    {
+     "coverage": 1.0,
+     "n": 128,
+     "acc": 0.703125,
+     "min_conf": 0.0
+    }
+   ],
+   "truncated_rate": 0.0,
+   "valid_call_rate": 0.9765625
+  }
+ },
+ "seconds": 17.090845390222967,
+ "supervision": {
+  "method": "SPACE",
+  "label": "SPACE (answer-only; no program supervision)",
+  "answer_supervised": true,
+  "program_supervised": false,
+  "direct_program_supervision": "none",
+  "program_sources": [],
+  "inherited": []
+ },
+ "predictions": {
+  "path": "runs/superclevr/gemma/eval/space_s2/step_0001024/validation.predictions.jsonl",
+  "sha256": "2172963973758e4e071eec640053e47c48118bc7c8401942f55eaff486f5727f"
+ },
+ "split": "validation"
+}

@@ -1,0 +1,44 @@
+{
+ "task": "sat",
+ "backbone": "qwen",
+ "reader_artifact": {
+  "path": "runs/sat/qwen/space/checkpoints/step_0000400/trainable.pt",
+  "sha256": "023fba2f40446a4ab315ab58731795ce0bd8409769f6c540806925017f262ae4"
+ },
+ "base_identity": {
+  "path": "data/shared/base_identity/qwen.json",
+  "sha256": "29514001de08930eeaf28c71322032ace64a89c15721726c4fe1d0cfa86ad13a"
+ },
+ "manifest": "data/sat/training_pool/qwen/sat/manifest.json",
+ "evaluation_split": "test",
+ "minimum_length": 0,
+ "published_accuracy": 0.4980952380952381,
+ "published_predictions": {
+  "path": "runs/sat/qwen/eval/space/step_0000400/test.scored.jsonl",
+  "sha256": "48ac1ed6cdbd28a2f0110879dcbf9339d7474d3c91035fcae7661a97b2f97c63"
+ },
+ "sample_artifact": {
+  "path": "records/result_tokens/end_to_end/sat_qwen/test_sample.json",
+  "sha256": "f49a4b4e199f0c50781bef943e2f7130444dda9684cae8c95b8848b830614dce"
+ },
+ "device": "cuda:1",
+ "cpu_threads": 4,
+ "selection": {
+  "run": "runs/sat/qwen/result_tokens/readback_r1",
+  "validation_adherence": 1.0,
+  "validation_n": 128,
+  "validation_artifact": "records/sat/qwen/result_tokens/readback_validation/summary.json",
+  "validation_sha256": "baf0f7eb2367b98f62fb30fc96cdc2b74c6d9ea5d5a36fd97e87741ecaab097b",
+  "speaker_sha256": "59567efc0f0a5ac57069d46c2854cf890b9625c93e0af3f108a8e75b261d327b",
+  "frozen_at_utc": "2026-09-24T15:34:54.988156+00:00"
+ },
+ "examples": 2100,
+ "pool": 1000000,
+ "hash_sample": true,
+ "seed": "023fba2f40446a4ab315ab58731795ce0bd8409769f6c540806925017f262ae4",
+ "bootstrap_seed": 37730863,
+ "bootstrap_replicates": 2000,
+ "max_new_tokens": 32,
+ "output_dir": "records/sat/qwen/result_tokens/readback_test",
+ "base_content_sha256": "7c242c273b01df106cf3dadb71e1c3529c06446e4b92c63dfe8f4b12cc2a20c8"
+}
